@@ -2087,6 +2087,33 @@ CUDA_EMU_CLASS(finitel, a < infinity)
 #define exp2 cuda_emu_exp2
 #undef exp2f
 #define exp2f cuda_emu_exp2f
+namespace emu {
+namespace device_math {
+namespace fp64 {
+namespace hostlibc {
+using F = Fp64;
+static const double kExpm1[10] = {0x1.af86d8ebd13cdp-26, 0x1.27e5092ba033dp-22, 0x1.71dde6c5f9da1p-19, 0x1.a01a018d034e6p-16, 0x1.a01a01b3b694p-13, 0x1.6c16c16c1b5ddp-10, 0x1.111111110f74dp-7, 0x1.555555555554dp-5, 0x1.5555555555557p-3, 0.5};
+static inline double expm1_series(double r) { return F::fma(r, F::mul(r, F::poly(r, 0x1.1f4076acd15b6p-29, kExpm1)), r); }
+// expm1: from |x| = 0.4055 on 2^j (e^h - 1) + 2^j - 1, 2^1023 twice for j = 1024; below it the series of x itself. A high word of 0 gives x, x <= -53
+// (by the high word read as FP32) gives -1, x >= 709.78 an infinity, a NaN x + x.
+static inline double expm1(double x) {
+  const uint32_t hi = uint32_t(bits<uint64_t>(x) >> 32);
+  const float hf = bits<float>(hi);
+  if (!(hf > -0x1.95p+1f) || hf >= 0x1.0c5c86p+2f) return x != x ? F::add(x, x) : int32_t(hi) < 0 ? -1.0 : __builtin_inf();
+  const double k = F::fma(x, 0x1.71547652b82fep+0, 0x1.8p+52), n = F::add(k, -0x1.8p+52);
+  const uint32_t twice = hi << 1;
+  const bool big = twice >= 0x7FB3E647u;
+  const uint32_t j = big ? uint32_t(bits<uint64_t>(k)) : 0u;
+  const double s = bits<double>(uint64_t(j != 0x400u ? (j << 20) + 0x3FF00000u : 0x7FE00000u) << 32);
+  const double r = big ? F::fma(n, -0x1.abc9e3b39803fp-56, F::fma(n, -0x1.62e42fefa39efp-1, x)) : x, v = F::fma(expm1_series(r), s, F::add(s, -1.0));
+  return twice == 0u ? x : j != 0x400u ? v : F::add(v, v);
+}
+}  // namespace hostlibc
+}  // namespace fp64
+}  // namespace device_math
+}  // namespace emu
+
+template <> inline double cuda_emu_expm1(double x) { return emu::device_math::fp64::hostlibc::expm1(double(x)); }
 #undef expm1
 #define expm1 cuda_emu_expm1
 #undef expm1f

@@ -266,7 +266,7 @@ def closure(seeds, graph):
     return visited
 
 
-def snapshot(source, build, *, placeholders=False):
+def snapshot(source, build, *, placeholders=False, temporary_artifacts=None):
     """Read CMake file API and json-v1 CTest registrations, including backtraces."""
     source, build = source.resolve(), build.resolve()
     clean = normalize(source, build)
@@ -307,6 +307,8 @@ def snapshot(source, build, *, placeholders=False):
                 # exist only in the configure-only tree and are never executed.
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch(mode=0o700, exist_ok=False)
+                if temporary_artifacts is not None:
+                    temporary_artifacts.append(path)
         facts = {key: item[key] for key in ("type", "artifacts", "sources", "compileGroups", "link", "archive", "install")
                  if key in item}
         targets[ref["name"]] = {"sources": sources, "leaves": sorted(owner), "dependencies": dependencies,

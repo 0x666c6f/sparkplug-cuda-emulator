@@ -83,7 +83,17 @@ jobs:
           fi
           echo "compiler=$(c++ -dumpfullversion)" >> "$GITHUB_OUTPUT"
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore exact main compiler cache
+        if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.base_ref == 'main')
+        id: main_ccache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-main-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ github.event.pull_request.base.sha || github.sha }}
+          restore-keys: |
+            ccache-main-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-
       - name: Restore compiler cache
+        if: steps.main_ccache.outputs.cache-matched-key == ''
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.ccache
@@ -92,6 +102,12 @@ jobs:
             ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-
             ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-
       - name: Build
+        id: release_build
+        env:
+          CLASSIFIER_RESULT: ${{ needs.classify.result }}
+          CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           ccache --zero-stats >/dev/null || true
           if [[ "$BUILD_TYPE" == Release && "$GITHUB_EVENT_NAME" == pull_request ]]; then
@@ -99,13 +115,38 @@ jobs:
             touch build/.cmake/api/v1/query/{codemodel-v2,cmakeFiles-v1}
           fi
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCUDA_EMULATOR_FIXTURES=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          if [[ "$BUILD_TYPE" == Release && "$GITHUB_EVENT_NAME" == pull_request &&
+                "$GITHUB_BASE_REF" == main && "$CLASSIFIER_RESULT" == success &&
+                "$CLASSIFIED_CHECKOUT" == "$GITHUB_SHA" && "$PR_BASE" =~ ^[0-9a-f]{40}$ &&
+                "$PR_HEAD" =~ ^[0-9a-f]{40}$ ]] &&
+             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+                "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
+             git diff --quiet "$PR_BASE" "$GITHUB_SHA" -- .github &&
+             feedback="$(mktemp -d)"; then
+            trap 'rm -rf -- "$feedback"' EXIT
+            if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback/cpu-feedback.py" &&
+               git show "$PR_BASE:.github/ci/cpu-impact.py" > "$feedback/cpu-impact.py" &&
+               python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$(nproc)" --narrow-build; then
+              echo 'scope=narrow' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           cmake --build build --parallel "$(nproc)"
+          echo 'scope=full' >> "$GITHUB_OUTPUT"
+      - name: Save main compiler cache after Build
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && env.ARM_RELEASE_SHARD == '0'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-main-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ github.sha }}
       - name: Test
         env:
           CLASSIFIER_RESULT: ${{ needs.classify.result }}
           CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BUILD_SCOPE: ${{ steps.release_build.outputs.scope }}
         run: |
           set -euo pipefail
           jobs="$(nproc)"
@@ -127,7 +168,9 @@ jobs:
                 trap 'rm -rf -- "$feedback"' EXIT
                 if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback/cpu-feedback.py" &&
                    git show "$PR_BASE:.github/ci/cpu-impact.py" > "$feedback/cpu-impact.py"; then
-                  if python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$jobs"; then
+                  mode=()
+                  if [ "$BUILD_SCOPE" = narrow ]; then mode=(--built-narrow); fi
+                  if python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$jobs" "${mode[@]}"; then
                     exit 0
                   else
                     status=$?
@@ -136,6 +179,9 @@ jobs:
                 fi
               fi
             fi
+          fi
+          if [ "$BUILD_SCOPE" = narrow ]; then
+            cmake --build build --parallel "$jobs"
           fi
           python3 -IB .github/ci/cpu-roster.py run build "$TEST_SELECTION" "$jobs"
       - name: Quickstart from the installed package
@@ -157,7 +203,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Save compiler cache
-        if: ${{ success() && (env.ARM_RELEASE_SHARD == '' || env.ARM_RELEASE_SHARD == '0') }}
+        if: ${{ success() && env.ARM_RELEASE_SHARD == '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.ccache

@@ -19,6 +19,12 @@ BASE_TREE = "85516bbe8a400b88661d81c726dbb3c985f886ba"
 CHECKER = "tests/rounding/check.py"
 LITERAL = "rounding_functions"
 FILTER = f"^{LITERAL}$"
+NARROW_INPUTS = {
+    "CMakeLists.txt": "0422cebc850464e8eee4702c95992870efae77bc",
+    "cmake": "69b9698b7d579dda1a3a8d8b714eef40b84b2758",
+    CHECKER: "bbe493a988572c3823705581f10aca4433bb653d",
+}
+NARROW_TARGETS = (LITERAL, "cuda_emulator_sim", "cuda_emulator_races", "cuda_emulator_device_error_text")
 
 
 class FullValidationRequired(ValueError):
@@ -98,7 +104,11 @@ def pr_release(argv):
     parser = argparse.ArgumentParser(description="Run dependency-selected ARM Release tests.")
     parser.add_argument("build", type=Path)
     parser.add_argument("jobs", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--narrow-build", action="store_true")
+    mode.add_argument("--built-narrow", action="store_true")
     args = parser.parse_args(argv)
+    narrow = args.narrow_build or args.built_narrow
     impact = runpy.run_path(str(Path(__file__).with_name("cpu-impact.py")))
     try:
         if (os.environ.get("GITHUB_EVENT_NAME") != "pull_request" or os.environ.get("BUILD_TYPE") != "Release"
@@ -111,6 +121,13 @@ def pr_release(argv):
         impact["validate_checkout"](repo, base, head, checkout)
         paths = impact["classify_paths"](repo, base, checkout)
         impact["changed_leaf_references"](repo, checkout, paths)
+        if narrow:
+            if impact["read_delta"](repo, base, checkout) != {"tests/rounding/golden.txt": "M"}:
+                raise FullValidationRequired("narrow build only covers the reviewed rounding golden")
+            subprocess.run(["git", "diff", "--quiet", checkout, "--"], check=True, cwd=source)
+            for path, oid in NARROW_INPUTS.items():
+                if git(repo, "rev-parse", f"{checkout}:{path}").decode().strip() != oid:
+                    raise FullValidationRequired(f"reviewed build or test input differs: {path}")
         with tempfile.TemporaryDirectory(prefix="impacted-release-") as directory:
             scratch = Path(directory)
             base_source, base_build = scratch / "source", scratch / "baseline"
@@ -120,14 +137,33 @@ def pr_release(argv):
             subprocess.run(["tar", "-xf", str(archive), "-C", str(base_source)], check=True)
             impact["configure"](base_source, base_build, launcher="ccache")
             earlier = impact["snapshot"](base_source, base_build, placeholders=True)
-            current = impact["snapshot"](source, build)
+            temporary_artifacts = []
+            try:
+                current = impact["snapshot"](source, build, placeholders=narrow,
+                                             temporary_artifacts=temporary_artifacts)
+            finally:
+                for artifact in temporary_artifacts:
+                    artifact.unlink()
             compiled_paths = [*paths["engine"], *paths["headers"],
                               *(path for path in paths["changes"] if path.startswith("tests/")
                                 and Path(path).suffix.lower() in impact["COMPILE_SOURCE"])]
             targets = (impact["compiler_consumers"](source, build, compiled_paths, current["targets"])
                        if compiled_paths else None)
             plan = impact["graph_plan"](paths, earlier, current, targets)
+            if narrow:
+                if plan["selected"] != [LITERAL] or plan["fixture_expansion"]:
+                    raise FullValidationRequired("narrow target closure differs")
+                if args.narrow_build:
+                    subprocess.run(["cmake", "--build", str(build), "--target", *NARROW_TARGETS,
+                                    "--parallel", str(args.jobs)], check=True)
+                discover(build, source)
             impact["verify_filtered"](build, plan)
+            if args.narrow_build:
+                print(json.dumps({"route": "narrow_build", "checkout": checkout,
+                                  "configured_count": plan["full_count"],
+                                  "configured_sha256": plan["full_sha256"], "targets": NARROW_TARGETS,
+                                  "required_names": plan["selected"]}), flush=True)
+                return 0
             junit = scratch / "ctest.xml"
             result = subprocess.run(["ctest", "--test-dir", str(build), "-R", plan["filter"], "--parallel",
                                      str(args.jobs), "--no-tests=error", "--output-on-failure",

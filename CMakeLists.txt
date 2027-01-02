@@ -770,6 +770,28 @@ if(BUILD_TESTING)
     add_test(NAME pow_edges_${mode}_wrong_words COMMAND pow_edges_${mode} "${CMAKE_CURRENT_SOURCE_DIR}/tests/pow_edges/pairs.txt" wrong)
   endforeach()
 
+  # Build and run the exhaustive tanf replay only on explicit request.
+  foreach(mode keep ftz)
+    add_executable(tanf_full_replay_${mode} EXCLUDE_FROM_ALL tests/fast_math/tanf-full.cpp)
+    target_link_libraries(tanf_full_replay_${mode} PRIVATE cuda_emulator::cuda_emulator)
+    target_compile_definitions(tanf_full_replay_${mode} PRIVATE
+      ACCURATE CUDA_EMU_MATH_TOOLKIT=13050 $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
+  endforeach()
+  set(CUDA_EMULATOR_TANF_REPLAY_PART "" CACHE STRING "Limit the opt-in tanf replay to part 0 through 15")
+  set(tanf_replay_args)
+  if(NOT CUDA_EMULATOR_TANF_REPLAY_PART STREQUAL "")
+    if(NOT CUDA_EMULATOR_TANF_REPLAY_PART MATCHES "^([0-9]|1[0-5])$")
+      message(FATAL_ERROR "CUDA_EMULATOR_TANF_REPLAY_PART must be empty or an integer from 0 to 15")
+    endif()
+    list(APPEND tanf_replay_args --part "${CUDA_EMULATOR_TANF_REPLAY_PART}")
+  endif()
+  add_custom_target(tanf_full_replay
+    COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/fast_math/tanf-full.py"
+      "$<TARGET_FILE:tanf_full_replay_keep>" "$<TARGET_FILE:tanf_full_replay_ftz>"
+      "${CMAKE_CURRENT_BINARY_DIR}/tanf-full-replay/$<CONFIG>" ${tanf_replay_args}
+    DEPENDS tanf_full_replay_keep tanf_full_replay_ftz
+    USES_TERMINAL VERBATIM)
+
   add_executable(rounding_functions tests/rounding/check.cpp)
   target_link_libraries(rounding_functions PRIVATE cuda_emulator::cuda_emulator)
   add_test(NAME rounding_functions COMMAND python3 -IB

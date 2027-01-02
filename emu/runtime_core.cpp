@@ -3631,6 +3631,17 @@ static CUresult do_ctx_create(CUcontext* pctx, unsigned int flags, CUdevice dev)
   return CUDA_SUCCESS;
 }
 
+static CUresult CUDAAPI driver_ctx_create_v2000(CUcontext* pctx, unsigned int flags, CUdevice dev) {
+  if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
+  if (!pctx || !valid_context_flags(flags)) return CUDA_ERROR_INVALID_VALUE;
+  if (dev < 0 || dev >= kDeviceCount) return CUDA_ERROR_INVALID_DEVICE;
+  // GB10 refuses the original CUDA 2.0 context ABI after validation.
+  return CUDA_ERROR_OUT_OF_MEMORY;
+}
+
 CUresult CUDAAPI cuCtxCreate_v2(CUcontext* pctx, unsigned int flags, CUdevice dev) {
   return do_ctx_create(pctx, flags, dev);
 }
@@ -17278,9 +17289,6 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuDevicePrimaryCtxReset", 7000, reinterpret_cast<void*>(&cuDevicePrimaryCtxReset_v2)},
     {"cuDevicePrimaryCtxReset_v2", 11000, reinterpret_cast<void*>(&cuDevicePrimaryCtxReset_v2)},
     {"cuCtxCreate", 2000, reinterpret_cast<void*>(&cuCtxCreate_v4)},
-    {"cuCtxCreate_v2", 3020, reinterpret_cast<void*>(&cuCtxCreate_v2)},
-    {"cuCtxCreate_v3", 11040, reinterpret_cast<void*>(&cuCtxCreate_v3)},
-    {"cuCtxCreate_v4", 12050, reinterpret_cast<void*>(&cuCtxCreate_v4)},
     {"cuCtxDestroy", 2000, reinterpret_cast<void*>(&cuCtxDestroy_v2)},
     {"cuCtxDestroy_v2", 4000, reinterpret_cast<void*>(&cuCtxDestroy_v2)},
     {"cuCtxPushCurrent", 2000, reinterpret_cast<void*>(&cuCtxPushCurrent_v2)},
@@ -17819,6 +17827,18 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
 
   for (size_t i = 0; i < sizeof(kTable) / sizeof(kTable[0]); ++i) {
     if (strcmp(kTable[i].name, symbol) == 0) {
+      if (cudaVersion >= 2000 && cudaVersion < 12050 &&
+          kTable[i].fn == reinterpret_cast<void*>(&cuCtxCreate_v4)) {
+        if (cudaVersion < 3020) {
+          *pfn = reinterpret_cast<void*>(&driver_ctx_create_v2000);
+        } else if (cudaVersion < 11040) {
+          *pfn = reinterpret_cast<void*>(&cuCtxCreate_v2);
+        } else {
+          *pfn = reinterpret_cast<void*>(&cuCtxCreate_v3);
+        }
+        if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+        return CUDA_SUCCESS;
+      }
       if (cudaVersion < kTable[i].min_version) {
         *pfn = nullptr;
         if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT;

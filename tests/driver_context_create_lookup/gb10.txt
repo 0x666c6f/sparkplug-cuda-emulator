@@ -1,0 +1,27 @@
+lookup cuCtxCreate 1999 0 2 0
+lookup cuCtxCreate 2000 0 0 1
+lookup cuCtxCreate 3019 0 0 1
+lookup cuCtxCreate 3020 0 0 1
+lookup cuCtxCreate 11039 0 0 1
+lookup cuCtxCreate 11040 0 0 1
+lookup cuCtxCreate 12049 0 0 1
+lookup cuCtxCreate 12050 0 0 1
+lookup cuCtxCreate 13000 0 0 1
+lookup cuCtxCreate_v2 13000 0 1 0
+lookup cuCtxCreate_v3 13000 0 1 0
+lookup cuCtxCreate_v4 13000 0 1 0
+identity 1 1 1 1 1 1 1
+create oldest 2 0 0 0
+create oldest-auto 2 0 0 0
+create oldest-invalid-flags 1 0 0 0
+create oldest-invalid-device 101 0 0 0
+oldest-null-output 1
+create v2 0 1 0 1
+lifetime v2 0 1 0 0 0 0 1
+create v3 0 1 0 1
+lifetime v3 0 4 0 0 0 0 1
+create v4 0 1 0 1
+lifetime v4 0 2 0 0 0 0 1
+invalid flags 1 0
+invalid output 1
+invalid stack 0 1

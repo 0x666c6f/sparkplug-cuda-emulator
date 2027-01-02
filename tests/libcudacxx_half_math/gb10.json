@@ -1,0 +1,522 @@
+{
+ "source": "gb10.cu",
+ "gpuq_jobs": [
+  2573,
+  2581
+ ],
+ "gpu": "NVIDIA GB10, driver 580.196.07",
+ "toolkit": "nvcc 13.5.79 -std=c++17 -O3 -arch=sm_121a",
+ "runs": "identical in both jobs and on repeat",
+ "functions": {
+  "acos": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "a28ab72f757d2b55"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "f84ccd0317b60892"
+   }
+  },
+  "acosh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "83f6fb392aa1b518"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "e829da15e178edfc"
+   }
+  },
+  "asin": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "5f6abf72a3cf0ec3"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "0a7e03601f7d7f23"
+   }
+  },
+  "asinh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "5fbf5417c4216d7b"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "7afc7f436fa6bed3"
+   }
+  },
+  "atan": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "0ef76e8e1fe449bb"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "a63be7e920871fc3"
+   }
+  },
+  "atanh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "8324d77d5f5b0dfb"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "132d008169a0ef23"
+   }
+  },
+  "cbrt": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "bc0c1c206ff15043"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "2de31f9249c3e597"
+   }
+  },
+  "ceil": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "fd3f612c7eae9a3b"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "e12fbfe837c94ba6"
+   }
+  },
+  "cos": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "345f0f930a1883f3"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "b2943d9da02d434b"
+   }
+  },
+  "cosh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "47af730f7accaeb3"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "63b5eccf57255f37"
+   }
+  },
+  "erf": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "fe6bfebf5e6ec357"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "08c168eeef518ff3"
+   }
+  },
+  "erfc": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "ac3f4accc66cabd9"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "5c6b43688bb733c1"
+   }
+  },
+  "exp": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "7843674f2bba16cc"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "abe7d47f6607ea5f"
+   }
+  },
+  "exp2": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "bc5138d97f5d547a"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "7a49f51e0a729229"
+   }
+  },
+  "expm1": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "592e88fdae57770f"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "49f78b417dda3562"
+   }
+  },
+  "floor": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "806d636b387873a3"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "a3cbccd778500e3a"
+   }
+  },
+  "lgamma": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "5d085d0528875cb1"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "838b6683ebe82972"
+   }
+  },
+  "log": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "96457c805d8ba252"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "3f73fc9bb1319b38"
+   }
+  },
+  "log10": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "0aa5662d703a02cc"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "dcab31dd0a602a2c"
+   }
+  },
+  "log1p": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "0ea9d8ee8260bf68"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "04249534f6b4823b"
+   }
+  },
+  "log2": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "a8fa5272cfa01bd0"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "71e6e3d1ab0ed47a"
+   }
+  },
+  "nearbyint": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "07a1882599b40e83"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "a56770c821d5b0f7"
+   }
+  },
+  "rint": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "07a1882599b40e83"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "a56770c821d5b0f7"
+   }
+  },
+  "round": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "0f0ab9a2cf16ff27"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "0f43b33285863383"
+   }
+  },
+  "sin": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "8439dfd445cb9357"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "f1ea98dc61314d37"
+   }
+  },
+  "sinh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "795735832dc29507"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "11b2e712a5a82207"
+   }
+  },
+  "sqrt": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "d8ce5f12b7d42a5f"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "a45c7214be4aba1f"
+   }
+  },
+  "tan": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "ac80c26f7f202c5f"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "412d6f29307dca37"
+   }
+  },
+  "tanh": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "54fccda2b9dc7c43"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "2c600a997904a183"
+   }
+  },
+  "tgamma": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "40b6d583897661f6"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "f8568fa395010cf6"
+   }
+  },
+  "trunc": {
+   "half": {
+    "answers": 65536,
+    "fnv1a64": "3a1aeafc6081daef"
+   },
+   "bf16": {
+    "answers": 65536,
+    "fnv1a64": "6bb77c2326c63803"
+   }
+  },
+  "lrint": {
+   "half": {
+    "answers": 262144,
+    "fnv1a64": "296794ec8dceeb3d"
+   },
+   "bf16": {
+    "answers": 262144,
+    "fnv1a64": "5fb30315b56bec83"
+   }
+  },
+  "llrint": {
+   "half": {
+    "answers": 262144,
+    "fnv1a64": "296794ec8dceeb3d"
+   },
+   "bf16": {
+    "answers": 262144,
+    "fnv1a64": "5fb30315b56bec83"
+   }
+  },
+  "lround": {
+   "half": {
+    "answers": 262144,
+    "fnv1a64": "38484664ff952d9b"
+   },
+   "bf16": {
+    "answers": 262144,
+    "fnv1a64": "f8e98ef87e4747f4"
+   }
+  },
+  "llround": {
+   "half": {
+    "answers": 262144,
+    "fnv1a64": "38484664ff952d9b"
+   },
+   "bf16": {
+    "answers": 262144,
+    "fnv1a64": "f8e98ef87e4747f4"
+   }
+  },
+  "frexp": {
+   "half": {
+    "answers": 196608,
+    "fnv1a64": "7a8b18cb079aac9f"
+   },
+   "bf16": {
+    "answers": 196608,
+    "fnv1a64": "762e9f21ac90b4eb"
+   }
+  },
+  "modf": {
+   "half": {
+    "answers": 131072,
+    "fnv1a64": "74c92dd701bde85b"
+   },
+   "bf16": {
+    "answers": 131072,
+    "fnv1a64": "cf93ebca7b7107bb"
+   }
+  },
+  "ldexp": {
+   "half": {
+    "answers": 786432,
+    "fnv1a64": "454ee553b7d0a37f"
+   },
+   "bf16": {
+    "answers": 786432,
+    "fnv1a64": "94e13d399a7860db"
+   }
+  },
+  "scalbn": {
+   "half": {
+    "answers": 786432,
+    "fnv1a64": "454ee553b7d0a37f"
+   },
+   "bf16": {
+    "answers": 786432,
+    "fnv1a64": "94e13d399a7860db"
+   }
+  },
+  "scalbln": {
+   "half": {
+    "answers": 786432,
+    "fnv1a64": "454ee553b7d0a37f"
+   },
+   "bf16": {
+    "answers": 786432,
+    "fnv1a64": "94e13d399a7860db"
+   }
+  },
+  "atan2": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "81e3457881ee6267"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "89d0fbbae40543a3"
+   }
+  },
+  "fdim": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "2648e89347970c7a"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "7cf49d96a61458f6"
+   }
+  },
+  "fmod": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "8c79a79851337be7"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "5f9abdac0955405b"
+   }
+  },
+  "hypot": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "3823a89a2ddd748b"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "ff34a2d6fa159273"
+   }
+  },
+  "nextafter": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "aa675e1297288b97"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "bf2fde6091fed883"
+   }
+  },
+  "pow": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "14be2f9a027d3dbd"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "315318271ec19cdd"
+   }
+  },
+  "remainder": {
+   "half": {
+    "answers": 2097152,
+    "fnv1a64": "20ae580e0a07d747"
+   },
+   "bf16": {
+    "answers": 2097152,
+    "fnv1a64": "ed646a20e4f6dc6b"
+   }
+  },
+  "remquo": {
+   "half": {
+    "answers": 4194304,
+    "fnv1a64": "847e409447ca3381"
+   },
+   "bf16": {
+    "answers": 4194304,
+    "fnv1a64": "7c8c53d479d4756b"
+   }
+  },
+  "fma": {
+   "half": {
+    "answers": 4194304,
+    "fnv1a64": "78e9714784466b89"
+   },
+   "bf16": {
+    "answers": 4194304,
+    "fnv1a64": "3370554ff0863103"
+   }
+  },
+  "hypot3": {
+   "half": {
+    "answers": 4194304,
+    "fnv1a64": "f66e9302ca0448c3"
+   },
+   "bf16": {
+    "answers": 4194304,
+    "fnv1a64": "fb81ecf172ea5cc3"
+   }
+  },
+  "lerp": {
+   "half": {
+    "answers": 4194304,
+    "fnv1a64": "985c82c531f25abf"
+   },
+   "bf16": {
+    "answers": 4194304,
+    "fnv1a64": "d17b4fa4989847d0"
+   }
+  }
+ }
+}

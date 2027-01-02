@@ -2090,6 +2090,12 @@ cudaError_t validate_stream(cudaStream_t stream) {
   return s.valid_stream_locked(stream) ? cudaSuccess : cudaErrorInvalidResourceHandle;
 }
 
+cudaError_t refuse_beside_capture() {
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  return check_capture_global_sync_locked(s);
+}
+
 cudaError_t device_attribute(int device, int attr, int* value) {
   if (!value) return cudaErrorInvalidValue;
   if (device < 0 || device >= kDeviceCount) return cudaErrorInvalidDevice;

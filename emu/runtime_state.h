@@ -42,6 +42,13 @@ const char* device_name(int device);
 size_t device_total_mem(int device);
 const char* device_pci_bus_id(int device);
 
+/* The refusal of a call that a GB10 does not allow beside a recording (tests/driver_capture_global_calls, gpuq job 2577):
+ * with a recording in global mode on any thread, or in thread-local mode on the calling thread, it ends each of them
+ * (status invalidated, their end returns cudaErrorStreamCaptureInvalidated) and returns cudaErrorStreamCaptureUnsupported.
+ * Relaxed recordings and other threads' thread-local ones stay. Otherwise cudaSuccess. Call it first, before any argument
+ * check, without holding runtime state; it does not record a last error (the caller does, as for its other errors). */
+cudaError_t refuse_beside_capture();
+
 /* True while the calling host thread is executing a cudaLaunchHostFunc / cudaStreamAddCallback. */
 bool in_host_callback();
 

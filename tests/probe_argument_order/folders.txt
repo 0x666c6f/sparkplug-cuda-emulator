@@ -1,4 +1,5 @@
 # Driver and runtime folders of lane 6 (Runtime API core and Driver API) whose probes this check reads.
+tests/capture_guard_export
 tests/driver_address_range
 tests/driver_allocation_outputs
 tests/driver_capture_allocations

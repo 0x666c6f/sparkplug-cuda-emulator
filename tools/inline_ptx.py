@@ -511,6 +511,13 @@ GB10_SMEM_SPECIAL = {
 }
 
 PREFETCH = {'prefetch.global.' + x for x in ('L1', 'L2', 'L1::32B.valid_addr', 'L2::evict_last', 'L2::evict_normal')}
+# Generic and .local prefetches and prefetchu.L1: cache hints. A GB10 runs them as CCTL or CCTLL and never faults, on
+# global, shared, local, null or unmapped addresses (tests/ptx_prefetch_generic), so the address is read and dropped.
+# Generic prefetch.L1::32B.valid_addr is a real byte load there (LDG.E.U8) and faults outside global memory (717 on
+# shared and local, 700 on null and unmapped): it stops unless the address is in a bound global region.
+PREFETCH_HINT = {'prefetch.' + x for x in ('L1', 'L2', 'L2::evict_last', 'L2::evict_normal')} | {
+    'prefetch.local.L1', 'prefetch.local.L2', 'prefetchu.L1'}
+PREFETCH_VALID = {'prefetch.L1::32B.valid_addr'}
 # The fields of a tensor map: a dimension first where there are several (n), and the new value as a register of 32 or 64 bits or as an immediate
 MAP_FIELDS = {'global_address': 'l', 'rank': 'r', 'box_dim': 'nr', 'global_dim': 'nr', 'global_stride': 'nl', 'element_stride': 'nr',
               **dict.fromkeys(('elemtype', 'interleave_layout', 'swizzle_mode', 'fill_mode', 'swizzle_atomicity'), 'n')}
@@ -3561,6 +3568,16 @@ class Program:
         elif op in PREFETCH:
             require(len(args) == 1, 'expected address')
             self.code.append(f'::emu::ptx::prefetch({self.address(args[0], "l")});')
+        elif op in PREFETCH_VALID:
+            # A real byte load on a GB10 that faults outside global memory: only a bound global address is taken.
+            require(len(args) == 1, 'expected address')
+            ns = '::emu::ptx::'
+            msg = f'{op}: not a bound global address'
+            self.code.append(f'if (!{ns}address<{ns}Query::test, {ns}Space::global, false>("{msg}", {self.address(args[0], "l")})) '
+                             f'::emu::stop("{msg}");')
+        elif op in PREFETCH_HINT:
+            require(len(args) == 1, 'expected address')
+            self.code.append(f'static_cast<void>({self.address(args[0], "l")});')
         elif op in ('griddepcontrol.wait', 'griddepcontrol.launch_dependents'):
             require(not args, 'unexpected operands')
             self.code.append('::emu::ptx::grid_dependency();')

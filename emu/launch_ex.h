@@ -103,11 +103,13 @@ inline cudaError_t cluster_occupancy(const void* kernel, const cudaLaunchConfig_
         has_cluster = true;
         break;
       case cudaLaunchAttributePreferredClusterDimension: has_preferred = true; break; /* it changes no answer */
-      case cudaLaunchAttributeClusterSchedulingPolicyPreference:
-        if (unsigned(attrs[i].val.clusterSchedulingPolicyPreference) > cudaClusterSchedulingPolicyLoadBalancing) stop("a cluster scheduling policy the emulator does not have");
+      case cudaLaunchAttributeClusterSchedulingPolicyPreference: /* past the three of CUDA 13.5's runtime, also RubinDsmemLocality (3) */
+        if (unsigned(attrs[i].val.clusterSchedulingPolicyPreference) > cudaClusterSchedulingPolicyLoadBalancing) return refuse(cudaErrorInvalidValue);
         break;
       case cudaLaunchAttributePortableClusterSizeMode: return refuse(cudaErrorInvalidValue); /* for every value, as driver 580 */
-      default: stop("a launch attribute the emulator does not have");
+      default: /* a number that CUDA 13.5 gives no attribute, as the GB10 answers (tests/cluster_occupancy_statuses) */
+        if (unsigned(attrs[i].id) == 15u || unsigned(attrs[i].id) > 18u) return refuse(cudaErrorInvalidValue);
+        stop("a launch attribute the emulator does not have");
     }
   }
   if (!grid.x || !grid.y || !grid.z || !block.x || !block.y || !block.z) return refuse(cudaErrorInvalidValue);

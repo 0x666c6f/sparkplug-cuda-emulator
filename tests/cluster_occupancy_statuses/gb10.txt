@@ -1,0 +1,72 @@
+plain cluster-2 policy-0 pot=0,0,8 act=0,0,48
+plain policy-0 pot=0,0,8 act=0,0,0
+plain policy-0 cluster-2 pot=0,0,8 act=0,0,48
+plain cluster-2 policy-1 pot=0,0,8 act=0,0,48
+plain policy-1 pot=0,0,8 act=0,0,0
+plain policy-1 cluster-2 pot=0,0,8 act=0,0,48
+plain cluster-2 policy-2 pot=0,0,8 act=0,0,48
+plain policy-2 pot=0,0,8 act=0,0,0
+plain policy-2 cluster-2 pot=0,0,8 act=0,0,48
+plain cluster-2 policy-3 pot=1,1,-99 act=1,1,-99
+plain policy-3 pot=1,1,-99 act=1,1,-99
+plain policy-3 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-4 pot=1,1,-99 act=1,1,-99
+plain policy-4 pot=1,1,-99 act=1,1,-99
+plain policy-4 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-7 pot=1,1,-99 act=1,1,-99
+plain policy-7 pot=1,1,-99 act=1,1,-99
+plain policy-7 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-255 pot=1,1,-99 act=1,1,-99
+plain policy-255 pot=1,1,-99 act=1,1,-99
+plain policy-255 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-2147483647 pot=1,1,-99 act=1,1,-99
+plain policy-2147483647 pot=1,1,-99 act=1,1,-99
+plain policy-2147483647 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-2147483648 pot=1,1,-99 act=1,1,-99
+plain policy-2147483648 pot=1,1,-99 act=1,1,-99
+plain policy-2147483648 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 policy-4294967295 pot=1,1,-99 act=1,1,-99
+plain policy-4294967295 pot=1,1,-99 act=1,1,-99
+plain policy-4294967295 cluster-2 pot=1,1,-99 act=1,1,-99
+plain cluster-2 attribute-15 pot=1,1,-99 act=1,1,-99
+plain attribute-15 pot=1,1,-99 act=1,1,-99
+plain cluster-2 attribute-19 pot=1,1,-99 act=1,1,-99
+plain attribute-19 pot=1,1,-99 act=1,1,-99
+plain cluster-2 attribute-99 pot=1,1,-99 act=1,1,-99
+plain attribute-99 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-0 pot=0,0,8 act=0,0,48
+fixed policy-0 pot=0,0,8 act=0,0,48
+fixed policy-0 cluster-2 pot=0,0,8 act=0,0,48
+fixed cluster-2 policy-1 pot=0,0,8 act=0,0,48
+fixed policy-1 pot=0,0,8 act=0,0,48
+fixed policy-1 cluster-2 pot=0,0,8 act=0,0,48
+fixed cluster-2 policy-2 pot=0,0,8 act=0,0,48
+fixed policy-2 pot=0,0,8 act=0,0,48
+fixed policy-2 cluster-2 pot=0,0,8 act=0,0,48
+fixed cluster-2 policy-3 pot=1,1,-99 act=1,1,-99
+fixed policy-3 pot=1,1,-99 act=1,1,-99
+fixed policy-3 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-4 pot=1,1,-99 act=1,1,-99
+fixed policy-4 pot=1,1,-99 act=1,1,-99
+fixed policy-4 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-7 pot=1,1,-99 act=1,1,-99
+fixed policy-7 pot=1,1,-99 act=1,1,-99
+fixed policy-7 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-255 pot=1,1,-99 act=1,1,-99
+fixed policy-255 pot=1,1,-99 act=1,1,-99
+fixed policy-255 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-2147483647 pot=1,1,-99 act=1,1,-99
+fixed policy-2147483647 pot=1,1,-99 act=1,1,-99
+fixed policy-2147483647 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-2147483648 pot=1,1,-99 act=1,1,-99
+fixed policy-2147483648 pot=1,1,-99 act=1,1,-99
+fixed policy-2147483648 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 policy-4294967295 pot=1,1,-99 act=1,1,-99
+fixed policy-4294967295 pot=1,1,-99 act=1,1,-99
+fixed policy-4294967295 cluster-2 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 attribute-15 pot=1,1,-99 act=1,1,-99
+fixed attribute-15 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 attribute-19 pot=1,1,-99 act=1,1,-99
+fixed attribute-19 pot=1,1,-99 act=1,1,-99
+fixed cluster-2 attribute-99 pot=1,1,-99 act=1,1,-99
+fixed attribute-99 pot=1,1,-99 act=1,1,-99

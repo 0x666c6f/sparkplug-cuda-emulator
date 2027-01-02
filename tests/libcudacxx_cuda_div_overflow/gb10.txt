@@ -1,0 +1,2 @@
+# GB10, CUDA 13.5, gpuq gate jobs 3513 and 3514, the same twice: SHA-256 of the answers for 2592 rows of 19 words, and of the inputs
+ebaf0ec8b294010832db04404a7ab2961ed7327ca772730526dddf4c5ffaa79b a2bc32a44a5442fe311dac260d7ed397f2640173e14c384cd45b1efe9456edad

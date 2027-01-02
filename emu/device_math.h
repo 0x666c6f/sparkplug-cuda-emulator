@@ -1849,6 +1849,36 @@ namespace std { using ::cuda_emu_rhypot; using ::cuda_emu_norm3d; using ::cuda_e
 static inline float normf(int dim, float const* p) { return emu::device_math::Functions::norm(dim, p); }
 static inline float rnormf(int dim, float const* p) { return emu::device_math::Functions::rnorm(dim, p); }
 
+namespace emu {
+namespace device_math {
+// norm(dim, p) and rnorm(dim, p) of FP64 numbers, as in CUDA 13.0 and 13.5: m the largest |p[i]| by a chain of max (p[0] read whatever dim is), a scale of
+// about 1 / m from m's high word, the sum in fmas of the scaled squares with the first of the largest left out and added last. norm takes the root as m
+// and norm3d do (rsqrt.approx.ftz.f64 of the sum, at most DBL_MAX, refined once, times the sum) and gives m where the rest sums to 0 and from an infinity or a NaN on; rnorm takes
+// rsqrt.approx.f64 refined once (Fp64::rsqrt_refined) and gives 0 for an infinite m.
+static inline double norm_dim_fp64(int dim, const double* p, bool reciprocal) {
+  using F = Fp64;
+  const auto magnitude = [](double v) { return v != v ? v : bits<double>(bits<uint64_t>(v) & 0x7FFFFFFFFFFFFFFFu); };  // abs.f64 leaves a NaN
+  double m = F::add(-0.0, magnitude(p[0]));
+  for (int i = 1; i < dim; ++i) m = fmax_fp64(magnitude(p[i]), m);
+  const uint32_t top = uint32_t(bits<uint64_t>(m) >> 32) & 0xFFC00000u;
+  const double scale = bits<double>(uint64_t(top ^ 0x7FD00000u) << 32), ms = F::mul(scale, m);
+  double s = 0.0;
+  bool left_out = false;
+  for (int i = 0; i < dim; ++i) {
+    const double t = F::mul(scale, magnitude(p[i]));
+    if (!left_out && t == ms) left_out = true;
+    else s = F::fma(t, t, s);
+  }
+  const double q = F::fma(ms, ms, s);
+  if (reciprocal) return m == __builtin_inf() ? 0.0 : F::mul(scale, F::rsqrt_refined(q));
+  const double c = fmin_fp64(q, 0x1.fffffffffffffp+1023), r = F::high_unit<true>(c), rr = F::mul(r, r);
+  const double e = F::fma(c, rr != rr ? rr : -rr, 1.0), y = F::fma(F::fma(e, 0.375, 0.5), F::mul(r, e), r);
+  return s != 0.0 && uint32_t(bits<uint64_t>(m) >> 32) < 0x7FF00000u ? F::mul(F::mul(q, y), bits<double>(uint64_t(top + 0x100000u) << 32)) : m;
+}
+}  // namespace device_math
+}  // namespace emu
+static inline double rnorm(int dim, double const* p) { return emu::device_math::norm_dim_fp64(dim, p, true); }
+
 // CUDA's overloads of min and max, and the six functions with names of their own, as in CUDA 13.0 and 13.5. For numbers they are fmin and fmax: a NaN gives the other number and -0 lies below 0. A float beside a
 // double becomes a double, with -ftz=true a subnormal one as 0 and a NaN as 7FFFFFFF; if both are NaN the answer is that of the float, which nvcc makes the second operand. A signed number beside an unsigned
 // one of its size becomes unsigned. Behind cuda_emu.h they stand before its template for two of a type.

@@ -1544,6 +1544,8 @@ static inline void sincospi(double x, double* sp, double* cp) {
 }  // namespace fp64
 }  // namespace device_math
 }  // namespace emu
+// Double exp uses the same FP64 sequence as the internal gamma implementation.
+template <> inline double cuda_emu_exp(double x) { return emu::device_math::fp64::gamma::exp_core(double(x)); }
 #define CUDA_EMU_MATH_ROUND(name, how)                                                                       \
   CUDA_EMU_MATH_FLOAT(name)                                                                                  \
   template <class T> static inline emu::device_math::Doubles<T> cuda_emu_##name(T x) { return emu::device_math::whole_fp64<emu::device_math::how>(double(x)); } \

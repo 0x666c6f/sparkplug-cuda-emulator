@@ -46,7 +46,7 @@ jobs:
         run: python3 -IB .github/ci/cpu-route.py
 
   test:
-    name: test (ubuntu-24.04-arm, Release)
+    name: ${{ github.event_name == 'pull_request' && 'ARM Release PR fast tier' || 'test (ubuntu-24.04-arm, Release)' }}
     needs: classify
     if: >-
       ${{ always() && !cancelled() &&
@@ -102,37 +102,14 @@ jobs:
             ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-
             ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-
       - name: Build
-        id: release_build
-        env:
-          CLASSIFIER_RESULT: ${{ needs.classify.result }}
-          CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           ccache --zero-stats >/dev/null || true
-          if [[ "$BUILD_TYPE" == Release && "$GITHUB_EVENT_NAME" == pull_request ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             mkdir -p build/.cmake/api/v1/query
-            touch build/.cmake/api/v1/query/{codemodel-v2,cmakeFiles-v1}
+            touch build/.cmake/api/v1/query/codemodel-v2
           fi
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCUDA_EMULATOR_FIXTURES=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-          if [[ "$BUILD_TYPE" == Release && "$GITHUB_EVENT_NAME" == pull_request &&
-                "$GITHUB_BASE_REF" == main && "$CLASSIFIER_RESULT" == success &&
-                "$CLASSIFIED_CHECKOUT" == "$GITHUB_SHA" && "$PR_BASE" =~ ^[0-9a-f]{40}$ &&
-                "$PR_HEAD" =~ ^[0-9a-f]{40}$ ]] &&
-             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
-                "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
-             git diff --quiet "$PR_BASE" "$GITHUB_SHA" -- .github &&
-             feedback="$(mktemp -d)"; then
-            trap 'rm -rf -- "$feedback"' EXIT
-            if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback/cpu-feedback.py" &&
-               git show "$PR_BASE:.github/ci/cpu-impact.py" > "$feedback/cpu-impact.py" &&
-               python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$(nproc)" --narrow-build; then
-              echo 'scope=narrow' >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
           cmake --build build --parallel "$(nproc)"
-          echo 'scope=full' >> "$GITHUB_OUTPUT"
       - name: Save main compiler cache after Build
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && env.ARM_RELEASE_SHARD == '0'
         continue-on-error: true
@@ -140,13 +117,15 @@ jobs:
         with:
           path: ${{ github.workspace }}/.ccache
           key: ccache-main-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ github.sha }}
-      - name: Test
+      - name: Bounded PR tests
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
         env:
-          CLASSIFIER_RESULT: ${{ needs.classify.result }}
-          CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          BUILD_SCOPE: ${{ steps.release_build.outputs.scope }}
+        run: python3 -IB .github/ci/arm-pr-tier.py build "$(nproc)"
+      - name: Test
+        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           jobs="$(nproc)"
@@ -158,30 +137,6 @@ jobs:
           if [ "$BUILD_TYPE" = Release ]; then
             cmake -S . -B build-debug-roster -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCUDA_EMULATOR_FIXTURES=ON
             python3 -IB .github/ci/cpu-roster.py parity build build-debug-roster
-            if [[ "$GITHUB_EVENT_NAME" == pull_request && "$GITHUB_BASE_REF" == main &&
-                  "$CLASSIFIER_RESULT" == success && "$CLASSIFIED_CHECKOUT" == "$GITHUB_SHA" &&
-                  "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ ]] &&
-               [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
-                  "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
-               git diff --quiet "$PR_BASE" "$GITHUB_SHA" -- .github; then
-              if feedback="$(mktemp -d)"; then
-                trap 'rm -rf -- "$feedback"' EXIT
-                if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback/cpu-feedback.py" &&
-                   git show "$PR_BASE:.github/ci/cpu-impact.py" > "$feedback/cpu-impact.py"; then
-                  mode=()
-                  if [ "$BUILD_SCOPE" = narrow ]; then mode=(--built-narrow); fi
-                  if python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$jobs" "${mode[@]}"; then
-                    exit 0
-                  else
-                    status=$?
-                    if [ "$status" = 8 ]; then exit 8; fi
-                  fi
-                fi
-              fi
-            fi
-          fi
-          if [ "$BUILD_SCOPE" = narrow ]; then
-            cmake --build build --parallel "$jobs"
           fi
           python3 -IB .github/ci/cpu-roster.py run build "$TEST_SELECTION" "$jobs"
       - name: Quickstart from the installed package

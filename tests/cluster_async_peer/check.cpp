@@ -27,6 +27,11 @@ namespace {
 #define SIZE __clusterSizeInBlocks()
 #define META __cluster_barrier_arrive(), __cluster_barrier_wait()
 
+// The rank a block reads: its next one. cluster_async_peer_installed_wrong_rank builds this file with 2, which the
+// defined reference has to refuse in every launch.
+#ifndef CLUSTER_ASYNC_PEER_HOP
+#define CLUSTER_ASYNC_PEER_HOP 1u
+#endif
 constexpr uint32_t kLogicalBytes = 1024u;
 // Per-block copied layout inside smem (all 16-byte aligned, strictly in-range [0, 64)):
 //   [ 0.. 3] : 4-byte async copy
@@ -80,7 +85,7 @@ __global__ void k_async_peer(const uint8_t* global_src, uint8_t* global_out, int
   if (mode != 2) META;
 
   if (T == 0) {
-    const uint32_t peer = (RANK + 1u) % SIZE;
+    const uint32_t peer = (RANK + CLUSTER_ASYNC_PEER_HOP) % SIZE;
     const uint8_t* const peer_smem = static_cast<const uint8_t*>(__cluster_map_shared_rank(smem, peer));
     uint8_t* const dst = global_out + size_t(b) * kRecordBytes;
     for (uint32_t i = 0; i < kRecordBytes; ++i) dst[i] = peer_smem[i];

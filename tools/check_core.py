@@ -65,6 +65,7 @@ CORE.add('emu/ptx_stack.h')  # stacksave, stackrestore and alloca from inline PT
 CORE.add('emu/ptx_atom_order.h')  # memory-ordered integer scalar atom/red from inline PTX
 CORE.add('emu/ptx_video_set_secondary.h')  # scalar vset with a secondary operation from inline PTX
 CORE.add('emu/ptx_global_ldst.h')  # plain/.volatile global scalar, vector, and 256-bit ld/st from inline PTX
+CORE.add('emu/ptx_video_simd_set.h')  # SIMD vset2 and vset4 from inline PTX
 CORE.add('emu/ptx_generic_ldst.h')  # plain/.volatile generic ld/st from inline PTX (in the file list in #734)
 CORE.add('emu/ptx_carry.h')  # extended-precision integer carry-chain operations from inline PTX
 CORE.add('emu/ptx_video_scalar.h')  # scalar video add, subtract and absolute difference from inline PTX

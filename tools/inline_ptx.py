@@ -1393,6 +1393,22 @@ for _fmt, _fraction in (('e2m3', 3), ('e3m2', 2)):
         _flags = ', '.join(str(mod in _policy).lower() for mod in ('.relu', '.satfinite'))
         SCALAR[_name] = ('rhh', f'::emu::ptx::expand_scaled_fp6<{_fraction}, {_flags}>')
 
+# SIMD vset2 and vset4 with the default lane selectors and mask, as a GB10 gives them (tests/ptx_video_simd_set): all 96
+# forms.
+def video_simd_set_forms():
+    import itertools
+    ns = '::emu::ptx::video_simd_set::'
+    for n, width in (('2', 16), ('4', 8)):
+        for a, b in itertools.product(('u32', 's32'), repeat=2):
+            for cmp in ('eq', 'ne', 'lt', 'le', 'gt', 'ge'):
+                for sfx in ('', '.add'):
+                    s = [str(t == 's32').lower() for t in (a, b)]
+                    yield f'vset{n}.{a}.{b}.{cmp}{sfx}', ('rrrr', f'{ns}word<{width}, {s[0]}, {s[1]}, {ns}{cmp}, {str(bool(sfx)).lower()}>')
+
+
+SCALAR.update(video_simd_set_forms())
+
+
 # S2F6 pairs decode with separate UE8M0 multiplication in each lane.
 for _policy in ('', '.relu', '.satfinite', '.satfinite.relu'):
     _name = f'cvt.rn{_policy}.scaled::n2::ue8m0.bf16x2.s2f6x2'

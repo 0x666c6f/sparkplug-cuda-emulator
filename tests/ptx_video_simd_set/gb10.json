@@ -1,0 +1,27 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3510,
+  3511
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_simd_set.cu",
+ "runs": "jobs 3510 and 3511 (gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest",
+ "source": {
+  "video_simd_set.cu": "4affad6197d5a6c280f66098f73dd4a4adbc88084685f99c7ee4ef99c618df95"
+ },
+ "sha256": {
+  "video_simd_set.out": "ce89eae400f54c41de6db992ceb051515ef661333407ef00f9b42604fc962c87"
+ },
+ "mutants": {
+  "vset2.s32.s32.lt as vset2.u32.u32.lt": 9214,
+  "vset4.s32.u32.gt.add as vset4.u32.u32.gt.add": 9269,
+  "vset4.u32.s32.ge as vset4.u32.u32.ge": 9774,
+  "vset2.u32.u32.eq.add as vset4.u32.u32.eq.add": 6781,
+  "vset4.s32.s32.le as vset2.s32.s32.le": 15341,
+  "vset2.u32.u32.eq as vset2.u32.u32.ne": 16384,
+  "vset4.s32.s32.lt.add as vset4.s32.s32.le.add": 6781,
+  "vset2.s32.u32.gt as vset2.s32.u32.ge": 2428,
+  "vset4.u32.u32.ne.add as vset4.u32.u32.ne": 16372,
+  "vset2.s32.s32.ge as vset2.s32.s32.ge.add": 16279
+ }
+}

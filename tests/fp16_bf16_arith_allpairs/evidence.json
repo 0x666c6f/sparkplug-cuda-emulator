@@ -1,0 +1,633 @@
+{
+ "gb10": {
+  "jobs": {
+   "half": 2865,
+   "bf16": 2879
+  },
+  "class": "gate",
+  "compiler": "nvcc 13.5 -arch=sm_121 -O2",
+  "runs_per_job": 2,
+  "identical": true,
+  "seconds_per_run": {
+   "half": [
+    273,
+    281
+   ],
+   "bf16": [
+    272,
+    275
+   ]
+  },
+  "row_digest_file_sha256": {
+   "half": "79db21910132c26468c09c97c4139d08456b496338ea179ad26b23ed9ca04b56",
+   "bf16": "566cf083466ba224454484a07d59922bbd05486becf8a229b4b8004a8279c3f4"
+  },
+  "row_digest_file_bytes": 54525952,
+  "kept": "row digests only (one SHA-256 per result and first word, each block of 64 rows hashed before the next is computed); no result matrix written"
+ },
+ "results": {
+  "half_hadd_rn": {
+   "capture_sha256_of_65536_row_digests": "ad3c5bc1af9f8f17cdddc338e7eed83cd039ebc56c1dde93b34f2c7f2794b061",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hadd_sat": {
+   "capture_sha256_of_65536_row_digests": "2bcd8fac40b8cecb3c68f3822823a9915af1329cb5a34264e465d671e7b95b2d",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "half_hsub": {
+   "capture_sha256_of_65536_row_digests": "6b28aed60409c5ca202510463c24676993ceb8e6e8d06e5025eabaae4ea1cb00",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hsub_rn": {
+   "capture_sha256_of_65536_row_digests": "6b28aed60409c5ca202510463c24676993ceb8e6e8d06e5025eabaae4ea1cb00",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hsub_sat": {
+   "capture_sha256_of_65536_row_digests": "9a22599ef1af46f56d668ff84b75b79479dc0471564ecc9687315635635fa63d",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "half_hmul": {
+   "capture_sha256_of_65536_row_digests": "083cebbed058f21ed586a759efc66ec7b5ebd13b44c039d190ac99ffdbf51e16",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "refused",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmul_rn": {
+   "capture_sha256_of_65536_row_digests": "083cebbed058f21ed586a759efc66ec7b5ebd13b44c039d190ac99ffdbf51e16",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmul_sat": {
+   "capture_sha256_of_65536_row_digests": "92b5e01332ac257562c018cd257e298f6f1e3e71a8a41cf7b9b6fa2256154792",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "half_hmax": {
+   "capture_sha256_of_65536_row_digests": "0a3bd262d26cf14e086fb0c7e6e02b266ce0d055e60a1cbab313e8f0df349d36",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin": {
+   "capture_sha256_of_65536_row_digests": "e4f19f6f915a3dcd94de517054c2f01d4cb81283b7af4625d1e06a9edf7f3282",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmax_nan": {
+   "capture_sha256_of_65536_row_digests": "b141d0f409d5a4d10869d7ef476ce666e6343c96215da20736f47f2bfe5aa8ab",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin_nan": {
+   "capture_sha256_of_65536_row_digests": "c95fbbf13a6bb1c14ec2e7bc79d07464937035dce00aa99669ad286c238c48ca",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hadd2_lo": {
+   "capture_sha256_of_65536_row_digests": "ad3c5bc1af9f8f17cdddc338e7eed83cd039ebc56c1dde93b34f2c7f2794b061",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hadd2_hi": {
+   "capture_sha256_of_65536_row_digests": "4d83be3d940058354a92ab83402a3cf9d3a32f26530bb63787d2b59aabfd8f55",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hsub2_lo": {
+   "capture_sha256_of_65536_row_digests": "6b28aed60409c5ca202510463c24676993ceb8e6e8d06e5025eabaae4ea1cb00",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hsub2_hi": {
+   "capture_sha256_of_65536_row_digests": "cab2f2b7bccd86977b59687d0ed44adb5b8596bf3c999083f0d760bc363b510f",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmul2_lo": {
+   "capture_sha256_of_65536_row_digests": "083cebbed058f21ed586a759efc66ec7b5ebd13b44c039d190ac99ffdbf51e16",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmul2_hi": {
+   "capture_sha256_of_65536_row_digests": "d4819db123b537de048716b220267720cab015c890a862512c1fa4d0fcc7bf00",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmax2_lo": {
+   "capture_sha256_of_65536_row_digests": "0a3bd262d26cf14e086fb0c7e6e02b266ce0d055e60a1cbab313e8f0df349d36",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmax2_hi": {
+   "capture_sha256_of_65536_row_digests": "ac4d2bc290cb716ab5f3df91a1312b126d5d3545f2da76641c7a5cdf57709348",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin2_lo": {
+   "capture_sha256_of_65536_row_digests": "e4f19f6f915a3dcd94de517054c2f01d4cb81283b7af4625d1e06a9edf7f3282",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin2_hi": {
+   "capture_sha256_of_65536_row_digests": "a7ebe4d4b84ad527fc0e552e2e951d750d948642d16ddd7fe47814562d907e3e",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmax2_nan_lo": {
+   "capture_sha256_of_65536_row_digests": "b141d0f409d5a4d10869d7ef476ce666e6343c96215da20736f47f2bfe5aa8ab",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmax2_nan_hi": {
+   "capture_sha256_of_65536_row_digests": "5afc1582d450a01205042104b9f7952c7c917e8a244e8bde3bbae742e8349576",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin2_nan_lo": {
+   "capture_sha256_of_65536_row_digests": "c95fbbf13a6bb1c14ec2e7bc79d07464937035dce00aa99669ad286c238c48ca",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "half_hmin2_nan_hi": {
+   "capture_sha256_of_65536_row_digests": "1f42c85dcb50ade69c7b1b1669fa590aff808f2f9d9811463a57daf9843ae58a",
+   "gb10_job": 2865,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hadd_rn": {
+   "capture_sha256_of_65536_row_digests": "fe16b695305098c98d5727d8ece18b0acc54a0db1b840fb406906b6611bcd91a",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hadd_sat": {
+   "capture_sha256_of_65536_row_digests": "c4968fda82c3cfa0a4134bb2abb1f81ea95c0957d1780587b03e6b3593030012",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "bf16_hsub": {
+   "capture_sha256_of_65536_row_digests": "338c5388e2c4748f54d7918c42d2592317a17bd4ae60df017f35a0e678076c31",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hsub_rn": {
+   "capture_sha256_of_65536_row_digests": "338c5388e2c4748f54d7918c42d2592317a17bd4ae60df017f35a0e678076c31",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hsub_sat": {
+   "capture_sha256_of_65536_row_digests": "cc6dcf6642a19e4c3750dea4269c5bc71a165b7ec200432b2ad8ab0abb65ce21",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "bf16_hmul": {
+   "capture_sha256_of_65536_row_digests": "e7acc99a51c592627526a70db0013b0591af0a661cd7d115472bcd9f63ad2614",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "refused",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmul_rn": {
+   "capture_sha256_of_65536_row_digests": "e7acc99a51c592627526a70db0013b0591af0a661cd7d115472bcd9f63ad2614",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmul_sat": {
+   "capture_sha256_of_65536_row_digests": "c70bc9d4a894799af98885db957b2204adf71f5bac5ca202550836616623c537",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "refused"
+   }
+  },
+  "bf16_hmax": {
+   "capture_sha256_of_65536_row_digests": "007c10a55ac90d877f5eea16460147e1daad494366893e5f7eccde378f0d122a",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin": {
+   "capture_sha256_of_65536_row_digests": "8a58c30cda33249090ed0f0bac95f09194008a5fc431cc867ddef38993a0fd45",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmax_nan": {
+   "capture_sha256_of_65536_row_digests": "63eadca646ba7931872ed5948c8d14158a2ac4cdce0feb24c97b2cfddc64c2ab",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin_nan": {
+   "capture_sha256_of_65536_row_digests": "c41b478b19fd8fe688c85c75d19b38dcc11cf4ff67724f08cc9422361d65e7d6",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hadd2_lo": {
+   "capture_sha256_of_65536_row_digests": "fe16b695305098c98d5727d8ece18b0acc54a0db1b840fb406906b6611bcd91a",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hadd2_hi": {
+   "capture_sha256_of_65536_row_digests": "5fdc14f0395eb3040d5e6e2cc1c82b424913b9d18a73002a8a7d2461370e3687",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hsub2_lo": {
+   "capture_sha256_of_65536_row_digests": "338c5388e2c4748f54d7918c42d2592317a17bd4ae60df017f35a0e678076c31",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hsub2_hi": {
+   "capture_sha256_of_65536_row_digests": "142114b2ac2574001301efce65b91492c2f2929f56acb8ecb943b3467f548a45",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmul2_lo": {
+   "capture_sha256_of_65536_row_digests": "e7acc99a51c592627526a70db0013b0591af0a661cd7d115472bcd9f63ad2614",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmul2_hi": {
+   "capture_sha256_of_65536_row_digests": "56d3b6e58ba1be55a29f03a8a12fa9edd4b371b5ff40c7c4a11f3e7df4e4275c",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "not applicable (does not change it)",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmax2_lo": {
+   "capture_sha256_of_65536_row_digests": "007c10a55ac90d877f5eea16460147e1daad494366893e5f7eccde378f0d122a",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmax2_hi": {
+   "capture_sha256_of_65536_row_digests": "18960ee57162d6350611c6f23a015af15714c951bfdd2178ac04fa5e0296691c",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin2_lo": {
+   "capture_sha256_of_65536_row_digests": "8a58c30cda33249090ed0f0bac95f09194008a5fc431cc867ddef38993a0fd45",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin2_hi": {
+   "capture_sha256_of_65536_row_digests": "9046262cd5934b79170e455e0ac79018fea6fc7873664a2f9bbcc7206b2c8469",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmax2_nan_lo": {
+   "capture_sha256_of_65536_row_digests": "63eadca646ba7931872ed5948c8d14158a2ac4cdce0feb24c97b2cfddc64c2ab",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmax2_nan_hi": {
+   "capture_sha256_of_65536_row_digests": "3c8ebe6a8c621a39a4a241ed81cba1f4265bf2007aa14eed0488767c63971eb8",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin2_nan_lo": {
+   "capture_sha256_of_65536_row_digests": "c41b478b19fd8fe688c85c75d19b38dcc11cf4ff67724f08cc9422361d65e7d6",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  },
+  "bf16_hmin2_nan_hi": {
+   "capture_sha256_of_65536_row_digests": "e35ab1fae55a075d80936b531fa9058b16aacee00440794f23d748c959fa2028",
+   "gb10_job": 2879,
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_RZ": "not applicable (does not change it)",
+    "FAULT_NANRULE": "refused",
+    "FAULT_SAT": "not applicable (does not change it)"
+   }
+  }
+ },
+ "opt_in_full_sweep": {
+  "command": "python3 -IB tests/fp16_bf16_arith_allpairs/check.py full g++",
+  "results_equal": 52,
+  "exit_code": 0,
+  "seconds": 1360,
+  "host": "20 cores, aarch64, g++ 13, -O2, shared and loaded"
+ },
+ "opt_in_subset": {
+  "command": "python3 -IB tests/fp16_bf16_arith_allpairs/check.py subset g++",
+  "rows": {
+   "half": 4336,
+   "bf16": 768
+  },
+  "results_equal": 52,
+  "exit_code": 0,
+  "seconds": 90
+ },
+ "ctest": {
+  "test": "fp16_bf16_arith_allpairs",
+  "rows_per_type": 108,
+  "seconds_on_4_cores": 15.5,
+  "timeout": 50,
+  "controls": "FAULT_FLIP 26+26, FAULT_RZ 1+1, FAULT_NANRULE 12+12, FAULT_SAT 3+3 results refused, each exactly the results it changes, on the control rows"
+ },
+ "ctest_installed": {
+  "test": "fp16_bf16_arith_allpairs_installed",
+  "rows": "the 7 control rows per type",
+  "seconds_on_4_cores": 19.3,
+  "timeout": 60,
+  "controls": "all four, as above"
+ }
+}

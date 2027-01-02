@@ -1,0 +1,2 @@
+# nvcc 13.5 (V13.5.79, CCCL 3.5.0), host build of ranlux48.cu: SHA-256 of the 26 words
+cbbdc4cd8a3fe83e5b687027c81edf1f242389ddba7398e54383c6fd185e6e5c

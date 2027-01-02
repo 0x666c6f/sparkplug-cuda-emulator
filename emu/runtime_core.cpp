@@ -1482,10 +1482,19 @@ static void set_event_recording(EventRecord& event, HostCompletions work = {}) {
   if ((event.flags & CU_EVENT_DISABLE_TIMING) == 0) event.timestamp_ns = now_ns();
 }
 
+/* A host callback runs on a thread of the driver on a GB10 (GPU gate 2734): what its calls leave as the last error is not seen by the
+ * thread that synchronizes, and it does not see that thread's error. */
 struct CallbackGuard {
   bool prev;
-  CallbackGuard() : prev(g_tls.in_callback) { g_tls.in_callback = true; }
-  ~CallbackGuard() { g_tls.in_callback = prev; }
+  cudaError_t prev_error;
+  CallbackGuard() : prev(g_tls.in_callback), prev_error(g_tls.last_error) {
+    g_tls.in_callback = true;
+    g_tls.last_error = cudaSuccess;
+  }
+  ~CallbackGuard() {
+    g_tls.in_callback = prev;
+    g_tls.last_error = prev_error;
+  }
 };
 
 static void append_log_entry(int level, const std::string& msg) {

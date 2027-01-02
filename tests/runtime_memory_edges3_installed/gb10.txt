@@ -1,0 +1,36 @@
+callback3 launch 0, sync 0, last 0
+callback3 cudaMallocPitch: error 800
+callback3 cudaMallocHost: error 800
+callback3 cudaHostAlloc: error 800
+callback3 cudaMemGetInfo: error 800
+callback3 cudaPointerGetAttributes: error 800
+callback3 cudaMemset2D: error 800
+callback3 cudaMemcpy2D: error 800
+capture3 mode 0 cudaMallocPitch: error 900, status 2, end 901, last 901
+capture3 mode 0 cudaMallocHost: error 900, status 2, end 901, last 901
+capture3 mode 0 cudaHostAlloc: error 900, status 2, end 901, last 901
+capture3 mode 0 cudaMemGetInfo: error 0, status 1, end 0, last 0
+capture3 mode 0 cudaPointerGetAttributes: error 0, status 1, end 0, last 0
+capture3 mode 1 cudaMallocPitch: error 900, status 2, end 901, last 901
+capture3 mode 1 cudaMallocHost: error 900, status 2, end 901, last 901
+capture3 mode 1 cudaHostAlloc: error 900, status 2, end 901, last 901
+capture3 mode 1 cudaMemGetInfo: error 0, status 1, end 0, last 0
+capture3 mode 1 cudaPointerGetAttributes: error 0, status 1, end 0, last 0
+capture3 mode 2 cudaMallocPitch: error 0, status 1, end 0, last 0
+capture3 mode 2 cudaMallocHost: error 0, status 1, end 0, last 0
+capture3 mode 2 cudaHostAlloc: error 0, status 1, end 0, last 0
+capture3 mode 2 cudaMemGetInfo: error 0, status 1, end 0, last 0
+capture3 mode 2 cudaPointerGetAttributes: error 0, status 1, end 0, last 0
+host3 free host interior: error 1, last 1
+host3 get flags interior: error 0, value 2
+host3 free host twice: 0 then 1, last 1
+host3 device pointer flags 1: error 1, last 1, pointer null
+host3 device pointer interior: error 0, offset 100
+host3 attributes of the device pointer: error 0, type 1, device 0, host pointer 100
+host3 registered copy: register 0, copy 0, bytes 738a5905
+reset3 reset: error 0
+reset3 attributes device: error 0, type 0, device -1
+reset3 attributes pinned: error 0, type 0, device -1
+reset3 attributes managed: error 0, type 0, device -1
+reset3 info: error 0, total 130594021376
+end3: last 0

@@ -15,3 +15,10 @@ The other twelve words retain their original bytes.
 Compile `underflow.cu` as C++17 against CUDA 13.5.1 for the host reference.
 Build it with `nvcc -std=c++17 -arch=sm_121a` and run on GB10 to regenerate
 the hardware reference.
+
+A second control swaps the two lanes of `__nv_cvt_float2_to_fp6x2` in the
+moved `cuda_fp6.h`. Because each pair also runs with its lanes reversed, the
+expected result comes from the GB10 words themselves: every word with its
+bytes exchanged, which is the word of the reversed pair (`3f1e` becomes
+`1e3f`, `3e1f` becomes `1f3e`). All sixteen words must change exactly that
+way, and the restored header must reproduce the golden words.

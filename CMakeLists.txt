@@ -3227,6 +3227,11 @@ if(BUILD_TESTING)
     add_test(NAME min_max_narrow_installed COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/min_max_narrow/installed.sh" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
     set_tests_properties(min_max_narrow min_max_narrow_installed PROPERTIES LABELS standalone_fixture TIMEOUT 180 PROCESSORS 4)
 
+    add_test(NAME min_max_mixed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/min_max_mixed/check.py")
+    add_test(NAME min_max_mixed_installed COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/min_max_mixed/installed.sh"
+      "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${package_include}")
+    set_tests_properties(min_max_mixed min_max_mixed_installed PROPERTIES LABELS standalone_fixture TIMEOUT 180 PROCESSORS 4)
+
     add_test(NAME basic_launch_public_installed COMMAND bash
       "${CMAKE_CURRENT_SOURCE_DIR}/tests/basic_launch_public/installed.sh"
       "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")

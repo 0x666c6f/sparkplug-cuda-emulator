@@ -44,6 +44,16 @@ cmake --build "$build" --target cg_sparse_partition cooperative_groups_test
 ctest --test-dir "$build" -R '^(cg_sparse_partition|cooperative_groups_gb10)$' -V
 ```
 
+To run the same checker against an installed package, point
+`CMAKE_PREFIX_PATH` at its installation prefix.
+
+```bash
+cmake -S tests/cooperative_groups/sparse_partition -B "$consumer_build" \
+  -DCMAKE_PREFIX_PATH="$installed_prefix"
+cmake --build "$consumer_build" --target cg_sparse_partition
+ctest --test-dir "$consumer_build" -R '^cg_sparse_partition$' -V
+```
+
 ## GB10 results
 
 Spark A job 521 captured all 2,432 records in one nonexclusive gate

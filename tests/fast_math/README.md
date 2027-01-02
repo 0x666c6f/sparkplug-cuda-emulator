@@ -1,5 +1,24 @@
 # FP32 functions
 
+## Opt-in CUDA 13.5 cosf replay
+
+The `cosf_full_replay` build target checks all 256 CUDA 13.5 GB10 chunks
+and the independent sample in keep and FTZ. Its reference binds the GPU
+partition manifest, the frozen Release CPU proof and all 16 checkpoint
+hashes. The target runs only when requested. Default CTest continues to
+use the bounded accurate-math samples and special cases.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCUDA_EMULATOR_COSF_REPLAY_PART=3
+cmake --build build --target cosf_full_replay
+```
+
+Set `CUDA_EMULATOR_COSF_REPLAY_PART` to an empty value for all 16 parts.
+Matched chunks are checkpointed in the build directory under
+`cosf-full-replay`, with the reference and both executable hashes pinned.
+A mismatch retains the first mismatching output for diagnosis.
+
+
 `fast_math.h` (`fast`), `device_math.h` with one operand (`accurate`), with several operands or results (`several`) and its Bessel functions (`bessel-13.0`, `bessel-13.5`), its `expm1f` and `erff` of CUDA 13.5 (`accurate-13.5`), and `approx_unit.h` under all of them, against the
 answers of a GB10, by CUDA's own functions. `golden.txt` has two digests for each function, both with subnormals kept (`keep`, nvcc's default) and with `-ftz=true` (`ftz`):
 

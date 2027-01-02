@@ -738,6 +738,28 @@ if(BUILD_TESTING)
     endforeach()
   endforeach()
 
+  # Build and run the exhaustive cosf replay only on explicit request.
+  foreach(mode keep ftz)
+    add_executable(cosf_full_replay_${mode} EXCLUDE_FROM_ALL tests/fast_math/cosf-full.cpp)
+    target_link_libraries(cosf_full_replay_${mode} PRIVATE cuda_emulator::cuda_emulator)
+    target_compile_definitions(cosf_full_replay_${mode} PRIVATE
+      ACCURATE CUDA_EMU_MATH_TOOLKIT=13050 $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
+  endforeach()
+  set(CUDA_EMULATOR_COSF_REPLAY_PART "" CACHE STRING "Limit the opt-in cosf replay to part 0 through 15")
+  set(cosf_replay_args)
+  if(NOT CUDA_EMULATOR_COSF_REPLAY_PART STREQUAL "")
+    if(NOT CUDA_EMULATOR_COSF_REPLAY_PART MATCHES "^([0-9]|1[0-5])$")
+      message(FATAL_ERROR "CUDA_EMULATOR_COSF_REPLAY_PART must be empty or an integer from 0 to 15")
+    endif()
+    list(APPEND cosf_replay_args --part "${CUDA_EMULATOR_COSF_REPLAY_PART}")
+  endif()
+  add_custom_target(cosf_full_replay
+    COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/fast_math/cosf-full.py"
+      "$<TARGET_FILE:cosf_full_replay_keep>" "$<TARGET_FILE:cosf_full_replay_ftz>"
+      "${CMAKE_CURRENT_BINARY_DIR}/cosf-full-replay/$<CONFIG>" ${cosf_replay_args}
+    DEPENDS cosf_full_replay_keep cosf_full_replay_ftz
+    USES_TERMINAL VERBATIM)
+
   # powf and __powf on both sides of the constants at which they go over to another method, and the same with each expected word made wrong.
   foreach(mode keep ftz)
     add_executable(pow_edges_${mode} tests/pow_edges/check.cpp)

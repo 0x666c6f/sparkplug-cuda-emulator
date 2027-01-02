@@ -1,0 +1,2 @@
+writes first=(11000009->dead0000) last=(14000006->beef0003) l1=(22000001->7fc00001)
+boundary_reads zero=(00000000,00000000,00000000) clamp=(dead0000,beef0003)

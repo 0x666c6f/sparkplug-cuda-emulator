@@ -1,0 +1,3 @@
+wrong_stride_pre_read=13000006 write=beef0003 post_read=beef0003
+level 0 slice 2 cell (2,1): expected 13000006, got beef0003
+level 0 slice 3 cell (2,1): expected beef0003, got 14000006

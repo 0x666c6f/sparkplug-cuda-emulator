@@ -1,0 +1,3 @@
+swapped_face_pre_read=15000006 write=deadbeef post_read=deadbeef
+level 0 face 3 cell (2,1): expected deadbeef, got 14000006
+level 0 face 4 cell (2,1): expected 15000006, got deadbeef

@@ -1,0 +1,4 @@
+[wrong-layer] level 1 lf 9 (cube 1 face 3) cell (1,0): expected (22400100,22400101,22400102,22400103), got (dead0000,beef0001,cafe0002,7fc00003)
+[wrong-layer] level 1 lf 10 (cube 1 face 4) cell (1,0): expected (dead0000,beef0001,cafe0002,7fc00003), got (22500100,22500101,22500102,22500103)
+[wrong-level] level 0 lf 10 (cube 1 face 4) cell (1,0): expected (12500100,12500101,12500102,12500103), got (dead0000,beef0001,cafe0002,7fc00003)
+[wrong-level] level 1 lf 10 (cube 1 face 4) cell (1,0): expected (dead0000,beef0001,cafe0002,7fc00003), got (22500100,22500101,22500102,22500103)

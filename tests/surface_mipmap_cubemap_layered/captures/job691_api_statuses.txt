@@ -1,0 +1,30 @@
+# device=NVIDIA GB10 cc=12.1
+cudaMallocMipmappedArray status=0 (cudaSuccess) handle_non_null=1
+cudaGetMipmappedArrayLevel[level=0] status=0 (cudaSuccess) handle_non_null=1
+cudaGetMipmappedArrayLevel_repeat[level=0] status=0 (cudaSuccess) same_handle=1
+cudaArrayGetInfo[level=0] status=0 (cudaSuccess) extent=4x4x12 channel=(32,0,0,0,kind=1) flags=0x7
+cudaMemcpy3D_init_H2D[level=0] status=0 (cudaSuccess)
+cudaGetMipmappedArrayLevel[level=1] status=0 (cudaSuccess) handle_non_null=1
+cudaGetMipmappedArrayLevel_repeat[level=1] status=0 (cudaSuccess) same_handle=1
+cudaArrayGetInfo[level=1] status=0 (cudaSuccess) extent=2x2x12 channel=(32,0,0,0,kind=1) flags=0x7
+cudaMemcpy3D_init_H2D[level=1] status=0 (cudaSuccess)
+distinct_level_handles=1
+cudaMemcpy3D_initial_D2H[level=0] status=0 (cudaSuccess)
+cudaMemcpy3D_initial_D2H[level=1] status=0 (cudaSuccess)
+cudaCreateSurfaceObject[step=0,level=0] status=0 (cudaSuccess) handle_non_zero=1
+cudaGetSurfaceObjectResourceDesc[step=0,level=0] status=0 (cudaSuccess) resType=0 array_match=1
+kernel_launch[step=0,cube=0,face=2] status=0 (cudaSuccess)
+cudaDeviceSynchronize[step=0] status=0 (cudaSuccess)
+cudaMemcpy_observed_D2H[step=0] status=0 (cudaSuccess)
+cudaDestroySurfaceObject[step=0,level=0] status=0 (cudaSuccess)
+cudaMemcpy3D_after_cube0_D2H[level=0] status=0 (cudaSuccess)
+cudaMemcpy3D_after_cube0_D2H[level=1] status=0 (cudaSuccess)
+cudaCreateSurfaceObject[step=1,level=0] status=0 (cudaSuccess) handle_non_zero=1
+cudaGetSurfaceObjectResourceDesc[step=1,level=0] status=0 (cudaSuccess) resType=0 array_match=1
+kernel_launch[step=1,cube=1,face=2] status=0 (cudaSuccess)
+cudaDeviceSynchronize[step=1] status=0 (cudaSuccess)
+cudaMemcpy_observed_D2H[step=1] status=0 (cudaSuccess)
+cudaDestroySurfaceObject[step=1,level=0] status=0 (cudaSuccess)
+cudaMemcpy3D_after_cube1_D2H[level=0] status=0 (cudaSuccess)
+cudaMemcpy3D_after_cube1_D2H[level=1] status=0 (cudaSuccess)
+cudaFreeMipmappedArray status=0 (cudaSuccess)

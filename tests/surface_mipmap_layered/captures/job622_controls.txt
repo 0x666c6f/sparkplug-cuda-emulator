@@ -1,0 +1,6 @@
+[wrong-layer] pre_read=1030000a write=deadbeef post_read=deadbeef
+[wrong-layer] level 0 layer 1 cell (2,1): expected deadbeef, got 1020000a
+[wrong-layer] level 0 layer 2 cell (2,1): expected 1030000a, got deadbeef
+[wrong-level] pre_read=20200006 write=deadbeef post_read=deadbeef
+[wrong-level] level 0 layer 1 cell (2,1): expected deadbeef, got 1020000a
+[wrong-level] level 1 layer 1 cell (2,1): expected 20200006, got deadbeef

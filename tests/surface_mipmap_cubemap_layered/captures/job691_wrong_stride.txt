@@ -1,0 +1,3 @@
+wrong_stride_step1_pre_read=deadbeef write=7fc01234 post_read=7fc01234
+level 0 cube 0 face 2 cell (2,1): expected deadbeef, got 7fc01234
+level 0 cube 1 face 2 cell (2,1): expected 7fc01234, got 12300006

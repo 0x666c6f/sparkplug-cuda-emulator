@@ -1,0 +1,38 @@
+# The DPX intrinsics of CUDA 13.5 (crt/device_functions.hpp, the branch of sm_90 and later), one per line; see forms.py.
+# name | outputs | inputs | PTX with operands by role. check.py CUDA_INCLUDE holds these lines to that header.
+__viaddmax_s16x2 | d | a b c | .reg .b32 t1; add.s16x2 t1, a, b; max.s16x2 d, t1, c;
+__viaddmax_s16x2_relu | d | a b c | .reg .b32 t1; add.s16x2 t1, a, b; max.s16x2.relu d, t1, c;
+__viaddmax_s32 | d | a b c | .reg .s32 t1; add.s32 t1, a, b; max.s32 d, t1, c;
+__viaddmax_s32_relu | d | a b c | .reg .s32 t1; add.s32 t1, a, b; max.s32.relu d, t1, c;
+__viaddmax_u16x2 | d | a b c | .reg .b32 t1; add.u16x2 t1, a, b; max.u16x2 d, t1, c;
+__viaddmax_u32 | d | a b c | .reg .u32 t1; add.u32 t1, a, b; max.u32 d, t1, c;
+__viaddmin_s16x2 | d | a b c | .reg .b32 t1; add.s16x2 t1, a, b; min.s16x2 d, t1, c;
+__viaddmin_s16x2_relu | d | a b c | .reg .b32 t1; add.s16x2 t1, a, b; min.s16x2.relu d, t1, c;
+__viaddmin_s32 | d | a b c | .reg .s32 t1; add.s32 t1, a, b; min.s32 d, t1, c;
+__viaddmin_s32_relu | d | a b c | .reg .s32 t1; add.s32 t1, a, b; min.s32.relu d, t1, c;
+__viaddmin_u16x2 | d | a b c | .reg .b32 t1; add.u16x2 t1, a, b; min.u16x2 d, t1, c;
+__viaddmin_u32 | d | a b c | .reg .u32 t1; add.u32 t1, a, b; min.u32 d, t1, c;
+__vibmax_s16x2 | d ph pl | a b | .reg .pred pu, pv; .reg .s16 rs0, rs1, rs2, rs3; max.s16x2 d, a, b; mov.b32 {rs0, rs1}, d; mov.b32 {rs2, rs3}, a; setp.eq.s16 pv, rs0, rs2; setp.eq.s16 pu, rs1, rs3; selp.b32 ph, 1, 0, pu; selp.b32 pl, 1, 0, pv;
+__vibmax_s32 | d p | a b | .reg .pred __$temp1; setp.ge.s32 __$temp1, a, b; selp.s32 d, a, b, __$temp1; selp.s32 p, 1, 0, __$temp1;
+__vibmax_u16x2 | d ph pl | a b | .reg .pred pu, pv; .reg .u16 rs0, rs1, rs2, rs3; max.u16x2 d, a, b; mov.b32 {rs0, rs1}, d; mov.b32 {rs2, rs3}, a; setp.eq.u16 pv, rs0, rs2; setp.eq.u16 pu, rs1, rs3; selp.b32 ph, 1, 0, pu; selp.b32 pl, 1, 0, pv;
+__vibmax_u32 | d p | a b | .reg .pred __$temp1; setp.ge.u32 __$temp1, a, b; selp.u32 d, a, b, __$temp1; selp.u32 p, 1, 0, __$temp1;
+__vibmin_s16x2 | d ph pl | a b | .reg .pred pu, pv; .reg .u16 rs0, rs1, rs2, rs3; min.s16x2 d, a, b; mov.b32 {rs0, rs1}, d; mov.b32 {rs2, rs3}, a; setp.eq.s16 pv, rs0, rs2; setp.eq.s16 pu, rs1, rs3; selp.b32 ph, 1, 0, pu; selp.b32 pl, 1, 0, pv;
+__vibmin_s32 | d p | a b | .reg .pred __$temp1; setp.le.s32 __$temp1, a, b; selp.s32 d, a, b, __$temp1; selp.s32 p, 1, 0, __$temp1;
+__vibmin_u16x2 | d ph pl | a b | .reg .pred pu, pv; .reg .u16 rs0, rs1, rs2, rs3; min.u16x2 d, a, b; mov.b32 {rs0, rs1}, d; mov.b32 {rs2, rs3}, a; setp.eq.u16 pv, rs0, rs2; setp.eq.u16 pu, rs1, rs3; selp.b32 ph, 1, 0, pu; selp.b32 pl, 1, 0, pv;
+__vibmin_u32 | d p | a b | .reg .pred __$temp1; setp.le.u32 __$temp1, a, b; selp.u32 d, a, b, __$temp1; selp.u32 p, 1, 0, __$temp1;
+__vimax3_s16x2 | d | a b c | .reg .b32 t1; max.s16x2 t1, a, b; max.s16x2 d, t1, c;
+__vimax3_s16x2_relu | d | a b c | .reg .b32 t1; max.s16x2.relu t1, a, b; max.s16x2.relu d, t1, c;
+__vimax3_s32 | d | a b c | .reg .s32 t1; max.s32 t1, a, b; max.s32 d, t1, c;
+__vimax3_s32_relu | d | a b c | .reg .s32 t1; max.s32.relu t1, a, b; max.s32.relu d, t1, c;
+__vimax3_u16x2 | d | a b c | .reg .b32 t1; max.u16x2 t1, a, b; max.u16x2 d, t1, c;
+__vimax3_u32 | d | a b c | .reg .u32 t1; max.u32 t1, a, b; max.u32 d, t1, c;
+__vimax_s16x2_relu | d | a b | max.s16x2.relu d, a, b;
+__vimax_s32_relu | d | a b | max.s32.relu d, a, b;
+__vimin3_s16x2 | d | a b c | .reg .b32 t1; min.s16x2 t1, a, b; min.s16x2 d, t1, c;
+__vimin3_s16x2_relu | d | a b c | .reg .b32 t1; min.s16x2.relu t1, a, b; min.s16x2.relu d, t1, c;
+__vimin3_s32 | d | a b c | .reg .s32 t1; min.s32 t1, a, b; min.s32 d, t1, c;
+__vimin3_s32_relu | d | a b c | .reg .s32 t1; min.s32.relu t1, a, b; min.s32.relu d, t1, c;
+__vimin3_u16x2 | d | a b c | .reg .b32 t1; min.u16x2 t1, a, b; min.u16x2 d, t1, c;
+__vimin3_u32 | d | a b c | .reg .u32 t1; min.u32 t1, a, b; min.u32 d, t1, c;
+__vimin_s16x2_relu | d | a b | min.s16x2.relu d, a, b;
+__vimin_s32_relu | d | a b | min.s32.relu d, a, b;

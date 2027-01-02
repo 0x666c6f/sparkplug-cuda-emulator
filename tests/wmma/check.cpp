@@ -35,8 +35,8 @@ static int stops(const std::string& what) {
   if (what == "host_product") { A a = {}; B b = {}; C c = {}; mma_sync(c, a, b, c); }
   if (what == "null") warp([&] { C c; load_matrix_sync(c, (const float*)nullptr, 16, mem_row_major); });
   if (what == "address") warp([&] { C c; load_matrix_sync(c, p + 1, 16, mem_row_major); });
-  if (what == "stride") warp([&] { C c; load_matrix_sync(c, p, 17, mem_row_major); });
   if (what == "bytes_stride") warp([&] { fragment<matrix_a, 16, 16, 16, unsigned char, row_major> a; load_matrix_sync(a, (const unsigned char*)p, 18); });
+  if (what == "short_cut") warp([&] { C c = {}; store_matrix_sync(memory_of, c, 13, mem_row_major); });
   if (what == "short") warp([&] { C c = {}; store_matrix_sync(memory_of, c, 12, mem_col_major); });
   if (what == "other_address") warp([&] { C c; load_matrix_sync(c, p + 32 * (threadIdx.x / 16), 16, mem_row_major); });
   if (what == "other_stride") warp([&] { C c = {}; store_matrix_sync(memory_of, c, threadIdx.x == 3 ? 32 : 16, mem_row_major); });

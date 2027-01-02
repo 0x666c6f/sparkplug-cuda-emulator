@@ -112,19 +112,19 @@ class fragment : public __frag_base<T, emu::wmma::Tile{emu::wmma::kUse<Use>, m, 
 // The arguments that all lanes of a warp share must be the same in all.
 template <int m, int n, int k, typename T, typename Layout>
 static inline void load_matrix_sync(fragment<matrix_a, m, n, k, T, Layout>& a, const typename emu::wmma::Of<T>::Memory* p, unsigned ldm) {
-  emu::wmma::load(a.x, a.num_storage_elements, p, ldm, {'a', m, n, k, emu::wmma::Of<T>::type}, emu::wmma::kRows<Layout> == 1);
+  emu::wmma::load<true>(a.x, a.num_storage_elements, p, ldm, {'a', m, n, k, emu::wmma::Of<T>::type}, emu::wmma::kRows<Layout> == 1);
 }
 template <int m, int n, int k, typename T, typename Layout>
 static inline void load_matrix_sync(fragment<matrix_b, m, n, k, T, Layout>& b, const typename emu::wmma::Of<T>::Memory* p, unsigned ldm) {
-  emu::wmma::load(b.x, b.num_storage_elements, p, ldm, {'b', m, n, k, emu::wmma::Of<T>::type}, emu::wmma::kRows<Layout> == 1);
+  emu::wmma::load<true>(b.x, b.num_storage_elements, p, ldm, {'b', m, n, k, emu::wmma::Of<T>::type}, emu::wmma::kRows<Layout> == 1);
 }
 template <int m, int n, int k, typename T>
 static inline void load_matrix_sync(fragment<accumulator, m, n, k, T>& c, const typename emu::wmma::Of<T>::Memory* p, unsigned ldm, layout_t layout) {
-  emu::wmma::load(c.x, c.num_storage_elements, p, ldm, {'c', m, n, k, emu::wmma::Of<T>::type}, layout == mem_row_major);
+  emu::wmma::load<true>(c.x, c.num_storage_elements, p, ldm, {'c', m, n, k, emu::wmma::Of<T>::type}, layout == mem_row_major);
 }
 template <int m, int n, int k, typename T>
 static inline void store_matrix_sync(typename emu::wmma::Of<T>::Memory* p, const fragment<accumulator, m, n, k, T>& d, unsigned ldm, layout_t layout) {
-  emu::wmma::store(p, d.x, d.num_elements, ldm, {'c', m, n, k, emu::wmma::Of<T>::type}, layout == mem_row_major);
+  emu::wmma::store<true>(p, d.x, d.num_elements, ldm, {'c', m, n, k, emu::wmma::Of<T>::type}, layout == mem_row_major);
 }
 
 template <typename T, int size, int packed_size>

@@ -460,19 +460,22 @@ void same_place(Lane* const l[32]) {
 }
 }  // namespace
 
-void meet_memory(const void* p, unsigned ldm, const Tile& tile, bool rows, bool store) {
+unsigned meet_memory(const void* p, unsigned ldm, const Tile& tile, bool rows, bool store, bool allow_cut) {
   running_lane();
   const Steps by = steps(tile, rows);
   if (!p || uintptr_t(p) % unsigned(by.address)) stop("a load or a store of a matrix fragment: a GB10 refuses this address, and CUDA asks for one on 32 bytes");
-  if (uint64_t(ldm) * uint64_t(tile.bits()) % (8 * uint64_t(by.stride)))
+  const unsigned step = 8 * unsigned(by.stride) / unsigned(tile.bits());
+  const unsigned rounded = ldm - ldm % step;
+  if (rounded != ldm && (!allow_cut || !by.cut))
     stop(by.cut ? "a load or a store of a matrix fragment: a GB10 cuts this stride short, and CUDA asks for steps of 16 bytes"
                 : "a load or a store of a matrix fragment: a GB10 refuses this stride, and CUDA asks for steps of 16 bytes");
   const bool along = tile.use == 'c' ? rows : rows == (tile.use == 'a');  // whether what lies side by side goes through N or K
   const int line = along ? (tile.use == 'c' ? tile.n : tile.k) : tile.use == 'c' ? tile.m : tile.lines();
-  if (store && ldm < unsigned(line)) stop("store_matrix_sync: a stride shorter than a line");
+  if (store && rounded < unsigned(line)) stop("store_matrix_sync: a stride shorter than a line");
   const uint64_t a = uint64_t(uintptr_t(p));
   uint32_t in[4] = {uint32_t(a), uint32_t(a >> 32), ldm, uint32_t(store) << 31 | uint32_t(rows) << 30 | uint32_t(tile.use - 'a') << 28 | uint32_t(tile.m) << 21 | uint32_t(tile.n) << 14 | uint32_t(tile.k == 128 ? 0 : tile.k) << 6 | uint32_t(tile.type)};
   warp_op(same_place, in, 4);
+  return rounded;
 }
 
 }  // namespace emu::wmma

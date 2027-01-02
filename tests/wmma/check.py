@@ -54,11 +54,11 @@ def compare(program, capture, seed):
     print(f"{len(other) // 4} words, {count} differ")
 
 
-ADDRESS, REFUSED, CUT, OTHER = (*(f"a load or a store of a matrix fragment: a GB10 {what}" for what in (
-    "refuses this address, and CUDA asks for one on 32 bytes", "refuses this stride, and CUDA asks for steps of 16 bytes", "cuts this stride short, and CUDA asks for steps of 16 bytes")),
+ADDRESS, REFUSED, OTHER = (*(f"a load or a store of a matrix fragment: a GB10 {what}" for what in (
+    "refuses this address, and CUDA asks for one on 32 bytes", "refuses this stride, and CUDA asks for steps of 16 bytes")),
                           "load_matrix_sync or store_matrix_sync: the lanes of a warp have different addresses or strides")
 OUTSIDE, ABSENT, MIXED = "a warp instruction outside a running lane", "a warp instruction this lane does not take part in", "the lanes of a warp are at different instructions"
-STOPS = {"host": OUTSIDE, "host_product": OUTSIDE, "null": ADDRESS, "address": ADDRESS, "stride": CUT, "bytes_stride": REFUSED, "short": "store_matrix_sync: a stride shorter than a line", "other_address": OTHER,
+STOPS = {"host": OUTSIDE, "host_product": OUTSIDE, "null": ADDRESS, "address": ADDRESS, "bytes_stride": REFUSED, "short": "store_matrix_sync: a stride shorter than a line", "short_cut": "store_matrix_sync: a stride shorter than a line", "other_address": OTHER,
          "other_stride": OTHER, "other_layout": MIXED, "other_saturation": MIXED, "absent": ABSENT, "absent_load": ABSENT}
 
 
@@ -84,13 +84,11 @@ def each(program, numbers):
     return found
 
 
-def table(program, lines):
-    """For each fragment and way: . for a case that ran, x for error 716, ~ for a stride that a GB10 cuts short, as the emulator says, and a digest of all that are ."""
-    found = groups(lines)
-    cut = {n for n, rest, _ in each(program, [str(n) for _, part in found for n, error, _ in part if not error]) if CUT in rest}
-    for what, part in found:
+def table(lines):
+    """For each fragment and way: . for a case that ran and x for error 716."""
+    for what, part in groups(lines):
         assert {error for _, error, _ in part} <= {0, 716}
-        yield what, part, "".join("x" if error else "~" if str(n) in cut else "." for n, error, _ in part)
+        yield what, part, "".join("x" if error else "." for _, error, _ in part)
 
 
 def line_of(what, part, marks):
@@ -117,8 +115,7 @@ def addresses(program):
     stops_ = stopped(want)
 
     for number, rest, status in each(program, list(stops_)):
-        words = (CUT,) if stops_[number] == "~" else (ADDRESS, REFUSED)
-        if not (status == "-6" and any(rest.startswith(f"cuda_emu: {w} (") for w in words)):
+        if not (status == "-6" and any(rest.startswith(f"cuda_emu: {w} (") for w in (ADDRESS, REFUSED))):
             wrong.append(f"case {number}: {status} {rest[:200]}")
     print("\n".join(wrong + [f"{sum(len(part) for _, part in names)} cases with the bits of a GB10, {len(stops_)} stop, {len(wrong)} wrong"]))
     assert not wrong
@@ -131,6 +128,6 @@ if __name__ == "__main__":
     elif part == "compare":
         compare(program, *sys.argv[3:5])
     elif part == "table":
-        print("\n".join(line_of(*row) for row in table(program, Path(sys.argv[3]).read_text().splitlines())))
+        print("\n".join(line_of(*row) for row in table(Path(sys.argv[3]).read_text().splitlines())))
     else:
         {"device": device, "stops": stops, "addresses": addresses}[part](program)

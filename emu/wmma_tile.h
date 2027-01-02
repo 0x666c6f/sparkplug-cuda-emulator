@@ -77,28 +77,35 @@ constexpr Steps steps(const Tile& tile, bool rows) {
   return size == 8 ? Steps{8, 8, false} : Steps{4, 4, true};
 }
 
-// In the library: all lanes are here with the same address, stride and tile. What a GB10 refuses, or cuts short, stops.
-void meet_memory(const void* p, unsigned ldm, const Tile& tile, bool rows, bool store);
+// The warp agrees on the original arguments before any lane touches memory.
+unsigned meet_memory(const void* p, unsigned ldm, const Tile& tile, bool rows, bool store, bool allow_cut);
+
+inline size_t memory_index(Place at, unsigned ldm, unsigned rounded, const Tile& tile, bool rows) {
+  const size_t line = rows ? at.row : at.column;
+  const size_t slot = rows ? at.column : at.row;
+  // The next eight-line group starts at the unrounded stride, except for 16x16 accumulators.
+  const size_t group = tile.use == 'c' && tile.m == 16 && tile.n == 16 ? 0 : line / 8 * 8;
+  return group * ldm + (line - group) * rounded + slot;
+}
 
 inline int lane() { return int(lane_number()); }
 // Each lane reads and writes its own elements here, in the caller's code, where a race check sees them.
-template <class Storage, class Memory>
+template <bool AllowCut = false, class Storage, class Memory>
 inline void load(Storage* x, int storage, const Memory* p, unsigned ldm, const Tile& tile, bool rows) {
-  meet_memory(p, ldm, tile, rows, false);
+  const unsigned rounded = meet_memory(p, ldm, tile, rows, false, AllowCut);
   const int l = lane(), packed = 8 * int(sizeof(Storage)) / tile.bits();
   for (int i = 0; i < storage; i++) {
     const Place at = place(tile, l, i * packed);
-    const size_t index = rows ? size_t(at.row) * ldm + size_t(at.column) : size_t(at.column) * ldm + size_t(at.row);
-    x[i] = reinterpret_cast<const Storage*>(p)[index / size_t(packed)];
+    x[i] = reinterpret_cast<const Storage*>(p)[memory_index(at, ldm, rounded, tile, rows) / size_t(packed)];
   }
 }
-template <class T>
+template <bool AllowCut = false, class T>
 inline void store(T* p, const T* x, int count, unsigned ldm, const Tile& tile, bool rows) {
-  meet_memory(p, ldm, tile, rows, true);
+  const unsigned rounded = meet_memory(p, ldm, tile, rows, true, AllowCut);
   const int l = lane();
   for (int i = 0; i < count; i++) {
     const Place at = place(tile, l, i);
-    p[rows ? size_t(at.row) * ldm + size_t(at.column) : size_t(at.column) * ldm + size_t(at.row)] = x[i];
+    p[memory_index(at, ldm, rounded, tile, rows)] = x[i];
   }
 }
 

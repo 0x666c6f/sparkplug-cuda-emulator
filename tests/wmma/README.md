@@ -33,7 +33,7 @@ A product is one or two instructions of 16 × 8 or 8 × 8 with [the sums measure
 |---|---|
 | `device` | 135 digests of a GB10 over 55,623,680 bytes. All 122 overloads of `mma_sync` and `bmma_sync`, with every layout of A, B, C and D and several strides, 48 cases each: the registers of all four fragments and the bytes of D with what lies between its lines. Nine of them again in shared memory. `fill_fragment` for 11 kinds of fragments, `__float_to_tf32` for all upper 20 bits with four lower ends, and a product of 64 × 64 in tiles |
 | `stops` | 12 calls that must stop, each with its words |
-| `addresses` | [addresses.cu](addresses.cu): all 75 fragments with each of their layouts, at 11 distances from an address on 64 bytes and with 11 strides from the shortest one on, in global and shared memory, with the stores of the accumulators. 4,704 cases. 3,580 have the bits of a GB10, and 1,124 stop: 472 that a GB10 refuses with error 716, and 652 with a stride that it cuts short. [gb10-addresses.txt](gb10-addresses.txt) has a mark for each: `.` runs, `x` is refused, `~` is cut short |
+| `addresses` | [addresses.cu](addresses.cu): all 75 fragments with each of their layouts, at 11 distances from an address on 64 bytes and with 11 strides from the shortest one on, in global and shared memory, with the stores of the accumulators. 4,704 cases. 4,232 match the GB10 digests, including 652 with truncated strides. The other 472 fail closed where GB10 returns error 716. [gb10-addresses.txt](gb10-addresses.txt) marks each case with `.` for success or `x` for refusal |
 | `races` | 12 small kernels with the race check, in three orders of the lanes: each lane's elements count as its own loads and stores, and the wait for the warp orders nothing |
 
 [kernels.h](kernels.h) is CUDA source, the same file for nvcc and for the emulator. The matrices are the [cases of the single instructions](../mma_forms/cases.h): special values, products around the cut, tiny and huge ones, cancellation.
@@ -43,7 +43,7 @@ On 29 December 2026 one GB10 (`sm_121a`, CUDA 13.5 with its own `mma.h`) gave th
 On all 2³² inputs `__float_to_tf32` has this rule. `python3 -IB tests/wmma/falsify.py` builds 15 copies of the emulator with one fault each, and the digests notice each in the results meant for it. CTest does not run it.
 
 `addresses` came twice the same on 30 December 2026. How a GB10 cuts a stride: a line begins at the whole steps of the stride times its number, but lines 8, 16 and 24 begin anew at the exact place, except in accumulators of 16 x 16.
-With this rule instead of a stop, the emulator had the bits of all 4,004 cases of the first capture that a GB10 runs.
+The final capture from gpuq gate 1103 ran twice with identical digests. The inline PTX path still refuses truncated strides pending a direct capture for those instructions.
 
 With a CUDA toolkit and a GB10, from this folder:
 

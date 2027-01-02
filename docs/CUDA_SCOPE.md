@@ -1276,7 +1276,7 @@ where it does on a GB10 with the bits of plain arithmetic, for `wmma.load` and `
 | Accumulators of 32 and 64 bits by rows, or by columns in 8x32x16 | two elements | two elements |
 | The same with the other layout | one element | one element |
 
-Other addresses are error 716 on a GB10, and so are other strides of 8 and 64 bits. Of 1, 4, 16 and 32 bits a GB10 cuts such a stride down to the step without a word, and then reads the wrong lines. All of that stops here.
+GB10 returns error 716 for addresses that violate these alignments and for misaligned strides on 8- and 64-bit fragments. For 1-, 4-, 16- and 32-bit fragments, the C++ WMMA functions follow GB10's stride truncation. Each group of eight lines starts at the unrounded stride, except for 16×16 accumulators. Inline PTX still refuses truncated strides.
 The [race check](#opt-in-race-check-for-shared-memory) sees each lane load and store its own elements, as on a GB10.
 
 ## Finite tensor reference

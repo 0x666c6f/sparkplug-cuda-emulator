@@ -1,0 +1,19 @@
+{
+ "dsmem_ptx_engine": {
+  "gate": "2873",
+  "source": "tests/dsmem_ptx_engine/check.cpp",
+  "source_sha256": "d99d97b677f5eb0ed6d7f3636167431ed694491ab84243a173d48d2595954a40",
+  "runs": {
+   "": {
+    "sha256": "195b5b3ec9afb6057a088a8551e8c89969d0f94c588e853abc41ce88bff5dd86",
+    "lines": 2817,
+    "note": "5 runs, one output; tests/dsmem_ptx_engine/gb10.txt"
+   },
+   "--wrong-rank": {
+    "sha256": "84c7e7ba489004ecb775b812cd55fa84699d9fd531a042c11cc4b9a5f41b534f",
+    "lines": 2817,
+    "note": "1 run; loads from rank r+3 instead of r+1"
+   }
+  }
+ }
+}

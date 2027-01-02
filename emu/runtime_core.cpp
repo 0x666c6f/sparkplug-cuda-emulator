@@ -730,6 +730,18 @@ struct GraphExecRecord {
   CUgraph source_graph = nullptr;  // not dereferenced: the graph can go first
 };
 
+// A freed allocation can still pin pool backing until the host observes its stream.
+struct PoolFreeStream {
+  CUcontext context;
+  CUstream stream;
+  const void* per_thread;
+};
+
+struct PendingPoolFree {
+  PoolFreeStream source;
+  uint64_t bytes;
+};
+
 struct MemPoolRecord {
   bool is_default = false;
   bool is_imported = false;
@@ -743,6 +755,8 @@ struct MemPoolRecord {
   int reuse_opportunistic = 1;
   int reuse_internal = 1;
   uint64_t release_threshold = 0;
+  bool track_driver_backing = false;
+  std::vector<PendingPoolFree> pending_frees;
   uint64_t reserved_cur = 0;
   uint64_t reserved_high = 0;
   uint64_t used_cur = 0;
@@ -1750,6 +1764,38 @@ static bool fd_inode_key(int fd, std::pair<uint64_t, uint64_t>* key_out) {
   return true;
 }
 
+static uint64_t pool_backing_bytes(uint64_t bytes) {
+  constexpr uint64_t granule = 32u * 1024u * 1024u;
+  if (bytes > UINT64_MAX - (granule - 1u)) return UINT64_MAX;
+  return (bytes + granule - 1u) & ~(granule - 1u);
+}
+
+static void trim_driver_pool_backing(MemPoolRecord& pool, uint64_t minimum) {
+  uint64_t outstanding = pool.used_cur;
+  for (const auto& pending : pool.pending_frees) {
+    outstanding += std::min(pending.bytes, pool.reserved_cur - outstanding);
+  }
+  const uint64_t target = pool_backing_bytes(std::max(outstanding, minimum));
+  pool.reserved_cur = std::min(pool.reserved_cur, target);
+}
+
+static bool same_pool_free_stream(const PoolFreeStream& a, const PoolFreeStream& b) {
+  return a.context == b.context && a.stream == b.stream && a.per_thread == b.per_thread;
+}
+
+static void observe_driver_pool_frees(RuntimeState& s, const PoolFreeStream& source, bool all_streams) {
+  for (auto& entry : s.mempools) {
+    auto& pool = entry.second;
+    auto& pending = pool.pending_frees;
+    const auto end = std::remove_if(pending.begin(), pending.end(), [&](const PendingPoolFree& free) {
+      return all_streams ? free.source.context == source.context : same_pool_free_stream(free.source, source);
+    });
+    if (end == pending.end()) continue;
+    pending.erase(end, pending.end());
+    trim_driver_pool_backing(pool, pool.release_threshold);
+  }
+}
+
 static cudaError_t do_alloc_locked(RuntimeState& s, void** out, size_t size, AllocKind kind, unsigned int flags, CUcontext ctx,
                                    CUmemoryPool pool = nullptr) {
   if (!out) return cudaErrorInvalidValue;
@@ -1804,7 +1850,9 @@ static cudaError_t do_alloc_locked(RuntimeState& s, void** out, size_t size, All
     if (pit != s.mempools.end()) {
       pit->second.used_cur += size;
       if (pit->second.used_cur > pit->second.used_high) pit->second.used_high = pit->second.used_cur;
-      if (pit->second.used_cur > pit->second.reserved_cur) pit->second.reserved_cur = pit->second.used_cur;
+      const uint64_t backing = pit->second.track_driver_backing
+                                   ? pool_backing_bytes(pit->second.used_cur) : pit->second.used_cur;
+      pit->second.reserved_cur = std::max(pit->second.reserved_cur, backing);
       if (pit->second.reserved_cur > pit->second.reserved_high) pit->second.reserved_high = pit->second.reserved_cur;
     }
   }
@@ -1858,7 +1906,8 @@ static void graph_memory_collect_locked(RuntimeState& s) {
   }
 }
 
-static cudaError_t do_free_locked(RuntimeState& s, void* ptr, bool host_only) {
+static cudaError_t do_free_locked(RuntimeState& s, void* ptr, bool host_only,
+                                   const PoolFreeStream* free_stream = nullptr) {
   if (!ptr) return cudaSuccess;
   const uintptr_t addr = reinterpret_cast<uintptr_t>(ptr);
   auto it = s.allocs.find(addr);
@@ -1869,6 +1918,14 @@ static cudaError_t do_free_locked(RuntimeState& s, void* ptr, bool host_only) {
     if (it->second.pool) {
       auto pit = s.mempools.find(it->second.pool);
       if (pit != s.mempools.end()) {
+        if (pit->second.track_driver_backing && free_stream) {
+          auto& pending = pit->second.pending_frees;
+          const auto same = std::find_if(pending.begin(), pending.end(), [&](const PendingPoolFree& free) {
+            return same_pool_free_stream(free.source, *free_stream);
+          });
+          if (same == pending.end()) pending.push_back({*free_stream, it->second.size});
+          else same->bytes += std::min<uint64_t>(it->second.size, UINT64_MAX - same->bytes);
+        }
         if (pit->second.used_cur >= it->second.size) pit->second.used_cur -= it->second.size;
         else pit->second.used_cur = 0;
       }
@@ -3751,7 +3808,11 @@ CUresult CUDAAPI cuCtxSynchronize(void) {
     }
     return err;
   }
-  return rt_to_cu(check_capture_context_sync_locked(s, g_tls.ctx_stack.back()));
+  const CUcontext owner = g_tls.ctx_stack.back();
+  const cudaError_t capture = check_capture_context_sync_locked(s, owner);
+  if (capture != cudaSuccess) return rt_to_cu(capture);
+  observe_driver_pool_frees(s, {owner, nullptr, nullptr}, true);
+  return CUDA_SUCCESS;
 }
 
 /* The context that cuCtxGetDevice_v2 and cuCtxSynchronize_v2 name: NULL is the current one (the top of the stack), and
@@ -4153,7 +4214,8 @@ CUresult CUDAAPI cuMemFreeAsync(CUdeviceptr dptr, CUstream hStream) {
   std::lock_guard<std::mutex> lock(s.mu);
   ContextRecord* ctx = nullptr;
   CUresult err = CUDA_SUCCESS;
-  if (!cu_require_init_and_object_ctx(s, cu_stream_owner_locked(s, hStream), &ctx, nullptr, &err)) return err;
+  CUcontext owner = nullptr;
+  if (!cu_require_init_and_object_ctx(s, cu_stream_owner_locked(s, hStream), &ctx, &owner, &err)) return err;
   if (!s.valid_stream_locked(hStream)) return CUDA_ERROR_INVALID_HANDLE;
   cudaError_t cerr = cudaSuccess;
   if (StreamRecord* cap = active_capture_stream_locked(s, hStream, &cerr)) {
@@ -4162,7 +4224,9 @@ CUresult CUDAAPI cuMemFreeAsync(CUdeviceptr dptr, CUstream hStream) {
   if (cerr != cudaSuccess) return rt_to_cu(cerr);
   const cudaError_t refused = check_capture_global_sync_locked(s);
   if (refused != cudaSuccess) return rt_to_cu(refused);
-  return rt_to_cu(do_free_locked(s, reinterpret_cast<void*>(static_cast<uintptr_t>(dptr)), false));
+  const auto id = stream_identity(hStream);
+  const PoolFreeStream source{owner, id.stream, id.per_thread};
+  return rt_to_cu(do_free_locked(s, reinterpret_cast<void*>(static_cast<uintptr_t>(dptr)), false, &source));
 }
 
 CUresult CUDAAPI cuMemcpy(CUdeviceptr dst, CUdeviceptr src, size_t ByteCount) {
@@ -4894,11 +4958,14 @@ CUresult CUDAAPI cuStreamSynchronize(CUstream hStream) {
   std::unique_lock<std::mutex> lock(s.mu);
   ContextRecord* ctx = nullptr;
   CUresult err = CUDA_SUCCESS;
-  if (!cu_require_init_and_object_ctx(s, cu_stream_owner_locked(s, hStream), &ctx, nullptr, &err)) return err;
+  CUcontext owner = nullptr;
+  if (!cu_require_init_and_object_ctx(s, cu_stream_owner_locked(s, hStream), &ctx, &owner, &err)) return err;
   if (!s.valid_stream_locked(hStream)) return CUDA_ERROR_INVALID_HANDLE;
   const auto capture = check_capture_sync_locked(s, hStream);
   if (capture != cudaSuccess) return rt_to_cu(capture);
   const auto work = stream_prerequisites_locked(s, hStream);
+  const auto id = stream_identity(hStream);
+  observe_driver_pool_frees(s, {owner, id.stream, id.per_thread}, false);
   lock.unlock();
   wait_for_host_work(work);
   return CUDA_SUCCESS;
@@ -6096,6 +6163,8 @@ CUresult CUDAAPI cuMemPoolCreate(CUmemoryPool* pool, const CUmemPoolProps* poolP
   rec.handle_types = poolProps->handleTypes;
   rec.location = poolProps->location;
   rec.max_size = poolProps->maxSize;
+  rec.track_driver_backing = rec.alloc_type == CU_MEM_ALLOCATION_TYPE_MANAGED ||
+                             rec.location.type == CU_MEM_LOCATION_TYPE_DEVICE;
   rec.dev0_access = rec.alloc_type == CU_MEM_ALLOCATION_TYPE_MANAGED
                         ? CU_MEM_ACCESS_FLAGS_PROT_NONE : CU_MEM_ACCESS_FLAGS_PROT_READWRITE;
   if (rec.handle_types == CU_MEM_HANDLE_TYPE_POSIX_FILE_DESCRIPTOR) {
@@ -6142,6 +6211,10 @@ CUresult CUDAAPI cuMemPoolTrimTo(CUmemoryPool pool, size_t minBytesToKeep) {
   if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
   auto it = pool ? s.mempools.find(pool) : s.mempools.end();
   if (it == s.mempools.end()) return CUDA_ERROR_INVALID_VALUE;
+  if (it->second.track_driver_backing) {
+    trim_driver_pool_backing(it->second, minBytesToKeep);
+    return CUDA_SUCCESS;
+  }
   const uint64_t target = (it->second.used_cur > minBytesToKeep) ? it->second.used_cur : static_cast<uint64_t>(minBytesToKeep);
   if (it->second.reserved_cur > target) it->second.reserved_cur = target;
   return CUDA_SUCCESS;

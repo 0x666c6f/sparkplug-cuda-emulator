@@ -1,0 +1,100 @@
+{
+ "cluster_dsmem_rank_remap_read16": {
+  "gate": "1692",
+  "golden": "gb10-1692.txt",
+  "records": 32,
+  "sha256": "5b2313e880e78eceecaf389e7f2f12b0c96a2ebfa982697ad693db9f78d00102",
+  "summary": "cluster_dsmem_rank_remap_read16: 16 final payloads, 16 intermediate payloads, 64 remote guard halfwords, 96 local halfwords"
+ },
+ "cluster_dsmem_rank_remap_read16_offsets": {
+  "gate": "1767",
+  "golden": "gb10-1767.txt",
+  "records": 32,
+  "sha256": "9a3ecd93a6570e8bc888d56aadb677a1882a228d312fe27af2138d663fb77017",
+  "summary": "cluster_dsmem_rank_remap_read16_offsets: 32 final payloads, 32 intermediate payloads, 128 remote guard halfwords, 192 local halfwords"
+ },
+ "cluster_dsmem_rank_remap_read32_independent": {
+  "gate": "1722",
+  "golden": "gb10-1722.txt",
+  "records": 32,
+  "sha256": "83855adfba50e5a938b6ab35b442469523b0051f28659993da4afec9333ed283",
+  "summary": "cluster_dsmem_rank_remap_read32_independent: 32 final payloads, 32 intermediate payloads, 128 remote guard words, 96 local words"
+ },
+ "cluster_dsmem_rank_remap_read64_independent": {
+  "gate": "1732",
+  "golden": "gb10-1732.txt",
+  "records": 32,
+  "sha256": "e4b6e3c25fbc8c97a43061d57c9cb9bf575a9da899ba23ffeff6430564b01630",
+  "summary": "cluster_dsmem_rank_remap_read64_independent: 32 final 64-bit payloads, 32 intermediate 64-bit payloads, 128 remote guard doublewords, 96 local doublewords"
+ },
+ "cluster_dsmem_rank_remap_read8_offsets": {
+  "gate": "1781",
+  "golden": "gb10-1781.txt",
+  "records": 32,
+  "sha256": "69b2c572cfddac95613ef46c2020bb0c944886d1aaab21b0e4211ec72281fb42",
+  "summary": "cluster_dsmem_rank_remap_read8_offsets: 32 final payloads, 32 intermediate payloads, 128 remote guard bytes, 192 local bytes"
+ },
+ "cluster_dsmem_rank_remap_read_s16": {
+  "gate": "1713",
+  "golden": "gb10-1713.txt",
+  "records": 32,
+  "sha256": "ab08b825a60f17d3cc6530706f2c964ccd834718e45bd7b16133f6e7501e1000",
+  "summary": "cluster_dsmem_rank_remap_read_s16: 16 signed final payloads, 16 signed intermediate payloads, 64 remote guard halfwords, 96 local halfwords"
+ },
+ "cluster_dsmem_rank_remap_read_vector": {
+  "gate": "1920",
+  "golden": "gb10-1920.txt",
+  "records": 32,
+  "sha256": "2dacedbf9bf0344c5ee9d351e6a2449e61357dbf3a7734b79b85a81c057e0d5b",
+  "summary": "cluster_dsmem_rank_remap_read_vector: 32 final vectors, 32 intermediate vectors, 2048 remote guard bytes, 3072 local bytes"
+ },
+ "cluster_dsmem_rank_remap_read_vector_stride": {
+  "gate": "1960",
+  "golden": "gb10-1960.txt",
+  "records": 16,
+  "sha256": "b29d761768b1ddbe1c476b3fe8ca30d10c2e9aa4a2467ddcea2e2d853c177c40",
+  "summary": "cluster_dsmem_rank_remap_read_vector_stride: 48 vectors per stream, 3072 remote guard bytes, 4608 local bytes"
+ },
+ "cluster_dsmem_rank_remap_yz_load": {
+  "gate": "1660",
+  "golden": "gb10-1660.txt",
+  "records": 32,
+  "sha256": "a1f913942349ef434846a5a209f4a3ddfd5f0c34b93b2be4e1013dbd1fec0fed",
+  "summary": "cluster_dsmem_rank_remap_yz_load: 16 final payloads, 16 intermediate payloads, 64 remote guard words, 96 local words"
+ },
+ "cluster_dsmem_rank_remap_write8_wrong_hop": {
+  "gate": "1791",
+  "golden": "gb10-1791.txt",
+  "records": 32,
+  "sha256": "b9832d648fff41d6569f47efdcfdbd65d508e39b5cabf22715e877829d4ed624",
+  "summary": "cluster_dsmem_rank_remap_write8_wrong_hop: 32 first-hop stores, 32 final-hop stores, 320 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_write16_wrong_hop": {
+  "gate": "1808",
+  "golden": "gb10-1808.txt",
+  "records": 32,
+  "sha256": "25bb9ebbaae8321f61307c1bd9f9cbecb5fa432cac4bf1224a497e5e4abdf6d6",
+  "summary": "cluster_dsmem_rank_remap_write16_wrong_hop: 32 first-hop halfword stores, 32 final-hop halfword stores, 320 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_write32_wrong_hop": {
+  "gate": "1825",
+  "golden": "gb10-1825.txt",
+  "records": 32,
+  "sha256": "a7e0992b9dfa3548ec6e4f2086d09873c6adaee8d662948556dbe48e6ac8cdb0",
+  "summary": "cluster_dsmem_rank_remap_write32_wrong_hop: 32 first-hop word stores, 32 final-hop word stores, 512 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_write64_wrong_hop": {
+  "gate": "1856",
+  "golden": "gb10-1856.txt",
+  "records": 32,
+  "sha256": "e41d15081f811d035f6569d9f7f8d862685762ad5eea8d43e44ec924d6f9c927",
+  "summary": "cluster_dsmem_rank_remap_write64_wrong_hop: 32 first-hop doubleword stores, 32 final-hop doubleword stores, 1024 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_write_vector": {
+  "gate": "1891",
+  "golden": "gb10-1891.txt",
+  "records": 32,
+  "sha256": "732682cbc2a0e2b14dc1ffe37d243ba8e1ae2c01b3f8a5b4794b9207feff407e",
+  "summary": "cluster_dsmem_rank_remap_write_vector: 32 first-hop vector stores, 32 final-hop vector stores, 2048 untouched bytes"
+ }
+}

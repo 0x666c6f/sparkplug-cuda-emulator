@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.19)
+project(double2ll_job1172_installed LANGUAGES CXX)
+find_package(cuda_emulator CONFIG REQUIRED)
+add_executable(double2ll_directed_halfway_replay replay.cpp)
+target_compile_features(double2ll_directed_halfway_replay PRIVATE cxx_std_17)
+target_compile_options(double2ll_directed_halfway_replay PRIVATE -ffp-contract=off)
+target_link_libraries(double2ll_directed_halfway_replay PRIVATE cuda_emulator::cuda_emulator)
+install(TARGETS double2ll_directed_halfway_replay RUNTIME DESTINATION bin)

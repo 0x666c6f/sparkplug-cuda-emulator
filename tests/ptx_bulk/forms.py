@@ -48,6 +48,25 @@ def statements():
         kind = 'l' if t.endswith('64') else 'h' if t in ('f16', 'bf16', 'u16', 'b16', 's16', 'b8') else 'r'
         value = ', '.join(f'%{kind}{i % 4 + 1}' for i in range(n))
         add(f'st.async.weak.shared::cluster{TX}{vector}.{t}', '[%r5]', value if n == 1 else '{' + value + '}', '[%r6]')
+    # The other spellings around them: with or without .weak, a scope or a state space (then generic addresses of 64 bits), each order,
+    # and st.async and red.async to global memory, with each order semantics and scope, and .mmio.
+    rtypes = types + ['b8', 'b16', 's16', 'b128']
+    reg = lambda t: 'l' if t.endswith('64') else 'q' if t == 'b128' else 'h' if t in ('f16', 'bf16', 'u16', 'b16', 's16', 'b8') else 'r'
+    for sem, scope, (a, b) in product(['', '.weak', '.relaxed', '.release'], ['', '.cluster', '.gpu'], [('.shared::cluster', TX), (TX, '.shared::cluster'), ('', TX), ('.shared::cluster', '')]):
+        shared = 'shared' in a + b
+        for t, (vector, n) in product(rtypes, [('', 1), ('.v2', 2), ('.v4', 4), ('.v8', 8)]):
+            value = ', '.join(f'%{reg(t)}{i % 4 + 1}' for i in range(n))
+            out.setdefault(f'st.async{sem}{scope}{a}{b}{vector}.{t}', ', '.join(['[%r5]' if shared else '[%l5]', value if n == 1 else '{' + value + '}', '[%r6]' if shared else '[%l6]']))
+        if sem in ('', '.relaxed') and scope in ('', '.cluster'):
+            for op, t in product(['add', 'min', 'max', 'inc', 'dec', 'and', 'or', 'xor'], ['u32', 's32', 'u64', 's64', 'b32', 'b64']):
+                out.setdefault(f'red.async{sem}{scope}{a}{b}.{op}.{t}', ', '.join(['[%r1]' if shared else '[%l1]', f'%{reg(t)}3', '[%r4]' if shared else '[%l4]']))
+    for mmio, sem, scope, space in product(['', '.mmio'], ['', '.weak', '.relaxed', '.release'], ['', '.cta', '.cluster', '.gpu', '.sys'], ['', '.global']):
+        for t, vector in [(t, '') for t in rtypes + ['u8', 's8']] + [('b32', '.v2'), ('b64', '.v2')]:
+            r = {'f32': 'f', 'f64': 'd'}.get(t, reg(t))  # the translator takes a float store from a float register, as CUDA source has it
+            value = f'%{r}3' if not vector else '{' + f'%{r}3, %{r}4' + '}'
+            add(f'st.async{mmio}{sem}{scope}{space}{vector}.{t}', '[%l1]', value)
+        for op, t in product(['add', 'min', 'max', 'inc', 'dec', 'and', 'or', 'xor'], ['u32', 's32', 'u64', 's64', 'b32', 'b64', 'f32']):
+            add(f'red.async{mmio}{sem}{scope}{space}.{op}.{t}', '[%l1]', '%f3' if t == 'f32' else f'%{reg(t)}3')
     for tail in ('commit_group', 'commit_group.read', 'wait_group', 'wait_group.read', 'wait_group.sync_restrict::proxy::async', 'wait_group.read.sync_restrict::proxy::async'):
         add('cp.async.bulk.' + tail, *(['3'] if 'wait' in tail else []))
     for space, h in product(['', '.global', '.shared'], ['', '.L2::cache_hint', '.L2::evict_last']):
@@ -114,10 +133,45 @@ def statements():
     return out
 
 
+ASYNC_STORE = {'b32', 'b64', 'b128', 'u32', 'u64', 's32', 's64', 'f32', 'f64'}
+ASYNC_GLOBAL = {'b8', 'b16', 'b32', 'b64', 'u8', 'u16', 'u32', 'u64', 's8', 's16', 's32', 's64', 'f32', 'f64'}
+ASYNC_REDUCE = {'inc.u32', 'dec.u32', 'min.u32', 'max.u32', 'min.s32', 'max.s32', 'and.b32', 'or.b32', 'xor.b32', 'add.u32', 'add.s32', 'add.u64'}
+# add.s64 is not in that grammar, but ptxas takes it, the translator took it before, and a GB10 adds its bits as add.u64 does (tests/ptx_async_forms).
+ASYNC_REDUCE.add('add.s64')
+
+
+def isa(name):
+    """False for an st.async or red.async that the grammar of PTX ISA 9.5 (9.7.10.12, 9.7.15.7) does not have, True for every other name.
+    The modifiers stand in any order, as ptxas takes them."""
+    m = re.fullmatch(r'(st|red)\.async((?:\.[a-z_0-9:]+)*?)((?:\.v[248])?)\.([a-z]+\d+)', name)
+    if not m:
+        return True
+    words = m[2][1:].split('.') if m[2] else []
+    if m[1] == 'red':
+        op, words = (words[-1], words[:-1]) if words else ('', [])
+        t = f'{op}.{m[4]}'
+    else:
+        t = m[4]
+    if len(set(words)) != len(words):
+        return False
+    have = set(words)
+    if TX[1:] in have:  # with an mbarrier: shared::cluster or generic addresses
+        if m[1] == 'st':
+            vector = m[3]
+            fits = not vector and t in ASYNC_STORE or vector == '.v2' and t in ASYNC_STORE - {'b128'} or vector == '.v4' and t in {'b32', 's32', 'u32', 'f32'}
+            return fits and have - {TX[1:], 'shared::cluster'} <= {'weak'}
+        return not m[3] and t in ASYNC_REDUCE and {'relaxed', 'cluster'} <= have <= {'relaxed', 'cluster', TX[1:], 'shared::cluster'}
+    # to global memory: .release at .gpu or .sys, .mmio only at .sys
+    scope = have & {'gpu', 'sys'}
+    if m[3] or 'release' not in have or len(scope) != 1 or have - {'mmio', 'release', 'gpu', 'sys', 'global'} or 'mmio' in have and 'sys' not in have:
+        return False
+    return t in ASYNC_GLOBAL if m[1] == 'st' else t in {'add.u32', 'add.s32', 'add.u64', 'add.s64'}
+
+
 def takes(ptxas, name, args):
     with tempfile.TemporaryDirectory() as folder:
         file = Path(folder) / 'a.ptx'
-        file.write_text('.version 9.5\n.target sm_121a\n.address_size 64\n.visible .entry k() {\n.reg .b16 %h<9>; .reg .b32 %r<9>; .reg .b64 %l<9>; .reg .pred %p<9>;\n' + f'{name} {args};\nret;\n}}\n')
+        file.write_text('.version 9.5\n.target sm_121a\n.address_size 64\n.visible .entry k() {\n.reg .b16 %h<9>; .reg .b32 %r<9>; .reg .b64 %l<9>; .reg .b128 %q<9>; .reg .f32 %f<9>; .reg .f64 %d<9>; .reg .pred %p<9>;\n' + f'{name} {args};\nret;\n}}\n')
         return not subprocess.run([ptxas, '-arch=sm_121a', file, '-o', file.with_suffix('.o')], capture_output=True).returncode
 
 

@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_tex3dlod_types texture_tex3dlod_types_installed)
+add_executable(texture_tex3dlod_types_replay tests/texture_tex3dlod_types/replay.cpp)
+target_link_libraries(texture_tex3dlod_types_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_tex3dlod_types COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tex3dlod_types/check.py" "$<TARGET_FILE:texture_tex3dlod_types_replay>")
+add_test(NAME texture_tex3dlod_types_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tex3dlod_types/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_tex3dlod_types PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_tex3dlod_types_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

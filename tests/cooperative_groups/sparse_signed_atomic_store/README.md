@@ -6,8 +6,10 @@ overload taking `cuda::atomic<int, cuda::thread_scope_device>&` with
 destinations seeded with 7, 8, 9 and 10.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public
-group reduction and one relaxed store per group. It replays both 64-byte
+build this directory, then run CTest. The emulator build calls the same `reduce_update_async` and `reduce_store_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit. It replays both 64-byte
 captures in ascending, descending and seeded:17 orders. The normal
 destinations are -3, -6, -31 and 13. Substituting `reduce_update_async`
 changes exactly those four words to 4, 2, -22 and 23. All 12 sentinel

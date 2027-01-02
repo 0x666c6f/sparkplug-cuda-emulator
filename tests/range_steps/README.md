@@ -21,7 +21,7 @@
 The others are the same steps for negative numbers, the step before 1 of `tanhf` and `erff`, `erff` and `erfinvf` at the least normal answer, and `tgammaf` near 0 and from -34 to -40.
 
 Each line has the function, the word of x, the answers with subnormals kept and with `-ftz=true`, and `last` at the last input before a step. They were captured on a GB10 with CUDA 13.0 (V13.0.88) and 13.5 (V13.5.79) for
-`sm_121a`. Both give the same words but for `erff`, whose answers of 13.5 are under `erff_13_5`. These steps are what the GPU computes, not always where the exact value rounded once would have them.
+`sm_121a`. Both give the same words but for `erff`, whose answers of 13.5 are under `erff_13_5`. The test builds with `CUDA_EMU_MATH_TOOLKIT=13000`, so that the names are 13.0's (by default they are 13.5's) and `erff_13_5` is `erf<13050>`. These steps are what the GPU computes, not always where the exact value rounded once would have them.
 
 ```sh
 python3 -IB tests/range_steps/check.py            # this tree

@@ -7,8 +7,10 @@ negative maximum tie, mixed signs with INT_MIN and INT_MAX, a singleton,
 and a negative/zero pair.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public
-group reduction and one relaxed store per group. It replays both 64-byte
+build this directory, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit. It replays both 64-byte
 captures in ascending, descending and seeded:17 orders. The normal
 destinations are -3, INT_MAX, -23 and 0. The unsigned-order control
 changes only the second and fourth destinations to -1 and -8. All 12

@@ -24,5 +24,5 @@ python3 -IB tests/expm1_itself/check.py PREFIX     # the include directory of an
 bash tests/expm1_itself/installed.sh BUILD CONFIG  # installs the package of a build, moves it, and does the same with its headers
 ```
 
-It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks `expm1f`, `expm1` and `std::expm1`, which are those of 13.0, and `Device<...>::expm1<13050>`. The controls are the expected words with the
+It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks `expm1f`, `expm1` and `std::expm1`, which are those of 13.0 with `CUDA_EMU_MATH_TOOLKIT=13000`, which the build sets (by default the names are 13.5's), and `Device<...>::expm1<13050>`. The controls are the expected words with the
 last bit turned, and copies of the header with the place one input earlier or later, or with each CUDA at the other's place. Each has to be refused for exactly the answers that it changes.

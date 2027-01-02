@@ -1,0 +1,127 @@
+"""Run supplemental local feedback for one pinned rounding checker change."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+
+BASE = "7893aed933cf80d30f22cffe1d96914bf4e6e8e2"
+BASE_TREE = "85516bbe8a400b88661d81c726dbb3c985f886ba"
+CHECKER = "tests/rounding/check.py"
+LITERAL = "rounding_functions"
+FILTER = f"^{LITERAL}$"
+
+
+class FullValidationRequired(ValueError):
+    """The local path could not establish its exact scope."""
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "--git-dir", str(repo), *args])
+
+
+def selection(repo, candidate):
+    if not re.fullmatch(r"[a-f0-9]{40}", candidate):
+        raise FullValidationRequired("candidate must be an exact commit ID")
+    if git(repo, "rev-parse", f"{candidate}^{{commit}}").decode().strip() != candidate:
+        raise FullValidationRequired("candidate is not the exact commit")
+    if git(repo, "rev-parse", f"{BASE}^{{tree}}").decode().strip() != BASE_TREE:
+        raise FullValidationRequired("signed-base tree differs")
+    if git(repo, "show", "-s", "--format=%P", candidate).decode().split() != [BASE]:
+        raise FullValidationRequired("candidate must have the single pinned base parent")
+    raw = git(repo, "diff", "--raw", "--no-abbrev", "--no-renames", "-z", BASE, candidate, "--")
+    match = re.fullmatch(rb":100644 100644 ([a-f0-9]{40}) ([a-f0-9]{40}) M\0" +
+                         CHECKER.encode().replace(b".", rb"\.") + rb"\0", raw)
+    if not match:
+        raise FullValidationRequired("only a regular-file rounding checker edit is covered")
+    return {"base": BASE, "base_tree": BASE_TREE, "head": candidate,
+            "tree": git(repo, "rev-parse", f"{candidate}^{{tree}}").decode().strip(),
+            "old_checker_blob": match[1].decode(), "new_checker_blob": match[2].decode(),
+            "path": CHECKER, "target": LITERAL, "required_names": [LITERAL]}
+
+
+def discover(build, source):
+    command = ["ctest", "--test-dir", str(build), "-R", FILTER]
+    rows = json.loads(subprocess.check_output([*command, "--show-only=json-v1"]))["tests"]
+    if [row["name"] for row in rows] != [LITERAL]:
+        raise FullValidationRequired("CTest discovery did not return the exact required name")
+    row = rows[0]
+    props = {prop["name"]: prop["value"] for prop in row["properties"]}
+    actual = row.get("command", [])
+    if (props != {"TIMEOUT": 90.0, "WORKING_DIRECTORY": str(build)} or not actual or
+            Path(actual[0]).name != "python3" or
+            actual[1:] != ["-IB", str(source / CHECKER), str(build / LITERAL)]):
+        raise FullValidationRequired("CTest command or fixture properties differ")
+    return command, row
+
+
+def observed_case(junit, returncode):
+    if not junit.is_file():
+        raise FullValidationRequired("CTest did not emit execution evidence")
+    suite = ET.parse(junit).getroot()
+    cases = list(suite.iter("testcase"))
+    if (suite.tag != "testsuite" or cases != suite.findall("testcase") or
+            [case.get("name") for case in cases] != [LITERAL]):
+        raise FullValidationRequired("execution evidence omits or duplicates the required name")
+    case, = cases
+    failures = list(suite.iter("failure"))
+    if (failures != case.findall("failure") or
+            any(next(suite.iter(marker), None) is not None for marker in ("error", "skipped", "disabled"))):
+        raise FullValidationRequired("required name was skipped or is indeterminate")
+    expected = {"tests": "1", "failures": str(len(failures)), "disabled": "0", "skipped": "0"}
+    if any(suite.get(key) != value for key, value in expected.items()) or suite.get("errors", "0") != "0":
+        raise FullValidationRequired("JUnit suite counters disagree with the required case")
+    outcome = (returncode, case.get("status"), len(failures))
+    if outcome == (0, "run", 0):
+        return "passed"
+    if outcome == (8, "fail", 1):
+        return "failed"
+    raise FullValidationRequired("CTest exit status, JUnit case status and failure markers disagree")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("git_dir", type=Path)
+    parser.add_argument("candidate")
+    parser.add_argument("scratch", type=Path, help="new, private path for this run")
+    parser.add_argument("--jobs", type=int, default=4)
+    args = parser.parse_args()
+    evidence = {"scope": "supplemental local ARM Debug", "executed": []}
+    try:
+        if platform.machine() not in {"aarch64", "arm64"} or args.jobs < 1:
+            raise FullValidationRequired("requires a local ARM64 build and positive parallelism")
+        repo, scratch = args.git_dir.resolve(), args.scratch.resolve()
+        evidence.update(selection(repo, args.candidate))
+        scratch.mkdir(mode=0o700)
+        source, build = scratch / "source", scratch / "Debug"
+        source.mkdir()
+        archive = scratch / "source.tar"
+        git(repo, "archive", "-o", str(archive), args.candidate)
+        subprocess.run(["tar", "-xf", str(archive), "-C", str(source)], check=True)
+        subprocess.run(["cmake", "-S", str(source), "-B", str(build), "-G", "Ninja",
+                        "-DCMAKE_BUILD_TYPE=Debug", "-DCUDA_EMULATOR_FIXTURES=ON"], check=True)
+        subprocess.run(["cmake", "--build", str(build), "--target", LITERAL,
+                        "--parallel", str(args.jobs)], check=True)
+        command, evidence["registration"] = discover(build, source)
+        evidence["binary_sha256"] = hashlib.sha256((build / LITERAL).read_bytes()).hexdigest()
+        junit = scratch / "junit.xml"
+        result = subprocess.run([*command, "--output-on-failure", "--no-tests=error",
+                                 "--output-junit", str(junit)])
+        verdict = observed_case(junit, result.returncode)
+        evidence.update(route="supplemental", executed=[{"name": LITERAL, "verdict": verdict}])
+        code = result.returncode
+    except (OSError, ValueError, subprocess.SubprocessError, ET.ParseError) as error:
+        evidence.update(route="full_required", reason=str(error))
+        code = 10
+    print(json.dumps(evidence, sort_keys=True))
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

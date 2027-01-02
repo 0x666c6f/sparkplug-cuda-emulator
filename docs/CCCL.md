@@ -5,7 +5,7 @@ All of it is held to [captures of a GB10](../tests/cccl/README.md), sums of `flo
 
 ```sh
 flags="-std=c++17 -DCUDA_EMU_ENABLE_TEXTURES -DCUDA_EMU_ENABLE_HALF_CLASSES -U_FORTIFY_SOURCE -fno-strict-aliasing -fno-extern-tls-init -ffp-contract=off -pthread -Iemu -Iemu/include"
-g++ $flags -include nvcc.h -include cccl.h -isystem /usr/local/cuda-13.5/include/cccl -x c++ -E -P -DCUDA_EMULATOR_TRANSLATE_PTX program.cu -o in.ii
+g++ $flags -include nvcc.h -include cccl.h -isystem /usr/local/cuda-13.5/include/cccl -x c++ -E -DCUDA_EMULATOR_TRANSLATE_PTX program.cu -o in.ii
 python3 tools/inline_ptx.py in.ii -o out.ii
 g++ $flags -w -O2 -c out.ii -o program.o
 g++ -pthread program.o $(python3 tools/shared_memory.py program.o) -lcuda_emulator_sim -ldl -o program

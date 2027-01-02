@@ -43,13 +43,10 @@ template <class T> static auto member(const T& x) { return x.abs(); }
 constexpr Before abs(Before x) { return {x.v < 0 ? -x.v : x.v}; }
 #include "device_math.h"
 #ifndef TOOLKIT
-#define TOOLKIT 13000
+#define TOOLKIT 13050
 #endif
-#if TOOLKIT == 13050  // the header's names are the functions of 13.0; those of 13.5 have none yet
-#undef jnf
-#undef ynf
-#define jnf emu::device_math::Functions::jn<TOOLKIT>
-#define ynf emu::device_math::Functions::yn<TOOLKIT>
+#if TOOLKIT != CUDA_EMU_MATH_TOOLKIT
+#error "the names of the header are the functions of TOOLKIT: CUDA_EMU_MATH_TOOLKIT=13000 for 13.0"
 #endif
 static void answers(int set, uint32_t* out, uint32_t from, uint32_t count, bool every) {
   for (uint32_t k = 0; k < count; ++k, out += kWords[set]) {

@@ -1,0 +1,2 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 2403, twice the same: SHA-256 of the 2,048 answers of 4 words, and of the inputs
+e0e0b6b148f85d5441792f8d36c067738b05cc98ad29d17f764cbae5fb2d58af e996aa5e5aae62d7b88596894ba40dd17f6b2599008abd192b171749b4d95e41

@@ -6,8 +6,10 @@ Four sparse groups store bitwise OR results of 0x81008021, 0x40001002,
 0x20000000 and 0x00000101.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, build this
-directory and run CTest. The CPU reference uses a public group reduction
-and one relaxed store per group. It replays both 64-byte captures in
+directory and run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit. It replays both 64-byte captures in
 ascending, descending and seeded:17 orders. The misdirected store leaves
 the first destination at its seed of 11 and writes 0x81008021 to its
 alternate. All other destination and guard words match the normal capture.

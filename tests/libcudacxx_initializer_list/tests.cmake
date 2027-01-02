@@ -1,0 +1,7 @@
+# Needs libcu++ in CUDA_EMULATOR_LIBCUDACXX: a toolkit's include/cccl, or, with CUDA_EMULATOR_FIXTURES, the archive in tests/cccl_headers, as in hosted CI.
+fixture_tests(NAMES libcudacxx_initializer_list_replay libcudacxx_initializer_list_faults libcudacxx_initializer_list_installed NEEDS CUDA_EMULATOR_LIBCUDACXX)
+set(libcudacxx_initializer_list_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_replay.py")
+add_test(NAME libcudacxx_initializer_list_replay COMMAND ${libcudacxx_initializer_list_check} replay "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_initializer_list" initializer_list.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
+add_test(NAME libcudacxx_initializer_list_faults COMMAND ${libcudacxx_initializer_list_check} faults "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_initializer_list" initializer_list.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}" FAULT_FIRST)
+add_test(NAME libcudacxx_initializer_list_installed COMMAND ${libcudacxx_initializer_list_check} installed "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_initializer_list" initializer_list.cu "${CMAKE_CXX_COMPILER}" 1 "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}")
+set_tests_properties(libcudacxx_initializer_list_replay libcudacxx_initializer_list_faults libcudacxx_initializer_list_installed PROPERTIES TIMEOUT 300 PROCESSORS 2)

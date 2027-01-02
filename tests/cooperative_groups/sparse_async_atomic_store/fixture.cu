@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+// libcu++ first: the emulator's gridDim and blockDim macros must not reach its runtime headers.
+#include <cuda/atomic>
 #include <cooperative_groups.h>
 #include <cooperative_groups/reduce.h>
 #ifdef __CUDACC__
-#include <cuda/atomic>
 #include <cuda_runtime.h>
 #endif
 #include <cstdint>
@@ -12,11 +13,7 @@
 
 namespace cg = cooperative_groups;
 using Word = std::uint32_t;
-#ifdef __CUDACC__
 using Atomic = cuda::atomic<Word, cuda::thread_scope_device>;
-#else
-using Atomic = Word;
-#endif
 
 constexpr unsigned blocks = 4;
 constexpr unsigned lanes = 32;
@@ -51,14 +48,7 @@ __global__ void store(Destination* destinations, bool wrong_destination) {
   const Word value = block == 3 ? (lane == 0 ? 0xffffffffu : 1u) : lane + 1;
   auto& record = destinations[block];
   auto& target = wrong_destination && block == 0 ? record.alternate : record.value;
-#ifdef __CUDACC__
   cg::reduce_store_async(group, target, value, cg::bit_xor<Word>{});
-#else
-  // Model one relaxed store of the whole group's reduction.
-  const Word sum = cg::reduce(group, value, cg::bit_xor<Word>{});
-  if (group.thread_rank() == 0)
-    __atomic_store_n(&target, sum, __ATOMIC_RELAXED);
-#endif
   group.sync();
 }
 

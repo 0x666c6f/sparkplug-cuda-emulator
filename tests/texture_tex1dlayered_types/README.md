@@ -1,0 +1,21 @@
+# tex1DLayered into every type of its result
+
+`tex1DLayered<T>` can give 29 types: `char`, `signed char`, `short`, `int`, `float`, the unsigned ones, and vectors of one, two and four of them. Installed tests on main called it with a few of them only
+(see the lane's gap list). [read.cu](read.cu) reads three layers of a line of 8 texels, at layers 0 to 3, -1 and 1000, through [../texture/read_types.cuh](../texture/read_types.cuh), into all 29: 72 textures of 36 formats (whole numbers of 8, 16 and 32
+bits, signed and unsigned, FP16 and FP32, those of 8 and 16 bits as normalized floats, with one, two and four channels), each twice. The first time with point filtering, the second with linear
+filtering where the read gives floats. Address modes, normalizedCoords and 96 places change from texture to texture: x and the layer, on the edges and middles of texels, between them and outside on every side, with
+NaN and infinity. The first texels are NaN with a payload, signed zeros, subnormals, infinities and the ends of whole numbers.
+
+[gb10.txt](gb10.txt) is the output of a GB10 (`sm_121a`, CUDA 13.5, `nvcc -O2 -std=c++17 -arch=sm_121a read.cu`): a line for each texture, with the digest of the bytes of all 29 types at the 96
+places, then the digests of four ways to make each type from the four words of a `uint4` read at the same places, and last that of the words. On the GB10 each type is the low bits of its words in
+all 72 lines; the nearest number the type has, the high bits and the next word give it in none.
+
+[check.py](check.py) runs the same source on the emulator ([replay.cpp](replay.cpp)) and asks for the 72 lines of the GB10, bit for bit. Controls that must be noticed:
+
+| Fault | Lines that change, of 72 |
+|---|---|
+| Every x coordinate moved by 1/64 (`replay move`) | 18 |
+| A type is the nearest number it has, the high bits, or the next word (in the capture itself) | 72 each |
+| `emu::take_texel` gives elements of 16 bits the high half of their word (put into the source by hand) | 72 |
+
+[installed.py](installed.py) does the same with an emulator that is installed and moved.

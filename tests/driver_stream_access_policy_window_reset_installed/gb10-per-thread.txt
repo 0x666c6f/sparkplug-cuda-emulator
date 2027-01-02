@@ -1,0 +1,12 @@
+allocate status=0
+create source=0 target=0 witness=0
+set-source status=0
+set-target status=0
+set-witness status=0
+source-before status=0 guards=1,1 offset=0 bytes=256 ratio-bits=3e800000 hit=2 miss=1
+target-before status=0 guards=1,1 offset=1024 bytes=512 ratio-bits=3f000000 hit=1 miss=0
+witness-before status=0 guards=1,1 offset=2048 bytes=768 ratio-bits=3f400000 hit=0 miss=1
+reset-target status=0
+source-after status=0 guards=1,1 offset=0 bytes=256 ratio-bits=3e800000 hit=2 miss=1
+target-after status=0 guards=1,1 offset=null bytes=0 ratio-bits=00000000 hit=0 miss=0
+witness-after status=0 guards=1,1 offset=2048 bytes=768 ratio-bits=3f400000 hit=0 miss=1

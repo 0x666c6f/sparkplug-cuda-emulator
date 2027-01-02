@@ -1,0 +1,2 @@
+same_event status=0 bits=00000000 guards=1
+two_events status=0 finite_nonnegative=1 guards=1

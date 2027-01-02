@@ -1,6 +1,6 @@
 # CUB and Thrust
 
-[docs/CCCL.md](../../docs/CCCL.md) says how a program with them is built, and `check.py` does the same. CTest runs it if `CUDA_EMULATOR_LIBCUDACXX` names the `include/cccl` of a toolkit.
+[docs/CCCL.md](../../docs/CCCL.md) says how a program with them is built, and `check.py` does the same. CTest runs it with the CUB and Thrust of `tests/cccl_headers/cccl-3.5.0.tar.xz` (the files of CUDA 13.5), so also in hosted CI, or with the `include/cccl` of a toolkit that `CUDA_EMULATOR_LIBCUDACXX` names.
 
 | Part | What it holds |
 |---|---|

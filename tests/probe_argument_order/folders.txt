@@ -1,0 +1,26 @@
+# Driver and runtime folders of lane 6 (Runtime API core and Driver API) whose probes this check reads.
+tests/driver_address_range
+tests/driver_allocation_outputs
+tests/driver_capture_allocations
+tests/driver_context_stack
+tests/driver_copy_default_pitch
+tests/driver_copy_set_sizes
+tests/driver_current_context
+tests/driver_empty_semaphore_calls
+tests/driver_host_registration
+tests/driver_managed_advice
+tests/driver_memory_access_queries
+tests/driver_module_unload
+tests/driver_pointer_attributes
+tests/driver_stream_recording
+tests/driver_user_object_lifetime
+tests/driver_vmm_access
+tests/driver_vmm_argument_checks
+tests/driver_vmm_import_properties
+tests/driver_vmm_mapping
+tests/driver_vmm_offset
+tests/driver_vmm_pointer
+tests/driver_vmm_transfer
+tests/driver_vmm_unmap
+tests/runtime_api
+tests/runtime_event_rerecord

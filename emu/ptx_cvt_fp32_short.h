@@ -29,5 +29,13 @@ inline uint16_t narrow_fp32_short(float x) {
   return rounding::rounded<Dest, Round>(n.negative, n.m, n.e);
 }
 
+// .sat on GB10 clamps the FP16 result: NaN and every negative word, -0 included, become +0, and 1.0 or more becomes 1.0 (tests/ptx_cvt_half_sat).
+template <int Fraction, rounding::Mode Round, bool Flush>
+inline uint16_t narrow_fp32_short_sat(float x) {
+  static_assert(Fraction == 10, "only FP16 is measured");
+  const uint16_t v = narrow_fp32_short<Fraction, Round, Flush>(x);
+  return v > 0x7c00u ? uint16_t(0) : v >= 0x3c00u ? uint16_t(0x3c00u) : v;
+}
+
 }  // namespace emu::ptx
 #endif

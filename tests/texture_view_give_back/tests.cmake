@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_view_give_back texture_view_give_back_installed)
+add_executable(texture_view_give_back_replay tests/texture_view_give_back/replay.cpp)
+target_link_libraries(texture_view_give_back_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_view_give_back COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_view_give_back/check.py" "$<TARGET_FILE:texture_view_give_back_replay>")
+add_test(NAME texture_view_give_back_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_view_give_back/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_view_give_back PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_view_give_back_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

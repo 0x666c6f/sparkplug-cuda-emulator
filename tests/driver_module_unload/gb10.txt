@@ -1,0 +1,16 @@
+before 0 0:set 0 same 0 k 0 1 42 4
+loaded_unknown_global 500 null 0
+loaded_unknown_function 500 null
+null_module_global 400 null 0
+loaded_global_only_size 0 4 0 same
+get_function 400 kept
+get_global 400 null 0
+unload_again 400
+function_count 400 99
+func_attribute 400 kept
+func_module 400 kept
+func_name 400 kept
+launch 400 0
+global_pointer 1 kept
+other_module 42 0:set 0 same
+second 42 0:set

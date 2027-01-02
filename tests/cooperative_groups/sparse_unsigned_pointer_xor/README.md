@@ -12,8 +12,8 @@ The XOR destinations are 4, 0, 0x12345678 and 1. Substituting
 all 12 sentinel words match.
 
 Set CMAKE_PREFIX_PATH to a relocated cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public
-group reduction and one store per group. It verifies ascending,
+build this directory, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` as the CUDA build. It verifies ascending,
 descending and seeded:17 schedules against both 64-byte GB10 captures from job 947.
 
 Compile and link the CUDA fixture with

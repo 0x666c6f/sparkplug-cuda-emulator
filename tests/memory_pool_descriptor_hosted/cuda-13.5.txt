@@ -1,0 +1,4 @@
+host pointer_size=8 size_t_size=8 int_size=4 uint_size=4 ushort_size=2 uchar_size=1 location_type_size=4 access_flags_size=4 allocation_type_size=4 handle_type_size=4
+cudaMemLocation size=8 align=4 type=0 id=4 deviceId=4 localityDomainId=5 type_size=4 id_size=4 deviceId_size=1 localityDomainId_size=1
+cudaMemAccessDesc size=12 align=4 location=0 flags=8 location_size=8 flags_size=4 location_align=4
+cudaMemPoolProps size=88 align=8 allocType=0 handleTypes=4 location=8 win32SecurityAttributes=16 maxSize=24 usage=32 reserved=34 reserved1=87 allocType_size=4 handleTypes_size=4 location_size=8 pointer_size=8 maxSize_size=8 usage_size=2 reserved_size=53 reserved1_size=1 location_align=4

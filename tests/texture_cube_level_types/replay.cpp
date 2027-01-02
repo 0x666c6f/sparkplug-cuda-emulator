@@ -107,15 +107,21 @@ static int made(unsigned char* to, int at, const unsigned* words, Part part) {
   }
   return at;
 }
-static std::vector<unsigned char> small_from(const std::vector<unsigned>& words, Part part) {
+/* With `short_words`, short has the low bits of these: a GB10 reads texCubemapLayeredGrad<short> with dPdx.y for dPdy.z, as nvcc 13.5 builds it (see
+ * ../texture_texcubemaplayeredgrad_types). */
+static std::vector<unsigned char> small_from(const std::vector<unsigned>& words, Part part, const std::vector<unsigned>* short_words = nullptr) {
   std::vector<unsigned char> bytes(words.size() / 4 * kSmallBytes);
   int at = 0;
   for (size_t i = 0; i < words.size(); i += 4) {
-#define ONE(T) at = made<T>(bytes.data(), at, &words[i], part);
+#define ONE(T) at = made<T>(bytes.data(), at, &(short_words && std::is_same<T, short>::value ? *short_words : words)[i], part);
     SMALL(ONE)
 #undef ONE
   }
   return bytes;
+}
+static Case as_nvcc_builds_short(Case c) {
+  for (Query& q : c.queries) q.dy[2] = q.dx[1];
+  return c;
 }
 /* How many of the types have another value in some read. */
 static int types_apart(const std::vector<unsigned char>& a, const std::vector<unsigned char>& b) {
@@ -142,8 +148,9 @@ int main() {
     const std::vector<unsigned char> small = small_of(c, number);
     int below = 0;
     for (size_t i = 0; i < words.size(); i += 4) below += !memcmp(&words[i], &larger[i], 16) && memcmp(&words[i], &smaller[i], 16);
-    printf("%d %s %016llx %d", number, c.name, digest(words.data(), words.size() * 4), small == small_from(words, LOW));
-    for (const auto& other : {small_of(moved(c, -1), number), small_of(moved(c, 1), number), small_of(next_face(c), number), small_from(words, NEAREST), small_from(words, HIGH)}) printf(" %d", types_apart(small, other));
+    const std::vector<unsigned> short_words = op == GCUBEL ? words_of(as_nvcc_builds_short(c), number) : words;
+    printf("%d %s %016llx %d", number, c.name, digest(words.data(), words.size() * 4), small == small_from(words, LOW, &short_words));
+    for (const auto& other : {small_of(moved(c, -1), number), small_of(moved(c, 1), number), small_of(next_face(c), number), small_from(words, NEAREST, &short_words), small_from(words, HIGH, &short_words)}) printf(" %d", types_apart(small, other));
     printf(" %d\n", below);
   }
   return kSmallTypes == 17 ? 0 : 6;

@@ -203,12 +203,17 @@ static inline long long clock64() { return (long long)emu::clock_cycles(); }
 static inline void __nanosleep(unsigned nanoseconds) { emu::sleep_lane(nanoseconds); }
 #endif
 #ifdef CUDA_EMU_ENABLE_MEMCPY_ASYNC
-/* cp.async of sm_80_rt.h: src_size bytes from the source, and zeros behind them. */
-static inline void __nv_memcpy_async_shared_global_4(void* dst, const void* src, const unsigned src_size) { emu::copy_async_filled(dst, src, 4, src_size); }
-static inline void __nv_memcpy_async_shared_global_8(void* dst, const void* src, const unsigned src_size) { emu::copy_async_filled(dst, src, 8, src_size); }
-static inline void __nv_memcpy_async_shared_global_16(void* dst, const void* src, const unsigned src_size) { emu::copy_async_filled(dst, src, 16, src_size); }
+/* cp.async of sm_80_rt.h: src_size bytes from the source, and zeros behind them. As in CUDA, each calls a function of the same name with _impl, which a
+ * program may also declare extern and call: so those have external linkage (inline, one definition in every file). */
+inline void __nv_memcpy_async_shared_global_4_impl(void* dst, const void* src, unsigned src_size) { emu::copy_async_filled(dst, src, 4, src_size); }
+inline void __nv_memcpy_async_shared_global_8_impl(void* dst, const void* src, unsigned src_size) { emu::copy_async_filled(dst, src, 8, src_size); }
+inline void __nv_memcpy_async_shared_global_16_impl(void* dst, const void* src, unsigned src_size) { emu::copy_async_filled(dst, src, 16, src_size); }
+static inline void __nv_memcpy_async_shared_global_4(void* dst, const void* src, const unsigned src_size) { __nv_memcpy_async_shared_global_4_impl(dst, src, src_size); }
+static inline void __nv_memcpy_async_shared_global_8(void* dst, const void* src, const unsigned src_size) { __nv_memcpy_async_shared_global_8_impl(dst, src, src_size); }
+static inline void __nv_memcpy_async_shared_global_16(void* dst, const void* src, const unsigned src_size) { __nv_memcpy_async_shared_global_16_impl(dst, src, src_size); }
 /* Advice for the L2 cache, which the emulator does not have. */
-static inline void* __nv_associate_access_property(const void* ptr, unsigned long long) { return const_cast<void*>(ptr); }
+inline void* __nv_associate_access_property_impl(const void* ptr, unsigned long long) { return const_cast<void*>(ptr); }
+static inline void* __nv_associate_access_property(const void* ptr, unsigned long long property) { return __nv_associate_access_property_impl(ptr, property); }
 #endif
 #ifdef CUDA_EMU_ENABLE_CACHE_HINTS
 #define CUDA_EMU_CACHE_HINTS

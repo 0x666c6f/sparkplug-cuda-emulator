@@ -1,0 +1,12 @@
+first_zero 0 0 current 0 0
+null_prop 1 -7 current 0 0
+null_device 1 -7 current 0 0
+both_null 1 -7 current 0 0
+sm_121 0 0 current 0 0
+sm_120 0 0 current 0 0
+sm_99_9 0 0 current 0 0
+sm_1_0 0 0 current 0 0
+negative 0 0 current 0 0
+impossible 0 0 current 0 0
+all_ones 0 0 current 0 0
+callback 0 0 0 0

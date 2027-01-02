@@ -1,0 +1,5 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 2195, twice the same: SHA-256 of the 512 rows of 28 words, and the ten thousandth word from the default seed, of each engine
+82ca5f4ce6c0ce5cd4f8beed7e7c597bdbe3863b096be241d7f16cb60c1b2c40 1043618065 minstd_rand0
+7497a942e7f4740350eb88f819c69ddeb3d5b87069752233a4ce8f71ad0486b7 399268537 minstd_rand
+bdb42664fe18ef37a00f239d46e892b4d73bc93c35deae420ac16a0f328212b4 1955073260 philox4x32
+ec2d83de36dc5a6c7a1a7ac769b4e66caf3d3d32f4f7bc831e1603c675ae6a2c 3409172418970261260 philox4x64

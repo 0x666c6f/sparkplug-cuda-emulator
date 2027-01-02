@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2424
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false cvt_byte_regs.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "cvt_byte_regs.cu": "bf7f93ed6c260bd7a195cb947bd17e436b90c77791414e7452711172aea4cd21"
+ },
+ "sha256": {
+  "cvt_byte_regs.out": "58e57f9297c190fb0cf067792087dc1d016ab3c3f33d64aa79be970dbf2053fa"
+ },
+ "mutants": {
+  "u8 read as s8 into a 64-bit s16 register": 4096,
+  "sat dropped from s64 to u8 in a 16-bit register": 7014
+ }
+}

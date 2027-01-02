@@ -23,3 +23,5 @@ It needs g++ and the headers alone. An answer of an order takes as many steps as
 multiplies as the other does (2 of 24 answers), and one that gives the order below (all 24).
 
 Not compared: `ynf` for such orders, and orders above 107,374,183.
+
+The test asks `jnf` with `CUDA_EMU_MATH_TOOLKIT=13000`, which makes the names those of 13.0 (by default they are 13.5's), and `Device<...>::jn<13050>`.

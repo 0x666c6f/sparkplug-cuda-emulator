@@ -1,0 +1,5 @@
+fixture_tests(NAMES surface_3d_clamp_z_low_read_installed)
+add_test(NAME surface_3d_clamp_z_low_read_installed COMMAND python3 -IB
+  "${CMAKE_CURRENT_SOURCE_DIR}/tests/surface_3d_clamp_z_low_read/check.py"
+  "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(surface_3d_clamp_z_low_read_installed PROPERTIES TIMEOUT 120 RUN_SERIAL TRUE)

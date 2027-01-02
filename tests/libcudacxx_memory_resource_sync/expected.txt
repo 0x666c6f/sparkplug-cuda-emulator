@@ -1,0 +1,33 @@
+pinned default alignment 256: 1
+pinned sum: 1498500
+pinned alignment 1: allocated
+pinned alignment 2: allocated
+pinned alignment 16: allocated
+pinned alignment 128: allocated
+pinned alignment 256: allocated
+pinned alignment 3: invalid_argument
+pinned alignment 48: invalid_argument
+pinned alignment 512: invalid_argument
+pinned alignment 4096: invalid_argument
+managed default alignment 256: 1
+managed kernel sync: 0
+managed sum: 2005000
+managed alignment 1: allocated
+managed alignment 2: allocated
+managed alignment 16: allocated
+managed alignment 128: allocated
+managed alignment 256: allocated
+managed alignment 3: invalid_argument
+managed alignment 48: invalid_argument
+managed alignment 512: invalid_argument
+managed alignment 4096: invalid_argument
+pinned == pinned: 1
+managed == managed: 1
+managed == managed attached to the host: 0
+pinned host_accessible: 1
+pinned device_accessible: 1
+managed host_accessible: 1
+managed device_accessible: 1
+ref pinned == ref pinned: 1
+ref pinned == ref managed: 0
+ref pinned sum: 85344

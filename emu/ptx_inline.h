@@ -39,6 +39,7 @@
 #include "ptx_fp32_half_pair_rz.h"
 #include "ptx_video_scalar_shift.h"
 #include "ptx_shared_ldst.h"
+#include "ptx_video_scalar_set.h"
 #include "ptx_gb10_smem.h"
 #include "ptx_video_shift_secondary.h"
 #include "ptx_atom_scalar.h"

@@ -70,6 +70,7 @@ CORE.add('emu/ptx_video_set_secondary.h')  # scalar vset with a secondary operat
 CORE.add('emu/ptx_global_ldst.h')  # plain/.volatile global scalar, vector, and 256-bit ld/st from inline PTX
 CORE.add('emu/ptx_video_simd_set.h')  # SIMD vset2 and vset4 from inline PTX
 CORE.add('emu/ptx_generic_ldst.h')  # plain/.volatile generic ld/st from inline PTX (in the file list in #734)
+CORE.add('emu/ptx_video_scalar_set.h')  # scalar vset from inline PTX
 CORE.add('emu/ptx_carry.h')  # extended-precision integer carry-chain operations from inline PTX
 CORE.add('emu/ptx_video_scalar.h')  # scalar video add, subtract and absolute difference from inline PTX
 CORE |= {'emu/ptx_cvt_f64_short.h', 'emu/ptx_cvt_fp32_short.h', 'emu/ptx_cvt_short_cross.h', 'emu/ptx_cvt_short_f64.h', 'emu/ptx_fp32_fp46.h', 'emu/ptx_fp32_fp8.h', 'emu/ptx_fp32_half_pair_rn.h', 'emu/ptx_packed_half_fp46.h', 'emu/ptx_packed_integer.h', 'emu/ptx_s2f6_encode.h'}  # conversions and packed integer arithmetic from inline PTX

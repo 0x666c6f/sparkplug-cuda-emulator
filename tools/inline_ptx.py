@@ -1197,6 +1197,22 @@ for dtype, exponent, fraction, reg in (
             reg + 'ff', f'::emu::ptx::fp32_to_fp46_pair<{exponent}, {fraction}, {relu}>')
 
 
+# Scalar vset without a secondary operation, as a GB10 gives it (tests/ptx_video_scalar_set): 23 forms besides
+# vset.u32.u32.eq.
+def video_scalar_set_forms():
+    import itertools
+    ns = '::emu::ptx::video_scalar_set::'
+    for a, b in itertools.product(('u32', 's32'), repeat=2):
+        for cmp in ('eq', 'ne', 'lt', 'le', 'gt', 'ge'):
+            if (a, b, cmp) == ('u32', 'u32', 'eq'):
+                continue
+            s = [str(t == 's32').lower() for t in (a, b)]
+            yield f'vset.{a}.{b}.{cmp}', ('rrr', f'{ns}word<{s[0]}, {s[1]}, {ns}{cmp}>')
+
+
+SCALAR.update(video_scalar_set_forms())
+
+
 # Register widths explicitly verified for a byte or halfword conversion
 # from a word-sized source. Other scalar instructions still match exactly.
 WIDE_INT_DESTS = {

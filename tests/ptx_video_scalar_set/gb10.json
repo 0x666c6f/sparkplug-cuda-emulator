@@ -1,0 +1,23 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3731,
+  3732
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_scalar_set.cu",
+ "runs": "jobs 3731 and 3732 (gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest",
+ "source": {
+  "video_scalar_set.cu": "961f858f2a5640c7d721c1674707cbc20d73a97cff5a8031f3598dbfdeaf46fa"
+ },
+ "sha256": {
+  "video_scalar_set.out": "55cba46ccf7d4e332f73463dc02e63df2c9a72a51f56a85a0cae8fb6db8a71cb"
+ },
+ "mutants": {
+  "vset.s32.s32.lt as vset.u32.s32.lt": 5164,
+  "vset.s32.u32.ge as vset.s32.s32.ge": 6131,
+  "vset.u32.s32.gt as vset.u32.u32.gt": 6368,
+  "vset.s32.s32.eq as vset.s32.s32.ne": 16384,
+  "vset.u32.u32.le as vset.u32.u32.lt": 2250,
+  "vset.s32.u32.gt as vset.s32.u32.le": 16384
+ }
+}

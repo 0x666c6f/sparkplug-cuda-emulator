@@ -32,6 +32,8 @@ typedef unsigned long long CUdeviceptr_v2;
 typedef CUdeviceptr_v2 CUdeviceptr;
 
 typedef struct CUctx_st* CUcontext;
+typedef struct CUfunc_st* CUfunction;
+typedef struct CUkern_st* CUkernel;
 typedef struct CUstream_st* CUstream;
 typedef struct CUevent_st* CUevent;
 typedef struct CUarray_st* CUarray;
@@ -1854,11 +1856,27 @@ typedef struct CUcliqueInfo_st {
   unsigned int id;
 } CUcliqueInfo;
 
+typedef struct CUDA_KERNEL_NODE_PARAMS_v3_st {
+  CUfunction func;
+  unsigned int gridDimX;
+  unsigned int gridDimY;
+  unsigned int gridDimZ;
+  unsigned int blockDimX;
+  unsigned int blockDimY;
+  unsigned int blockDimZ;
+  unsigned int sharedMemBytes;
+  void** kernelParams;
+  void** extra;
+  CUkernel kern;
+  CUcontext ctx;
+} CUDA_KERNEL_NODE_PARAMS_v3;
+
 typedef struct CUgraphNodeParams_st {
   CUgraphNodeType type;
   int reserved0[3];
   union {
     long long reserved1[29];
+    CUDA_KERNEL_NODE_PARAMS_v3 kernel;
     CUDA_MEMCPY_NODE_PARAMS memcpy;
     CUDA_MEMSET_NODE_PARAMS_v2 memset;
     CUDA_HOST_NODE_PARAMS_v2 host;
@@ -2380,9 +2398,7 @@ extern CUresult CUDAAPI cuLogicalEndpointQuery(CUlogicalEndpointId leId, cuuint3
 
 /* ---- Driver Module, Library & Kernel Management ------------------------------------------- */
 typedef struct CUmod_st* CUmodule;
-typedef struct CUfunc_st* CUfunction;
 typedef struct CUlib_st* CUlibrary;
-typedef struct CUkern_st* CUkernel;
 typedef struct CUtexref_st* CUtexref;
 typedef struct CUsurfref_st* CUsurfref;
 

@@ -1,0 +1,30 @@
+node 256 8
+type 0
+reserved0 4
+kernel 16
+memcpy 16
+reserved2 248
+kernel 72 8
+func 0
+gridDimX 8
+gridDimY 12
+gridDimZ 16
+blockDimX 20
+blockDimY 24
+blockDimZ 28
+sharedMemBytes 32
+kernelParams 40
+extra 48
+kern 56
+ctx 64
+byte 24 78
+byte 25 56
+byte 26 34
+byte 27 12
+byte 28 02
+byte 32 03
+byte 36 04
+byte 40 05
+byte 44 06
+byte 48 80
+byte 49 02

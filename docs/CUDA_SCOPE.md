@@ -60,6 +60,17 @@ For host-side memory allocation and copies, streams, events, contexts, devices, 
 (outside API 1), see [Runtime and Driver API](RUNTIME_DRIVER_API.md). CUDA arrays and textures are [behind a switch](#opt-in-texture-objects). `<<<>>>` launch lowering and
 the Driver API's `CUarray` remain unsupported here (its copy paths fail closed with `CUDA_ERROR_NOT_SUPPORTED`).
 
+## Driver graph kernel parameters
+
+CUDA 13.5's `CUgraphNodeParams.kernel` member follows the
+[measured LP64 host layout](../tests/driver_graph_kernel_node_abi/README.md).
+The CUDA 13.5 SDK assigns query version 13040 to the new forms
+`cuGraphAddNode_v3` and `cuGraphNodeSetParams_v2` in `cudaTypedefs.h`.
+The GB10 test host's 580.196.11 driver exports the earlier variants.
+The newer entry points remain in scope and require a driver that exposes
+them before their behavior can be replayed.
+[NVIDIA Driver API graph reference](https://docs.nvidia.com/cuda/cuda-driver-api/cuda_driver_api/group__CUDA__GRAPH.html)
+
 ## FP32 contraction in W25 expert sums
 
 In a host translation of Sparkplug's `k_expert<X_W25, STAGE, 1>`, the four updates

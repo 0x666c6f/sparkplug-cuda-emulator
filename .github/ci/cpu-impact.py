@@ -386,18 +386,23 @@ def property_names(row, name):
 def fixture_closure(rows, names):
     graph = {}
     fixtures = {}
+    setup_fixtures = set()
     for name, row in rows.items():
         graph[name] = set(property_names(row, "DEPENDS"))
         for property in ("FIXTURES_SETUP", "FIXTURES_CLEANUP"):
             for fixture in property_names(row, property):
                 fixtures.setdefault(fixture, set()).add(name)
-    for name, row in rows.items():
-        for fixture in property_names(row, "FIXTURES_REQUIRED"):
-            graph[name].update(fixtures.get(fixture, ()))
+                if property == "FIXTURES_SETUP":
+                    setup_fixtures.add(fixture)
     pending = list(names)
     effective = set(names)
     while pending:
-        for name in graph[pending.pop()]:
+        test = pending.pop()
+        dependencies = graph[test]
+        for fixture in property_names(rows[test], "FIXTURES_REQUIRED"):
+            require(fixture in setup_fixtures, f"unresolved CTest fixture setup: {fixture} (required by {test})")
+            dependencies.update(fixtures[fixture])
+        for name in dependencies:
             require(name in rows, f"unresolved CTest dependency: {name}")
             if name not in effective:
                 pending.append(name)

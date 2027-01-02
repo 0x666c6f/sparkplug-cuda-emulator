@@ -95,13 +95,37 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCUDA_EMULATOR_FIXTURES=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build --parallel "$(nproc)"
       - name: Test
+        env:
+          CLASSIFIER_RESULT: ${{ needs.classify.result }}
+          CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
+          jobs="$(nproc)"
           if [ "$BUILD_TYPE" = Release ]; then
             cmake -S . -B build-debug-roster -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCUDA_EMULATOR_FIXTURES=ON
             python3 -IB .github/ci/cpu-roster.py parity build build-debug-roster
+            if [[ "$GITHUB_EVENT_NAME" == pull_request && "$GITHUB_BASE_REF" == main &&
+                  "$CLASSIFIER_RESULT" == success && "$CLASSIFIED_CHECKOUT" == "$GITHUB_SHA" &&
+                  "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ ]] &&
+               [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+                  "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
+               git diff --quiet "$PR_BASE" "$GITHUB_SHA" -- .github; then
+              if feedback="$(mktemp)"; then
+                trap 'rm -f -- "$feedback"' EXIT
+                if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback"; then
+                  if python3 -IB "$feedback" --pr-release build "$jobs"; then
+                    exit 0
+                  else
+                    status=$?
+                    if [ "$status" = 8 ]; then exit 8; fi
+                  fi
+                fi
+              fi
+            fi
           fi
-          python3 -IB .github/ci/cpu-roster.py run build "$TEST_SELECTION" "$(nproc)"
+          python3 -IB .github/ci/cpu-roster.py run build "$TEST_SELECTION" "$jobs"
       - name: Quickstart from the installed package
         run: |
           cmake --install build --prefix "$PWD/build/package"

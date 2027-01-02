@@ -41,11 +41,11 @@ ctest --test-dir "$build" -R '^(cg_sparse_sync|cooperative_groups_gb10)$' -V
 "$NVCC" -arch=sm_121a "$build/cg-sparse-sync-gb10.o" -o "$build/cg-sparse-sync-gb10"
 ```
 
-The same `replay.cmake` registers the test in an installed-package
-consumer. Copy it together with the fixture, checker and capture,
-then include it after `find_package(cuda_emulator 0.2 CONFIG REQUIRED)`
-and `enable_testing()`. Point the consumer at the installed package's
-CMake configuration and run `ctest -R '^cg_sparse_sync$' -V`.
+For the installed replay, configure this directory as a standalone
+CMake project with `CMAKE_PREFIX_PATH` pointing at the relocated emulator
+package. Build the consumer and run `ctest -R '^cg_sparse_sync$' -V`.
+The same test checks the GB10 bytes, the stale-result control and the
+altered capture control.
 
 ## GB10 results
 

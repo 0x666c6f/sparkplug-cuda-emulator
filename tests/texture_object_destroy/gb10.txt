@@ -1,0 +1,23 @@
+0 made get 0 0 0 resType 00000000 addressMode 00000000 view written
+1 made-null-out get 1 400 0 resType a5a5a5a5 addressMode a5a5a5a5 view left
+2 zero get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+3 zero-null-out get 1 400 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+4 never-made-2 get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+5 never-made-2-null-out get 1 400 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+6 never-made-2 destroy 0
+7 never-made-12345 get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+8 never-made-12345-null-out get 1 400 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+9 never-made-12345 destroy 0
+10 never-made-7fffffff get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+11 never-made-7fffffff-null-out get 1 400 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+12 never-made-7fffffff destroy 0
+13 never-made-ffffffffffffffff get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+14 never-made-ffffffffffffffff-null-out get 1 400 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+15 never-made-ffffffffffffffff destroy 0
+16 zero destroy 0
+17 made destroy 0
+18 destroyed get 1 1 1 resType a5a5a5a5 addressMode a5a5a5a5 view left
+19 destroyed destroy 0
+20 made-after-destroy get 0 0 0 resType 00000000 addressMode 00000000 view written
+21 linear get 0 0 0 resType 00000002 addressMode 00000000 view written
+22 linear destroy 0

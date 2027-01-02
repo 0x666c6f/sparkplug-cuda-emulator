@@ -13,9 +13,10 @@ its seed for a result of 535. The guard words vary by block. The independent
 frozen reference has SHA-256
 `7efc55bd5acd488194a4f5401a6affc80cb3a15399b2de7fd22b9637aa5ee77e`.
 
-The CPU reference uses the emulator's existing group reduction and a
-single relaxed atomic write or add per tile. The missed-update control
-skips block 0's add. It leaves 7 there and preserves every other word.
+The emulator build calls the same `reduce_store_async` and
+`reduce_update_async` with libcu++'s `cuda::atomic_ref` as the CUDA build.
+The missed-update control, an argument the CUDA build refuses, skips
+block 0's `reduce_update_async`. It leaves 7 there and preserves every other word.
 Debug and Release matched the frozen bytes and rejected the fault in
 ascending, descending and seeded:17 schedules. Run the same check with
 `python3 -IB check.py /path/to/cpu-executable`.
@@ -31,8 +32,8 @@ cmake --build "$consumer_build"
 ctest --test-dir "$consumer_build" -V --no-tests=error
 ```
 
-The CPU replay uses a fixture-local reference for the two asynchronous
-calls. The existing emulator reduction supplies the per-tile sum.
+The fixture includes `<cuda/atomic>`: also set CUDA_EMULATOR_LIBCUDACXX
+to a libcu++ include directory, such as `include/cccl` of a CUDA toolkit.
 
 The CUDA path calls the public `reduce_store_async` and
 `reduce_update_async` APIs. CUDA 13.5.79 compiled and linked it with

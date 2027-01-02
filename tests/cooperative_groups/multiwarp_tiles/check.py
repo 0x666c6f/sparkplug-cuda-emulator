@@ -74,8 +74,7 @@ def main(exe):
         "ragged": "multi-warp tile requires a larger parent evenly divisible by tile width",
         "equal": "multi-warp tile requires a larger parent evenly divisible by tile width",
     }
-    for op in ("sync", "shfl", "any", "all"):
-        invalid[op] = f"multi-warp tile {op} is not supported"
+    invalid["shfl"] = "multi-warp tile shuffle source is outside the tile"
     for case, message in invalid.items():
         result = subprocess.run([exe, case], capture_output=True, timeout=10)
         if result.returncode >= 0 or message.encode() not in result.stderr:

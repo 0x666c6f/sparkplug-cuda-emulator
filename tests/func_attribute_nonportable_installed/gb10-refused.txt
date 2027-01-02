@@ -1,0 +1,7 @@
+set 0: error 0, last 0, launch 12: error 912, sync 0, last 912
+set 1: error 0, last 0, launch 12: error 0, sync 0, last 0
+set 2: error 0, last 0, launch 12: error 0, sync 0, last 0
+set -1: error 0, last 0, launch 12: error 0, sync 0, last 0
+set 12: error 0, last 0, launch 12: error 0, sync 0, last 0
+set 2147483647: error 0, last 0, launch 12: error 0, sync 0, last 0
+set -2147483648: error 0, last 0, launch 12: error 0, sync 0, last 0

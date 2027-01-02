@@ -25,5 +25,5 @@ python3 -IB tests/order_steps/check.py PREFIX     # the include directory of an 
 bash tests/order_steps/installed.sh BUILD CONFIG  # installs the package of a build, moves it, and does the same with its headers
 ```
 
-It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks each function by its name and without the f, which are those of 13.0, and that of 13.5. The controls are the expected words with the last
+It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks each function by its name and without the f, which are those of 13.0 with `CUDA_EMU_MATH_TOOLKIT=13000`, which the build sets (by default the names are 13.5's), and that of 13.5. The controls are the expected words with the last
 bit turned, and copies of the header in which each change comes one input early or one input late. Each has to be refused for exactly the answers that it changes: with subnormals kept 126 of 1,752, with `-ftz=true` 86.

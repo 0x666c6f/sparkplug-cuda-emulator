@@ -32,13 +32,7 @@ __global__ void store(Record* records, bool wrong_destination) {
   auto& record = records[block];
   Word* destination = wrong_destination && block == 0
       ? &record.neighbor : &record.destination;
-#ifdef __CUDACC__
   cg::reduce_store_async(group, destination, value, cg::plus<Word>{});
-#else
-  // CPU reference for the final store after the group completes.
-  const Word sum = cg::reduce(group, value, cg::plus<Word>{});
-  if (group.thread_rank() == 0) *destination = sum;
-#endif
   group.sync();
 }
 

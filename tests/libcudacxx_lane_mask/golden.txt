@@ -1,0 +1,10 @@
+# GB10 gpuq job 606 (sm_121a, CUDA 13.5) frozen digests for cuda::device::lane_mask::all_active()
+# format: <case> <words> <sha256>
+direct_full 256 5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2
+helper_full 256 5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2
+direct_sparse 256 b1b66342dc03e05d2a207b8d08cab1a0b89fafd810f6b7d23adb14154438a5fd
+helper_sparse 256 b1b66342dc03e05d2a207b8d08cab1a0b89fafd810f6b7d23adb14154438a5fd
+direct_split 256 7cccb4d28f6914035610d827ad95742221ca051adc79e89036a23b793b4d57b8
+helper_split 256 7cccb4d28f6914035610d827ad95742221ca051adc79e89036a23b793b4d57b8
+TOTAL 1536 dc740fdc994855a56e4f87649f4ff74f8df8639a06a3771fe793e234df3f4862
+WRONG_GROUP 1536 b08dea6478b1a475db2966d318ae845c2217ebcd245c405a7e6977c2ee2cd575

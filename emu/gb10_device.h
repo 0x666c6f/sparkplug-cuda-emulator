@@ -12,6 +12,7 @@ using CUuuid = CUuuid_st;
 #endif
 using cudaUUID_t = CUuuid_st;
 
+#ifndef CUDA_EMU_DEVICE_QUERY_TYPES  // the installed driver_types.h has them
 enum cudaDeviceAttr {
   cudaDevAttrMaxThreadsPerBlock = 1,
   cudaDevAttrMaxBlockDimX = 2,
@@ -254,6 +255,7 @@ struct cudaDeviceProp {
   int hostNumaMultinodeIpcSupported;
   int reserved[56];
 };
+#endif
 
 namespace emu::gb10 {
 

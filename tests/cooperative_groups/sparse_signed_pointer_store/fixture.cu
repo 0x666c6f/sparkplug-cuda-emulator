@@ -35,13 +35,7 @@ __global__ void store(Record* destinations, bool physical_rank) {
   const Value magnitude = static_cast<Value>(rank) + 2;
   const Value value = (rank & 1u) ? magnitude : -magnitude;
   Value* destination = &destinations[block].value;
-#ifdef __CUDACC__
   cg::reduce_store_async(group, destination, value, cg::plus<Value>{});
-#else
-  // CPU reference for a single store of the group's signed sum.
-  const Value sum = cg::reduce(group, value, cg::plus<Value>{});
-  if (group.thread_rank() == 0) *destination = sum;
-#endif
   group.sync();
 }
 

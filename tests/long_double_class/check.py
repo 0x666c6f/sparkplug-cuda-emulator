@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 BUILDS = {"Debug": ["-O0", "-g"], "Release": ["-O3", "-DNDEBUG"]}
 MODES = {"keep": [], "ftz": ["-DCUDA_EMU_FTZ"]}
+NAMES = {"names of 13.5": [], "names of 13.0": ["-DCUDA_EMU_MATH_TOOLKIT=13000"]}  # the default, and the build that asks for 13.0
 ROWS = [(int(w, 16), list(map(int, a))) for w, *a in (l.split() for l in (HERE / "words.txt").read_text().splitlines() if not l.startswith("#"))]
 M64, INF = 2**64 - 1, 0x7FF0000000000000
 
@@ -38,8 +39,8 @@ CONTROLS = {"CUDA 13.5 read as 13.0": ("  if (Toolkit == 13000) return w;", "  i
 
 
 def replay(job):
-    build, mode, control, emu, work = job
-    out = pathlib.Path(work, f"{build}-{mode}-{list(CONTROLS).index(control) if control else 'header'}")
+    build, mode, names, control, emu, work = job
+    out = pathlib.Path(work, f"{build}-{mode}-{list(NAMES).index(names)}-{list(CONTROLS).index(control) if control else 'header'}")
     out.mkdir()
     due = 0
     if control:
@@ -47,7 +48,7 @@ def replay(job):
         if text.count(old) != 1: return [f"{control}: its place is not once in the header, so the control has to be written anew"], 1
         (out / "device_math.h").write_text(text.replace(old, new))
         due = sum(x != y for w, a in ROWS for x, y in zip(rule(w, **how), a))
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *NAMES[names], *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):
@@ -55,7 +56,7 @@ def replay(job):
         refused, _, total, _ = r.stdout.split()
         refused, total = int(refused), int(total)
         good = total == 8 * len(ROWS) and refused == (total if wrong else due)
-        lines.append(f"{build} {mode}, {control or ('answers made wrong' if wrong else 'the header')}: {refused} of {total} answers refused{'' if good else f', NOT as due ({due})'}")
+        lines.append(f"{build} {mode} {names}, {control or ('answers made wrong' if wrong else 'the header')}: {refused} of {total} answers refused{'' if good else f', NOT as due ({due})'}")
         bad += not good
     return lines, bad
 
@@ -65,7 +66,7 @@ def main():
     assert len(ROWS) == 36 and all(rule(w) == a for w, a in ROWS)  # the table is the rule
     assert all(sum(x != y for w, a in ROWS for x, y in zip(rule(w, **how), a)) for _, _, how in CONTROLS.values())  # each control changes an answer
     with tempfile.TemporaryDirectory() as work, ThreadPoolExecutor(4) as pool:
-        done = list(pool.map(replay, [(b, m, control, emu, work) for b in BUILDS for m in MODES for control in (None, *CONTROLS)]))
+        done = list(pool.map(replay, [(b, m, n, control, emu, work) for b in BUILDS for m in MODES for n in NAMES for control in (None, *CONTROLS)]))
     for lines, _ in done: print(*lines, sep="\n")
     bad = sum(b for _, b in done)
     print(f"{len(done)} builds, {bad} runs not as due")

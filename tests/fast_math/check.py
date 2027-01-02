@@ -121,12 +121,12 @@ def main():
             for (x, want), is_ in zip(table, words):
                 special += 1
                 if is_ != want: wrong.append(f"{name}({x}) is {is_}, not {want}")
-    if kind == "accurate-13.5":  # the names of the header stay 13.0's, and have to miss here
+    if kind == "accurate-13.5":  # the names of the header are 13.5's; the functions of 13.0 beside them have to miss here
         lines = [line.split() for line in path.with_name("golden.txt").read_text().splitlines()]
         old = {name: a for m, name, a, _ in lines if m == mode and name in names}
         for name, words in sampled(program, "other").items():
             digest = hashlib.sha256(words).hexdigest()
-            if digest != old[name]: wrong.append(f"{name}: the name of the header is not the function of 13.0")
+            if digest != old[name]: wrong.append(f"{name}: expm1<13000> or erf<13000> is not the function of 13.0")
             if digest == golden[name][0]: wrong.append(f"{name}: the function of 13.0 has the digest too")
         for name, table in NAMED.items():
             both = {x ^ sign: tuple(v ^ sign for v in want) for x, want in table.items() for sign in (0, 0x80000000)}  # both are odd

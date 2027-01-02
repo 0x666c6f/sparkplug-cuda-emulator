@@ -1,7 +1,8 @@
 # Verify the count, the reason and the real signal in the same process.
+# The limit only ends a program that hangs: the abort is what is checked, and under load a correct program may take seconds to get there.
 cmake_minimum_required(VERSION 3.16)
 function(check_stop program count reason)
-  execute_process(COMMAND "${program}" ${ARGN} RESULT_VARIABLE status OUTPUT_VARIABLE out ERROR_VARIABLE err TIMEOUT 5)
+  execute_process(COMMAND "${program}" ${ARGN} RESULT_VARIABLE status OUTPUT_VARIABLE out ERROR_VARIABLE err TIMEOUT 60)
   set(expected "cuda_emu: ${reason} (block 0.0.0, thread 0, warp 0, lane 0)\n")
   if(NOT status STREQUAL "Subprocess aborted" OR NOT out STREQUAL "launches=${count}\n" OR NOT err STREQUAL expected)
     message(SEND_ERROR "${ARGN}: expected SIGABRT with launches=${count} and ${expected}got ${status}\n${out}${err}")

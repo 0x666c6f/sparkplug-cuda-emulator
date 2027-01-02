@@ -1,8 +1,8 @@
 {
- "source": "0ff738c0aa6e6a1a463b1b2825033ac43ec7267afb14f243cdcec75da6067283",
- "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79, runtime 13050), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a, gpuq gate 2277, two runs equal",
+ "source": "1d68816847d8a844cb1472ccc46ca4ff5d7bdf4a6fdf787f18535e471443bed8",
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79, runtime 13050), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a, gpuq gate 2525, two runs equal",
  "normal": {
-  "file": "a4bf54096222301325085cefb939d3c681f45b1df8b6756870d6bb5b01d74d9a",
+  "file": "4083b17ab86e95c37e29d96873b3f629c4ad13530151e04d86554bd45b3227e7",
   "columns": [
    "d9d3fb7436592c2d8bbbb2475263f910509ec3b0e0d96b180854135734f8009c",
    "3aea16ffacdde857ae432d6738f20e5a4668b70b9ea79abce575f09fa86be778",
@@ -45,13 +45,18 @@
   ]
  },
  "mutant": {
-  "file": "891335a014c26ef45abb502dce4bd2fd40067f8333ead232a14f1d8a7302a05a",
+  "file": "38b31f386c35ac0026e5a72c398648943fdb6fd98675eddb3d11bff9d19f84bf",
   "changed": [
    6,
    18,
    30
   ]
  },
- "band": "register total 0x100001: 1c10002000000000 (run-time class 1; ptxas folds a literal to class 2)",
- "word": "ld.global.L2::cache_hint with 0x18e0000000000000: an illegal instruction was encountered"
+ "band": "register total 0x100001: 1c10002000000000 (run-time class 1); 0x100000 and 0x100002 give classes 1 and 2",
+ "word": "ld.global.L2::cache_hint with 0x18e0000000000000: an illegal instruction was encountered",
+ "literal": "literal total 0x100001 under nvcc -O3: 1c20002000000000 (folded class 2); -Xptxas -O0 gives class 1 (compiled.tsv)",
+ "compiled": {
+  "file": "6e5ec978961f6ae12be1c5d2e65a3f8f27b18f6f29c1985c2695fb138cbf078c",
+  "capture": "GB10 sm_121a, CUDA 13.5, 13 builds of one generated kernel (EMU-PTX-CREATEPOLICY-02 band.cu), gpuq gate 2519, two runs equal"
+ }
 }

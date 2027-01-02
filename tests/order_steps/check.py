@@ -41,7 +41,7 @@ def moved(text, control, mode):
     """The header with each step at another place, or None where a function is not once in it."""
     at, like = CONTROLS[control]
     for function in ("jn", "yn"):
-        head = f"  template <int Toolkit = 13000> static float {function}(int n, float x) {{\n"
+        head = f"  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float {function}(int n, float x) {{\n"
         if text.count(head) != 1: return None
         cases = "".join(f"    if (Toolkit == {toolkit} && n == {n} && code(x) == 0x{x + at:08X}u) return right_{function}<Toolkit>(n, word(0x{x + like:08X}u));\n"
                         for toolkit in WAYS for n, x in steps(function, toolkit, mode))
@@ -57,7 +57,7 @@ def replay(job):
         text = moved((emu / "device_math.h").read_text(), control, mode)
         if text is None: return [f"{control}: a function is not once in the header, so the control has to be written anew"], 1
         (out / "device_math.h").write_text(text)
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):

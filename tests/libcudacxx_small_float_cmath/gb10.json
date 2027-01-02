@@ -1,0 +1,39 @@
+{
+ "source": "gb10.cu",
+ "gpuq_job": 2524,
+ "gpu": "NVIDIA GB10, driver 580.196.07",
+ "toolkit": "nvcc 13.5.79 -std=c++17 -arch=sm_121a -O3",
+ "runs": "two identical runs",
+ "types": {
+  "e4m3": {
+   "values": 256,
+   "bytes": 66304,
+   "sha256": "a2af36b55b05b1bcd6065530f440f24f9435113f86a7a007861df13b90451f54"
+  },
+  "e5m2": {
+   "values": 256,
+   "bytes": 66304,
+   "sha256": "a2af36b55b05b1bcd6065530f440f24f9435113f86a7a007861df13b90451f54"
+  },
+  "e8m0": {
+   "values": 256,
+   "bytes": 66304,
+   "sha256": "ae54399bb2303c377ecb06d6b1acdf917bbc28a81b894ab1596b22f2aebd2c79"
+  },
+  "e2m3": {
+   "values": 64,
+   "bytes": 4288,
+   "sha256": "0b1296d4e84d9336ba5a6546da38a5f3147d6a618525842d47d58ec6c04ec8c5"
+  },
+  "e3m2": {
+   "values": 64,
+   "bytes": 4288,
+   "sha256": "0b1296d4e84d9336ba5a6546da38a5f3147d6a618525842d47d58ec6c04ec8c5"
+  },
+  "e2m1": {
+   "values": 16,
+   "bytes": 304,
+   "sha256": "20f2ae892bf7c634c528cac074f29349d5399e8952c58da3e525ea2acd043f80"
+  }
+ }
+}

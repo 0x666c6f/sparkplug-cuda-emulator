@@ -39,6 +39,7 @@ SYSTEM.add('string_view')
 SYSTEM.update({'cerrno', 'cfenv', 'charconv'})  # PTX initializer parsing and rounding
 CORE |= {'emu/mma_forms.h', 'emu/mma_sync.cpp', 'emu/mma_sync.h'}  # matrix products by their PTX names
 CORE |= {'emu/function_parameters.cpp'}  # cudaFuncGetParamInfo for kernels of a loaded library
+CORE.add('emu/include/cooperative_groups/details/atomic_update.h')  # group reductions into cuda::atomic and cuda::atomic_ref
 CORE.add('emu/include/bits/std_abs.h')  # room for a GB10's abs(float) beside the library's
 SYSTEM |= {'bits/c++config.h', 'bits/std_abs.h'}
 CORE.add('emu/ptx_generic.h')  # atomics, loads and stores at generic addresses from inline PTX
@@ -48,11 +49,13 @@ CORE.add('emu/ptx_int.h')  # integer arithmetic operations from inline PTX
 CORE.add('emu/ptx_sreg.h')  # special-register reads from inline PTX
 CORE.add('emu/ptx_mem_order.h')  # memory-ordered ld/st from inline PTX
 CORE.add('emu/ptx_cvt_int.h')  # integer-to-integer conversions from inline PTX
+CORE.add('emu/ptx_video.h')  # SIMD video instructions from inline PTX
 CORE.add('emu/ptx_mov.h')  # scalar mov and vector pack/unpack from inline PTX
 CORE.add('emu/ptx_shared_ldst.h')  # shared-memory scalar and vector ld/st from inline PTX
 CORE.add('emu/ptx_atom_generic.h')  # plain generic atom/red with cas.b16 (in the file list in #750)
 CORE.add('emu/ptx_atom_f64.h')  # global and shared f64 atom/red (in the file list in #763)
 CORE.add('emu/ptx_atom_scalar.h')  # plain integer scalar atom/red from inline PTX
+CORE.add('emu/ptx_dsmem.h')  # ld, st, atom and red of .shared::cluster (distributed shared memory)
 CORE.add('emu/ptx_local_ldst.h')  # plain/.volatile local scalar and vector ld/st from inline PTX
 CORE.add('emu/ptx_atom_order.h')  # memory-ordered integer scalar atom/red from inline PTX
 CORE.add('emu/ptx_global_ldst.h')  # plain/.volatile global scalar, vector, and 256-bit ld/st from inline PTX
@@ -65,18 +68,22 @@ CORE.add('emu/ptx_mixed.h')  # add, sub and fma of FP16 or BF16 operands with an
 CORE.add('emu/include/mma.h')  # CUDA's warp matrix functions
 CORE |= {'emu/block_occupancy.cpp', 'emu/block_occupancy.h'}
 CORE |= {'emu/device_runtime.cpp', 'emu/include/cuda_device_runtime_api.h'}  # the device-side launch, as far as it goes
+CORE |= {'emu/last_error.cpp', 'emu/device_queries.cpp'}  # cudaGetLastError, cudaPeekAtLastError, cudaDeviceGetAttribute and cudaGetDeviceProperties
 CORE.add('emu/launch_memory.cpp')  # `extern __shared__` arrays
 CORE.add('emu/mma_rows.h')  # ldmatrix, stmatrix and movmatrix
 CORE.add('emu/ptx_tensor.h')  # the same from inline PTX
 CORE |= {'emu/bulk.h', 'emu/ptx_bulk.h', 'emu/ptx_tile.h'}  # bulk copies, tiles of tensors and the transactions of an mbarrier
 CORE |= {f'emu/include/cuda/__{x}.h' for x in ('driver/driver_api', 'functional/for_each_canceled', 'launch/launch', 'memcpy_async/group_traits')}  # libcu++'s C++ runtime
 CORE.add('emu/include/cuda_tile.h')  # CUDA Tile C++
+CORE.add('emu/include/cuComplex.h')  # CUDA's complex numbers
 CORE.add('emu/ptx_texture.h')  # tex and tld4 from inline PTX
 CORE.add('emu/ptx_surface.h')  # suld.b and sust.b from inline PTX
 CORE.add('emu/include/cuda/ptx')  # the functions of <cuda/ptx>, from CUDA's own header
 SYSTEM |= {'concepts', 'limits', 'tuple'}  # of cuda_tile.h
 CORE |= {'emu/ptx_wmma.h', 'emu/wmma_tile.h'}  # wmma.load, wmma.store and wmma.mma from inline PTX
 SYSTEM.add('time.h')  # clock_t, for clock()
+CORE |= {'emu/include/cuda/__ptx/instructions/get_sreg.h', 'emu/include/cuda/__warp/lane_mask.h'}  # cuda::device::lane_mask
+SYSTEM.add('unwind.h')  # _Unwind_Backtrace, for lane_mask::all_active() call-site grouping
 SYSTEM.add('dlfcn.h')  # dlopen and dlsym, before driver_api.h of libcu++ gets the emulator's
 SYSTEM.add('new')  # std::bad_alloc when storing compiler launch configurations
 SYSTEM.update({'pthread.h', 'sched.h', 'semaphore.h'})  # those of libcu++'s threading_support.h, before the emulator gives sched_yield another meaning

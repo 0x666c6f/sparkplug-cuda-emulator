@@ -41,7 +41,8 @@ diagnostics.
 thread records in ascending, descending and seeded:17 orders.
 It also checks rank and validity of the partition shape through
 injected rank, ragged-parent, equal-parent and runtime-width controls.
-Cross-warp `sync`, `shfl`, `any` and `all` stop with diagnostics.
+A cross-warp `shfl` from a rank outside the tile stops with a diagnostic; `sync`, `shfl`,
+`any` and `all` themselves are replayed against GB10 in `multiwarp_collectives`.
 The existing partition, reduce, scan and invoke entry points reject
 multi-warp tiles at compile time.
 The candidate does not add the explicit scratch overload, cross-warp

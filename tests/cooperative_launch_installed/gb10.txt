@@ -1,0 +1,21 @@
+cooperative attribute 1
+mirror 1 1 1 x 32: error 0 sync 0, mirrored 1, sum 16896, first 94 last 1
+mirror 1 1 1 x 96: error 0 sync 0, mirrored 1, sum 446976, first 286 last 1
+mirror 2 1 1 x 32: error 0 sync 0, mirrored 1, sum 133120, first 190 last 1
+mirror 2 1 1 x 96: error 0 sync 0, mirrored 1, sum 3557376, first 574 last 1
+mirror 5 1 1 x 32: error 0 sync 0, mirrored 1, sum 2060800, first 478 last 1
+mirror 5 1 1 x 96: error 0 sync 0, mirrored 1, sum 55411200, first 1438 last 1
+mirror 2 3 2 x 32: error 0 sync 0, mirrored 1, sum 28385280, first 1150 last 1
+mirror 2 3 2 x 96: error 0 sync 0, mirrored 1, sum 765075456, first 3454 last 1
+largest 32 threads, 24 per processor, 1152 blocks: error 0, last 0, sync 0
+largest 32 threads, 24 per processor, 1153 blocks: error 720, last 720, sync 0
+largest 256 threads, 6 per processor, 288 blocks: error 0, last 0, sync 0
+largest 256 threads, 6 per processor, 289 blocks: error 720, last 720, sync 0
+block 1025: error 1, last 1, sync 0
+block 0: error 1, last 1, sync 0
+grid 0: error 1, last 1, sync 0
+shared 49153: error 720, last 720, sync 0
+null function: error 98, last 98, sync 0
+not a kernel: error 400, last 400, sync 0
+then a good one: error 0, last 1, sync 0
+typed: error 0, last 0, sync 0

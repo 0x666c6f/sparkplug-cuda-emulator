@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+// libcu++ first: the emulator's gridDim and blockDim macros must not reach its runtime headers.
+#include <cuda/atomic>
 #include <cooperative_groups.h>
 #include <cooperative_groups/reduce.h>
 #ifdef __CUDACC__
-#include <cuda/atomic>
 #include <cuda_runtime.h>
 #endif
 #include <cstdint>
@@ -15,12 +16,8 @@ namespace cg = cooperative_groups;
 using Word = std::uint32_t;
 using Value = int;
 static_assert(sizeof(Value) == 4);
-#ifdef __CUDACC__
 using Ref = cuda::atomic_ref<Value, cuda::thread_scope_device>;
 constexpr std::size_t alignment = Ref::required_alignment;
-#else
-constexpr std::size_t alignment = alignof(Value);
-#endif
 
 constexpr unsigned blocks = 4;
 constexpr unsigned lanes = 32;
@@ -57,20 +54,11 @@ __global__ void store(Record* destinations, bool unsigned_order) {
   };
   const Value value = inputs[block][group.thread_rank()];
   auto& target = destinations[block].value;
-#ifdef __CUDACC__
   const Ref reference(target);
   if (unsigned_order)
     cg::reduce_store_async(group, reference, value, UnsignedMaximum{});
   else
     cg::reduce_store_async(group, reference, value, cg::greater<Value>{});
-#else
-  // Model one relaxed store of the whole group's reduction.
-  const Value maximum = unsigned_order
-      ? cg::reduce(group, value, UnsignedMaximum{})
-      : cg::reduce(group, value, cg::greater<Value>{});
-  if (group.thread_rank() == 0)
-    __atomic_store_n(&target, maximum, __ATOMIC_RELAXED);
-#endif
   group.sync();
 }
 

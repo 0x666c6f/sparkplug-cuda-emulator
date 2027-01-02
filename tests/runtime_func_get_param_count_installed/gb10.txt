@@ -1,0 +1,3 @@
+no_params status=36 count=999 guards=1
+mixed_params status=36 count=999 guards=1
+library_setup_and_unload=0 distinct_kernels=1

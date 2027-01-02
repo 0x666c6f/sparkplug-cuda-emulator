@@ -2,8 +2,8 @@
 // fast_math sample                 each function in turn: its name, and the 2^20 answers for the sample
 // fast_math every FUNCTION PART    the 2^28 answers of a function for the inputs from PART * 2^28 on
 // fast_math host                   as sample, with the C library's functions in their place: check.py has to refuse it
-// fast_math other                  as sample, for ACCURATE_13_5: the names of the header, which are 13.0's
-// fast_math at FUNCTION WORD...    the answer for each word, and for ACCURATE_13_5 behind it that of the header's name
+// fast_math other                  as sample, for ACCURATE_13_5: the functions of CUDA 13.0, expm1<13000> and erf<13000>
+// fast_math at FUNCTION WORD...    the answer for each word, and for ACCURATE_13_5 behind it that of CUDA 13.0's function
 // With device.cu (see README.md) the answers are the GPU's.
 #include <math.h>
 #include <cmath>
@@ -77,12 +77,8 @@ static float host(int f, float x, float y) {
 #include "device_math.h"
 #elif defined(ACCURATE_13_5)
 static float host(int f, float x, float) { return f ? erff(x) : expm1f(x); }
-#include "device_math.h"
-static float other(int f, float x) { return f ? erff(x) : expm1f(x); }
-#undef expm1f
-#undef erff
-#define expm1f emu::device_math::Functions::expm1<13050>
-#define erff emu::device_math::Functions::erf<13050>
+#include "device_math.h"  // whose names are those of CUDA 13.5
+static float other(int f, float x) { return f ? emu::device_math::Functions::erf<13000>(x) : emu::device_math::Functions::expm1<13000>(x); }
 #elif defined(BESSEL)
 static float host(int f, float x, float) {
   if (f > 3 && !(x >= 0)) return __builtin_nanf("");  // the C++ library's are for these
@@ -90,19 +86,8 @@ static float host(int f, float x, float) {
   return v;
 }
 #include "device_math.h"
-#if BESSEL == 13050  // the header's names are the functions of 13.0; those of 13.5 have none yet
-#undef j0f
-#undef j1f
-#undef y0f
-#undef y1f
-#undef cyl_bessel_i0f
-#undef cyl_bessel_i1f
-#define j0f emu::device_math::Functions::j0<BESSEL>
-#define j1f emu::device_math::Functions::j1<BESSEL>
-#define y0f emu::device_math::Functions::y0<BESSEL>
-#define y1f emu::device_math::Functions::y1<BESSEL>
-#define cyl_bessel_i0f emu::device_math::Functions::cyl_bessel_i0<BESSEL>
-#define cyl_bessel_i1f emu::device_math::Functions::cyl_bessel_i1<BESSEL>
+#if BESSEL != CUDA_EMU_MATH_TOOLKIT
+#error "the names of the header are the Bessel functions of BESSEL: CUDA_EMU_MATH_TOOLKIT=13000 for 13.0"
 #endif
 #else
 static float host(int f, float x, float y) {

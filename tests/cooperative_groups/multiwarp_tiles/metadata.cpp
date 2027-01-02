@@ -30,13 +30,10 @@ int main(int argc, char** argv) {
     return 0;
   }
 
-  if (mode == "sync" || mode == "shfl" || mode == "any" || mode == "all") {
+  if (mode == "shfl") {
     emu::run_grid(dim3(1), dim3(256), 0, [&] {
       const auto tile = cg::tiled_partition<64>(cg::this_thread_block());
-      if (mode == "sync") tile.sync();
-      if (mode == "shfl") (void)tile.shfl(1u, 32);
-      if (mode == "any") (void)tile.any(1);
-      if (mode == "all") (void)tile.all(1);
+      (void)tile.shfl(1u, 64);
     });
     return 0;
   }

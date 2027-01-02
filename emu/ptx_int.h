@@ -181,6 +181,33 @@ inline uint32_t sad(uint32_t a, uint32_t b, uint32_t c) {
   return uint32_t(ad + c);
 }
 
+// sad on 16- and 64-bit registers: c + |a - b| in the register width.
+template <class R, bool Signed>
+inline R sad_wide(R a, R b, R c) {
+  using S = std::make_signed_t<R>;
+  const bool lower = Signed ? S(a) < S(b) : a < b;
+  return R(R(lower ? b - a : a - b) + c);
+}
+
+// cvt.pack.sat: a and b clamped to Bits-bit integers, a above b; with c, the low bits of c above both.
+template <unsigned Bits, bool Signed>
+inline uint32_t pack_sat_lane(uint32_t v) {
+  const int64_t lo = Signed ? -(int64_t(1) << (Bits - 1)) : 0;
+  const int64_t hi = Signed ? (int64_t(1) << (Bits - 1)) - 1 : (int64_t(1) << Bits) - 1;
+  const int64_t x = int32_t(v);
+  return uint32_t(x < lo ? lo : x > hi ? hi : x) & uint32_t((uint64_t(1) << Bits) - 1);
+}
+
+template <unsigned Bits, bool Signed>
+inline uint32_t pack_sat(uint32_t a, uint32_t b) {
+  return uint32_t(pack_sat_lane<Bits, Signed>(a) << Bits | pack_sat_lane<Bits, Signed>(b));
+}
+
+template <unsigned Bits, bool Signed>
+inline uint32_t pack_sat_c(uint32_t a, uint32_t b, uint32_t c) {
+  return uint32_t(uint64_t(c) << (2 * Bits)) | pack_sat<Bits, Signed>(a, b);
+}
+
 }  // namespace emu::ptx::intops
 
 #endif

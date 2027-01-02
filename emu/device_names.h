@@ -16,6 +16,9 @@ enum cudaFlushGPUDirectRDMAWritesOptions { cudaFlushGPUDirectRDMAWritesOptionHos
 enum cudaGPUDirectRDMAWritesOrdering { cudaGPUDirectRDMAWritesOrderingNone = 0, cudaGPUDirectRDMAWritesOrderingOwner = 100, cudaGPUDirectRDMAWritesOrderingAllDevices = 200 };
 enum cudaDeviceNumaConfig { cudaDeviceNumaConfigNone = 0, cudaDeviceNumaConfigNumaNode };
 
+/* Header-only, as before the installed library had these names: a program that includes this header gets these, by the names below. */
+#define cudaDeviceGetAttribute cuda_emu_names_device_attribute
+#define cudaGetDeviceProperties cuda_emu_names_device_properties
 inline cudaError_t cudaDeviceGetAttribute(int* value, cudaDeviceAttr attribute, int device) { return emu::rt::record_error(cudaError_t(emu::gb10::get_attribute(value, attribute, device))); }
 inline cudaError_t cudaGetDeviceProperties(cudaDeviceProp* to, int device) { return emu::rt::record_error(cudaError_t(emu::gb10::get_properties(to, device))); }
 
@@ -60,8 +63,17 @@ cudaError_t cudaFuncGetAttributes(cudaFuncAttributes* to, F* kernel) {
   *to = {0, 0, 0, 1024, 0, 121, 121, 0, emu::occupancy::most_shared(reinterpret_cast<const void*>(kernel)), -1};
   return cudaSuccess;
 }
+namespace emu {
+void non_portable_clusters(const void* kernel, bool allowed);  // cluster.h
+}
 template <class F>
 cudaError_t cudaFuncSetAttribute(F* kernel, cudaFuncAttribute attribute, int value) {
+  /* On a GB10 (GPU gates 2327, 2355 and 2576) every value is taken: a value other than 0 allows clusters of more than 8 blocks, 0 refuses them again. */
+  if (attribute == cudaFuncAttributeNonPortableClusterSizeAllowed) {
+    emu::non_portable_clusters(reinterpret_cast<const void*>(kernel), value != 0);
+    (void)emu::rt::take_last_error();  // as for the shared memory size below
+    return cudaSuccess;
+  }
   if (attribute != cudaFuncAttributeMaxDynamicSharedMemorySize || value < 0 || value > emu::occupancy::kMostShared) return emu::rt::record_error(cudaErrorInvalidValue);
   emu::occupancy::most_shared(reinterpret_cast<const void*>(kernel), &value);
   emu::rt::take_last_error();  // on a GB10 cudaGetLastError() then has forgotten an earlier error

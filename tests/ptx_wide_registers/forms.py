@@ -45,8 +45,17 @@ def hinted(spelling):
 ORDERED = ('ld.relaxed.', 'ld.acquire.', 'st.relaxed.', 'st.release.')  # memory-order lowering: SIMT's handoff
 
 
+def _listed(path):
+    return [l for l in path.read_text().splitlines() if l and not l.startswith('#')]
+
+
 def refused():
-    return [l for l in (HERE / 'refused.txt').read_text().splitlines() if l and not l.startswith('#')]
+    return _listed(HERE / 'refused.txt')
+
+
+def elsewhere():
+    """Spellings taken in 64-bit registers and held to the GB10 by tests/ptx_loads_wide_registers."""
+    return _listed(HERE.parent / 'ptx_loads_wide_registers' / 'spellings.txt')
 
 
 def ptxas_defect(spelling):
@@ -57,5 +66,5 @@ def ptxas_defect(spelling):
 
 def scope():
     """The spellings whose bytes this test holds to the GB10."""
-    out = set(refused())
+    out = set(refused()) | set(elsewhere())
     return [s for s in candidates() if not s.startswith(ORDERED) and s not in out and not ptxas_defect(s)]

@@ -66,11 +66,15 @@ def matrix(tool):
     need(taken == scope, f'not taken in a 64-bit register: {sorted(set(scope) - set(taken))[:5]}')
     defect = [op for op in candidates if forms.ptxas_defect(op) and not op.startswith(forms.ORDERED)]
     need(len(defect) == 24, f'{len(defect)} spellings of the ptxas defect, not 24')
-    stopped = [op for op in candidates if op not in scope and op not in defect]
+    moved = forms.elsewhere()
+    need(set(moved) <= set(candidates), 'a spelling of tests/ptx_loads_wide_registers is not a candidate')
+    late = [op for op in moved if refusal(op) is not None]
+    need(not late, f'refused in a 64-bit register: {late[:5]}')
+    stopped = [op for op in candidates if op not in scope and op not in defect and op not in moved]
     for op in stopped:
         said = refusal(op)
         need(said and f'unsupported PTX {op}:' in said, f'{op} was not refused by name: {said}')
-    return len(candidates), len(scope), len(stopped), len(defect)
+    return len(candidates), len(scope), len(stopped), len(defect), len(moved)
 
 
 def build(work, flags, library, source, include):
@@ -95,7 +99,7 @@ def main():
     library = str(Path(library).resolve())
     flags = [cc, '-O' + opt, '-std=c++17', '-fno-strict-aliasing', '-U_FORTIFY_SOURCE', '-fno-extern-tls-init',
              '-ffp-contract=off', '-DCUDA_EMU_CORE_TYPES_ONLY', '-pthread']
-    candidates, scope, stopped, defect = matrix(ROOT / 'tools' / 'inline_ptx.py')
+    candidates, scope, stopped, defect, moved = matrix(ROOT / 'tools' / 'inline_ptx.py')
     spellings = forms.scope()
     R = generate.RECORD
     with tempfile.TemporaryDirectory(prefix='wide-registers-') as path:
@@ -123,7 +127,7 @@ def main():
         need(shown and sha(wrong) != gold['normal'], 'signed loads zero-extended were not detected')
     print(f'{candidates} 32-bit integer spellings of the cache-operator and hint tests: {scope} taken in 64-bit '
           f'registers, {len(normal)} bytes equal to the GB10 and to the model; {stopped} refused by name '
-          f'(refused.txt and the ordered forms); {defect} v8 loads left out for the ptxas defect. Mutant: record {changed[0]} only; zero-extended signed loads '
+          f'(refused.txt and the ordered forms); {moved} held by tests/ptx_loads_wide_registers; {defect} v8 loads left out for the ptxas defect. Mutant: record {changed[0]} only; zero-extended signed loads '
           f'change {shown} records.')
 
 

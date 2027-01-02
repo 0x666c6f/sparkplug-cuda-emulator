@@ -4017,7 +4017,14 @@ class Program:
                 kind, n = LOADS[op]
                 weights = 'true' if '.nc.' in op else 'false'
                 ptr = self.global_nc_address(args[1]) if weights else self.address(args[1], 'l')
-                self.result(args[0], kind, n, f'::emu::ptx::load<{TYPES[kind]}, {n}, {weights}>({ptr})')
+                call = f'::emu::ptx::load<{TYPES[kind]}, {n}, {weights}>({ptr})'
+                first = self.regs.get(args[0] if n == 1 else self.vector(args[0], n)[0])
+                if kind == 'r' and n <= 4 and first and first.kind == 'l':
+                    # .u32/.b32 into 64-bit registers, zero-extended as with the .b32/.s32 twins of GLOBAL_LDST; a .v8
+                    # stays refused (ptxas 13.5 stops with C7907 on it, tests/ptx_wide_registers)
+                    require(op.endswith(('.u32', '.b32')), f'{op}: a 64-bit register for another type')
+                    kind, call = 'l', f'::emu::ptx::zero_extend<{n}>({call})'
+                self.result(args[0], kind, n, call)
             else:
                 size = self.regs.get(args[2]) if len(args) in (3, 4) else None
                 if size and size.kind == 'n':  # a constant of the program

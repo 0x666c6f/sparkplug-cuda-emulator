@@ -1,0 +1,11 @@
+{
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -arch=sm_121a -DWIDE=\\\"loads.cu\\\" run.cu (run.cu and common.h of tests/ptx_wide_registers), gpuq gate 3350, normal and address mutant twice each, all equal",
+ "sources": {
+  "loads.cu": "c23544b7cf1d81fc661a102d69a1a2328917ff6038741d6e9bb8efdf3a82b26f",
+  "mutant.cu": "d13c716fdf016432ea3b676df3d6edc1d5bba8a46d8526ddf5bdd3295927f2af",
+  "common.h": "7d10c4d5eaf22bd3a714f74583a8784cd7d7d8536ee2226684fb709d7a03d660",
+  "run.cu": "afb98dc593c2f75c2d5c75c0bc3975fe9658a637bec54fe25b7a5283847c36dd"
+ },
+ "normal": "cd9106ce29e5ae0b516485d093fa131c5cf968d3a0ae2ea3d4dd1f0099e3cd16",
+ "mutant": "c7741e0a33c3d9a80f1b74a153616224e722b5368ca6622428c29f51f1d385db"
+}

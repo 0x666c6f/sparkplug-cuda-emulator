@@ -16,3 +16,12 @@ Spark A GB10 job 1136 captured both records with CUDA 13.5.79. CTest
 checks each capture against the frozen CPU expectation before replay.
 To rebuild the capture executable, run
 `nvcc -std=c++17 -arch=sm_121a fixture.cu -o tile_unsigned_wide_min`.
+
+Two CPU-only controls compare only one 32-bit word of each candidate
+in block 3. The upper-word control keeps the first candidate in rank
+zero's reduction on ties and returns `0x0000000500000003`. The
+lower-word control returns `0x0000000600000000`. Both values are
+broadcast from rank zero to all four lanes. The checker requires each
+control to change exactly those four results from the captured minimum
+`0x0000000500000001`. Every other active value, inactive value and
+guard must match the capture.

@@ -31,7 +31,20 @@ struct Record {
 };
 static_assert(sizeof(Record) == 16 && sizeof(Word) == 8);
 
-__global__ void sweep(Record* records, bool signed_order) {
+enum class Mode { nominal, signed_order, upper_only, lower_only };
+
+#ifndef __CUDACC__
+template <unsigned Shift>
+struct WordOnlyMinimum {
+  __device__ Word operator()(Word left, Word right) const {
+    const auto left_word = static_cast<std::uint32_t>(left >> Shift);
+    const auto right_word = static_cast<std::uint32_t>(right >> Shift);
+    return right_word < left_word ? right : left;
+  }
+};
+#endif
+
+__global__ void sweep(Record* records, Mode mode) {
   const auto tile = cg::tiled_partition<width>(cg::this_thread_block());
   if (tile.meta_group_rank() != 0) return;
 
@@ -43,7 +56,19 @@ __global__ void sweep(Record* records, bool signed_order) {
   };
   const unsigned block = blockIdx.x;
   const Word operand = operands[block][tile.thread_rank()];
-  records[block * lanes + threadIdx.x].value = signed_order
+  auto& value = records[block * lanes + threadIdx.x].value;
+#ifndef __CUDACC__
+  if (block == 3 && mode == Mode::upper_only) {
+    // When projected words tie, keep the first candidate in rank zero's reduction.
+    value = tile.shfl(cg::reduce(tile, operand, WordOnlyMinimum<32>{}), 0);
+    return;
+  }
+  if (block == 3 && mode == Mode::lower_only) {
+    value = tile.shfl(cg::reduce(tile, operand, WordOnlyMinimum<0>{}), 0);
+    return;
+  }
+#endif
+  value = mode == Mode::signed_order
       ? bits<Word>(cg::reduce(tile, bits<Value>(operand), cg::less<Value>{}))
       : cg::reduce(tile, operand, cg::less<Word>{});
 }
@@ -57,8 +82,13 @@ static void check(cudaError_t status) {
 }
 #endif
 
-int main(int argc, char**) {
+int main(int argc, char** argv) {
   if (argc > 2) return 2;
+  Mode mode = argc == 2 ? Mode::signed_order : Mode::nominal;
+#ifndef __CUDACC__
+  if (argc == 2 && std::strcmp(argv[1], "upper-only") == 0) mode = Mode::upper_only;
+  if (argc == 2 && std::strcmp(argv[1], "lower-only") == 0) mode = Mode::lower_only;
+#endif
   Record records[blocks * lanes];
   for (unsigned i = 0; i < blocks * lanes; ++i)
     records[i] = {0x527a0000u + i, 0xb10c0000u + i, 0xd4a0000020000000ull + i};
@@ -67,14 +97,14 @@ int main(int argc, char**) {
   Record* device;
   check(cudaMalloc(&device, sizeof records));
   check(cudaMemcpy(device, records, sizeof records, cudaMemcpyHostToDevice));
-  sweep<<<blocks, lanes>>>(device, argc == 2);
+  sweep<<<blocks, lanes>>>(device, mode);
   check(cudaGetLastError());
   check(cudaMemcpy(records, device, sizeof records, cudaMemcpyDeviceToHost));
   check(cudaFree(device));
 #else
   alignas(128) static unsigned char region[8192];
   emu::shared_region(region, sizeof region);
-  emu::run_grid(blocks, lanes, 0, [&] { sweep(records, argc == 2); });
+  emu::run_grid(blocks, lanes, 0, [&] { sweep(records, mode); });
 #endif
   return std::fwrite(records, sizeof records, 1, stdout) == 1 && !std::fflush(stdout) ? 0 : 1;
 }

@@ -1,0 +1,5 @@
+fixture: tests/cbrt_fp64
+family: math-fp64
+state: gb10
+answers: families.txt
+cbrt

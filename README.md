@@ -21,7 +21,7 @@ Measured against the headers of CUDA 13.5.1 for `sm_121a`. [What each column mea
 | Scalar functions: integers, conversions, rounding modes, FP32 and FP64 | names | 314 / 314 (100.0%) | 314 / 314 (100.0%) | 295 / 314 (93.9%) | 19 without GB10 answers |
 | Fast math and debugging: `__sinf`, `__powf`, `__brkpt` | names | 14 / 18 (77.7%) | 14 / 18 (77.7%) | 5 / 18 (27.7%) | 4 absent, 9 without GB10 answers |
 | Device math of `<math.h>`, FP32 | names | 83 / 88 (94.3%) | 83 / 88 (94.3%) | 0 / 88 (0.0%) | 5 absent, 83 without GB10 answers |
-| Device math of `<math.h>`, FP64 | names | 0 / 88 (0.0%) | 0 / 88 (0.0%) | 0 / 88 (0.0%) | 88 absent |
+| Device math of `<math.h>`, FP64 | names | 80 / 88 (90.9%) | 26 / 88 (29.5%) | 22 / 88 (25.0%) | 8 absent, 54 not exercised, 4 without GB10 answers |
 | FP16 and BF16 functions | names | 274 / 274 (100.0%) | 274 / 274 (100.0%) | 274 / 274 (100.0%) | none |
 | Warps, votes, barriers, atomics, fences, address spaces | names | 104 / 104 (100.0%) | 104 / 104 (100.0%) | 82 / 104 (78.8%) | 551 of 587 overloads, 22 without GB10 answers |
 | Clusters | names | 16 / 16 (100.0%) | 16 / 16 (100.0%) | 16 / 16 (100.0%) | none |

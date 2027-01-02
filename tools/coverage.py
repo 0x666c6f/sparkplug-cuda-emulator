@@ -19,7 +19,8 @@ FAMILIES = {
     'scalar': ('Scalar functions: integers, conversions, rounding modes, FP32 and FP64', 'names', True),
     'fast-math': ('Fast math and debugging: `__sinf`, `__powf`, `__brkpt`', 'names', True),
     'math-fp32': ('Device math of `<math.h>`, FP32', 'names', True),
-    'math-fp64': ('Device math of `<math.h>`, FP64', 'names', True),
+    # A bare math name can also refer to its float overload. Require family-specific claims.
+    'math-fp64': ('Device math of `<math.h>`, FP64', 'names', False),
     'fp16-bf16': ('FP16 and BF16 functions', 'names', True),
     'simt': ('Warps, votes, barriers, atomics, fences, address spaces', 'names', True),
     'clusters': ('Clusters', 'names', True),
@@ -93,6 +94,45 @@ def compiler(root, source, *more):
                           input=source, text=True, capture_output=True, env={**os.environ, 'LC_ALL': 'C'})
 
 
+def math_fp64_probe(name, macros):
+    """Probe the CUDA-shaped double entry point rather than a float overload or a bare libc name."""
+    if name not in macros and name not in {'cyl_bessel_i0', 'cyl_bessel_i1', 'norm', 'rnorm'}:
+        return 'static_assert(false);'
+    if name == 'nan':  # a function-like macro only expands on a call
+        return 'static_assert(std::is_same_v<decltype(::nan(some<const char*>())), double>);'
+
+    result, args = 'double', 'double'
+    if name in {'__finite', '__isfinite', '__isinf', '__isnan', '__signbit', 'ilogb'}:
+        result = 'int'
+    elif name in {'lrint', 'lround'}:
+        result = 'long'
+    elif name in {'llrint', 'llround'}:
+        result = 'long long'
+    elif name in {'sincos', 'sincospi'}:
+        result, args = 'void', 'double, double*, double*'
+    elif name in {'norm', 'rnorm'}:
+        args = 'int, const double*'
+    elif name in {'jn', 'yn'}:
+        args = 'int, double'
+    elif name in {'ldexp', 'scalbn'}:
+        args = 'double, int'
+    elif name == 'scalbln':
+        args = 'double, long'
+    elif name == 'frexp':
+        args = 'double, int*'
+    elif name == 'modf':
+        args = 'double, double*'
+    elif name == 'remquo':
+        args = 'double, double, int*'
+    elif name in {'atan2', 'copysign', 'fdim', 'fmax', 'fmin', 'fmod', 'hypot', 'nextafter', 'pow', 'remainder', 'rhypot'}:
+        args = 'double, double'
+    elif name in {'fma', 'norm3d', 'rnorm3d'}:
+        args = 'double, double, double'
+    elif name in {'norm4d', 'rnorm4d'}:
+        args = 'double, double, double, double'
+    return f'static_assert(sizeof(static_cast<{result} (*)({args})>(&::{name})));'
+
+
 def declared(root, inventory):
     """The rows that compile against the emulator with every header and switch of it."""
     emu = root / 'emu'
@@ -113,7 +153,7 @@ def declared(root, inventory):
     rows, source = [*inventory, CONTROL], head + include(names) + HELP + GROUP_ATOMIC_HELP
     start = source.count('\n') + 1
     for i, (family, name, _, _, probe) in enumerate(rows):
-        if family == 'math-fp64': source += 'static_assert(false);\n'  # the C library's, on every host
+        if family == 'math-fp64': source += math_fp64_probe(name, macros) + '\n'
         elif family == 'math-fp32' and name in macros: source += f'static_assert({"true" if macros[name] == HOST + name else "false"});\n'
         elif family == 'math-fp32' and not re.fullmatch(r'r?normf', name): source += 'static_assert(false);\n'
         else:

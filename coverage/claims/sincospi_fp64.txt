@@ -1,0 +1,6 @@
+# The same replay also checks families-cos.txt, which is measured separately.
+fixture: tests/sincospi_fp64
+family: math-fp64
+state: gb10
+answers: families-sin.txt
+sincospi

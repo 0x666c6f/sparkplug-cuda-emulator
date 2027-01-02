@@ -1,0 +1,5 @@
+fixture: tests/norm3d_fp64
+family: math-fp64
+state: gb10
+answers: families.txt
+norm3d

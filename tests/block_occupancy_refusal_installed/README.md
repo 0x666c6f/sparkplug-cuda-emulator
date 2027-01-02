@@ -7,6 +7,14 @@ is checked, including the two different refusal sentinels. The consumer
 verifies the error slot, output guards, and an intentional overwrite
 control.
 
+The same consumer replays the nine retained default shared-memory limit
+rows for 32 threads from `tests/block_occupancy/gb10.txt`. At 49151, 49152
+and 49153 bytes, both C entry points return success with 2, 2 and 0
+blocks, a clear error slot, and intact output guards. The flagged entry
+runs with each supported flag value. The wrong-limit control clamps the
+first above-limit request to the limit and must change exactly the
+three 49153-byte rows.
+
 The public signatures use the existing shared Runtime error slot. The
 calculation is limited to the captured empty four-register GB10 kernel
 with zero static shared memory and the default dynamic limit. The

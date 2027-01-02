@@ -47,3 +47,18 @@ if cmp -s "$work/expected.txt" "$work/fault.txt"; then
 fi
 diff -u "$work/expected-fault.txt" "$work/fault.txt"
 echo "$config: twelve GB10 rows matched, including six preserved refusal outputs"
+
+awk '$2==49152 && $3==32 && $4>=49151 && $4<=49153 && ($1=="B" || ($1=="F" && $5<=1)) && !seen[$1,$4,$5]++' \
+  "$here/../block_occupancy/gb10.txt" > "$work/expected-limit.txt"
+test "$(wc -l < "$work/expected-limit.txt")" -eq 9
+"$work/consumer" --default-limit > "$work/observed-limit.txt"
+diff -u "$work/expected-limit.txt" "$work/observed-limit.txt"
+"$work/consumer" --wrong-limit > "$work/wrong-limit.txt"
+if cmp -s "$work/expected-limit.txt" "$work/wrong-limit.txt"; then
+  echo "Wrong default shared-memory limit escaped detection" >&2
+  exit 1
+fi
+# Accepting 49153 bytes as if they were 49152 changes exactly the three upper rows.
+awk '$4 == 49153 { $7 = 2 } { print }' "$work/expected-limit.txt" > "$work/expected-wrong-limit.txt"
+diff -u "$work/expected-wrong-limit.txt" "$work/wrong-limit.txt"
+echo "$config: nine GB10 default-limit rows matched; the wrong-limit control changed the three upper rows"

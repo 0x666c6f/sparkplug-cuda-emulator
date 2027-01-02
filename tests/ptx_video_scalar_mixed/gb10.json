@@ -1,0 +1,29 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3650,
+  3652,
+  3655,
+  3656
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_scalar_mixed.cu",
+ "runs": "jobs 3655 and 3656 (55-form source, gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest; jobs 3650 and 3652 (60-form source, generate.py --all, same inputs): byte-identical, the same words for these 55 forms, the PTX ISA rule for none of the other 5",
+ "source": {
+  "video_scalar_mixed.cu": "3936a23188a4c7921a5951dc41ebc16f335f69dd36e257b972958d6b950e13cb"
+ },
+ "sha256": {
+  "video_scalar_mixed.out": "83bfd9c5bd89a43385b6acafe5392d2e73a6e712807acda0a42f781ffab4856d"
+ },
+ "mutants": {
+  "vadd.s32.u32.s32.sat as vadd.s32.u32.s32": 8410,
+  "vsub.s32.s32.u32.sat as vsub.s32.s32.u32": 8174,
+  "vmin.u32.s32.s32.sat as vmin.s32.s32.u32.sat": 12145,
+  "vabsdiff.s32.u32.u32.sat as vabsdiff.s32.u32.u32": 4625,
+  "vadd.s32.s32.u32.sat as vadd.s32.u32.u32.sat": 5889,
+  "vmax.s32.u32.s32 as vmax.s32.u32.u32": 6047,
+  "vmin.u32.u32.s32 as vmin.u32.s32.u32": 12161,
+  "vsub.s32.u32.u32 as vadd.s32.u32.u32": 15744,
+  "vmax.u32.s32.u32.sat as vmin.u32.s32.u32.sat": 16172,
+  "vabsdiff.s32.s32.u32 as vsub.s32.s32.u32": 14060
+ }
+}

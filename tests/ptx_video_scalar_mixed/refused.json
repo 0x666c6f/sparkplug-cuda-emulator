@@ -1,0 +1,7 @@
+[
+ "vabsdiff.u32.s32.u32.sat",
+ "vabsdiff.u32.u32.s32.sat",
+ "vadd.u32.s32.u32.sat",
+ "vadd.u32.u32.s32.sat",
+ "vsub.u32.u32.s32.sat"
+]

@@ -1297,6 +1297,31 @@ for _op, _bits, _abs, _sats in (('vsub2', 16, 'false', ('.sat',)), ('vsub4', 8, 
                 'rrrr', f'::emu::ptx::video_absdiff::simd_sub<{_bits}, {str(_t[0] == "s").lower()}, {_abs}, {str(bool(_sat)).lower()}>')
 
 
+# Scalar video instructions with mixed operand types, as a GB10 gives them (tests/ptx_video_scalar_mixed): 55 of the 60
+# forms. The other 5, .sat with a u32 destination, stay refused: a GB10 gives other words than the PTX ISA rule (job 3650).
+VIDEO_SCALAR_MIXED_REFUSED = frozenset((
+    'vabsdiff.u32.s32.u32.sat', 'vabsdiff.u32.u32.s32.sat', 'vadd.u32.s32.u32.sat',
+    'vadd.u32.u32.s32.sat', 'vsub.u32.u32.s32.sat',
+))
+
+
+def video_scalar_mixed_forms():
+    import itertools
+    ns = '::emu::ptx::video_scalar_mixed::'
+    for op, kind in (('vadd', 'add'), ('vsub', 'sub'), ('vabsdiff', 'absdiff'), ('vmin', 'min'), ('vmax', 'max')):
+        for d, a, b in itertools.product(('u32', 's32'), repeat=3):
+            if d == a == b:
+                continue
+            for sat in ('', '.sat'):
+                name = f'{op}.{d}.{a}.{b}{sat}'
+                if name not in VIDEO_SCALAR_MIXED_REFUSED:
+                    s = [str(t == 's32').lower() for t in (d, a, b)]
+                    yield name, ('rrr', f'{ns}word<{s[0]}, {s[1]}, {s[2]}, {ns}{kind}, {str(bool(sat)).lower()}>')
+
+
+SCALAR.update(video_scalar_mixed_forms())
+
+
 # Physical register bindings used by CUDA's saturated byte conversions
 # that are not covered by the word-source or word-destination families.
 MIXED_SAT_BYTE = {

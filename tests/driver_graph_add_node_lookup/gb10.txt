@@ -1,0 +1,11 @@
+lookup 12010 0: 0 2 0
+lookup 12020 0: 0 0 1
+lookup 12029 0: 0 0 1
+lookup 12030 0: 0 0 1
+lookup 13000 0: 0 0 1
+lookup 12020 2: 0 0 1
+lookup 12030 1: 0 0 1
+routes: 1 1 1 1 1 1
+older create: 0 1
+newer create: 0 1
+edges: 0 1 1 1 0 0 0

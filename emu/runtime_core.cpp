@@ -17103,12 +17103,26 @@ CUresult CUDAAPI cuParamSetTexRef(CUfunction hfunc, int texunit, CUtexref hTexRe
 
 /* ---- Driver Entry-Point Lookup (cuGetProcAddress_v2, cudaGetDriverEntryPoint*) ------------ */
 
+// CUDA 12.2 callers pass the dependency count where CUDA 12.3 callers
+// pass edge data. Keep the two callable signatures distinct.
+static CUresult CUDAAPI graph_add_node_122(CUgraphNode* node, CUgraph graph,
+                                          const CUgraphNode* dependencies, size_t count,
+                                          CUgraphNodeParams* params) {
+  return cuGraphAddNode_v2(node, graph, dependencies, nullptr, count, params);
+}
+
 CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVersion, cuuint64_t flags,
                                      CUdriverProcAddressQueryResult* symbolStatus) {
   if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
   if (!symbol || !pfn) return CUDA_ERROR_INVALID_VALUE;
   const cuuint64_t valid_flags = CU_GET_PROC_ADDRESS_LEGACY_STREAM | CU_GET_PROC_ADDRESS_PER_THREAD_DEFAULT_STREAM;
   if ((flags & ~valid_flags) != 0) return CUDA_ERROR_INVALID_VALUE;
+
+  if (cudaVersion >= 12020 && cudaVersion < 12030 && strcmp(symbol, "cuGraphAddNode") == 0) {
+    *pfn = reinterpret_cast<void*>(&graph_add_node_122);
+    if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+    return CUDA_SUCCESS;
+  }
 
   static const ProcEntry kTable[] = {
     {"cuInit", 2000, reinterpret_cast<void*>(&cuInit)},
@@ -17392,7 +17406,7 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuGraphMemAllocNodeGetParams", 11040, reinterpret_cast<void*>(&cuGraphMemAllocNodeGetParams)},
     {"cuGraphAddMemFreeNode", 11040, reinterpret_cast<void*>(&cuGraphAddMemFreeNode)},
     {"cuGraphMemFreeNodeGetParams", 11040, reinterpret_cast<void*>(&cuGraphMemFreeNodeGetParams)},
-    {"cuGraphAddNode", 12020, reinterpret_cast<void*>(&cuGraphAddNode_v2)},
+    {"cuGraphAddNode", 12030, reinterpret_cast<void*>(&cuGraphAddNode_v2)},
     {"cuGraphAddNode_v2", 12030, reinterpret_cast<void*>(&cuGraphAddNode_v2)},
     {"cuGraphNodeGetParams", 12020, reinterpret_cast<void*>(&cuGraphNodeGetParams)},
     {"cuGraphNodeSetParams", 12020, reinterpret_cast<void*>(&cuGraphNodeSetParams)},

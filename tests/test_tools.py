@@ -1,5 +1,5 @@
 import copy, datetime, io, json, os, shutil, subprocess, sys, tempfile, unittest
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from unittest import mock
 from pathlib import Path
 
@@ -111,6 +111,17 @@ class Coverage(unittest.TestCase):
                 (root / f.name).symlink_to(f)
         return root
 
+    @contextmanager
+    def metadata_variant(self, *files):
+        # The variants only edit metadata. Keep the configured source root
+        # and restore the edited files before the next independent assertion.
+        saved = [(path, path.read_bytes()) for path in files]
+        try:
+            yield
+        finally:
+            for path, contents in saved:
+                path.write_bytes(contents)
+
     def gb10_rows(self, root, fixture):
         ledger, _ = coverage.measure(root, self.has)
         return [l for l in ledger if l.split('\t')[4] == fixture]
@@ -163,28 +174,30 @@ class Coverage(unittest.TestCase):
     def test_edited_by_hand(self):
         row = next(l for l in (ROOT / 'README.md').read_text().splitlines() if l.startswith('| Cooperative Groups |'))
         root = self.tree()
-        self.edit(root / 'README.md', row, row.replace(row.split(' | ')[2], '144 / 144 (100.0%)'))
-        self.says(root, 'table of README.md is not', row)
-        root = self.tree()
-        self.edit(root / 'README.md', coverage.END, '')
-        self.says(root, 'marks of the coverage table')
-        ledger = (ROOT / 'coverage/evidence.tsv').read_text().splitlines()
+        readme, evidence = root / 'README.md', root / 'coverage/evidence.tsv'
+        with self.metadata_variant(readme):
+            self.edit(readme, row, row.replace(row.split(' | ')[2], '144 / 144 (100.0%)'))
+            self.says(root, 'table of README.md is not', row)
+        with self.metadata_variant(readme):
+            self.edit(readme, coverage.END, '')
+            self.says(root, 'marks of the coverage table')
+        ledger = evidence.read_text().splitlines()
         gap = next(l for l in ledger if l.endswith('\t-\t-'))
         for new in (gap[:-1] + 'tests/api', gap[:-3] + 'tests/wmma\ttests/wmma'):
-            root = self.tree()
-            self.edit(root / 'coverage/evidence.tsv', gap + '\n', new + '\n')
-            self.says(root, 'evidence.tsv is not', gap)
-        root = self.tree()
-        self.edit(root / 'coverage/evidence.tsv', ledger[0] + '\n', '')
+            with self.metadata_variant(evidence):
+                self.edit(evidence, gap + '\n', new + '\n')
+                self.says(root, 'evidence.tsv is not', gap)
+        self.edit(evidence, ledger[0] + '\n', '')
         self.says(root, 'evidence.tsv is not', ledger[0])
 
     def test_claims(self):
+        root = self.tree()
+        claim = root / 'coverage/claims/wmma.txt'
         for old, new, why in (('fixture: tests/wmma', 'fixture: tests/wmma_of_nobody', 'CTest does not run'), ('gb10.txt', 'gb10-lost.txt', 'has no file'),
                               ('\n*', '\nno_such_overload', 'not in the inventory'), ('state: gb10', 'state: certain', 'needs fixture')):
-            root = self.tree()
-            self.edit(root / 'coverage/claims/wmma.txt', old, new)
-            self.says(root, why)
-        root = self.tree()
+            with self.metadata_variant(claim):
+                self.edit(claim, old, new)
+                self.says(root, why)
         self.edit(root / 'coverage/claims/device_math.txt', 'fabsf', 'normcdfinvf')
         self.says(root, 'no code of tests/device_math has normcdfinvf')
 
@@ -220,11 +233,13 @@ class Coverage(unittest.TestCase):
         """A file of GB10 answers without a measured binding, or bound to a test that is not registered, gives no GB10 credit."""
         rows = (ROOT / 'coverage/bindings.tsv').read_text().splitlines()
         line = next(l for l in rows if l.startswith('tests/wmma/gb10.txt\t'))
+        root = self.tree()
+        bindings = root / 'coverage/bindings.tsv'
         for new in ('', 'tests/wmma/gb10.txt\twmma_of_nobody', 'tests/wmma/gb10.txt\t-', 'tests/wmma/gb10.txt\twmma_device,wmma_of_nobody'):
-            root = self.tree()
-            self.edit(root / 'coverage/bindings.tsv', line + '\n', new + '\n' if new else '')
-            self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [], new)
-            self.says(root, 'evidence.tsv is not')
+            with self.metadata_variant(bindings):
+                self.edit(bindings, line + '\n', new + '\n' if new else '')
+                self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [], new)
+                self.says(root, 'evidence.tsv is not')
 
     def gb10_of(self, root, family, name):
         return next(l.split('\t')[4] for l in coverage.measure(root, self.has)[0] if l.split('\t')[:2] == [family, name])
@@ -239,7 +254,6 @@ class Coverage(unittest.TestCase):
         self.assertEqual(len(coverage.check(root, self.has)), 1)   # the counts themselves are those of this tree
         self.edit(root / 'coverage/bindings.tsv', 'tests/runtime_api/gb10_golden_of_a_newer_main.txt\truntime_driver_gb10_parity\n', '')
         self.assertEqual(coverage.check(root, self.has), [])
-        root = self.tree()
         self.edit(root / 'coverage/bindings.tsv', 'tests/wmma/gb10.txt\t', 'tests/wmma/gb10\t')
         self.says(root, 'first tests/wmma/gb10:')
 
@@ -274,8 +288,8 @@ class Coverage(unittest.TestCase):
     def test_the_bytes_of_a_gb10_in_xz(self):
         """The four stores with a cache hint count through the GB10's bytes of tests/cache_hints/guards, an .xz: bound, and only so.
         coverage_bindings changes every byte that an .xz holds and keeps it an .xz; it changes nothing that is not one."""
-        self.assertEqual(self.gb10_of(self.tree(), 'simt', '__stcg'), 'tests/cache_hints')
         root = self.tree()
+        self.assertEqual(self.gb10_of(root, 'simt', '__stcg'), 'tests/cache_hints')
         rows = (root / 'coverage/bindings.tsv').read_text()
         line = next(l for l in rows.splitlines() if l.startswith('tests/cache_hints/guards/gb10-words.xz\t'))
         self.edit(root / 'coverage/bindings.tsv', line + '\n', 'tests/cache_hints/guards/gb10-words.xz\t-\n')
@@ -297,12 +311,15 @@ class Coverage(unittest.TestCase):
         """A claim with state gb10 whose answers are the code of its test is refused: changing a digit of code breaks any test, so
         its binding proves no comparison. The loads with a cache hint are tested, not equal to a GB10, until a file of answers has them."""
         root = self.tree()
-        self.edit(root / 'coverage/claims/cache_hints.txt', 'state: tested\n', 'state: gb10\nanswers: check.cpp\n')
-        with (root / 'coverage/bindings.tsv').open('a') as f:
-            f.write('tests/cache_hints/check.cpp\tcache_hints_permissive\n')
-        self.says(root, 'check.cpp is code, not answers of a GB10')
-        self.assertEqual(self.gb10_of(self.tree(), 'simt', '__ldcg'), '-')
-        self.assertNotEqual(next(l for l in coverage.measure(self.tree(), self.has)[0] if l.split('\t')[1] == '__ldcg').split('\t')[3], '-')
+        claim = root / 'coverage/claims/cache_hints.txt'
+        bindings = root / 'coverage/bindings.tsv'
+        with self.metadata_variant(claim, bindings):
+            self.edit(claim, 'state: tested\n', 'state: gb10\nanswers: check.cpp\n')
+            with (bindings).open('a') as f:
+                f.write('tests/cache_hints/check.cpp\tcache_hints_permissive\n')
+            self.says(root, 'check.cpp is code, not answers of a GB10')
+        self.assertEqual(self.gb10_of(root, 'simt', '__ldcg'), '-')
+        self.assertNotEqual(next(l for l in coverage.measure(root, self.has)[0] if l.split('\t')[1] == '__ldcg').split('\t')[3], '-')
 
     def test_cooperative_groups_from_bytes_of_a_gb10(self):
         """The members of cluster_group and grid_group count through the .bin of their GB10 tests, bound; without the line they do not."""
@@ -334,10 +351,11 @@ class Coverage(unittest.TestCase):
         root = self.tree()
         rows = (root / 'coverage/bindings.tsv').read_text().splitlines()
         line = next(l for l in rows if l.startswith('tests/wmma/gb10.txt\t'))
-        self.edit(root / 'coverage/bindings.tsv', line + '\n', '\t'.join(line.split('\t')[:2]) + '\n')
-        self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
-        root = self.tree()
-        self.edit(root / 'coverage/bindings.tsv', line + '\n', line[:-1] + ('0' if line[-1] != '0' else '1') + '\n')
+        bindings = root / 'coverage/bindings.tsv'
+        with self.metadata_variant(bindings):
+            self.edit(bindings, line + '\n', '\t'.join(line.split('\t')[:2]) + '\n')
+            self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
+        self.edit(bindings, line + '\n', line[:-1] + ('0' if line[-1] != '0' else '1') + '\n')
         self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
 
     def test_only_a_mismatch_binds(self):

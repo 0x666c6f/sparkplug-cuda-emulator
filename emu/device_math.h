@@ -912,6 +912,87 @@ struct Fp64 {
     return bits<double>(uint64_t(v) << 32);
   }
   static double rcp_high(double x) { return high_unit<false>(x); }
+  static uint32_t high_word(double x) { return uint32_t(bits<uint64_t>(x) >> 32); }
+  static uint32_t low_word(double x) { return uint32_t(bits<uint64_t>(x)); }
+  static double from_words(uint32_t lo, uint32_t hi) { return bits<double>(uint64_t(lo) | uint64_t(hi) << 32); }
+  static double neg64(double x) { return bits<double>(bits<uint64_t>(x) ^ 0x8000000000000000u); }
+  static double bessel_poly(double x, const uint64_t* c, int n) {
+    double p = fma(x, bits<double>(c[0]), bits<double>(c[1]));
+    for (int i = 2; i < n; ++i) p = fma(p, x, bits<double>(c[i]));
+    return p;
+  }
+  // CUDA 13.5's exp(|x| / 2), including the integer-bit scaling and its two boundary paths.
+  static double bessel_exp_half(double t) {
+    static const uint64_t c[] = {0x3E5ADE1569CE2BDFu, 0x3E928AF3FCA213EAu, 0x3EC71DEE62401315u, 0x3EFA01997C89EB71u,
+                                 0x3F2A01A014761F65u, 0x3F56C16C1852B7AFu, 0x3F81111111122322u, 0x3FA55555555502A1u,
+                                 0x3FC5555555555511u, 0x3FE000000000000Bu, 0x3FF0000000000000u, 0x3FF0000000000000u};
+    const double q = fma(t, bits<double>(0x3FF71547652B82FEu), bits<double>(0x4338000000000000u));
+    const uint32_t n = low_word(q);
+    const double integer = add(q, bits<double>(0xC338000000000000u));
+    const double r = fma(integer, bits<double>(0xBFE62E42FEFA39EFu), t);
+    const double rr = fma(integer, bits<double>(0xBC7ABC9E3B39803Fu), r);
+    const double p = bessel_poly(rr, c, 12);
+    const uint32_t lo = low_word(p), hi = high_word(p);
+    double scaled = from_words(lo, hi + (n << 20));
+    const float high = bits<float>(high_word(t) & 0x7FFFFFFFu);
+    if (high < bits<float>(0x4086232Bu)) return scaled;
+    scaled = t < 0.0 ? 0.0 : add(t, __builtin_inf());
+    if (!(high < bits<float>(0x40874800u))) return scaled;
+    const uint32_t half = uint32_t(int32_t(n + (n >> 31)) >> 1);
+    const double adjusted = from_words(lo, hi + (half << 20));
+    const double power = from_words(0, ((n - half) << 20) + 0x3FF00000u);
+    return mul(power, adjusted);
+  }
+  // The asymptotic path shared by I0 and I1: exp(|x|) times a refined root and its polynomial.
+  static double bessel_asymptotic(double a, const uint64_t* c) {
+    const double scale = bessel_exp_half(mul(a, 0.5)), rcp = rcp_high(a);
+    const double e = fma(neg64(a), rcp, 1.0), e2 = fma(e, e, e), q = fma(e2, rcp, rcp);
+    const double r0 = high_unit<true>(a), r2 = mul(r0, r0), h = fma(a, neg64(r2), 1.0);
+    const double hr = mul(h, r0), u = fma(h, 0.375, 0.5), root = fma(u, hr, r0);
+    const double p = bessel_poly(q, c, 18), v = mul(root, p), w = mul(v, scale);
+    return mul(scale, w);
+  }
+  static double bessel_i0(double x) {
+    static const uint64_t series[] = {0x37D4D7F592957DA6u, 0x3858C41D50AB516Fu, 0x39095DDA3F2C417Bu, 0x39A367189A01363Eu,
+                                      0x3A3E90745678B866u, 0x3AD416D14FA3A4BDu, 0x3B669D021FDE720Eu, 0x3BF5601014E95430u,
+                                      0x3C80B313C0325230u, 0x3D0522A42FFEF890u, 0x3D8522A440809476u, 0x3E002E85C07BA843u,
+                                      0x3E723456789B9DE8u, 0x3EDC71C71C71B63Cu, 0x3F3C71C71C71C7C2u, 0x3F8FFFFFFFFFFFFBu,
+                                      0x3FD0000000000000u, 0x3FF0000000000000u};
+    static const uint64_t asymptotic[] = {0x41F2F851FC237B1Du, 0x41FFEFDD4FF37461u, 0xC1FA8A1907F57F70u, 0x41E10B6852851C22u,
+                                          0xC1B925FC57CCB350u, 0x41885261A7176974u, 0xC1506BFA24BE44DBu, 0x411003CC0DA58B08u,
+                                          0xC0C6E73AA6A2C47Au, 0x40785E17BC10541Au, 0xC0216C6690365068u, 0x3FD934E08086004Cu,
+                                          0x3FB6AA7C7D428943u, 0x3FA6EAC2735A091Eu, 0x3F9DEBAA90561E71u, 0x3F9CB94DDFD23F70u,
+                                          0x3FA9884533D30179u, 0x3FD9884533D43657u};
+    const uint64_t w = bits<uint64_t>(x);
+    const double a = bits<double>(w & 0x7FFFFFFFFFFFFFFFu);
+    const uint32_t hi = high_word(a);
+    if (uint32_t(hi - 0x402619FCu) > 0x0799E603u) {
+      const double v = bessel_poly(mul(a, a), series, 18);
+      return v == v ? v : bits<double>(bits<uint64_t>(v) | (w & 0x8000000000000000u));
+    }
+    return bessel_asymptotic(a, asymptotic);
+  }
+  static double bessel_i1(double x) {
+    static const uint64_t series[] = {0x38268D52E367973Fu, 0x38A76B71C28918B0u, 0x3958082FE6606ACBu, 0x39F0EC04908E2753u,
+                                      0x3A88D983808A730Du, 0x3B1E21624AF0555Au, 0x3BAF18024073231Eu, 0x3C3AB810D07C53A4u,
+                                      0x3CC2C97677FAB629u, 0x3D4522A42918D8A1u, 0x3DC27E4FB8F617FCu, 0x3E3845C8A0ABD799u,
+                                      0x3EA6C16C16C369A2u, 0x3F0C71C71C71A4B2u, 0x3F65555555555681u, 0x3FAFFFFFFFFFFFF1u};
+    static const uint64_t asymptotic[] = {0x41D8729DA7E5A092u, 0xC20A9923A6810426u, 0x42015D3DB3C5FFE0u, 0xC1E4D2D89A3913C1u,
+                                          0x41BDCDFF9B080398u, 0xC18C5F2E01FB2FF9u, 0x4152FCFB5FD54150u, 0xC1126D4CD831FC06u,
+                                          0x40CA49ABC2CAD407u, 0xC07BF09A8D0B4BCFu, 0x4023F8F8F6F26890u, 0xBFDD6E31961ECE73u,
+                                          0xBFBBBDC121C5123Bu, 0xBFAD76AACF55FC53u, 0xBFA4F1C4FF86494Bu, 0xBFA7EFC0E3C7167Eu,
+                                          0xBFC32633E6DECF48u, 0x3FD9884533D43649u};
+    const uint64_t w = bits<uint64_t>(x);
+    const double a = bits<double>(w & 0x7FFFFFFFFFFFFFFFu);
+    const uint32_t hi = high_word(a);
+    if (uint32_t(hi - 0x40260000u) > 0x0799FFFFu) {
+      const double s = mul(x, x), p = mul(bessel_poly(s, series, 16), s);
+      return fma(x, p, mul(x, 0.5));
+    }
+    const double v = bessel_asymptotic(a, asymptotic);
+    return bits<double>((bits<uint64_t>(v) & 0x7FFFFFFFFFFFFFFFu) |
+                        (w & 0x8000000000000000u));
+  }
   // acosh: log1p of x - 1 + sqrt(x^2 - 1), the root from rsqrt.approx.ftz.f64 refined twice; from x - 1 = 2^52 on, log1p(x - 2) + ln 2.
   static double acosh(double x) {
     const double t = add(x, -1.0), s = fma(x, x, -1.0), r = high_unit<true>(s), h = bits<double>(bits<uint64_t>(r) - (uint64_t(0x100000) << 32));
@@ -1697,6 +1778,8 @@ CUDA_EMU_BESSEL(y1)
 CUDA_EMU_BESSEL(cyl_bessel_i0)
 CUDA_EMU_BESSEL(cyl_bessel_i1)
 #undef CUDA_EMU_BESSEL
+static inline double cyl_bessel_i0(double x) { return emu::device_math::Fp64::bessel_i0(x); }
+static inline double cyl_bessel_i1(double x) { return emu::device_math::Fp64::bessel_i1(x); }
 static inline float cuda_emu_jnf(int n, float x) { return emu::device_math::Functions::jn(n, x); }
 static inline float cuda_emu_ynf(int n, float x) { return emu::device_math::Functions::yn(n, x); }
 static inline float jn(int n, float x) { return cuda_emu_jnf(n, x); }

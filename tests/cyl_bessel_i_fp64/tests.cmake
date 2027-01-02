@@ -1,0 +1,5 @@
+fixture_tests(NAMES cyl_bessel_i_fp64_replay cyl_bessel_i_fp64_faults cyl_bessel_i_fp64_installed NEEDS CUDA_EMULATOR_FIXTURES)
+add_test(NAME cyl_bessel_i_fp64_replay COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cyl_bessel_i_fp64/check.py" replay)
+add_test(NAME cyl_bessel_i_fp64_faults COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cyl_bessel_i_fp64/check.py" faults)
+add_test(NAME cyl_bessel_i_fp64_installed COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/cyl_bessel_i_fp64/installed.sh" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(cyl_bessel_i_fp64_replay cyl_bessel_i_fp64_faults cyl_bessel_i_fp64_installed PROPERTIES LABELS standalone_fixture TIMEOUT 600 PROCESSORS 4)

@@ -1165,8 +1165,7 @@ typedef enum CUarray_format_enum {
   CU_AD_FORMAT_SNORM_INT8X4 = 0xc8,
   CU_AD_FORMAT_SNORM_INT16X1 = 0xc9,
   CU_AD_FORMAT_SNORM_INT16X2 = 0xca,
-  CU_AD_FORMAT_SNORM_INT16X4 = 0xcb,
-  CU_AD_FORMAT_BFLOAT16 = 0xe0
+  CU_AD_FORMAT_SNORM_INT16X4 = 0xcb
 } CUarray_format;
 
 typedef struct CUDA_ARRAY_DESCRIPTOR_st

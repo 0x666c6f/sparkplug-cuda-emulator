@@ -1,0 +1,23 @@
+# probe.cpp (cuArrayCreate / cuArray3DCreate, 16x16 and 16x16x2, raw CUarray_format values), nvcc 13.5, GB10 driver 580.196.07, gpuq job 2817, two identical runs
+init 0
+ctx 0
+format 0x01 ch 1 array 0 made 1 array3d 0 made 1
+format 0x01 ch 4 array 0 made 1 array3d 0 made 1
+format 0x20 ch 1 array 0 made 1 array3d 0 made 1
+format 0x20 ch 4 array 0 made 1 array3d 0 made 1
+format 0xc0 ch 1 array 0 made 1 array3d 0 made 1
+format 0xc0 ch 4 array 1 made 0 array3d 1 made 0
+format 0xcb ch 1 array 1 made 0 array3d 1 made 0
+format 0xcb ch 4 array 0 made 1 array3d 0 made 1
+format 0xcc ch 1 array 1 made 0 array3d 1 made 0
+format 0xcc ch 4 array 1 made 0 array3d 1 made 0
+format 0xdf ch 1 array 1 made 0 array3d 1 made 0
+format 0xdf ch 4 array 1 made 0 array3d 1 made 0
+format 0xe0 ch 1 array 1 made 0 array3d 1 made 0
+format 0xe0 ch 4 array 1 made 0 array3d 1 made 0
+format 0xe1 ch 1 array 1 made 0 array3d 1 made 0
+format 0xe1 ch 4 array 1 made 0 array3d 1 made 0
+format 0xff ch 1 array 1 made 0 array3d 1 made 0
+format 0xff ch 4 array 1 made 0 array3d 1 made 0
+format 0x07 ch 1 array 1 made 0 array3d 1 made 0
+format 0x07 ch 4 array 1 made 0 array3d 1 made 0

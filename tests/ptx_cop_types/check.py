@@ -104,18 +104,29 @@ def main():
         need(sha(normal) == gold['normal'], 'records differ from the GB10')
         mutant = build(work, flags, library, work / 'mutant.cu', tool)
         need(sha(mutant) == gold['mutant'], 'mutant records differ from the GB10')
-        changed = [j for j in range(len(spellings)) if normal[32 * j:32 * j + 32] != mutant[32 * j:32 * j + 32]]
+        R = generate.RECORD
+        lanes = [generate.shape(s)[0] for s in spellings]
+        need(all(8 * (n - 1) + 8 <= R for n in lanes), 'a register does not fit in its record')
+        # Control of the record size: without lanes 4-7 of the v8 loads the model differs from the GB10 in exactly
+        # those records, so every register of every spelling is compared.
+        wide = [j for j, s in enumerate(spellings) if s.startswith('ld.') and lanes[j] == 8]
+        cut = bytearray(normal)
+        for j in wide:
+            cut[R * j + 32:R * j + R] = b'\xa5' * (R - 32)
+        need(wide and [j for j in range(len(spellings)) if cut[R * j:R * j + R] != normal[R * j:R * j + R]] == wide,
+             'lanes 4-7 of the v8 loads are not in their own records')
+        changed = [j for j in range(len(spellings)) if normal[R * j:R * j + R] != mutant[R * j:R * j + R]]
         need(len(changed) == 1, changed)
         faulty = work / 'inline_ptx_fault.py'
         source = tool.read_text()
         need(source.count(FAULT[0]) == 1, 'fault anchor')
         faulty.write_text(source.replace(FAULT[0], FAULT[1]))
         wrong = build(work, flags, library, work / 'hints.cu', faulty)
-        shown = sum(normal[32 * j:32 * j + 32] != wrong[32 * j:32 * j + 32] for j in range(len(spellings)))
+        shown = sum(normal[R * j:R * j + R] != wrong[R * j:R * j + R] for j in range(len(spellings)))
         need(shown and sha(wrong) != gold['normal'], 'the signed-as-unsigned fault was not detected')
     print(f'{accepted} of {sum(1 for _ in forms.candidates())} candidate spellings are ptxas 13.5\'s; the translator takes '
           f'{taken}, none that ptxas refuses. All {scope} in scope: {len(normal)} bytes equal to the GB10 and to the '
-          f'model. Mutant: record {changed[0]} only. {len(REFUSED)} spellings refused by name; a signed-as-unsigned '
+          f'model, {R} bytes per record (all {len(wide)} v8 loads whole). Mutant: record {changed[0]} only. {len(REFUSED)} spellings refused by name; a signed-as-unsigned '
           f'fault changes {shown} records.')
 
 

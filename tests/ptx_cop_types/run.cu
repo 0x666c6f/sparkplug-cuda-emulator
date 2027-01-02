@@ -11,7 +11,7 @@ __global__ void run(const unsigned char* in, unsigned char* out, unsigned long l
 
 int main() {
   // Aligned as cudaMalloc's memory is, so that every access is aligned to its size.
-  const size_t out_bytes = size_t(spellings) * 32;
+  const size_t out_bytes = size_t(spellings) * record;
   auto* in = static_cast<unsigned char*>(aligned_alloc(256, input_bytes));
   auto* out = static_cast<unsigned char*>(aligned_alloc(256, (out_bytes + 255) / 256 * 256));
   if (!in || !out) return 2;

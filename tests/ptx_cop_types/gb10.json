@@ -1,11 +1,11 @@
 {
- "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a -DHINTS=\\\"hints.cu\\\" run.cu, gpuq gate 2597, normal and mutant twice each, all equal",
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a -DHINTS=\\\"hints.cu\\\" run.cu, gpuq gate 3150 (64-byte records; 2597 had 32), normal and mutant twice each, all equal",
  "sources": {
-  "hints.cu": "67daf5ec41ef6a82a0b126e2b3d1deeadbbb90b9fdd92f2a4f73d5f538abc342",
-  "mutant.cu": "4006bda26b2ff3ddc9420994f249a35c8b80593e0a9800fd8f79190acad1db5f",
+  "hints.cu": "1735c0cde89ffad3c459552f600785e8124db8e5b446d098b0f0ffea9b7c6cd3",
+  "mutant.cu": "ad08f78f0b786d986569c39e4a5061acb39819aef557ade7eff596091a75e1d3",
   "common.h": "a5def971c723683ffc2766f15c603559c94e8027dc3ec839d9d19d512b2b35f8",
-  "run.cu": "5a1bfec9d065d5517750767e3d6b4f40c61cc3de22d428af6617607e3eabb1b8"
+  "run.cu": "cf09f14cfc4c594784b3decdcff37b9e4782e77619eb88347a9ba56050d0568c"
  },
- "normal": "1ff4cef58b266c164af3687e17d362f2a218dc12a9b9916a05019ccbf8c525e9",
- "mutant": "45dd42b2a559c803877f8d033d7da37930edf9b153342f47337b45be125f1d5a"
+ "normal": "101c957dc0013fb04eb9c4977cc52f8dbcf8bfc00c8e7709d852cb20db9487b3",
+ "mutant": "0d9c7b7325d61bb49b98501d70923f7da27daa6ac69bf1ca2ddb64a6667e8735"
 }

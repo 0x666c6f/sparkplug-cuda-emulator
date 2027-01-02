@@ -24,7 +24,8 @@ def input_bytes():
 
 def records(spellings):
     data = input_bytes()
-    out = bytearray(b'\xa5' * (32 * len(spellings)))
+    R = generate.RECORD
+    out = bytearray(b'\xa5' * (R * len(spellings)))
     for j, spelling in enumerate(spellings):
         n, letter, width = generate.shape(spelling)
         k = generate.kind(spelling, j)
@@ -37,9 +38,9 @@ def records(spellings):
                 if letter == 's' and value >> (8 * element - 1):
                     value -= 1 << (8 * element)
                 value &= (1 << (8 * reg)) - 1
-                out[32 * j + 8 * q:32 * j + 8 * q + reg] = value.to_bytes(reg, 'little')
+                out[R * j + 8 * q:R * j + 8 * q + reg] = value.to_bytes(reg, 'little')
         else:
             for q in range(n):
                 start = (offset + 16 * q) % 4064
-                out[32 * j + q * element:32 * j + (q + 1) * element] = data[start:start + element]
+                out[R * j + q * element:R * j + (q + 1) * element] = data[start:start + element]
     return bytes(out)

@@ -8,7 +8,7 @@ in all 47 types (scalars, `v2`, `v4` including 32-byte `v4` of 64-bit types, `v8
 - [generate.py](generate.py) writes `hints.cu`: each of the 601 once, against fixed bytes, 8- and 16-bit elements in
   16-, 32- and 64-bit registers in turn, FP values in FP and integer registers. `generate.py mutant.cu mutant` reads
   one `.nc` `.s8` as `.u8`.
-- [oracle.py](oracle.py): the 19,232 record bytes from PTX's rules, without the emulator.
+- [oracle.py](oracle.py): the 38,464 record bytes (601 records of 64) from PTX's rules, without the emulator.
 - [check.py](check.py): the translator over all candidates, and the emulator's records against the GB10's
   (gpuq gate 2597, `gb10.json`), the model, the mutant, refused spellings and a wrong lowering.
 

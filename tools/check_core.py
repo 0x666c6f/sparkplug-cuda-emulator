@@ -63,6 +63,7 @@ CORE.add('emu/ptx_dsmem.h')  # ld, st, atom and red of .shared::cluster (distrib
 CORE.add('emu/ptx_local_ldst.h')  # plain/.volatile local scalar and vector ld/st from inline PTX
 CORE.add('emu/ptx_stack.h')  # stacksave, stackrestore and alloca from inline PTX
 CORE.add('emu/ptx_atom_order.h')  # memory-ordered integer scalar atom/red from inline PTX
+CORE.add('emu/ptx_video_set_secondary.h')  # scalar vset with a secondary operation from inline PTX
 CORE.add('emu/ptx_global_ldst.h')  # plain/.volatile global scalar, vector, and 256-bit ld/st from inline PTX
 CORE.add('emu/ptx_generic_ldst.h')  # plain/.volatile generic ld/st from inline PTX (in the file list in #734)
 CORE.add('emu/ptx_carry.h')  # extended-precision integer carry-chain operations from inline PTX

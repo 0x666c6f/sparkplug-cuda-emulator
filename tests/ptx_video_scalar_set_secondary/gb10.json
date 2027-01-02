@@ -1,0 +1,28 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3435,
+  3436
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_scalar_set_secondary.cu",
+ "runs": "jobs 3435 and 3436 (gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest",
+ "source": {
+  "video_scalar_set_secondary.cu": "ed88684e2ec8d886fb67a3f259da51a88801a294e30a8a9c1c9e3716d385857b"
+ },
+ "sha256": {
+  "video_scalar_set_secondary.out": "02f72e8a24584550b07460c4f396e6faef4210a710a7569529e3e278cc6a0cf2"
+ },
+ "mutants": {
+  "vset.s32.s32.lt.add as vset.u32.u32.lt.add": 8154,
+  "vset.s32.u32.gt.add as vset.u32.u32.gt.add": 6009,
+  "vset.u32.s32.ge.add as vset.u32.u32.ge.add": 6070,
+  "vset.s32.s32.ge.max as vset.u32.s32.ge.max": 8319,
+  "vset.u32.s32.eq.max as vset.s32.s32.eq.max": 8264,
+  "vset.u32.u32.eq.add as vset.u32.u32.ne.add": 16384,
+  "vset.s32.s32.le.add as vset.s32.s32.lt.add": 196,
+  "vset.u32.u32.gt.min as vset.u32.u32.ge.min": 192,
+  "vset.s32.s32.eq.add as vset.s32.s32.eq.max": 8365,
+  "vset.u32.u32.lt.min as vset.u32.u32.lt.max": 16324,
+  "vset.s32.u32.ne.min as vset.s32.u32.ne.add": 16334
+ }
+}

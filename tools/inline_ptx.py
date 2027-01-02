@@ -1399,6 +1399,20 @@ for _policy in ('', '.relu', '.satfinite', '.satfinite.relu'):
     _flags = ', '.join(str(mod in _policy).lower() for mod in ('.relu', '.satfinite'))
     SCALAR[_name] = ('rhh', f'::emu::ptx::expand_scaled_s2f6<{_flags}>')
 
+# Scalar vset with a secondary operation, as a GB10 gives it (tests/ptx_video_scalar_set_secondary): all 72 forms.
+def video_set_secondary_forms():
+    import itertools
+    ns = '::emu::ptx::video_set_secondary::'
+    for a, b in itertools.product(('u32', 's32'), repeat=2):
+        for cmp in ('eq', 'ne', 'lt', 'le', 'gt', 'ge'):
+            for op2, kind2 in (('add', 'plus'), ('min', 'lower'), ('max', 'upper')):
+                s = [str(t == 's32').lower() for t in (a, b)]
+                yield f'vset.{a}.{b}.{cmp}.{op2}', ('rrrr', f'{ns}word<{s[0]}, {s[1]}, {ns}{cmp}, {ns}{kind2}>')
+
+
+SCALAR.update(video_set_secondary_forms())
+
+
 # FP32 to signed and unsigned 8-bit integers, including input FTZ.
 for dest, ctype in (('s8', '::int8_t'), ('u8', '::uint8_t')):
     for ptx, mode in (('rni', 'rn'), ('rzi', 'rz'), ('rmi', 'rd'), ('rpi', 'ru')):

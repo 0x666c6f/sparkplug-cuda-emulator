@@ -1668,6 +1668,12 @@ if(BUILD_TESTING)
       "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>"
       "${CUDA_EMULATOR_PTX_FIXTURE}")
     set_tests_properties(inline_ptx_router PROPERTIES TIMEOUT 420)
+    foreach(expert_mode normal cache)
+      add_test(NAME inline_ptx_expert_${expert_mode} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_expert/check.py"
+        "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>"
+        "${CUDA_EMULATOR_PTX_FIXTURE}" --mode "${expert_mode}")
+      set_tests_properties(inline_ptx_expert_${expert_mode} PROPERTIES TIMEOUT 420)
+    endforeach()
   endif()
 
   add_test(NAME inline_ptx_warp_scattered COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_warp/scattered/check.py"

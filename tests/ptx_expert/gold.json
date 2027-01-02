@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "holdout": {
+      "expert.in": {
+        "sha256": "551369d0fffc505ace0b1fe81be20efb4394a36820e561230eecf229ed37e9b3",
+        "size": 20091352
+      },
+      "expert.out": {
+        "sha256": "44914d3d465f5b41f772772620b65ed9fcf84197c9744eceeeec7a5eea5858f2",
+        "size": 642456
+      }
+    },
+    "standard": {
+      "expert.in": {
+        "sha256": "bef2c0ab3997ff13c2dc0aab5947306771c44a963e64b553a933bce5c70bf876",
+        "size": 20091352
+      },
+      "expert.out": {
+        "sha256": "1a11b67e40c10aea4211a68878a7d463cccd4817f343cff73371ae057d7ec8d6",
+        "size": 642456
+      }
+    }
+  },
+  "compiler": "CUDA 13.5.79",
+  "fixture": {
+    "include/sparkplug_columns.h": "3ccf3e80f19d526fd062cd98e321bdeb0bc8a1bf1f6ec285ea5c5086fbecd0f4",
+    "include/sparkplug_cuda.h": "ac6ec91d2b887ee69f797f466069d254bc1da47886f20b90f378dffd802b575e",
+    "kernels/common.cuh": "22fdd146aa135dee962c2cdfe379cacf20c04d55fdba7059667ba1324fa003f0",
+    "kernels/k06_experts.cuh": "cc3b6f5f498e6e8a25dc9454cc55392c48cfdd38296ca3e5ef42cafaaf8da805",
+    "kernels/k08_batch.cu": "cd28f2ef3a51400da6621b72a0314c113f9662ad2c96b24979a07b889d634cd3",
+    "kernels/spk_l2hint.cuh": "4a27605c20cb81b43ee5a03ca976e5394c8f9d37631fd6d00c53e0de7b038e35",
+    "shim/rt_internal.h": "1bebef28480dd95813df0f0f900f471cf3b083b4939f3288a0be85ab7a514c02"
+  },
+  "fixture_revision": "36832d679773cdb85e6f9bcddbc2922b0dd5898e",
+  "target": "sm_121a"
+}

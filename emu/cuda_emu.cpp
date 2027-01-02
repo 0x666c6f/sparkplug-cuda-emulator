@@ -1804,6 +1804,33 @@ static bool active_groups(Fiber* const f[32]) {
   return released;
 }
 
+/* The lanes of one ldu: all must read the same address. */
+void uniform_warp(Lane* const l[32]) {
+  const Lane* first = nullptr;
+  for (uint32_t i = 0; i < 32; i++) {
+    if (!l[i]) continue;
+    if (!first) first = l[i];
+    if (l[i]->in[0] != first->in[0] || l[i]->in[1] != first->in[1]) stop("ldu: the lanes that run it together read different addresses");
+  }
+}
+/* The lanes at each ldu, grouped by its site as at __activemask(), and only when nothing else goes on. */
+static bool uniform_groups(Fiber* const f[32]) {
+  bool released = false;
+  for (uint32_t i = 0; i < 32; ++i) {
+    if (f[i]->state != WARP || f[i]->fn != uniform_warp) continue;
+    Lane* lanes[32] = {};
+    for (uint32_t j = i; j < 32; ++j)
+      if (f[j]->state == WARP && f[j]->fn == uniform_warp && f[j]->barrier == f[i]->barrier) lanes[j] = &f[j]->lane;
+    B.cur = f[i];  // the stop names a lane of the group
+    uniform_warp(lanes);
+    B.cur = nullptr;
+    for (uint32_t j = i; j < 32; ++j)
+      if (lanes[j]) f[j]->state = RUN;
+    released = true;
+  }
+  return released;
+}
+
 /* ENDS: all lanes are at a block barrier or have left. LOOKS: some wait and look again, and nothing else can go on. MEETS: all are at a barrier of the cluster or one with a number, which waits for other warps. */
 enum Step { ENDS, GOES, LOOKS, MEETS };
 static Step step_warp(uint32_t w) {
@@ -1860,7 +1887,7 @@ static Step step_warp(uint32_t w) {
     const Here here = look_at(w);
     if (here.waits && here.by_number) return named_go() ? GOES : MEETS;
   }
-  if (met == Met::on || released || active_groups(f)) {
+  if (met == Met::on || released || active_groups(f) || uniform_groups(f)) {
     looks = 0;
     return GOES;
   }

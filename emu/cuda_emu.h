@@ -454,6 +454,24 @@ void ldmatrix_x2_warp(Lane* const l[32]);
 /* __activemask(): the lanes of a warp that wait at this place in the source when no lane of the warp can do anything else. */
 void active_warp(Lane* const l[32]);
 uint32_t active_mask(const void* site);
+/* ldu (PTX ISA 9.5 Section 9.7.10.10): a load of read-only data from an address that is the same in every lane that runs it. The lanes that meet are those at this site when no lane
+ * of the warp can do anything else, as for __activemask(). One of them with another address stops, as does an address that is not a weight (check_weight; not in a CCCL build, as
+ * there `.nc` loads read any memory) or one that is not a multiple of the size. Then each lane reads the N bytes, as a GB10 does with its plain weak load. For tools/inline_ptx.py, outside API 1. */
+void uniform_warp(Lane* const l[32]);
+template <size_t N>
+inline void uniform_load(void* out, const void* p, const void* site) {
+  static_assert(N == 1 || N == 2 || N == 4 || N == 8 || N == 16, "ldu reads 1, 2, 4, 8 or 16 bytes");
+  running_lane();
+#ifndef CUDA_EMU_CCCL
+  check_weight(p, N);
+#endif
+  if (reinterpret_cast<uintptr_t>(p) % N) stop("ldu: the address is not a multiple of the size");
+  B.cur->barrier = site;
+  const uint64_t at = uint64_t(reinterpret_cast<uintptr_t>(p));
+  const uint32_t in[2] = {uint32_t(at), uint32_t(at >> 32)};
+  warp_op(uniform_warp, in, 2);
+  memcpy(out, p, N);
+}
 /* redux.sync over the lanes of a mask, which are what l has: null for any other. The scheduler has them meet when all of them are here with that mask. */
 enum class Reduce { add_u32, add_s32, min_u32, min_s32, max_u32, max_s32, and_b32, or_b32, xor_b32 };
 template <Reduce OP>

@@ -9,8 +9,8 @@
 // before the include for `nvcc -ftz=true`. -use_fast_math makes other sequences of sinf and its like: see fast_math.h for those.
 //
 // The names become macros, since the library declares functions of the same names and the host compiler knows their values. An overload for double goes to
-// the C library as before, but for logb, ilogb, log1p, acosh, asinh, cbrt, rcbrt, sinpi, erfinv, erfc, erfcx, erfcinv, normcdfinv and tgamma, which have the GB10's FP64 sequence (struct Fp64); where it has
-// none, as for cospi(double), the call does not compile. abs(float) alone is no macro.
+// the C library as before, but for logb, ilogb, log1p, acosh, asinh, cbrt, rcbrt, sinpi, erfinv, erfc, erfcx, erfcinv, normcdfinv, tgamma, cospi, sincospi, exp10, rsqrt, normcdf, rhypot, norm3d, rnorm3d, norm4d and rnorm4d, which have the GB10's FP64 sequence (struct Fp64); where it has
+// none, as for cyl_bessel_i0(double), the call does not compile. abs(float) alone is no macro.
 #ifndef CUDA_EMULATOR_DEVICE_MATH_H
 #define CUDA_EMULATOR_DEVICE_MATH_H
 
@@ -1102,6 +1102,34 @@ struct Fp64 {
     const double v = wa >> 32 > 0x403B4000u ? 0.0 : mul(exp_minus_square(bits<double>(wa)), erfc_scaled(bits<double>(wa)));
     return negative ? sub(2.0, v) : v;
   }
+  // normcdf: erfc(u) / 2 for u = -x / sqrt(2) as a sum h + l in two parts (|x| at most 38.5); below x = -1 erfc(u) is corrected for l by its slope. A NaN keeps its sign, as through the GB10's neg.f64.
+  static double normcdf(double x) {
+    const double y = bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu ? (bits<double>(bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu) > 38.5 ? bits<double>(bits<uint64_t>(38.5) | (bits<uint64_t>(x) & 0x8000000000000000u)) : x) : x;
+    const double h = mul(y, -0x1.6a09e667f3bcdp-1), l = fma(y, 0x1.bdd3413b26456p-55, fma(y, -0x1.6a09e667f3bcdp-1, h != h ? h : -h)), u = add(h, l);
+    double e = erfc(u);
+    if (uint32_t(bits<uint64_t>(y) >> 32) >= 0xBFF00001u) e = fma(mul(mul(u, -2.0), e), add(sub(h, u), l), e);
+    return mul(e, 0.5);
+  }
+  // exp10: 2^j e^h with j = round(x log2 10) and h = (x - j log10 2) ln 10, log10 2 and ln 10 in two parts; in two factors of 2^j from |x| = 307.65 on, 0 or an
+  // infinity from 323.6 on, a NaN x + x.
+  static double exp10(double x) {
+    static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                    0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+    const double k = fma(x, 0x1.a934f0979a371p+1, 0x1.8p+52), n = add(k, -0x1.8p+52), g = fma(n, 0x1.9dc1da994fd21p-59, fma(n, -0x1.34413509f79ffp-2, x));
+    const double e = poly(fma(g, 0x1.26bb1bbb55516p+1, mul(g, -0x1.f48ad494ea3e9p-53)), 0x1.ade1569ce2bdfp-26, kExp);
+    const int32_t j = int32_t(uint32_t(bits<uint64_t>(k)));
+    const uint32_t hi = uint32_t(bits<uint64_t>(x) >> 32);
+    const float hs = bits<float>(hi & 0x7FFFFFFFu);
+    double v = plus_high(e, uint32_t(j) << 20);
+    if (!(hs < 0x1.e674e2p+1f)) {
+      v = x != x ? add(x, x) : int32_t(hi) < 0 ? 0.0 : __builtin_inf();
+      if (hs < 0x1.e8737p+1f) {
+        const int32_t half = (j + int32_t(uint32_t(j) >> 31)) >> 1;
+        v = mul(bits<double>(uint64_t((uint32_t(j - half) << 20) + 0x3FF00000u) << 32), plus_high(e, uint32_t(half) << 20));
+      }
+    }
+    return v;
+  }
   // exp(a^2) erfc(a) for a >= 0 as erfc and erfcx take it below 27.25 and 32.
   static double erfc_scaled(double a) {
     static const double kErfc[22] = {-0x1.4e1c6fd03d328p-27, -0x1.330149f7a56b6p-27, 0x1.bedded8376273p-24, 0x1.f9254c3abf22bp-25, -0x1.b9068c2148cf0p-21, 0x1.4c6454db34009p-22,
@@ -1451,6 +1479,39 @@ static inline double tgamma(double x) {
   const double pw = gamma::pow_dd(a, -(hf > -0x1.c3c8p+1f || hf != hf ? d241 : F::plus_high(d241, 0xFFF00000u)));
   return F::mul(pw, hf <= -0x1.c3c8p+1f ? F::mul(pw, d240) : d240);
 }
+// The two series of sinpi_core for a = pi t and s = a^2: sin and cos, from the CUDA runtime's table.
+static inline double sin_series(double a, double s) {
+  static const double kS[6] = {-0x1.ae5f12cb0d246p-26, 0x1.71de369ace392p-19, -0x1.a01a019db62a1p-13, 0x1.1111111110818p-7, -0x1.5555555555554p-3, 0.0};
+  return Fp64::fma(Fp64::poly(s, 0x1.5db65f9785ebap-33, kS), a, a);
+}
+static inline double cos_series(double s) {
+  static const double kC[6] = {0x1.1eea7c1ef8528p-29, -0x1.27e4f8e06e6d9p-22, 0x1.a01a019ddbce9p-16, -0x1.6c16c16c15d47p-10, 0x1.5555555555551p-5, -0.5};
+  return Fp64::fma(Fp64::poly(s, -0x1.8ff8320fd8164p-37, kC), s, 1.0);
+}
+// The start of cospi and sincospi: from |x| = 2^53 on (a whole number), x * 0; then n, the nearest whole number to 2x, and t = x - n/2.
+static inline double quarter(double& x, int64_t& i) {
+  if ((uint32_t(bits<uint64_t>(x) >> 32) << 1) > 0x86800000u) x = Fp64::mul(x, 0.0);
+  const double n = whole_fp64<kEven>(Fp64::plus_high(x, 0x100000u)), d = Fp64::fma(n, -0.5, x);
+  i = n != n ? 0 : int64_fp64<kCut>(n);
+  return Fp64::fma(d, 0x1.921fb54442d18p+1, Fp64::mul(d, 0x1.1a62633145c07p-53));
+}
+// cospi: the series of sinpi a quarter on, n + 1 in place of n, so cos for an even n and sin for an odd one, negated by the second bit of n + 1.
+static inline double cospi(double x) {
+  int64_t i;
+  const double a = quarter(x, i), s = Fp64::mul(a, a);
+  const double v = i & 1 ? sin_series(a, s) : cos_series(s);
+  return (uint32_t(i) + 1u) & 2u ? Fp64::sub(0.0, v) : v;
+}
+// sincospi: both series; for an odd n they swap, the cosine negated, and both are negated by the second bit of n, as sign flips. The cosine gets + 0, the sine
+// of a whole x is x * 0.
+static inline void sincospi(double x, double* sp, double* cp) {
+  int64_t i;
+  const double a = quarter(x, i), s = Fp64::mul(a, a), c = cos_series(s), si = sin_series(a, s);
+  const uint64_t flip = i & 2 ? 0x8000000000000000u : 0u;
+  const double sv = bits<double>(bits<uint64_t>(i & 1 ? c : si) ^ flip), cv = bits<double>(bits<uint64_t>(i & 1 ? bits<double>(bits<uint64_t>(si) ^ 0x8000000000000000u) : c) ^ flip);
+  *cp = Fp64::add(cv, 0.0);
+  *sp = x == whole_fp64<kCut>(x) ? Fp64::mul(x, 0.0) : sv;
+}
 }  // namespace fp64
 }  // namespace device_math
 }  // namespace emu
@@ -1465,22 +1526,30 @@ CUDA_EMU_MATH_ROUND(rint, kEven)
 CUDA_EMU_MATH_ROUND(nearbyint, kEven)
 CUDA_EMU_MATH_ROUND(round, kAway)
 #undef CUDA_EMU_MATH_ROUND
-CUDA_EMU_MATH_OWN(exp10)
+CUDA_EMU_MATH_FLOAT(exp10)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_exp10(T x) { return emu::device_math::Fp64::exp10(double(x)); }
+namespace std { using ::cuda_emu_exp10; using ::cuda_emu_exp10f; }
 CUDA_EMU_MATH_FLOAT(sinpi)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_sinpi(T x) { return emu::device_math::fp64::sinpi(double(x)); }
 namespace std { using ::cuda_emu_sinpi; using ::cuda_emu_sinpif; }
+CUDA_EMU_MATH_FLOAT(cospi)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_cospi(T x) { return emu::device_math::fp64::cospi(double(x)); }
+namespace std { using ::cuda_emu_cospi; using ::cuda_emu_cospif; }
 CUDA_EMU_MATH_FLOAT(tgamma)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_tgamma(T x) { return emu::device_math::fp64::tgamma(double(x)); }
 namespace std { using ::cuda_emu_tgamma; using ::cuda_emu_tgammaf; }
-CUDA_EMU_MATH_OWN(cospi)
-CUDA_EMU_MATH_OWN(rsqrt)
+CUDA_EMU_MATH_FLOAT(rsqrt)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_rsqrt(T x) { return emu::device_math::Fp64::rsqrt_refined(double(x)); }
+namespace std { using ::cuda_emu_rsqrt; using ::cuda_emu_rsqrtf; }
 CUDA_EMU_MATH_FLOAT(rcbrt)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_rcbrt(T x) { return emu::device_math::Fp64::rcbrt(double(x)); }
 namespace std { using ::cuda_emu_rcbrt; using ::cuda_emu_rcbrtf; }
 CUDA_EMU_MATH_FLOAT(erfcx)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfcx(T x) { return emu::device_math::Fp64::erfcx(double(x)); }
 namespace std { using ::cuda_emu_erfcx; using ::cuda_emu_erfcxf; }
-CUDA_EMU_MATH_OWN(normcdf)
+CUDA_EMU_MATH_FLOAT(normcdf)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_normcdf(T x) { return emu::device_math::Fp64::normcdf(double(x)); }
+namespace std { using ::cuda_emu_normcdf; using ::cuda_emu_normcdff; }
 CUDA_EMU_MATH_FLOAT(erfinv)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfinv(T x) { return emu::device_math::Fp64::erfinv(double(x)); }
 namespace std { using ::cuda_emu_erfinv; using ::cuda_emu_erfinvf; }
@@ -1555,7 +1624,35 @@ static inline double remainder_fp64(double x, double y) { int quo; return remquo
 CUDA_EMU_MATH_TWO_OWN(fmod)
 CUDA_EMU_MATH_TWO_OWN(remainder)
 #undef CUDA_EMU_MATH_TWO_OWN
-CUDA_EMU_MATH_TWO(hypot)
+// hypot of FP64 numbers, as in CUDA 13.0 and 13.5: both are scaled by a power of four from the larger one's exponent, so no square leaves the range, and the root of the sum starts from
+// rsqrt.approx.ftz.f64. The answers are a GB10's, up to 2 places from the exact ones. -ftz=true has no part in them.
+namespace emu {
+namespace device_math {
+static inline double fma_fp64(double a, double b, double c) { return rounding::fma<rounding::F64, rounding::rn>(a, b, c); }
+// rsqrt.approx.ftz.f64 of a positive normal number: the FP32 unit on the upper word, without its last three bits. The lower word has no part in it and is 0 in the result.
+static inline double inverse_root_near_fp64(double x) {
+  const uint32_t w = uint32_t(bits<uint64_t>(x) >> 32);
+  const int e = int(w >> 20) - 1023, odd = e & 1;
+  const uint32_t v = approx_unit::inverse_root((w & 0xFFFFFu) << 3 | uint32_t(127 + odd) << 23);
+  return bits<double>(uint64_t((v >> 3) + (uint32_t(1023 - 127 - (e - odd) / 2) << 20)) << 32);
+}
+// abs.f64: a NaN gets quiet and keeps its sign
+static inline uint64_t magnitude_fp64(double x) { return x != x ? bits<uint64_t>(x) | 0x0008000000000000u : bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu; }
+static inline double hypot_fp64(double x, double y) {
+  const uint64_t a = magnitude_fp64(x), b = magnitude_fp64(y), low = a < b ? a : b, high = a < b ? b : a, infinity = 0x7FF0000000000000u;
+  if (low >= infinity) return bits<double>(low);  // infinity before a NaN, and of two NaNs the lower word
+  if (low == 0u || high >= infinity) return bits<double>(high);
+  const uint64_t step = high & 0xFFC0000000000000u;
+  const double down = bits<double>(step ^ 0x7FD0000000000000u), p = down * bits<double>(low), q = down * bits<double>(high), sum = fma_fp64(q, q, p * p);
+  const double r = inverse_root_near_fp64(sum), rest = fma_fp64(sum, -(r * r), 1.0), root = sum * fma_fp64(fma_fp64(rest, 0.375, 0.5), rest * r, r);
+  return bits<double>(step | 0x0010000000000000u) * root;
+}
+}  // namespace device_math
+}  // namespace emu
+static inline float cuda_emu_hypotf(float x, float y) { return emu::device_math::Functions::hypot(x, y); }
+static inline float cuda_emu_hypot(float x, float y) { return cuda_emu_hypotf(x, y); }
+template <class T, class U> static inline emu::device_math::Doubles<T, U> cuda_emu_hypot(T x, U y) { return emu::device_math::hypot_fp64(double(x), double(y)); }
+namespace std { using ::cuda_emu_hypot; using ::cuda_emu_hypotf; }
 // fdim, copysign, nextafter, fmax and fmin of FP64 numbers, as in CUDA 13.0 and 13.5. -ftz=true has no part in them. For fmax and fmin a NaN of any kind gives the other number, and -0 lies below 0.
 // Else a NaN comes out quiet with its sign and payload, and of two NaNs the second. copysign changes the sign bit alone.
 namespace emu {
@@ -1578,6 +1675,45 @@ static inline double fmax_fp64(double x, double y) {
 static inline double fmin_fp64(double x, double y) {
   if (x != x) return y != y ? one_nan_fp64(x, y) : y;
   return y != y || x < y || (x == y && bits<uint64_t>(x) >> 63) ? x : y;
+}
+// norm3d, norm4d and their reciprocals of FP64 numbers, as in CUDA 13.0 and 13.5: of the |v| their sum, their largest m by a chain of max (fmax_fp64) and the
+// others by min, each scaled by about 1 / m (a power of 2 from m's high word), the sum of squares in fmas from the last min on, and its root from
+// rsqrt.approx.ftz.f64 refined once. norm gives the sum where it is not above m (a 0 or an infinity), and m from an infinity or a NaN on; rnorm gives an
+// infinity for a sum of 0 and 0 for an infinite m. abs.f64 leaves a NaN as it is, sign and all, as on the GB10.
+template <int N> static inline double norm_fp64(const double (&v)[N], bool reciprocal) {
+  using F = Fp64;
+  double a[N], sum = 0.0;
+  for (int k = 0; k < N; ++k) a[k] = v[k] != v[k] ? v[k] : bits<double>(bits<uint64_t>(v[k]) & 0x7FFFFFFFFFFFFFFFu);  // abs.f64 leaves a NaN
+  // The GB10 keeps the first of two NaNs in these sums.
+  const auto add = [](double x, double y) { return x != x ? bits<double>(bits<uint64_t>(x) | 0x0008000000000000u) : Fp64::add(x, y); };
+  sum = add(a[0], a[1]);
+  for (int k = 2; k < N; ++k) sum = add(sum, a[k]);
+  double low[N - 1], m = fmax_fp64(a[0], a[1]);
+  low[0] = fmin_fp64(a[0], a[1]);
+  for (int k = 2; k < N; ++k) low[k - 1] = fmin_fp64(m, a[k]), m = fmax_fp64(m, a[k]);
+  const uint32_t top = uint32_t(bits<uint64_t>(m) >> 32) & 0xFFC00000u;
+  const double scale = bits<double>(uint64_t(top ^ 0x7FD00000u) << 32), ms = F::mul(m, scale);
+  double q = F::mul(F::mul(low[N - 2], scale), F::mul(low[N - 2], scale));
+  for (int k = N - 3; k >= 0; --k) q = F::fma(F::mul(low[k], scale), F::mul(low[k], scale), q);
+  q = F::fma(ms, ms, q);
+  const double c = reciprocal ? q : fmin_fp64(q, 0x1.fffffffffffffp+1023), r = F::high_unit<true>(c), rr = F::mul(r, r);
+  const double e = F::fma(c, rr != rr ? rr : -rr, 1.0), t = F::fma(F::fma(e, 0.375, 0.5), F::mul(e, r), r);
+  if (reciprocal) return m == __builtin_inf() ? 0.0 : sum > 0.0 ? F::mul(scale, t) : F::add(sum, __builtin_inf());
+  const double back = F::mul(bits<double>(uint64_t(top | 0x100000u) << 32), F::mul(q, t));
+  return uint32_t(bits<uint64_t>(m) >> 32) < 0x7FF00000u ? (sum > m ? back : sum) : m;
+}
+// rhypot of FP64 numbers, as in CUDA 13.0 and 13.5: the |v| ordered as words (a NaN keeps its sign, so a negative one is the largest), both scaled by about 1 / the larger, the root of the sum of squares from
+// rsqrt.approx.ftz.f64 refined once and scaled back. An infinite answer becomes an infinity for a 0 and 0 for an infinity, a NaN the sum; an infinite smaller one 0.
+static inline double rhypot_fp64(double x, double y) {
+  using F = Fp64;
+  const uint64_t ax = x != x ? bits<uint64_t>(x) : bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu, ay = y != y ? bits<uint64_t>(y) : bits<uint64_t>(y) & 0x7FFFFFFFFFFFFFFFu;
+  const double lo = bits<double>(ay < ax ? ay : ax), hi = bits<double>(ax > ay ? ax : ay);
+  const double scale = bits<double>(uint64_t((uint32_t(bits<uint64_t>(hi) >> 32) & 0xFFC00000u) ^ 0x7FD00000u) << 32);
+  const double l = F::mul(scale, lo), h = F::mul(scale, hi), q = F::fma(h, h, F::mul(l, l)), r = F::high_unit<true>(q), rr = F::mul(r, r);
+  const double e = F::fma(q, rr != rr ? rr : -rr, 1.0), v = F::mul(scale, F::fma(F::fma(e, 0.375, 0.5), F::mul(e, r), r));
+  if (uint32_t(bits<uint64_t>(v) >> 32) < 0x7FF00000u) return v;
+  const double s = hi != hi ? bits<double>(bits<uint64_t>(hi) | 0x0008000000000000u) : hi != __builtin_inf() ? __builtin_inf() : 0.0;  // the GB10 adds lo to a NaN hi and keeps hi
+  return lo == __builtin_inf() ? 0.0 : s;
 }
 }  // namespace device_math
 }  // namespace emu
@@ -1684,11 +1820,31 @@ static inline void cuda_emu_sincos(float x, float* s, float* c) { cuda_emu_sinco
 static inline void cuda_emu_sincos(double x, double* s, double* c) { ::sincos(x, s, c); }
 static inline void cuda_emu_sincospif(float x, float* s, float* c) { emu::device_math::Functions::sincospi(x, s, c); }
 static inline void cuda_emu_sincospi(float x, float* s, float* c) { cuda_emu_sincospif(x, s, c); }
+static inline void cuda_emu_sincospi(double x, double* s, double* c) { emu::device_math::fp64::sincospi(x, s, c); }
 static inline float cuda_emu_rhypotf(float x, float y) { return emu::device_math::Functions::rhypot(x, y); }
 static inline float cuda_emu_norm3df(float x, float y, float z) { return emu::device_math::Functions::norm3d(x, y, z); }
 static inline float cuda_emu_rnorm3df(float x, float y, float z) { return emu::device_math::Functions::rnorm3d(x, y, z); }
 static inline float cuda_emu_norm4df(float x, float y, float z, float w) { return emu::device_math::Functions::norm4d(x, y, z, w); }
 static inline float cuda_emu_rnorm4df(float x, float y, float z, float w) { return emu::device_math::Functions::rnorm4d(x, y, z, w); }
+static inline float cuda_emu_rhypot(float x, float y) { return cuda_emu_rhypotf(x, y); }
+static inline float cuda_emu_norm3d(float x, float y, float z) { return cuda_emu_norm3df(x, y, z); }
+static inline float cuda_emu_rnorm3d(float x, float y, float z) { return cuda_emu_rnorm3df(x, y, z); }
+static inline float cuda_emu_norm4d(float x, float y, float z, float w) { return cuda_emu_norm4df(x, y, z, w); }
+static inline float cuda_emu_rnorm4d(float x, float y, float z, float w) { return cuda_emu_rnorm4df(x, y, z, w); }
+template <class T, class U> static inline emu::device_math::Doubles<T, U> cuda_emu_rhypot(T x, U y) { return emu::device_math::rhypot_fp64(double(x), double(y)); }
+template <class T, class U, class V> static inline emu::device_math::Doubles<T, U, V> cuda_emu_norm3d(T x, U y, V z) {
+  return emu::device_math::norm_fp64<3>({double(x), double(y), double(z)}, false);
+}
+template <class T, class U, class V> static inline emu::device_math::Doubles<T, U, V> cuda_emu_rnorm3d(T x, U y, V z) {
+  return emu::device_math::norm_fp64<3>({double(x), double(y), double(z)}, true);
+}
+template <class T, class U, class V, class W> static inline emu::device_math::Doubles<T, U, V, W> cuda_emu_norm4d(T x, U y, V z, W w) {
+  return emu::device_math::norm_fp64<4>({double(x), double(y), double(z), double(w)}, false);
+}
+template <class T, class U, class V, class W> static inline emu::device_math::Doubles<T, U, V, W> cuda_emu_rnorm4d(T x, U y, V z, W w) {
+  return emu::device_math::norm_fp64<4>({double(x), double(y), double(z), double(w)}, true);
+}
+namespace std { using ::cuda_emu_rhypot; using ::cuda_emu_norm3d; using ::cuda_emu_rnorm3d; using ::cuda_emu_norm4d; using ::cuda_emu_rnorm4d; }
 
 static inline float normf(int dim, float const* p) { return emu::device_math::Functions::norm(dim, p); }
 static inline float rnormf(int dim, float const* p) { return emu::device_math::Functions::rnorm(dim, p); }
@@ -2128,6 +2284,16 @@ template <> inline double cuda_emu_atan2(double y, double x) { return emu::devic
 #define sincospif cuda_emu_sincospif
 #undef rhypotf
 #define rhypotf cuda_emu_rhypotf
+#undef rhypot
+#define rhypot cuda_emu_rhypot
+#undef norm3d
+#define norm3d cuda_emu_norm3d
+#undef rnorm3d
+#define rnorm3d cuda_emu_rnorm3d
+#undef norm4d
+#define norm4d cuda_emu_norm4d
+#undef rnorm4d
+#define rnorm4d cuda_emu_rnorm4d
 #undef norm3df
 #define norm3df cuda_emu_norm3df
 #undef rnorm3df

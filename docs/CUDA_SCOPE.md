@@ -563,6 +563,7 @@ functions alone, not `+` or `__fmul_rn`. A NaN comes out as 0x7fffffff, whatever
 
 Include [device_math.h](../emu/device_math.h) as the last header for the ones that nvcc gives device code. They are outside API 1. Without the
 header these names are the host's C library, which gives other last bits than a GB10.
+`hypot` of a `double` has the steps and the last places of CUDA's own, not the C library's: [tests](../tests/hypot_double/README.md).
 
 | Group | Names |
 |---|---|

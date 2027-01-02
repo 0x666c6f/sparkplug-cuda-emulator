@@ -24,6 +24,8 @@ GB10 GPU job 2546 (two fresh processes, byte-identical) gives one rule:
 4. checks that two wrong sources change the exact number of words (`gb10.json`);
 5. checks that two spellings `ptxas` rejects (`vadd2.u16.u16.u16`, `vsub4` with `.clamp`) stay refused.
 
+`installed.py` (`inline_ptx_video_simd_add_installed`) installs the build with `cmake --install`, moves the package to a new path with a space in it, and repeats checks 1 to 3 and the `vadd2.s32.sat as u32` wrong source with only the package headers and `libcuda_emulator_sim.a`. The preprocessor dependency list must name the installed `ptx_video.h` and no header from this checkout. A `.sat` without the low clamp in the installed header fails it on the GB10 digest.
+
 The other video forms (`vsub2`/`vsub4` with `.sat`, `vabsdiff`, `vavrg`, `vmin`, `vmax`, the scalar `vadd` family, `vshl`, `vshr`, `vmad`, `vset`, lane selectors, masks and secondary operations) stay refused until their own GB10 capture.
 
 ## Reproducing the GB10 digest

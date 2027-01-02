@@ -1,0 +1,33 @@
+get primary 0 0
+get null 0 0
+get other 0 0
+get null_output 1
+sync primary 0
+sync null 0
+sync other 0
+get no_current_null 201 -7
+get no_current_primary 0 0
+get no_current_other 0 0
+sync no_current_null 201
+sync no_current_primary 0
+sync no_current_other 0
+work other sync 0 done 1
+callback get 800 -7 sync 800 other 800
+capture mode 0 target 0 900 21 end 901 0
+capture mode 0 target 1 900 12 end 0 901
+capture mode 0 target 2 900 21 end 901 0
+capture mode 1 target 0 900 21 end 901 0
+capture mode 1 target 1 900 12 end 0 901
+capture mode 1 target 2 900 21 end 901 0
+capture mode 2 target 0 900 21 end 901 0
+capture mode 2 target 1 900 12 end 0 901
+capture mode 2 target 2 900 21 end 901 0
+capture no_current mode 0 201 1 end 0
+capture no_current mode 1 201 1 end 0
+capture no_current mode 2 201 1 end 0
+capture thread mode 0 900 2 end 901
+capture thread mode 1 900 2 end 901
+capture thread mode 2 900 2 end 901
+preinit get 3 -7 sync 3
+noprimary get 201 -7 sync 201 primary_active 0
+nocontext get 201 -7 sync 201 primary_active 0

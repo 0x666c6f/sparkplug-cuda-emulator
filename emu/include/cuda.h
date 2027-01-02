@@ -957,6 +957,8 @@ extern CUresult CUDAAPI cuCtxSetCurrent(CUcontext ctx);
 extern CUresult CUDAAPI cuCtxGetCurrent(CUcontext* pctx);
 extern CUresult CUDAAPI cuCtxGetDevice(CUdevice* device);
 extern CUresult CUDAAPI cuCtxSynchronize(void);
+extern CUresult CUDAAPI cuCtxGetDevice_v2(CUdevice* device, CUcontext ctx);
+extern CUresult CUDAAPI cuCtxSynchronize_v2(CUcontext ctx);
 extern CUresult CUDAAPI cuCtxGetFlags(unsigned int* flags);
 extern CUresult CUDAAPI cuCtxGetStreamPriorityRange(int* leastPriority, int* greatestPriority);
 extern CUresult CUDAAPI cuCtxGetLimit(size_t* pvalue, CUlimit limit);

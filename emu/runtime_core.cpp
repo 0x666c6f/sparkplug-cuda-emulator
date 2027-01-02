@@ -3643,6 +3643,57 @@ CUresult CUDAAPI cuCtxSynchronize(void) {
   return rt_to_cu(check_capture_context_sync_locked(s, g_tls.ctx_stack.back()));
 }
 
+/* The context that cuCtxGetDevice_v2 and cuCtxSynchronize_v2 name: NULL is the current one (the top of the stack), and
+ * none is 201. A named context needs no current one (gpuq job 2618). A handle the driver never made or already destroyed
+ * ends the process inside the driver on a GB10, so there is nothing to match: the emulator refuses it with 201. */
+static CUresult cu_named_ctx_locked(RuntimeState& s, CUcontext ctx, CUcontext* out_handle, ContextRecord** out_rec) {
+  if (g_tls.in_callback) return CUDA_ERROR_NOT_PERMITTED;
+  if (!s.driver_initialized) return CUDA_ERROR_NOT_INITIALIZED;
+  const CUcontext h = ctx ? ctx : (g_tls.ctx_stack.empty() ? nullptr : g_tls.ctx_stack.back());
+  if (!h) return CUDA_ERROR_INVALID_CONTEXT;
+  auto it = s.contexts.find(h);
+  if (it == s.contexts.end()) return CUDA_ERROR_INVALID_CONTEXT;
+  *out_handle = h;
+  *out_rec = &it->second;
+  return CUDA_SUCCESS;
+}
+
+CUresult CUDAAPI cuCtxGetDevice_v2(CUdevice* device, CUcontext ctx) {
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  CUcontext h = nullptr;
+  ContextRecord* rec = nullptr;
+  const CUresult r = cu_named_ctx_locked(s, ctx, &h, &rec);
+  if (r != CUDA_SUCCESS) return r;
+  if (!device) return CUDA_ERROR_INVALID_VALUE;
+  *device = rec->dev;
+  return CUDA_SUCCESS;
+}
+
+/* Work runs when it is submitted, so what is left is a recording: one in the named context ends, in every mode and from
+ * any thread, and those of other contexts stay (gpuq job 2618). */
+CUresult CUDAAPI cuCtxSynchronize_v2(CUcontext ctx) {
+  RuntimeState& s = state();
+  std::lock_guard<std::mutex> lock(s.mu);
+  CUcontext h = nullptr;
+  ContextRecord* rec = nullptr;
+  const CUresult r = cu_named_ctx_locked(s, ctx, &h, &rec);
+  if (r != CUDA_SUCCESS) return r;
+  std::vector<uint64_t> ended;  // the recordings of that context, with every stream that joined them
+  for (const auto& kv : s.streams) {
+    if (kv.second.capture_status != cudaStreamCaptureStatusNone && kv.second.ctx == h && kv.second.capture_id != 0) {
+      ended.push_back(kv.second.capture_id);
+    }
+  }
+  for (auto& kv : s.streams) {
+    if (kv.second.capture_status != cudaStreamCaptureStatusActive) continue;
+    if (std::find(ended.begin(), ended.end(), kv.second.capture_id) != ended.end()) {
+      kv.second.capture_status = cudaStreamCaptureStatusInvalidated;
+    }
+  }
+  return ended.empty() ? CUDA_SUCCESS : CUDA_ERROR_STREAM_CAPTURE_UNSUPPORTED;
+}
+
 CUresult CUDAAPI cuCtxGetFlags(unsigned int* flags) {
   RuntimeState& s = state();
   std::lock_guard<std::mutex> lock(s.mu);

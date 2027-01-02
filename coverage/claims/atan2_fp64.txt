@@ -1,0 +1,5 @@
+fixture: tests/atan2_fp64
+family: math-fp64
+state: gb10
+answers: families.txt
+atan2

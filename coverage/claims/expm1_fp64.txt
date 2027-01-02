@@ -1,0 +1,5 @@
+fixture: tests/expm1_fp64
+family: math-fp64
+state: gb10
+answers: families.txt
+expm1

@@ -15,7 +15,7 @@
 A denominator is what CUDA's own headers declare, or a list of the statements that `ptxas` takes. The rows count different
 things, so there is no total. Where nobody has a full list, as for the whole PTX instruction set, the table says unknown.
 
-- FP64 functions of `<math.h>` count as absent: they go to the C library of the host, which is no evidence for a GPU.
+- FP64 functions of `<math.h>` use typed probes for the emulator entry points. FP64 execution and GB10 credit require explicit family claims, so float evidence and host-library calls alone give no GB10 credit.
 - [limits.tsv](limits.tsv) has the functions that the driver of the test machine does not have. They never count as equal.
 - For libcu++ only the headers are counted, not what is in them.
 

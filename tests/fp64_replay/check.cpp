@@ -120,9 +120,13 @@ int main(int argc, char** argv) {
       for (int b = 0; b < 8; ++b) bytes[i + b] = (unsigned char)(r >> (8 * b));
     }
     ++asked;
-    if (sha256(bytes.data(), bytes.size()) == digest) continue;
+    const std::string observed = sha256(bytes.data(), bytes.size());
+    if (observed == digest) continue;
     ++off;
-    if (!wrong) std::fprintf(stderr, "family %d chunk %d: not the GB10's words\n", g, c);
+    if (!wrong) {
+      std::fprintf(stderr, "family %d chunk %d: not the GB10's words\n", g, c);
+      std::fprintf(stderr, "GB10 mismatch: expected=%s observed=%s\n", digest, observed.c_str());
+    }
   }
   std::fclose(e), std::fclose(f);
   std::printf("%d of %d edges refused, %d of %d chunks refused\n", refused, edges, off, asked);

@@ -1,0 +1,5 @@
+fixture: tests/sincospi_fp64
+family: math-fp64
+state: gb10
+answers: families-cos.txt
+sincospi

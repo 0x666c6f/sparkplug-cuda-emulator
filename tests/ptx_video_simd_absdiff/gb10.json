@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2604
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false video_simd_absdiff.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "video_simd_absdiff.cu": "15b38a4b83a2b50608d96c5bc480e7640872b142408171908beddcd06517a52e"
+ },
+ "sha256": {
+  "video_simd_absdiff.out": "9360ef85d33fa9512aa7a8cb6cc18595cbb83cd071ed2e51d137d810007beb70"
+ },
+ "mutants": {
+  "vabsdiff2.s32 as u32": 49125,
+  "vsub4.u32.sat as s32": 63956
+ }
+}

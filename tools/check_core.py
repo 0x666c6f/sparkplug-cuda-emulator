@@ -47,6 +47,7 @@ CORE.add('emu/ptx_generic.h')  # atomics, loads and stores at generic addresses 
 CORE.add('emu/last_error.h')  # cudaGetLastError and cudaPeekAtLastError
 CORE.add('emu/ptx_bits.h')  # integer register operations from inline PTX
 CORE.add('emu/ptx_int.h')  # integer arithmetic operations from inline PTX
+CORE.add('emu/ptx_video_absdiff.h')  # SIMD video subtract with .sat and absolute difference from inline PTX
 CORE.add('emu/ptx_sreg.h')  # special-register reads from inline PTX
 CORE.add('emu/ptx_mem_order.h')  # memory-ordered ld/st from inline PTX
 CORE.add('emu/ptx_cvt_int.h')  # integer-to-integer conversions from inline PTX

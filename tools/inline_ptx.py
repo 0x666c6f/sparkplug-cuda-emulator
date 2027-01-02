@@ -1219,6 +1219,15 @@ INT_ARITH = dict(integer_arithmetic_forms())
 # Forms that main already lowers keep their lowering; the GB10 replay of these forms holds both.
 SCALAR.update({op: form for op, form in INT_ARITH.items() if op not in SCALAR})
 
+# SIMD video subtract with .sat and absolute difference, every lane of d written, as a GB10 gives them
+# (tests/ptx_video_simd_absdiff).
+for _op, _bits, _abs, _sats in (('vsub2', 16, 'false', ('.sat',)), ('vsub4', 8, 'false', ('.sat',)),
+                                ('vabsdiff2', 16, 'true', ('', '.sat')), ('vabsdiff4', 8, 'true', ('', '.sat'))):
+    for _t in ('u32', 's32'):
+        for _sat in _sats:
+            SCALAR[f'{_op}.{_t}.{_t}.{_t}{_sat}'] = (
+                'rrrr', f'::emu::ptx::video_absdiff::simd_sub<{_bits}, {str(_t[0] == "s").lower()}, {_abs}, {str(bool(_sat)).lower()}>')
+
 
 # Physical register bindings used by CUDA's saturated byte conversions
 # that are not covered by the word-source or word-destination families.

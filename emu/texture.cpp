@@ -12,6 +12,7 @@
 
 #include "approx_unit.h"
 #include "arith.h"
+#include "cuda_runtime_api.h" // cudaGetDeviceCount
 #include "runtime_state.h"
 
 namespace emu {
@@ -1206,6 +1207,40 @@ cudaError_t cudaArrayGetInfo(cudaChannelFormatDesc* desc, cudaExtent* extent, un
   if (desc) *desc = a->desc;
   if (extent) *extent = a->extent;
   if (flags) *flags = a->flags;
+  return cudaSuccess;
+}
+
+/* The widest texture of linear memory, as a GB10 answers it (tests/texture_linear_max_width): 2^32 bytes, at most 2^30 elements, of the bytes of one
+ * element, or of a block for the compressed kinds; 3 bytes for NV12. The kinds of packed, semi-planar and planar video are refused with
+ * cudaErrorInvalidValue, with their own channels; other channels, other kinds and a null format with cudaErrorInvalidChannelDescriptor, before a
+ * null width (cudaErrorInvalidValue) and a device that is not (cudaErrorInvalidDevice). */
+cudaError_t cudaDeviceGetTexture1DLinearMaxWidth(size_t* maxWidthInElements, const cudaChannelFormatDesc* fmtDesc, int device) {
+  if (!fmtDesc) return fail(cudaErrorInvalidValue);
+  const cudaChannelFormatDesc& d = *fmtDesc;
+  const auto is = [&](int x, int y, int z, int w) { return d.x == x && d.y == y && d.z == z && d.w == w; };
+  const int k = int(d.f);
+  size_t bytes = 0;
+  bool video = false;
+  uint32_t channels, bits;
+  if (k <= 2 && format_of(d, &channels, &bits)) bytes = channels * bits / 8;
+  else if (k == 4 && is(8, 8, 8, 0)) bytes = 3; // NV12
+  else if (k >= 5 && k <= 16) { // normalized: 8 bits of 1, 2 and 4 channels, then 16, unsigned (5 to 10) and signed (11 to 16)
+    const int n = (k - 5) % 6, b = n < 3 ? 8 : 16, c = n % 3 == 2 ? 4 : n % 3 + 1;
+    if (is(b, c > 1 ? b : 0, c > 2 ? b : 0, c > 3 ? b : 0)) bytes = size_t(b / 8 * c);
+  } else if (k >= 17 && k <= 22 && is(8, 8, 8, 8)) bytes = k < 19 ? 8 : 16;        // BC1, BC2 and BC3, with sRGB or not
+  else if ((k == 23 || k == 24) && is(8, 0, 0, 0)) bytes = 8;                      // BC4
+  else if ((k == 25 || k == 26) && is(8, 8, 0, 0)) bytes = 16;                     // BC5
+  else if ((k == 27 || k == 28) && is(16, 16, 16, 0)) bytes = 16;                  // BC6H
+  else if ((k == 29 || k == 30) && is(8, 8, 8, 8)) bytes = 16;                     // BC7
+  else if (k == 31 && is(10, 10, 10, 2)) bytes = 4;                                // 10-10-10-2
+  else if (k == 32 || k == 33) video = is(8, 8, 8, 8);                             // packed 4:2:2 and 4:4:4
+  else if (k >= 34 && k <= 45) video = k % 2 ? is(16, 16, 16, 0) : is(8, 8, 8, 0); // semi-planar and planar, of 8 and 16 bits
+  if (video) return fail(cudaErrorInvalidValue);
+  if (!bytes) return fail(cudaErrorInvalidChannelDescriptor);
+  if (!maxWidthInElements) return fail(cudaErrorInvalidValue);
+  int count = 0;
+  if (cudaGetDeviceCount(&count) != cudaSuccess || device < 0 || device >= count) return fail(cudaErrorInvalidDevice);
+  *maxWidthInElements = std::min<size_t>(size_t(1) << 30, (size_t(1) << 32) / bytes);
   return cudaSuccess;
 }
 

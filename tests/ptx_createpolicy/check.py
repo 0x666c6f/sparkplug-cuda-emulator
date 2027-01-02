@@ -55,6 +55,25 @@ def columns(raw):
     return [digest(words[j::WORDS].tobytes()) for j in range(WORDS)]
 
 
+def compiled():
+    """compiled.tsv, the GB10's words for 2,868 totals in 13 builds: exactly the totals where the two size classes
+    differ change their word with the build, and the emulator must stop on exactly those."""
+    lines = [line.split('\t') for line in (HERE / 'compiled.tsv').read_text().splitlines() if not line.startswith('#')]
+    builds, rows = lines[0][1:], lines[1:]
+    band = 0
+    for total, *codes in rows:
+        t = int(total, 16)
+        if oracle.folded_differently(t):
+            band += 1
+            run_time = [c for b, c in zip(builds, codes) if b.startswith('mem') or b.endswith(('-O0', '-G'))]
+            need(set(run_time) == {'R'} and len(set(codes)) > 1, (total, codes))
+        else:
+            need(set(codes) == {'B'}, (total, codes))
+    expected = sum(r - f for f, r in zip(oracle.FOLD, oracle.RUN))
+    need(band == expected == 2568, (band, expected))
+    return len(rows), len(builds), band
+
+
 def build(work, flags, library, emu, defines=()):
     raw, translated, report = (work / f for f in ('raw.ii', 'translated.ii', 'report.json'))
     subprocess.run([*flags, '-I', emu, '-I', emu / 'include', '-x', 'c++', '-E', '-P', '-DCUDA_EMULATOR_TRANSLATE_PTX',
@@ -80,6 +99,8 @@ def main():
     flags = [cc, '-O' + opt, '-std=c++17', '-fno-strict-aliasing', '-U_FORTIFY_SOURCE', '-fno-extern-tls-init',
              '-ffp-contract=off', '-DCUDA_EMU_CORE_TYPES_ONLY', '-pthread']
     need(gold['source'] == digest((HERE / 'policy.cu').read_bytes()), 'capture source digest mismatch')
+    need(gold['compiled']['file'] == digest((HERE / 'compiled.tsv').read_bytes()), 'compiled.tsv digest mismatch')
+    totals, builds, band = compiled()
     with tempfile.TemporaryDirectory(prefix='createpolicy-') as path:
         work = Path(path)
         exe, raw, command, lowered = build(work, flags, library, ROOT / 'emu')
@@ -96,10 +117,23 @@ def main():
         # The GB10.
         need(columns(normal) == gold['normal']['columns'], 'a column differs from the GB10')
         need(digest(normal) == gold['normal']['file'], 'file differs from the GB10')
-        for mode, message in (('band', 'the block size of this total differs on a GB10 when ptxas knows it'),
-                              ('word', 'PTX L2::cache_hint: unsupported cache policy')):
-            stop = subprocess.run([exe, mode], cwd=work, capture_output=True, text=True, timeout=60)
-            need(stop.returncode == -signal.SIGABRT and message in stop.stderr, (mode, stop.returncode, stop.stderr))
+        band_stop = 'PTX createpolicy.range: on a GB10 the block size of this total depends on how ptxas compiled it'
+        for args, message in ((['band'], band_stop), (['literal'], band_stop),
+                              (['word'], 'PTX L2::cache_hint: unsupported cache policy')):
+            stop = subprocess.run([exe, *args], cwd=work, capture_output=True, text=True, timeout=60)
+            need(stop.returncode == -signal.SIGABRT and message in stop.stderr, (args, stop.returncode, stop.stderr))
+        # The edges of each band: its first and last total stop, the totals just outside give the run-time class.
+        edges = 0
+        for f, r in zip(oracle.FOLD, oracle.RUN):
+            for t, inside in ((f - 1, False), (f, f < r), (r - 1, f < r), (r, False)):
+                got = subprocess.run([exe, 'band', hex(t)], cwd=work, capture_output=True, text=True, timeout=60)
+                if inside:
+                    need(got.returncode == -signal.SIGABRT and band_stop in got.stderr, (hex(t), got.returncode))
+                else:
+                    need(got.returncode == 0, (hex(t), got.returncode, got.stderr))
+                    w = int(got.stdout.split()[0], 16)
+                    need(w >> 56 == 0x1c and (w >> 52) & 15 == oracle.size_class(oracle.RUN, t), (hex(t), hex(w)))
+                edges += 1
         # A changed statement shows in its own three columns only, as on the GB10.
         exe_m, _, _, _ = build(work, flags, library, ROOT / 'emu', ['-DMUTANT'])
         mutant = run(work, exe_m)
@@ -129,9 +163,22 @@ def main():
             rows = sum(a != b for a, b in zip(columns(got), gold['normal']['columns']))
             need(digest(got) != gold['normal']['file'] and rows, f'fault not detected: {name}')
             shown.append(f'{name} ({rows} columns)')
+        # The model of #1341, which folded a literal total: the literal band case must then run, and is caught.
+        shutil.rmtree(emu, ignore_errors=True)
+        shutil.copytree(ROOT / 'emu', emu)
+        header = emu / 'ptx_inline.h'
+        source = header.read_text()
+        before = 'if (c != size_class(fold_steps, total))'
+        need(source.count(before) == 1, 'band stop')
+        header.write_text(source.replace(before, 'if (false)'))
+        faulty, _, _, _ = build(work, flags, library, emu)
+        got = subprocess.run([faulty, 'literal'], cwd=work, capture_output=True, text=True, timeout=60)
+        need(got.returncode == 0, 'the band fault did not change the literal case')
+        shown.append('no band stop (the literal case runs)')
     print(f'{len(forms)} createpolicy spellings: {ROWS:,} rows of {WORDS} words and {len(literal)} literal words equal '
-          f'to the GB10 and to the model; loads take every word. Refused: {len(REFUSED)} spellings, a folded total and '
-          f'a foreign word. Faults shown: mutant columns {changed}; {"; ".join(shown)}')
+          f'to the GB10 and to the model; loads take every word. Refused: {len(REFUSED)} spellings, a register and a '
+          f'literal total of the {band:,} that depend on the compilation ({totals:,} totals in {builds} GB10 builds), '
+          f'{edges} band edges and a foreign word. Faults shown: mutant columns {changed}; {"; ".join(shown)}')
 
 
 if __name__ == '__main__':

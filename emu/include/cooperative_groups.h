@@ -3,6 +3,9 @@
 
 #include "cuda_builtins.h"
 
+struct __half2;
+struct __nv_bfloat162;
+
 namespace cooperative_groups {
 namespace details {
 
@@ -66,8 +69,18 @@ unsigned match(unsigned mask, T value) {
 
 // For a partial warp, broadcast one source at a time. Every caller executes
 // the same sequence even if every destination chooses a different source.
+// CUDA 13.5 rejects group shuffles, reductions and scans of the paired
+// 16-bit types: they are not trivially copyable in its headers.
+template <class T>
+inline constexpr bool paired_half = false;
+template <>
+inline constexpr bool paired_half<::__half2> = true;
+template <>
+inline constexpr bool paired_half<::__nv_bfloat162> = true;
+
 template <class T>
 T exchange(unsigned mask, T value, unsigned src) {
+  static_assert(!paired_half<T>, "Type is not compatible with device shuffle (CUDA rejects __half2 and __nv_bfloat162)");
   static_assert(std::is_trivially_copyable_v<T> && sizeof(T) <= 32,
                 "group shuffle requires a trivially copyable value of at most 32 bytes");
   if (src >= count(mask)) emu::stop("group shuffle source is outside the group");
@@ -199,6 +212,16 @@ class thread_block : public thread_group {
 inline thread_block this_thread_block() {
   emu::running_lane();
   return thread_block();
+}
+
+// CUDA 13.5 on sm_80 and later keeps the scratch of multi-warp tiles in reserved shared memory, so the caller's
+// block_tile_memory holds no bytes and only names the largest block. Defining _CG_USER_PROVIDED_SHARED_MEMORY is not supported.
+template <unsigned MaxBlockSize = 1024>
+struct alignas(8) block_tile_memory {};
+
+template <unsigned MaxBlockSize>
+thread_block this_thread_block(block_tile_memory<MaxBlockSize>&) {
+  return this_thread_block();
 }
 
 // The whole grid. Only a cooperative launch can synchronize it; is_valid()
@@ -361,19 +384,141 @@ class tile : public collectives<tile<N>, N> {
   }
 };
 
+// CUDA 13.5's tiles of 64 to 512 threads meet through a word of warp bits for each width and one 8-byte slot for each warp
+// of the block, both in the block's reserved shared memory. The same steps run here: what a tile's warps see, and when,
+// is what CUDA's own code gives them.
+struct multi_warp_scratch {
+  uint64_t grid = 0, block = ~0ull;
+  unsigned barriers[5] = {};
+  unsigned long long slots[32] = {};
+};
+inline multi_warp_scratch& multi_warp_memory() {
+  // Blocks of a cluster run side by side, and a cluster has at most 16.
+  thread_local multi_warp_scratch blocks[16];
+  thread_local unsigned next = 0;
+  const uint64_t grid = emu::grid_id();
+  const uint64_t block = blockIdx.x + uint64_t(gridDim.x) * (blockIdx.y + uint64_t(gridDim.y) * blockIdx.z);
+  for (auto& b : blocks)
+    if (b.grid == grid && b.block == block) return b;
+  auto& b = blocks[next++ % 16];
+  b = multi_warp_scratch{};
+  b.grid = grid, b.block = block;
+  return b;
+}
+inline void wait_while(const unsigned& word, unsigned bits, unsigned set) {
+  while ((word & bits) == set) emu::look_again();
+}
+
 template <unsigned N>
 class multi_warp_tile {
-  static_assert(N == 64 || N == 128, "multi-warp tile metadata supports widths 64 and 128");
+  static_assert(N == 64 || N == 128 || N == 256 || N == 512, "Size must be one of 64/128/256/512");
+  static constexpr unsigned warps = N / 32;
+  static unsigned& arrived() {
+    unsigned id = 0;
+    for (unsigned n = N / 64; n > 1; n /= 2) ++id;
+    return multi_warp_memory().barriers[id];
+  }
+  static unsigned warp_bit() { return 1u << thread_block::thread_rank() / 32; }
+  static unsigned group_mask() {
+    return warps == 32 ? ~0u : ((1u << warps) - 1) << (warps * (thread_block::thread_rank() / N));
+  }
+  static unsigned long long& slot(unsigned warp) { return multi_warp_memory().slots[warp]; }
+  static unsigned first_warp() { return (thread_block::thread_rank() - thread_rank()) / 32; }
+  static bool master() { return thread_block::thread_rank() % 32 == 0; }
+  template <class T>
+  static void put(unsigned long long& to, const T& value) { memcpy(&to, &value, sizeof value); }
+  template <class T>
+  static T get(const unsigned long long& from) {
+    T value;
+    memcpy(&value, &from, sizeof value);
+    return value;
+  }
+
+  // The last warp to arrive does the work between the warps, then lets the others go. Each warp reads its own slot.
+  template <class F, class G>
+  static int vote(F in_warp, G between) {
+    in_warp(slot(thread_block::thread_rank() / 32));
+    __syncwarp(~0u);
+    unsigned old = 0;
+    if (master()) {
+      old = arrived();
+      arrived() |= warp_bit();
+    }
+    old = exchange(~0u, old, 0);
+    if (((old | warp_bit()) & group_mask()) == group_mask()) {
+      if (lane() < warps) between(slot(first_warp() + lane()));
+      __syncwarp(~0u);
+      if (master()) arrived() &= ~group_mask();
+    } else {
+      wait_while(arrived(), warp_bit(), warp_bit());
+    }
+    return get<int>(slot(thread_block::thread_rank() / 32));
+  }
+
+ protected:
+  // Each warp clears its bit, then the parent meets, as CUDA's constructor does.
+  template <class Parent>
+  static void start(const Parent& parent) {
+    __syncwarp(~0u);
+    if (master()) arrived() &= ~warp_bit();
+    parent.sync();
+  }
 
  public:
   static constexpr unsigned size() { return N; }
   static constexpr unsigned num_threads() { return N; }
   static unsigned thread_rank() { return thread_block::thread_rank() % N; }
-  static void sync() { emu::stop("multi-warp tile sync is not supported"); }
+  static void sync() {
+    __syncwarp(~0u);
+    if (master()) {
+      const unsigned old = arrived();
+      arrived() |= warp_bit();
+      if (((old | warp_bit()) & group_mask()) == group_mask())
+        arrived() &= ~group_mask();
+      else
+        wait_while(arrived(), warp_bit(), warp_bit());
+    }
+    __syncwarp(~0u);
+  }
+  // The source warp puts the value in its slot, the others wait for it there. All of a tile name the same source.
   template <class T>
-  T shfl(T, unsigned) const { emu::stop("multi-warp tile shfl is not supported"); }
-  int any(int) const { emu::stop("multi-warp tile any is not supported"); }
-  int all(int) const { emu::stop("multi-warp tile all is not supported"); }
+  T shfl(T value, unsigned src) const {
+    static_assert(std::is_trivially_copyable_v<T> && sizeof(T) <= 8,
+                  "Collectives with tiles larger than 32 threads are limited to types smaller then 8 bytes");
+    if (src >= N) emu::stop("multi-warp tile shuffle source is outside the tile");
+    const unsigned source_warp = src / 32;
+    auto& from = slot(first_warp() + source_warp);
+    if (thread_rank() / 32 == source_warp) {
+      __syncwarp(~0u);
+      if (thread_rank() == src) put(from, value);
+      __syncwarp(~0u);
+      if (master()) arrived() |= warp_bit();
+      __syncwarp(~0u);  // the warp runs on together on a GB10: no lane looks at the bit before its master set it
+      const T result = get<T>(from);
+      wait_while(arrived(), warp_bit(), warp_bit());
+      return result;
+    }
+    wait_while(arrived(), 1u << (first_warp() + source_warp), 0u);
+    const T result = get<T>(from);
+    sync();
+    return result;
+  }
+  int any(int pred) const {
+    const int own = details::vote(~0u, pred) != 0;
+    return vote([&](unsigned long long& to) { put(to, own); },
+                [](unsigned long long& to) {
+                  const int seen = details::vote(low_bits(warps), get<int>(to)) != 0;
+                  put(to, seen);
+                });
+  }
+  int all(int pred) const {
+    const int own = details::vote(~0u, pred) == ~0u;
+    return vote([&](unsigned long long& to) { put(to, own); },
+                [](unsigned long long& to) {
+                  const int seen = details::vote(low_bits(warps), get<int>(to)) == low_bits(warps);
+                  put(to, seen);
+                });
+  }
 };
 
 template <unsigned N>
@@ -393,11 +538,14 @@ template <unsigned N, class Parent>
 class thread_block_tile : public details::static_tile<N> {
   template <unsigned M, class P>
   friend thread_block_tile<M, P> tiled_partition(const P&);
-  thread_block_tile() = default;
+  explicit thread_block_tile(const Parent& parent) {
+    if constexpr (N > 32) this->start(parent);
+  }
 
  public:
   static unsigned meta_group_rank() { return Parent::thread_rank() / N; }
   static unsigned meta_group_size() { return (Parent::size() + N - 1) / N; }
+  operator thread_block_tile<N, void>() const { return thread_block_tile<N, void>(*this); }
 };
 
 template <unsigned N>
@@ -413,7 +561,9 @@ class thread_block_tile<N, void> : public details::erased_tile<N> {
   using details::static_tile<N>::sync;
   template <class P>
   thread_block_tile(const thread_block_tile<N, P>& g)
-      : rank_(g.meta_group_rank()), size_(g.meta_group_size()) {}
+      : rank_(g.meta_group_rank()), size_(g.meta_group_size()) {
+    if constexpr (N > 32) this->start(g);  // CUDA's conversion meets the tile, too
+  }
   unsigned meta_group_rank() const { return rank_; }
   unsigned meta_group_size() const { return size_; }
 };
@@ -430,7 +580,7 @@ thread_block_tile<N, Parent> tiled_partition(const Parent& parent) {
     if (parent.size() <= N || parent.size() % N)
       emu::stop("multi-warp tile requires a larger parent evenly divisible by tile width");
   }
-  return thread_block_tile<N, Parent>();
+  return thread_block_tile<N, Parent>(parent);
 }
 inline thread_block_tile<1> this_thread() { return thread_block_tile<1>(); }
 

@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_tex2dlayeredlod_resident texture_tex2dlayeredlod_resident_installed)
+add_executable(texture_tex2dlayeredlod_resident_replay tests/texture_tex2dlayeredlod_resident/replay.cpp)
+target_link_libraries(texture_tex2dlayeredlod_resident_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_tex2dlayeredlod_resident COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tex2dlayeredlod_resident/check.py" "$<TARGET_FILE:texture_tex2dlayeredlod_resident_replay>")
+add_test(NAME texture_tex2dlayeredlod_resident_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_tex2dlayeredlod_resident/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_tex2dlayeredlod_resident PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_tex2dlayeredlod_resident_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

@@ -4,60 +4,69 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '43 2 * * 2'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# A new head of a pull request cancels that pull request's older run.
-# Pushes to main share one group with cancel-in-progress false: a newer push replaces
-# an older main run that has not started yet, and never cancels a main run that is running.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('main-{0}', github.event_name) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  test:
-    strategy:
-      fail-fast: false
-      # Pull requests run two of the four combinations; pushes to main run all four.
-      matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"runner":"ubuntu-24.04","build":"Release"},{"runner":"ubuntu-24.04-arm","build":"Debug"}]}' || '{"include":[{"runner":"ubuntu-24.04","build":"Release"},{"runner":"ubuntu-24.04","build":"Debug"},{"runner":"ubuntu-24.04-arm","build":"Release"},{"runner":"ubuntu-24.04-arm","build":"Debug"}]}') }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    env:
-      BUILD_TYPE: ${{ matrix.build }}
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 1G
+  classify:
+    name: Classify CPU validation
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    outputs:
+      route: ${{ steps.scope.outputs.route }}
+      debug: ${{ steps.scope.outputs.debug }}
+      checkout: ${{ steps.scope.outputs.checkout }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
           fetch-depth: 0
-      # A pull request that changes only Markdown files or files under docs/ skips the
-      # build and the tests, but the job still runs and reports success, so no check is missing.
-      # Pushes to main always build and test.
-      - name: Changed files
-        id: changes
+      - name: Classify exact checkout
+        id: scope
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          docs_only=false
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ] && [ -n "$BASE_SHA" ]; then
-            files=$(git diff --name-only "$BASE_SHA" HEAD)
-            if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -qvE '(^docs/|\.md$)'; then
-              docs_only=true
-            fi
-            printf 'Changed files:\n%s\n' "$files"
-          fi
-          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
-          echo "Documentation only: $docs_only"
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 -IB .github/ci/cpu-route.py
+
+  test:
+    name: test (ubuntu-24.04-arm, Release)
+    needs: classify
+    if: >-
+      ${{ always() && !cancelled() &&
+      ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository)) }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    env:
+      BUILD_TYPE: Release
+      TEST_SELECTION: full
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 1G
+    steps: &cpu-steps
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - name: Sources and tools
-        if: steps.changes.outputs.docs_only != 'true'
         run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 tools/check_core.py
           python3 -B -m unittest tests/test_tools.py
       - name: Compiler cache
         id: ccache
-        if: steps.changes.outputs.docs_only != 'true'
         run: |
           missing=""
           command -v ccache >/dev/null || missing="$missing ccache"
@@ -68,25 +77,27 @@ jobs:
           echo "compiler=$(c++ -dumpfullversion)" >> "$GITHUB_OUTPUT"
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
       - name: Restore compiler cache
-        if: steps.changes.outputs.docs_only != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.ccache
-          key: ccache-${{ matrix.runner }}-${{ matrix.build }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-${{ github.sha }}
+          key: ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-${{ github.sha }}
           restore-keys: |
-            ccache-${{ matrix.runner }}-${{ matrix.build }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-
-            ccache-${{ matrix.runner }}-${{ matrix.build }}-gcc${{ steps.ccache.outputs.compiler }}-
+            ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-
+            ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-
       - name: Build
-        if: steps.changes.outputs.docs_only != 'true'
         run: |
           ccache --zero-stats >/dev/null || true
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCUDA_EMULATOR_FIXTURES=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build --parallel "$(nproc)"
       - name: Test
-        if: steps.changes.outputs.docs_only != 'true'
-        run: ctest --test-dir build --parallel "$(nproc)" --output-on-failure --no-tests=error
+        run: |
+          set -euo pipefail
+          if [ "$BUILD_TYPE" = Release ]; then
+            cmake -S . -B build-debug-roster -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCUDA_EMULATOR_FIXTURES=ON
+            python3 -IB .github/ci/cpu-roster.py parity build build-debug-roster
+          fi
+          python3 -IB .github/ci/cpu-roster.py run build "$TEST_SELECTION" "$(nproc)"
       - name: Quickstart from the installed package
-        if: steps.changes.outputs.docs_only != 'true'
         run: |
           cmake --install build --prefix "$PWD/build/package"
           cmake -S examples/quickstart -B build/example -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCMAKE_PREFIX_PATH="$PWD/build/package" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
@@ -94,11 +105,64 @@ jobs:
           build/example/quickstart
           python3 tools/check_core.py --package build/package
       - name: Compiler cache statistics
-        if: always() && steps.changes.outputs.docs_only != 'true'
+        if: always()
         run: ccache --show-stats || true
       - name: Save compiler cache
-        if: success() && steps.changes.outputs.docs_only != 'true'
+        if: success()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.ccache
-          key: ccache-${{ matrix.runner }}-${{ matrix.build }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-${{ github.sha }}
+          key: ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-${{ github.sha }}
+
+  debug:
+    name: test (ubuntu-24.04-arm, Debug)
+    needs: classify
+    if: >-
+      ${{ always() && !cancelled() &&
+      ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository)) &&
+      !(github.event_name == 'pull_request' && needs.classify.result == 'success' &&
+      needs.classify.outputs.checkout == github.sha && needs.classify.outputs.route == 'docs' &&
+      needs.classify.outputs.debug == 'skip') }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    env:
+      BUILD_TYPE: Debug
+      TEST_SELECTION: full
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 1G
+    steps: *cpu-steps
+
+  verdict:
+    name: CPU validation verdict
+    needs: [classify, test, debug]
+    if: >-
+      ${{ always() &&
+      ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository)) }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - name: Require applicable ARM verdicts
+        env:
+          CLASSIFIER_RESULT: ${{ needs.classify.result }}
+          ROUTE: ${{ needs.classify.outputs.route }}
+          DEBUG_SELECTION: ${{ needs.classify.outputs.debug }}
+          CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
+          RELEASE_RESULT: ${{ needs.test.result }}
+          DEBUG_RESULT: ${{ needs.debug.result }}
+        run: |
+          set -euo pipefail
+          printf 'Route=%s Debug=%s classifier=%s Release=%s Debug verdict=%s\n' \
+            "$ROUTE" "$DEBUG_SELECTION" "$CLASSIFIER_RESULT" "$RELEASE_RESULT" "$DEBUG_RESULT"
+          test "$CLASSIFIER_RESULT" = success
+          test -n "$CLASSIFIED_CHECKOUT"
+          test "$CLASSIFIED_CHECKOUT" = "$GITHUB_SHA"
+          test "$RELEASE_RESULT" = success
+          case "$ROUTE:$DEBUG_SELECTION" in
+            docs:skip) test "$GITHUB_EVENT_NAME" = pull_request && test "$DEBUG_RESULT" = skipped ;;
+            full:full) test "$DEBUG_RESULT" = success ;;
+            *) exit 1 ;;
+          esac

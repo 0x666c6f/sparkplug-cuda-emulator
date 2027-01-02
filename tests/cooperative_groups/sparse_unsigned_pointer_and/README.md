@@ -6,8 +6,8 @@ Sparse groups combine common high and low bits, an all-ones operand,
 a zero operand and a singleton.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public group
-reduction and one store per group. It replays both 64-byte captures in
+build this directory, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` as the CUDA build. It replays both 64-byte captures in
 ascending, descending and seeded:17 orders. The AND destinations are
 0x80000003, 0, 0xffffffff and 1. Substituting OR changes exactly three
 destinations, to 0xffffffff, 0xf1f0 and 0x30001. The singleton and all 12

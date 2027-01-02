@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2470
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false sad_pack.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "sad_pack.cu": "a0b018fde04abe89e7ed0c08f9550b1c9160f9caec2eb032f43c4b9b64709d37"
+ },
+ "sha256": {
+  "sad_pack.out": "065c78e92d389862e274fa3e75358a260dbb3a43a543d0b2caebcb303d680031"
+ },
+ "mutants": {
+  "sad.s64 as sad.u64": 4092,
+  "cvt.pack.sat.s8 as u8": 7831
+ }
+}

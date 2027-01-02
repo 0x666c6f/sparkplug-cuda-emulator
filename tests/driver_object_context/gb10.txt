@@ -1,0 +1,88 @@
+cuCtxGetCurrent(&cur)                                      0
+current 0
+cuStreamGetPriority(s, &v)                                 0
+priority -1
+cuStreamGetFlags(s, &u)                                    0
+flags 1
+cuStreamGetId(s, &id)                                      0
+cuStreamGetCtx(s, &sc)                                     0
+stream_ctx_is_primary 1
+cuStreamGetDevice(s, &sd)                                  0
+stream_device 0
+cuStreamGetPriority(s, nullptr)                            1
+cuStreamGetFlags(s, nullptr)                               1
+cuMemcpyHtoDAsync(p, b, 256, s)                            0
+cuMemcpyDtoDAsync(p + 1024, p, 256, s)                     0
+cuMemsetD8Async(p + 1024 + 64, 0xA5, 16, s)                0
+cuMemsetD32Async(p + 1024 + 128, 0x01020304u, 4, s)        0
+cuMemcpyAsync(p + 2048, p + 1024, 256, s)                  0
+cuMemcpyDtoHAsync(r, p + 2048, 256, s)                     0
+cuStreamSynchronize(s)                                     0
+bytes 03 a5 04 fc fnv d41a8e95
+cuEventRecord(e, s)                                        0
+cuEventSynchronize(e)                                      0
+cuEventQuery(e)                                            0
+cuEventRecord(f, s)                                        0
+cuEventSynchronize(f)                                      0
+cuEventElapsedTime(&ms, e, f)                              0
+elapsed_nonnegative 1
+cuEventRecordWithFlags(g, s, CU_EVENT_RECORD_DEFAULT)      0
+cuEventElapsedTime(&ms, e, g)                              400
+cuStreamWaitEvent(s, e, 0)                                 0
+cuMemAllocFromPoolAsync(&q, 256, pool, s)                  0
+cuMemAllocAsync(&q2, 256, s)                               0
+cuMemsetD8Async(q, 0x3C, 256, s)                           0
+cuMemcpyDtoHAsync(r, q, 4, s)                              0
+cuMemFreeAsync(q, s)                                       0
+cuMemFreeAsync(q2, s)                                      0
+cuStreamSynchronize(s)                                     0
+pool_bytes 3c 3c
+cuStreamQuery(nullptr)                                     201
+cuStreamQuery(CU_STREAM_LEGACY)                            201
+cuStreamQuery(CU_STREAM_PER_THREAD)                        201
+cuStreamSynchronize(nullptr)                               201
+cuStreamGetPriority(nullptr, &v)                           201
+cuStreamGetFlags(nullptr, &u)                              201
+cuStreamGetCtx(nullptr, &sc)                               201
+cuEventRecord(g, nullptr)                                  201
+cuStreamWaitEvent(nullptr, e, 0)                           201
+cuMemcpyHtoDAsync(p, b, 8, nullptr)                        201
+cuMemsetD8Async(p, 1, 8, nullptr)                          201
+cuMemAllocAsync(&q, 64, nullptr)                           201
+cuLaunchHostFunc(nullptr, [](void*) {}, nullptr)           201
+cuMemFree(0)                                               0
+cuMemFree(0x1234)                                          1
+cuMemFreeHost(nullptr)                                     0
+cuMemFreeHost(b)                                           1
+cuPointerGetAttribute(&v, CU_POINTER_ATTRIBUTE_MEMORY_TYPE, 0x1234) 1
+cuPointerGetAttribute(&pc, CU_POINTER_ATTRIBUTE_CONTEXT, p) 0
+pointer_ctx_is_primary 1
+cuPointerGetAttribute(&mt, CU_POINTER_ATTRIBUTE_MEMORY_TYPE, p) 0
+pointer_memory_type 2
+cuPointerGetAttribute(&ordinal, CU_POINTER_ATTRIBUTE_DEVICE_ORDINAL, p) 0
+pointer_ordinal 0
+cuPointerGetAttribute(&mt, CU_POINTER_ATTRIBUTE_MEMORY_TYPE, reinterpret_cast<CUdeviceptr>(h)) 0
+host_memory_type 1
+cuCtxCreate(&other, nullptr, 0, d)                         0
+cuStreamQuery(s)                                           0
+cuStreamGetCtx(s, &sc)                                     0
+other_stream_ctx_is_primary 1
+cuMemcpyHtoDAsync(p, b, 16, s)                             0
+cuEventRecord(e, s)                                        0
+cuStreamSynchronize(s)                                     0
+cuPointerGetAttribute(&pc, CU_POINTER_ATTRIBUTE_CONTEXT, p) 0
+other_pointer_ctx_is_primary 1
+cuCtxDestroy(other)                                        0
+cuCtxGetCurrent(&cur)                                      0
+current_after_destroy 0
+cuEventDestroy(g)                                          0
+cuEventDestroy(f)                                          0
+cuEventDestroy(e)                                          0
+cuMemFreeHost(h)                                           0
+cuMemFree(p)                                               0
+cuStreamDestroy(s)                                         0
+cuMemAlloc(&q, 8)                                          201
+cuStreamCreate(&s, 0)                                      201
+cuEventCreate(&e, 0)                                       201
+cuCtxSynchronize()                                         201
+cuMemcpyHtoD(q, b, 8)                                      201

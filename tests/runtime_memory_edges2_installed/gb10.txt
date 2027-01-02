@@ -1,0 +1,51 @@
+pitch2 65535 x 1: error 0, last 0, pitch 65536, pointer set
+pitch2 65536 x 1: error 0, last 0, pitch 65536, pointer set
+pitch2 1048576 x 1: error 0, last 0, pitch 1048576, pointer set
+pitch2 2147483647 x 1: error 0, last 0, pitch 2147483648, pointer set
+pitch2 2147483648 x 1: error 0, last 0, pitch 2147483648, pointer set
+pitch2 2147483649 x 1: error 0, last 0, pitch 2147484160, pointer set
+pitch2 4294967296 x 1: error 0, last 0, pitch 4294967296, pointer set
+copy2d2 device to device: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 device to managed: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 device to pinned: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 device to heap: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 managed to device: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 managed to managed: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 managed to pinned: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 managed to heap: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 pinned to device: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 pinned to managed: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 pinned to pinned: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 pinned to heap: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 heap to device: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 heap to managed: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 heap to pinned: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 heap to heap: error 0, last 0, sync 0, bytes d3e83705
+copy2d2 overlapping rows: error 0, last 0, sync 0, bytes ebefb205
+copy3d2 device to device: error 0, last 0, sync 0, bytes 76113a25
+copy3d2 device to pinned: error 0, last 0, sync 0, bytes 76113a25
+copy3d2 managed to device: error 0, last 0, sync 0, bytes 76113a25
+copy3d2 pinned to managed: error 0, last 0, sync 0, bytes 76113a25
+copy3d2 height past ysize: error 1, last 1, sync 0, bytes f05addc5
+copy3d2 depth with ysize 1: error 0, last 0, sync 0, bytes 79891675
+copy3d2 ysize 0: error 12, last 12, sync 0, bytes f05addc5
+set2 2d device: error 0, last 0, sync 0, bytes 46a3ac28
+set2 3d device: error 0, last 0, sync 0, bytes a69d1bc5
+set2 2d managed: error 0, last 0, sync 0, bytes 46a3ac28
+set2 3d managed: error 0, last 0, sync 0, bytes a69d1bc5
+set2 2d pinned: error 0, last 0, sync 0, bytes 46a3ac28
+set2 3d pinned: error 0, last 0, sync 0, bytes a69d1bc5
+set2 2d heap: error 0, last 0, sync 0, bytes 46a3ac28
+set2 3d heap: error 0, last 0, sync 0, bytes a69d1bc5
+set2 3d ysize 1: error 1, last 1, sync 0, bytes f422adc5
+set2 3d ysize 0: error 1, last 1, sync 0, bytes f422adc5
+set2 3d ysize 3: error 1, last 1, sync 0, bytes 4dace945
+attributes2 pool: error 0, last 0, type 2, device 0, device pointer +0, host pointer null
+attributes2 pool interior: error 0, last 0, type 2, device 0, device pointer +100, host pointer null
+attributes2 managed attached to the host: error 0, last 0, type 3, device 0, device pointer +0, host pointer +0
+attributes2 malloc3d: error 0, last 0, type 2, device 0, device pointer +0, host pointer null
+attributes2 malloc3d last row padding: error 0, last 0, type 2, device 0, device pointer +3071, host pointer null
+attributes2 device one past the end: error 0, last 0, type 0, device -1, device pointer +4096, host pointer +4096
+attributes2 static: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+attributes2 pool after free: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+end: last 0

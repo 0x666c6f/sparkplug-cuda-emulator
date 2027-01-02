@@ -1,0 +1,66 @@
+{
+ "note": "Each statement below gives the same output in both argument orders: the probe with exactly these calls rewritten to run right to left matched its gb10.txt on a GB10 (gpuq job 2512, CUDA 13.5, sm_121a) and on the emulator (installed replay, Release), as did the unchanged probe. Remove an entry when its statement changes; a new statement has to be sequenced or measured again.",
+ "measured": "gpuq job 2512",
+ "statements": [
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\"%s%d,%d,%d\", p ? \",\" : \"\", call(k, false, p, 0, s), call(k, true, p, 0, s), call(k, false, p, 1, s));",
+   "why": "two calls with effects: call, call, call",
+   "line_on_main": 30
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" null %d %d %d\", static_cast<int>(add_s(&c, g, nullptr, 0, nullptr)), static_cast<int>(add_s(nullptr, g, nullptr, 0, s)), static_cast<int>(add_s(&c, nullptr, nullptr, 0, s)));",
+   "why": "two calls with effects: add_s, add_s, add_s",
+   "line_on_main": 49
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" set %d %d\", static_cast<int>(set_s(a, s)), static_cast<int>(set_w(b, w)));",
+   "why": "two calls with effects: set_s, set_w",
+   "line_on_main": 59
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" other %d %d\", static_cast<int>(set_w(a, w)), static_cast<int>(set_s(b, s)));",
+   "why": "two calls with effects: set_w, set_s",
+   "line_on_main": 60
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" exec %d %d\", static_cast<int>(x_s(e, a, s)), static_cast<int>(x_w(e, b, w)));",
+   "why": "two calls with effects: x_s, x_w",
+   "line_on_main": 68
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" again %d own %d %d\", call(k, true, true, 0, defaults[i]), call(k, false, false, 0, s[0]), call(k, false, false, 0, s[2]));",
+   "why": "two calls with effects: call, call, call",
+   "line_on_main": 106
+  },
+  {
+   "file": "tests/driver_empty_semaphore_calls/probe.cpp",
+   "statement": "printf(\" %d %d\", cuImportExternalSemaphore(&x, &d), cudaImportExternalSemaphore(&y, &q));",
+   "why": "two calls with effects: cuImportExternalSemaphore, cudaImportExternalSemaphore",
+   "line_on_main": 154
+  },
+  {
+   "file": "tests/driver_managed_advice/probe.cpp",
+   "statement": "printf(\" null %d range %d %d\", cuMemRangeGetAttribute(nullptr, 4, static_cast<CUmem_range_attribute>(attr), p, SIZE), cuMemRangeGetAttribute(&v, 4, static_cast<CUmem_range_attribute>(attr), p, 0), cuMemRangeGetAttribute(&v, 4, static_cast<CUmem_range_attribute>(attr), 0, SIZE));",
+   "why": "two calls with effects: cuMemRangeGetAttribute, cuMemRangeGetAttribute, cuMemRangeGetAttribute",
+   "line_on_main": 129
+  },
+  {
+   "file": "tests/driver_managed_advice/probe.cpp",
+   "statement": "printf(\" %d %d\\n\", cuMemRangeGetAttribute(&v, 4, static_cast<CUmem_range_attribute>(attr), p, SIZE + 1), v);",
+   "why": "a call writes &v and another argument reads v",
+   "line_on_main": 132
+  },
+  {
+   "file": "tests/driver_vmm_import_properties/probe.cpp",
+   "statement": "printf(\" %d/%d/%d\", r, take(&out, -1, t), take(nullptr, fd, t));",
+   "why": "two calls with effects: take, take",
+   "line_on_main": 123
+  }
+ ]
+}

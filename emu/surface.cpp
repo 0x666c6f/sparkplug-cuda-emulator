@@ -58,6 +58,22 @@ Surface::~Surface() {
   table.views.erase(id_);
 }
 
+void surface::extent(cudaSurfaceObject_t object, unsigned& width, unsigned& height, unsigned& depth) {
+  running_lane();
+  auto& table = bindings();
+  std::lock_guard<std::mutex> lock(table.mutex);
+  auto it = table.views.find(object);
+  if (it == table.views.end()) stop("invalid or expired surface object");
+  const View& v = it->second;
+  width = unsigned(v.width);
+  switch (v.kind) {
+    case cudaSurfaceType1D: height = 0, depth = 0; break;
+    case cudaSurfaceType2D: height = unsigned(v.height), depth = 0; break;
+    case cudaSurfaceType1DLayered: height = unsigned(v.depth), depth = 0; break;
+    default: height = unsigned(v.height), depth = unsigned(v.depth); break;  // 3D, 2D layered and both cubemaps
+  }
+}
+
 void surface::transfer(cudaSurfaceObject_t object, int kind, int x, int y, int z, cudaSurfaceBoundaryMode mode,
                        void* value, size_t bytes, bool write) {
   running_lane();

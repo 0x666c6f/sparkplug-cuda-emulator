@@ -7,6 +7,11 @@
 
 #include <type_traits>
 
+// CUDA announces the FP8 types to C++ code that tests for them.
+#if defined(__cplusplus)
+#define __CUDA_FP8_TYPES_EXIST__
+#endif
+
 using __nv_fp8_storage_t = uint8_t;
 using __nv_fp8x2_storage_t = uint16_t;
 using __nv_fp8x4_storage_t = uint32_t;

@@ -13,7 +13,7 @@
 | `maps` | 1,500 maps whose fields `tensormap` changes to those of another one, in shared or in global memory, or whose rank alone grows. Then a tile by the new map | 7,680,096 |
 | `tiles_cluster` | 120 clusters of four blocks: one tile for the blocks of a mask, and one from each block into the next one | 2,949,152 |
 | `faults` | 16 changes of the PTX, one at a time. Each shows in the digests of its part, or stops | |
-| `names` | 9,295 names: 1,251 taken, 8,044 refused, each as by `ptxas` | |
+| `names` | 19,059 names: 1,460 taken as by `ptxas`, 257 that `ptxas` takes but PTX ISA 9.5 does not have refused with their reason (`isa()` of forms.py), 17,342 others refused as by `ptxas` | |
 | `stops` | 37 cases that must stop, with their words, and 9 beside them that must not | |
 | `races` | 15 cases under the race check, among them reads of the destination that come too early | |
 

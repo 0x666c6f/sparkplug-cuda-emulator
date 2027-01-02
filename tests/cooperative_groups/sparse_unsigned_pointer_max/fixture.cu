@@ -44,18 +44,10 @@ __global__ void store(Record* destinations, bool signed_order) {
   };
   const Word value = inputs[block][group.thread_rank()];
   Word* destination = &destinations[block].value;
-#ifdef __CUDACC__
   if (signed_order)
     cg::reduce_store_async(group, destination, value, SignedMaximum{});
   else
     cg::reduce_store_async(group, destination, value, cg::greater<Word>{});
-#else
-  // CPU reference for a single store of the group's minimum.
-  const Word maximum = signed_order
-      ? cg::reduce(group, value, SignedMaximum{})
-      : cg::reduce(group, value, cg::greater<Word>{});
-  if (group.thread_rank() == 0) *destination = maximum;
-#endif
   group.sync();
 }
 

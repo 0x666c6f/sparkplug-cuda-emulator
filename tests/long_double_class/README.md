@@ -5,7 +5,7 @@ nvcc makes a `long double` a `double` in device code, so these four take a doubl
 - **CUDA 13.0** gives the class of that double, 1 or 0: the sign bit, finite, infinite, NaN.
 - **CUDA 13.5** widens the double to 128 bits and its functions read the low 64 bits of those as a double. For a normal number, an infinity or a NaN, these hold the last four bits of the fraction at the top and zeros below; for a subnormal, the bits that stand 49 or more places behind its first one. So no input is infinite or NaN, every input is finite, and the sign is a bit of the fraction.
 
-The public names give 13.0's answers; `cuda_emu_class_signbitl<13050>` and the other three give 13.5's.
+The public names give 13.5's answers, and 13.0's with `CUDA_EMU_MATH_TOOLKIT=13000`; `cuda_emu_class_signbitl<13000>`, `<13050>` and the same of the other three give each toolkit's. The test builds both ways.
 
 | Word | 13.0 sign, finite, inf, nan | 13.5 sign, finite, inf, nan | |
 |---|---|---|---|

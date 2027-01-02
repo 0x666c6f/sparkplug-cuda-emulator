@@ -12,12 +12,12 @@ CTest also compares 0, -0, 1, -1 and the infinities with values that follow from
 put in their place, miss every digest. Left out of that are those with one right answer, such as `sqrtf` and `floorf`.
 `edges.txt` has 136 more inputs of 23 functions, with a GB10's answers in both modes: the nearest ones on each side of a comparison with a constant for which another place of that constant gives another answer,
 and more of `tgammaf` around 1.5 and of `erfcf` where its results become subnormal and 0. The sample alone passes with `tgammaf` going over to its other method 2,048 words too early or too late, and -1.5 then gives -1.18 for 2.36.
-The answers are 13.0's. Those of 13.5 are the same but for one input of `expm1f` and two of `erff`.
+The answers are 13.0's: the build sets `CUDA_EMU_MATH_TOOLKIT=13000`. Those of 13.5 are the same but for one input of `expm1f` and two of `erff`.
 For `fmaxf` and `fminf` the program checks pairs with signaling NaNs and with both zeros by name.
 The Bessel functions have a file of digests for each toolkit, `bessel-13.0.txt` and `bessel-13.5.txt`, made by its own `nvcc`.
 `bessel-edges.txt` has 71 inputs by name, on both sides of the constants at which they go over to another method, with a GB10's answers for 13.0 in both modes and then for 13.5.
 The first that the sample does not cover is that of `y0f` at 3EE4C176 (0.4468): its nearest inputs are 873 words below and 3,224 above.
-`accurate-13.5.txt` has `expm1f` and `erff` of CUDA 13.5. Its test also requires that these two names give the digests of 13.0, and that those miss.
+`accurate-13.5.txt` has `expm1f` and `erff` of CUDA 13.5. Its test asks the two names, which are 13.5's by default, and also requires that `expm1<13000>` and `erf<13000>` give the digests of 13.0, and that those miss.
 It has 24 inputs of `erff` by name, at the ends of the two ranges in which the toolkits take another polynomial or saturate.
 
 ```sh
@@ -57,13 +57,13 @@ same inputs, gave the answers of 13.0 for all of `fast` and for all others but t
 | `expm1f` | 22,758,778 |
 | `erff` | 353,987,744, and 352,939,182 with `-ftz=true` |
 
-The names of the emulator have these two as 13.0 does. Those of 13.5 are there as `expm1<13050>(x)` and `erf<13050>(x)` of `emu::device_math::Device<false>`, `true` for `-ftz=true`.
+The names of the emulator have these two as 13.5 does, like its `CUDART_VERSION` of 13050, and as 13.0 does in a build with `CUDA_EMU_MATH_TOOLKIT=13000`. Both are there as `expm1<13000>(x)`, `expm1<13050>(x)` and so on of `emu::device_math::Device<false>`, `true` for `-ftz=true`.
 The answers of the two `expm1f` are 1 place apart for 22,634,790 inputs and 2 for 123,988, all between 2^-24 and 88.72. Zeros, subnormals, infinities, NaNs and the first
 input that gives infinity are the same. The two `erff` are never more than 1 place apart. 13.0 gives 1 from 407A807F (3.9141) on and 13.5 from 407AA81C (3.9165) on. Zeros, infinities and
 NaNs are the same, and subnormals differ only where they are kept. Versions between the two were not compared.
 
 Of the Bessel functions it has both, `j0<13000>` and `j0<13050>` in `emu::device_math::Device`, each with the digests of its own toolkit. `j0f` and the other names
-are 13.0's, like the rest of the header. `j1f` and `y1f` have the same answers in both. The others differ:
+are 13.5's, or 13.0's with `CUDA_EMU_MATH_TOOLKIT=13000`, which `bessel-13.0` sets. `j1f` and `y1f` have the same answers in both. The others differ:
 
 | Function | Inputs of 2^32 with another answer in 13.5 | What 13.5 does |
 |---|---:|---|

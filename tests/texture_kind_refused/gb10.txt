@@ -1,0 +1,2233 @@
+0 kind-1/0,0,0,0/its-own linear mode0 create 20
+1 kind-1/0,0,0,0/its-own linear mode1 create 20
+2 kind-1/0,0,0,0/its-own linear mode2 create 20
+3 kind-1/0,0,0,0/its-own linear mode3 create 20
+4 kind-1/0,0,0,0/its-own pitch mode0 create 20
+5 kind-1/0,0,0,0/its-own pitch mode1 create 20
+6 kind-1/0,0,0,0/its-own pitch mode2 create 20
+7 kind-1/0,0,0,0/its-own pitch mode3 create 20
+8 kind-1/0,0,0,0/its-own plane cudaMallocArray 20
+9 kind-1/0,0,0,0/its-own layers cudaMalloc3DArray 20
+10 kind-1/0,0,0,0/its-own levels cudaMallocMipmappedArray 20
+11 kind-1/8,0,0,0 linear mode0 create 20
+12 kind-1/8,0,0,0 linear mode1 create 20
+13 kind-1/8,0,0,0 linear mode2 create 20
+14 kind-1/8,0,0,0 linear mode3 create 20
+15 kind-1/8,0,0,0 pitch mode0 create 20
+16 kind-1/8,0,0,0 pitch mode1 create 20
+17 kind-1/8,0,0,0 pitch mode2 create 20
+18 kind-1/8,0,0,0 pitch mode3 create 20
+19 kind-1/8,0,0,0 plane cudaMallocArray 20
+20 kind-1/8,0,0,0 layers cudaMalloc3DArray 20
+21 kind-1/8,0,0,0 levels cudaMallocMipmappedArray 20
+22 kind-1/8,8,8,8 linear mode0 create 20
+23 kind-1/8,8,8,8 linear mode1 create 20
+24 kind-1/8,8,8,8 linear mode2 create 20
+25 kind-1/8,8,8,8 linear mode3 create 20
+26 kind-1/8,8,8,8 pitch mode0 create 20
+27 kind-1/8,8,8,8 pitch mode1 create 20
+28 kind-1/8,8,8,8 pitch mode2 create 20
+29 kind-1/8,8,8,8 pitch mode3 create 20
+30 kind-1/8,8,8,8 plane cudaMallocArray 20
+31 kind-1/8,8,8,8 layers cudaMalloc3DArray 20
+32 kind-1/8,8,8,8 levels cudaMallocMipmappedArray 20
+33 kind-1/16,16,0,0 linear mode0 create 20
+34 kind-1/16,16,0,0 linear mode1 create 20
+35 kind-1/16,16,0,0 linear mode2 create 20
+36 kind-1/16,16,0,0 linear mode3 create 20
+37 kind-1/16,16,0,0 pitch mode0 create 20
+38 kind-1/16,16,0,0 pitch mode1 create 20
+39 kind-1/16,16,0,0 pitch mode2 create 20
+40 kind-1/16,16,0,0 pitch mode3 create 20
+41 kind-1/16,16,0,0 plane cudaMallocArray 20
+42 kind-1/16,16,0,0 layers cudaMalloc3DArray 20
+43 kind-1/16,16,0,0 levels cudaMallocMipmappedArray 20
+44 kind-1/16,16,16,0 linear mode0 create 20
+45 kind-1/16,16,16,0 linear mode1 create 20
+46 kind-1/16,16,16,0 linear mode2 create 20
+47 kind-1/16,16,16,0 linear mode3 create 20
+48 kind-1/16,16,16,0 pitch mode0 create 20
+49 kind-1/16,16,16,0 pitch mode1 create 20
+50 kind-1/16,16,16,0 pitch mode2 create 20
+51 kind-1/16,16,16,0 pitch mode3 create 20
+52 kind-1/16,16,16,0 plane cudaMallocArray 20
+53 kind-1/16,16,16,0 layers cudaMalloc3DArray 20
+54 kind-1/16,16,16,0 levels cudaMallocMipmappedArray 20
+55 kind-1/32,0,0,0 linear mode0 create 20
+56 kind-1/32,0,0,0 linear mode1 create 20
+57 kind-1/32,0,0,0 linear mode2 create 20
+58 kind-1/32,0,0,0 linear mode3 create 20
+59 kind-1/32,0,0,0 pitch mode0 create 20
+60 kind-1/32,0,0,0 pitch mode1 create 20
+61 kind-1/32,0,0,0 pitch mode2 create 20
+62 kind-1/32,0,0,0 pitch mode3 create 20
+63 kind-1/32,0,0,0 plane cudaMallocArray 20
+64 kind-1/32,0,0,0 layers cudaMalloc3DArray 20
+65 kind-1/32,0,0,0 levels cudaMallocMipmappedArray 20
+66 kind-1/10,10,10,2 linear mode0 create 20
+67 kind-1/10,10,10,2 linear mode1 create 20
+68 kind-1/10,10,10,2 linear mode2 create 20
+69 kind-1/10,10,10,2 linear mode3 create 20
+70 kind-1/10,10,10,2 pitch mode0 create 20
+71 kind-1/10,10,10,2 pitch mode1 create 20
+72 kind-1/10,10,10,2 pitch mode2 create 20
+73 kind-1/10,10,10,2 pitch mode3 create 20
+74 kind-1/10,10,10,2 plane cudaMallocArray 20
+75 kind-1/10,10,10,2 layers cudaMalloc3DArray 20
+76 kind-1/10,10,10,2 levels cudaMallocMipmappedArray 20
+77 kind3/0,0,0,0/its-own linear mode0 create 20
+78 kind3/0,0,0,0/its-own linear mode1 create 20
+79 kind3/0,0,0,0/its-own linear mode2 create 20
+80 kind3/0,0,0,0/its-own linear mode3 create 20
+81 kind3/0,0,0,0/its-own pitch mode0 create 20
+82 kind3/0,0,0,0/its-own pitch mode1 create 20
+83 kind3/0,0,0,0/its-own pitch mode2 create 20
+84 kind3/0,0,0,0/its-own pitch mode3 create 20
+85 kind3/0,0,0,0/its-own plane cudaMallocArray 20
+86 kind3/0,0,0,0/its-own layers cudaMalloc3DArray 20
+87 kind3/0,0,0,0/its-own levels cudaMallocMipmappedArray 20
+88 kind3/8,0,0,0 linear mode0 create 20
+89 kind3/8,0,0,0 linear mode1 create 20
+90 kind3/8,0,0,0 linear mode2 create 20
+91 kind3/8,0,0,0 linear mode3 create 20
+92 kind3/8,0,0,0 pitch mode0 create 20
+93 kind3/8,0,0,0 pitch mode1 create 20
+94 kind3/8,0,0,0 pitch mode2 create 20
+95 kind3/8,0,0,0 pitch mode3 create 20
+96 kind3/8,0,0,0 plane cudaMallocArray 20
+97 kind3/8,0,0,0 layers cudaMalloc3DArray 20
+98 kind3/8,0,0,0 levels cudaMallocMipmappedArray 20
+99 kind3/8,8,8,8 linear mode0 create 20
+100 kind3/8,8,8,8 linear mode1 create 20
+101 kind3/8,8,8,8 linear mode2 create 20
+102 kind3/8,8,8,8 linear mode3 create 20
+103 kind3/8,8,8,8 pitch mode0 create 20
+104 kind3/8,8,8,8 pitch mode1 create 20
+105 kind3/8,8,8,8 pitch mode2 create 20
+106 kind3/8,8,8,8 pitch mode3 create 20
+107 kind3/8,8,8,8 plane cudaMallocArray 20
+108 kind3/8,8,8,8 layers cudaMalloc3DArray 20
+109 kind3/8,8,8,8 levels cudaMallocMipmappedArray 20
+110 kind3/16,16,0,0 linear mode0 create 20
+111 kind3/16,16,0,0 linear mode1 create 20
+112 kind3/16,16,0,0 linear mode2 create 20
+113 kind3/16,16,0,0 linear mode3 create 20
+114 kind3/16,16,0,0 pitch mode0 create 20
+115 kind3/16,16,0,0 pitch mode1 create 20
+116 kind3/16,16,0,0 pitch mode2 create 20
+117 kind3/16,16,0,0 pitch mode3 create 20
+118 kind3/16,16,0,0 plane cudaMallocArray 20
+119 kind3/16,16,0,0 layers cudaMalloc3DArray 20
+120 kind3/16,16,0,0 levels cudaMallocMipmappedArray 20
+121 kind3/16,16,16,0 linear mode0 create 20
+122 kind3/16,16,16,0 linear mode1 create 20
+123 kind3/16,16,16,0 linear mode2 create 20
+124 kind3/16,16,16,0 linear mode3 create 20
+125 kind3/16,16,16,0 pitch mode0 create 20
+126 kind3/16,16,16,0 pitch mode1 create 20
+127 kind3/16,16,16,0 pitch mode2 create 20
+128 kind3/16,16,16,0 pitch mode3 create 20
+129 kind3/16,16,16,0 plane cudaMallocArray 20
+130 kind3/16,16,16,0 layers cudaMalloc3DArray 20
+131 kind3/16,16,16,0 levels cudaMallocMipmappedArray 20
+132 kind3/32,0,0,0 linear mode0 create 20
+133 kind3/32,0,0,0 linear mode1 create 20
+134 kind3/32,0,0,0 linear mode2 create 20
+135 kind3/32,0,0,0 linear mode3 create 20
+136 kind3/32,0,0,0 pitch mode0 create 20
+137 kind3/32,0,0,0 pitch mode1 create 20
+138 kind3/32,0,0,0 pitch mode2 create 20
+139 kind3/32,0,0,0 pitch mode3 create 20
+140 kind3/32,0,0,0 plane cudaMallocArray 20
+141 kind3/32,0,0,0 layers cudaMalloc3DArray 20
+142 kind3/32,0,0,0 levels cudaMallocMipmappedArray 20
+143 kind3/10,10,10,2 linear mode0 create 20
+144 kind3/10,10,10,2 linear mode1 create 20
+145 kind3/10,10,10,2 linear mode2 create 20
+146 kind3/10,10,10,2 linear mode3 create 20
+147 kind3/10,10,10,2 pitch mode0 create 20
+148 kind3/10,10,10,2 pitch mode1 create 20
+149 kind3/10,10,10,2 pitch mode2 create 20
+150 kind3/10,10,10,2 pitch mode3 create 20
+151 kind3/10,10,10,2 plane cudaMallocArray 20
+152 kind3/10,10,10,2 layers cudaMalloc3DArray 20
+153 kind3/10,10,10,2 levels cudaMallocMipmappedArray 20
+154 kind4/8,8,8,0/its-own linear mode0 create 1
+155 kind4/8,8,8,0/its-own linear mode1 create 1
+156 kind4/8,8,8,0/its-own linear mode2 create 1
+157 kind4/8,8,8,0/its-own linear mode3 create 1
+158 kind4/8,8,8,0/its-own pitch mode0 create 1
+159 kind4/8,8,8,0/its-own pitch mode1 create 1
+160 kind4/8,8,8,0/its-own pitch mode2 create 1
+161 kind4/8,8,8,0/its-own pitch mode3 create 1
+162 kind4/8,8,8,0/its-own plane cudaMallocArray 1
+163 kind4/8,8,8,0/its-own layers cudaMalloc3DArray 1
+164 kind4/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+165 kind4/8,0,0,0 linear mode0 create 20
+166 kind4/8,0,0,0 linear mode1 create 20
+167 kind4/8,0,0,0 linear mode2 create 20
+168 kind4/8,0,0,0 linear mode3 create 20
+169 kind4/8,0,0,0 pitch mode0 create 20
+170 kind4/8,0,0,0 pitch mode1 create 20
+171 kind4/8,0,0,0 pitch mode2 create 20
+172 kind4/8,0,0,0 pitch mode3 create 20
+173 kind4/8,0,0,0 plane cudaMallocArray 20
+174 kind4/8,0,0,0 layers cudaMalloc3DArray 20
+175 kind4/8,0,0,0 levels cudaMallocMipmappedArray 20
+176 kind4/8,8,8,8 linear mode0 create 20
+177 kind4/8,8,8,8 linear mode1 create 20
+178 kind4/8,8,8,8 linear mode2 create 20
+179 kind4/8,8,8,8 linear mode3 create 20
+180 kind4/8,8,8,8 pitch mode0 create 20
+181 kind4/8,8,8,8 pitch mode1 create 20
+182 kind4/8,8,8,8 pitch mode2 create 20
+183 kind4/8,8,8,8 pitch mode3 create 20
+184 kind4/8,8,8,8 plane cudaMallocArray 20
+185 kind4/8,8,8,8 layers cudaMalloc3DArray 20
+186 kind4/8,8,8,8 levels cudaMallocMipmappedArray 20
+187 kind4/16,16,0,0 linear mode0 create 20
+188 kind4/16,16,0,0 linear mode1 create 20
+189 kind4/16,16,0,0 linear mode2 create 20
+190 kind4/16,16,0,0 linear mode3 create 20
+191 kind4/16,16,0,0 pitch mode0 create 20
+192 kind4/16,16,0,0 pitch mode1 create 20
+193 kind4/16,16,0,0 pitch mode2 create 20
+194 kind4/16,16,0,0 pitch mode3 create 20
+195 kind4/16,16,0,0 plane cudaMallocArray 20
+196 kind4/16,16,0,0 layers cudaMalloc3DArray 20
+197 kind4/16,16,0,0 levels cudaMallocMipmappedArray 20
+198 kind4/16,16,16,0 linear mode0 create 20
+199 kind4/16,16,16,0 linear mode1 create 20
+200 kind4/16,16,16,0 linear mode2 create 20
+201 kind4/16,16,16,0 linear mode3 create 20
+202 kind4/16,16,16,0 pitch mode0 create 20
+203 kind4/16,16,16,0 pitch mode1 create 20
+204 kind4/16,16,16,0 pitch mode2 create 20
+205 kind4/16,16,16,0 pitch mode3 create 20
+206 kind4/16,16,16,0 plane cudaMallocArray 20
+207 kind4/16,16,16,0 layers cudaMalloc3DArray 20
+208 kind4/16,16,16,0 levels cudaMallocMipmappedArray 20
+209 kind4/32,0,0,0 linear mode0 create 20
+210 kind4/32,0,0,0 linear mode1 create 20
+211 kind4/32,0,0,0 linear mode2 create 20
+212 kind4/32,0,0,0 linear mode3 create 20
+213 kind4/32,0,0,0 pitch mode0 create 20
+214 kind4/32,0,0,0 pitch mode1 create 20
+215 kind4/32,0,0,0 pitch mode2 create 20
+216 kind4/32,0,0,0 pitch mode3 create 20
+217 kind4/32,0,0,0 plane cudaMallocArray 20
+218 kind4/32,0,0,0 layers cudaMalloc3DArray 20
+219 kind4/32,0,0,0 levels cudaMallocMipmappedArray 20
+220 kind4/10,10,10,2 linear mode0 create 20
+221 kind4/10,10,10,2 linear mode1 create 20
+222 kind4/10,10,10,2 linear mode2 create 20
+223 kind4/10,10,10,2 linear mode3 create 20
+224 kind4/10,10,10,2 pitch mode0 create 20
+225 kind4/10,10,10,2 pitch mode1 create 20
+226 kind4/10,10,10,2 pitch mode2 create 20
+227 kind4/10,10,10,2 pitch mode3 create 20
+228 kind4/10,10,10,2 plane cudaMallocArray 20
+229 kind4/10,10,10,2 layers cudaMalloc3DArray 20
+230 kind4/10,10,10,2 levels cudaMallocMipmappedArray 20
+231 kind17/8,8,8,8/its-own linear mode0 create 27
+232 kind17/8,8,8,8/its-own linear mode1 create 27
+233 kind17/8,8,8,8/its-own linear mode2 create 1
+234 kind17/8,8,8,8/its-own linear mode3 create 1
+235 kind17/8,8,8,8/its-own pitch mode0 create 27
+236 kind17/8,8,8,8/its-own pitch mode1 create 27
+237 kind17/8,8,8,8/its-own pitch mode2 create 1
+238 kind17/8,8,8,8/its-own pitch mode3 create 1
+239 kind17/8,0,0,0 linear mode0 create 20
+240 kind17/8,0,0,0 linear mode1 create 20
+241 kind17/8,0,0,0 linear mode2 create 20
+242 kind17/8,0,0,0 linear mode3 create 20
+243 kind17/8,0,0,0 pitch mode0 create 20
+244 kind17/8,0,0,0 pitch mode1 create 20
+245 kind17/8,0,0,0 pitch mode2 create 20
+246 kind17/8,0,0,0 pitch mode3 create 20
+247 kind17/8,0,0,0 plane cudaMallocArray 20
+248 kind17/8,0,0,0 layers cudaMalloc3DArray 20
+249 kind17/8,0,0,0 levels cudaMallocMipmappedArray 20
+250 kind17/16,16,0,0 linear mode0 create 20
+251 kind17/16,16,0,0 linear mode1 create 20
+252 kind17/16,16,0,0 linear mode2 create 20
+253 kind17/16,16,0,0 linear mode3 create 20
+254 kind17/16,16,0,0 pitch mode0 create 20
+255 kind17/16,16,0,0 pitch mode1 create 20
+256 kind17/16,16,0,0 pitch mode2 create 20
+257 kind17/16,16,0,0 pitch mode3 create 20
+258 kind17/16,16,0,0 plane cudaMallocArray 20
+259 kind17/16,16,0,0 layers cudaMalloc3DArray 20
+260 kind17/16,16,0,0 levels cudaMallocMipmappedArray 20
+261 kind17/16,16,16,0 linear mode0 create 20
+262 kind17/16,16,16,0 linear mode1 create 20
+263 kind17/16,16,16,0 linear mode2 create 20
+264 kind17/16,16,16,0 linear mode3 create 20
+265 kind17/16,16,16,0 pitch mode0 create 20
+266 kind17/16,16,16,0 pitch mode1 create 20
+267 kind17/16,16,16,0 pitch mode2 create 20
+268 kind17/16,16,16,0 pitch mode3 create 20
+269 kind17/16,16,16,0 plane cudaMallocArray 20
+270 kind17/16,16,16,0 layers cudaMalloc3DArray 20
+271 kind17/16,16,16,0 levels cudaMallocMipmappedArray 20
+272 kind17/32,0,0,0 linear mode0 create 20
+273 kind17/32,0,0,0 linear mode1 create 20
+274 kind17/32,0,0,0 linear mode2 create 20
+275 kind17/32,0,0,0 linear mode3 create 20
+276 kind17/32,0,0,0 pitch mode0 create 20
+277 kind17/32,0,0,0 pitch mode1 create 20
+278 kind17/32,0,0,0 pitch mode2 create 20
+279 kind17/32,0,0,0 pitch mode3 create 20
+280 kind17/32,0,0,0 plane cudaMallocArray 20
+281 kind17/32,0,0,0 layers cudaMalloc3DArray 20
+282 kind17/32,0,0,0 levels cudaMallocMipmappedArray 20
+283 kind17/10,10,10,2 linear mode0 create 20
+284 kind17/10,10,10,2 linear mode1 create 20
+285 kind17/10,10,10,2 linear mode2 create 20
+286 kind17/10,10,10,2 linear mode3 create 20
+287 kind17/10,10,10,2 pitch mode0 create 20
+288 kind17/10,10,10,2 pitch mode1 create 20
+289 kind17/10,10,10,2 pitch mode2 create 20
+290 kind17/10,10,10,2 pitch mode3 create 20
+291 kind17/10,10,10,2 plane cudaMallocArray 20
+292 kind17/10,10,10,2 layers cudaMalloc3DArray 20
+293 kind17/10,10,10,2 levels cudaMallocMipmappedArray 20
+294 kind18/8,8,8,8/its-own linear mode0 create 27
+295 kind18/8,8,8,8/its-own linear mode1 create 27
+296 kind18/8,8,8,8/its-own linear mode2 create 1
+297 kind18/8,8,8,8/its-own linear mode3 create 1
+298 kind18/8,8,8,8/its-own pitch mode0 create 27
+299 kind18/8,8,8,8/its-own pitch mode1 create 27
+300 kind18/8,8,8,8/its-own pitch mode2 create 1
+301 kind18/8,8,8,8/its-own pitch mode3 create 1
+302 kind18/8,0,0,0 linear mode0 create 20
+303 kind18/8,0,0,0 linear mode1 create 20
+304 kind18/8,0,0,0 linear mode2 create 20
+305 kind18/8,0,0,0 linear mode3 create 20
+306 kind18/8,0,0,0 pitch mode0 create 20
+307 kind18/8,0,0,0 pitch mode1 create 20
+308 kind18/8,0,0,0 pitch mode2 create 20
+309 kind18/8,0,0,0 pitch mode3 create 20
+310 kind18/8,0,0,0 plane cudaMallocArray 20
+311 kind18/8,0,0,0 layers cudaMalloc3DArray 20
+312 kind18/8,0,0,0 levels cudaMallocMipmappedArray 20
+313 kind18/16,16,0,0 linear mode0 create 20
+314 kind18/16,16,0,0 linear mode1 create 20
+315 kind18/16,16,0,0 linear mode2 create 20
+316 kind18/16,16,0,0 linear mode3 create 20
+317 kind18/16,16,0,0 pitch mode0 create 20
+318 kind18/16,16,0,0 pitch mode1 create 20
+319 kind18/16,16,0,0 pitch mode2 create 20
+320 kind18/16,16,0,0 pitch mode3 create 20
+321 kind18/16,16,0,0 plane cudaMallocArray 20
+322 kind18/16,16,0,0 layers cudaMalloc3DArray 20
+323 kind18/16,16,0,0 levels cudaMallocMipmappedArray 20
+324 kind18/16,16,16,0 linear mode0 create 20
+325 kind18/16,16,16,0 linear mode1 create 20
+326 kind18/16,16,16,0 linear mode2 create 20
+327 kind18/16,16,16,0 linear mode3 create 20
+328 kind18/16,16,16,0 pitch mode0 create 20
+329 kind18/16,16,16,0 pitch mode1 create 20
+330 kind18/16,16,16,0 pitch mode2 create 20
+331 kind18/16,16,16,0 pitch mode3 create 20
+332 kind18/16,16,16,0 plane cudaMallocArray 20
+333 kind18/16,16,16,0 layers cudaMalloc3DArray 20
+334 kind18/16,16,16,0 levels cudaMallocMipmappedArray 20
+335 kind18/32,0,0,0 linear mode0 create 20
+336 kind18/32,0,0,0 linear mode1 create 20
+337 kind18/32,0,0,0 linear mode2 create 20
+338 kind18/32,0,0,0 linear mode3 create 20
+339 kind18/32,0,0,0 pitch mode0 create 20
+340 kind18/32,0,0,0 pitch mode1 create 20
+341 kind18/32,0,0,0 pitch mode2 create 20
+342 kind18/32,0,0,0 pitch mode3 create 20
+343 kind18/32,0,0,0 plane cudaMallocArray 20
+344 kind18/32,0,0,0 layers cudaMalloc3DArray 20
+345 kind18/32,0,0,0 levels cudaMallocMipmappedArray 20
+346 kind18/10,10,10,2 linear mode0 create 20
+347 kind18/10,10,10,2 linear mode1 create 20
+348 kind18/10,10,10,2 linear mode2 create 20
+349 kind18/10,10,10,2 linear mode3 create 20
+350 kind18/10,10,10,2 pitch mode0 create 20
+351 kind18/10,10,10,2 pitch mode1 create 20
+352 kind18/10,10,10,2 pitch mode2 create 20
+353 kind18/10,10,10,2 pitch mode3 create 20
+354 kind18/10,10,10,2 plane cudaMallocArray 20
+355 kind18/10,10,10,2 layers cudaMalloc3DArray 20
+356 kind18/10,10,10,2 levels cudaMallocMipmappedArray 20
+357 kind19/8,8,8,8/its-own linear mode0 create 27
+358 kind19/8,8,8,8/its-own linear mode1 create 27
+359 kind19/8,8,8,8/its-own linear mode2 create 1
+360 kind19/8,8,8,8/its-own linear mode3 create 1
+361 kind19/8,8,8,8/its-own pitch mode0 create 27
+362 kind19/8,8,8,8/its-own pitch mode1 create 27
+363 kind19/8,8,8,8/its-own pitch mode2 create 1
+364 kind19/8,8,8,8/its-own pitch mode3 create 1
+365 kind19/8,0,0,0 linear mode0 create 20
+366 kind19/8,0,0,0 linear mode1 create 20
+367 kind19/8,0,0,0 linear mode2 create 20
+368 kind19/8,0,0,0 linear mode3 create 20
+369 kind19/8,0,0,0 pitch mode0 create 20
+370 kind19/8,0,0,0 pitch mode1 create 20
+371 kind19/8,0,0,0 pitch mode2 create 20
+372 kind19/8,0,0,0 pitch mode3 create 20
+373 kind19/8,0,0,0 plane cudaMallocArray 20
+374 kind19/8,0,0,0 layers cudaMalloc3DArray 20
+375 kind19/8,0,0,0 levels cudaMallocMipmappedArray 20
+376 kind19/16,16,0,0 linear mode0 create 20
+377 kind19/16,16,0,0 linear mode1 create 20
+378 kind19/16,16,0,0 linear mode2 create 20
+379 kind19/16,16,0,0 linear mode3 create 20
+380 kind19/16,16,0,0 pitch mode0 create 20
+381 kind19/16,16,0,0 pitch mode1 create 20
+382 kind19/16,16,0,0 pitch mode2 create 20
+383 kind19/16,16,0,0 pitch mode3 create 20
+384 kind19/16,16,0,0 plane cudaMallocArray 20
+385 kind19/16,16,0,0 layers cudaMalloc3DArray 20
+386 kind19/16,16,0,0 levels cudaMallocMipmappedArray 20
+387 kind19/16,16,16,0 linear mode0 create 20
+388 kind19/16,16,16,0 linear mode1 create 20
+389 kind19/16,16,16,0 linear mode2 create 20
+390 kind19/16,16,16,0 linear mode3 create 20
+391 kind19/16,16,16,0 pitch mode0 create 20
+392 kind19/16,16,16,0 pitch mode1 create 20
+393 kind19/16,16,16,0 pitch mode2 create 20
+394 kind19/16,16,16,0 pitch mode3 create 20
+395 kind19/16,16,16,0 plane cudaMallocArray 20
+396 kind19/16,16,16,0 layers cudaMalloc3DArray 20
+397 kind19/16,16,16,0 levels cudaMallocMipmappedArray 20
+398 kind19/32,0,0,0 linear mode0 create 20
+399 kind19/32,0,0,0 linear mode1 create 20
+400 kind19/32,0,0,0 linear mode2 create 20
+401 kind19/32,0,0,0 linear mode3 create 20
+402 kind19/32,0,0,0 pitch mode0 create 20
+403 kind19/32,0,0,0 pitch mode1 create 20
+404 kind19/32,0,0,0 pitch mode2 create 20
+405 kind19/32,0,0,0 pitch mode3 create 20
+406 kind19/32,0,0,0 plane cudaMallocArray 20
+407 kind19/32,0,0,0 layers cudaMalloc3DArray 20
+408 kind19/32,0,0,0 levels cudaMallocMipmappedArray 20
+409 kind19/10,10,10,2 linear mode0 create 20
+410 kind19/10,10,10,2 linear mode1 create 20
+411 kind19/10,10,10,2 linear mode2 create 20
+412 kind19/10,10,10,2 linear mode3 create 20
+413 kind19/10,10,10,2 pitch mode0 create 20
+414 kind19/10,10,10,2 pitch mode1 create 20
+415 kind19/10,10,10,2 pitch mode2 create 20
+416 kind19/10,10,10,2 pitch mode3 create 20
+417 kind19/10,10,10,2 plane cudaMallocArray 20
+418 kind19/10,10,10,2 layers cudaMalloc3DArray 20
+419 kind19/10,10,10,2 levels cudaMallocMipmappedArray 20
+420 kind20/8,8,8,8/its-own linear mode0 create 27
+421 kind20/8,8,8,8/its-own linear mode1 create 27
+422 kind20/8,8,8,8/its-own linear mode2 create 1
+423 kind20/8,8,8,8/its-own linear mode3 create 1
+424 kind20/8,8,8,8/its-own pitch mode0 create 27
+425 kind20/8,8,8,8/its-own pitch mode1 create 27
+426 kind20/8,8,8,8/its-own pitch mode2 create 1
+427 kind20/8,8,8,8/its-own pitch mode3 create 1
+428 kind20/8,0,0,0 linear mode0 create 20
+429 kind20/8,0,0,0 linear mode1 create 20
+430 kind20/8,0,0,0 linear mode2 create 20
+431 kind20/8,0,0,0 linear mode3 create 20
+432 kind20/8,0,0,0 pitch mode0 create 20
+433 kind20/8,0,0,0 pitch mode1 create 20
+434 kind20/8,0,0,0 pitch mode2 create 20
+435 kind20/8,0,0,0 pitch mode3 create 20
+436 kind20/8,0,0,0 plane cudaMallocArray 20
+437 kind20/8,0,0,0 layers cudaMalloc3DArray 20
+438 kind20/8,0,0,0 levels cudaMallocMipmappedArray 20
+439 kind20/16,16,0,0 linear mode0 create 20
+440 kind20/16,16,0,0 linear mode1 create 20
+441 kind20/16,16,0,0 linear mode2 create 20
+442 kind20/16,16,0,0 linear mode3 create 20
+443 kind20/16,16,0,0 pitch mode0 create 20
+444 kind20/16,16,0,0 pitch mode1 create 20
+445 kind20/16,16,0,0 pitch mode2 create 20
+446 kind20/16,16,0,0 pitch mode3 create 20
+447 kind20/16,16,0,0 plane cudaMallocArray 20
+448 kind20/16,16,0,0 layers cudaMalloc3DArray 20
+449 kind20/16,16,0,0 levels cudaMallocMipmappedArray 20
+450 kind20/16,16,16,0 linear mode0 create 20
+451 kind20/16,16,16,0 linear mode1 create 20
+452 kind20/16,16,16,0 linear mode2 create 20
+453 kind20/16,16,16,0 linear mode3 create 20
+454 kind20/16,16,16,0 pitch mode0 create 20
+455 kind20/16,16,16,0 pitch mode1 create 20
+456 kind20/16,16,16,0 pitch mode2 create 20
+457 kind20/16,16,16,0 pitch mode3 create 20
+458 kind20/16,16,16,0 plane cudaMallocArray 20
+459 kind20/16,16,16,0 layers cudaMalloc3DArray 20
+460 kind20/16,16,16,0 levels cudaMallocMipmappedArray 20
+461 kind20/32,0,0,0 linear mode0 create 20
+462 kind20/32,0,0,0 linear mode1 create 20
+463 kind20/32,0,0,0 linear mode2 create 20
+464 kind20/32,0,0,0 linear mode3 create 20
+465 kind20/32,0,0,0 pitch mode0 create 20
+466 kind20/32,0,0,0 pitch mode1 create 20
+467 kind20/32,0,0,0 pitch mode2 create 20
+468 kind20/32,0,0,0 pitch mode3 create 20
+469 kind20/32,0,0,0 plane cudaMallocArray 20
+470 kind20/32,0,0,0 layers cudaMalloc3DArray 20
+471 kind20/32,0,0,0 levels cudaMallocMipmappedArray 20
+472 kind20/10,10,10,2 linear mode0 create 20
+473 kind20/10,10,10,2 linear mode1 create 20
+474 kind20/10,10,10,2 linear mode2 create 20
+475 kind20/10,10,10,2 linear mode3 create 20
+476 kind20/10,10,10,2 pitch mode0 create 20
+477 kind20/10,10,10,2 pitch mode1 create 20
+478 kind20/10,10,10,2 pitch mode2 create 20
+479 kind20/10,10,10,2 pitch mode3 create 20
+480 kind20/10,10,10,2 plane cudaMallocArray 20
+481 kind20/10,10,10,2 layers cudaMalloc3DArray 20
+482 kind20/10,10,10,2 levels cudaMallocMipmappedArray 20
+483 kind21/8,8,8,8/its-own linear mode0 create 27
+484 kind21/8,8,8,8/its-own linear mode1 create 27
+485 kind21/8,8,8,8/its-own linear mode2 create 1
+486 kind21/8,8,8,8/its-own linear mode3 create 1
+487 kind21/8,8,8,8/its-own pitch mode0 create 27
+488 kind21/8,8,8,8/its-own pitch mode1 create 27
+489 kind21/8,8,8,8/its-own pitch mode2 create 1
+490 kind21/8,8,8,8/its-own pitch mode3 create 1
+491 kind21/8,0,0,0 linear mode0 create 20
+492 kind21/8,0,0,0 linear mode1 create 20
+493 kind21/8,0,0,0 linear mode2 create 20
+494 kind21/8,0,0,0 linear mode3 create 20
+495 kind21/8,0,0,0 pitch mode0 create 20
+496 kind21/8,0,0,0 pitch mode1 create 20
+497 kind21/8,0,0,0 pitch mode2 create 20
+498 kind21/8,0,0,0 pitch mode3 create 20
+499 kind21/8,0,0,0 plane cudaMallocArray 20
+500 kind21/8,0,0,0 layers cudaMalloc3DArray 20
+501 kind21/8,0,0,0 levels cudaMallocMipmappedArray 20
+502 kind21/16,16,0,0 linear mode0 create 20
+503 kind21/16,16,0,0 linear mode1 create 20
+504 kind21/16,16,0,0 linear mode2 create 20
+505 kind21/16,16,0,0 linear mode3 create 20
+506 kind21/16,16,0,0 pitch mode0 create 20
+507 kind21/16,16,0,0 pitch mode1 create 20
+508 kind21/16,16,0,0 pitch mode2 create 20
+509 kind21/16,16,0,0 pitch mode3 create 20
+510 kind21/16,16,0,0 plane cudaMallocArray 20
+511 kind21/16,16,0,0 layers cudaMalloc3DArray 20
+512 kind21/16,16,0,0 levels cudaMallocMipmappedArray 20
+513 kind21/16,16,16,0 linear mode0 create 20
+514 kind21/16,16,16,0 linear mode1 create 20
+515 kind21/16,16,16,0 linear mode2 create 20
+516 kind21/16,16,16,0 linear mode3 create 20
+517 kind21/16,16,16,0 pitch mode0 create 20
+518 kind21/16,16,16,0 pitch mode1 create 20
+519 kind21/16,16,16,0 pitch mode2 create 20
+520 kind21/16,16,16,0 pitch mode3 create 20
+521 kind21/16,16,16,0 plane cudaMallocArray 20
+522 kind21/16,16,16,0 layers cudaMalloc3DArray 20
+523 kind21/16,16,16,0 levels cudaMallocMipmappedArray 20
+524 kind21/32,0,0,0 linear mode0 create 20
+525 kind21/32,0,0,0 linear mode1 create 20
+526 kind21/32,0,0,0 linear mode2 create 20
+527 kind21/32,0,0,0 linear mode3 create 20
+528 kind21/32,0,0,0 pitch mode0 create 20
+529 kind21/32,0,0,0 pitch mode1 create 20
+530 kind21/32,0,0,0 pitch mode2 create 20
+531 kind21/32,0,0,0 pitch mode3 create 20
+532 kind21/32,0,0,0 plane cudaMallocArray 20
+533 kind21/32,0,0,0 layers cudaMalloc3DArray 20
+534 kind21/32,0,0,0 levels cudaMallocMipmappedArray 20
+535 kind21/10,10,10,2 linear mode0 create 20
+536 kind21/10,10,10,2 linear mode1 create 20
+537 kind21/10,10,10,2 linear mode2 create 20
+538 kind21/10,10,10,2 linear mode3 create 20
+539 kind21/10,10,10,2 pitch mode0 create 20
+540 kind21/10,10,10,2 pitch mode1 create 20
+541 kind21/10,10,10,2 pitch mode2 create 20
+542 kind21/10,10,10,2 pitch mode3 create 20
+543 kind21/10,10,10,2 plane cudaMallocArray 20
+544 kind21/10,10,10,2 layers cudaMalloc3DArray 20
+545 kind21/10,10,10,2 levels cudaMallocMipmappedArray 20
+546 kind22/8,8,8,8/its-own linear mode0 create 27
+547 kind22/8,8,8,8/its-own linear mode1 create 27
+548 kind22/8,8,8,8/its-own linear mode2 create 1
+549 kind22/8,8,8,8/its-own linear mode3 create 1
+550 kind22/8,8,8,8/its-own pitch mode0 create 27
+551 kind22/8,8,8,8/its-own pitch mode1 create 27
+552 kind22/8,8,8,8/its-own pitch mode2 create 1
+553 kind22/8,8,8,8/its-own pitch mode3 create 1
+554 kind22/8,0,0,0 linear mode0 create 20
+555 kind22/8,0,0,0 linear mode1 create 20
+556 kind22/8,0,0,0 linear mode2 create 20
+557 kind22/8,0,0,0 linear mode3 create 20
+558 kind22/8,0,0,0 pitch mode0 create 20
+559 kind22/8,0,0,0 pitch mode1 create 20
+560 kind22/8,0,0,0 pitch mode2 create 20
+561 kind22/8,0,0,0 pitch mode3 create 20
+562 kind22/8,0,0,0 plane cudaMallocArray 20
+563 kind22/8,0,0,0 layers cudaMalloc3DArray 20
+564 kind22/8,0,0,0 levels cudaMallocMipmappedArray 20
+565 kind22/16,16,0,0 linear mode0 create 20
+566 kind22/16,16,0,0 linear mode1 create 20
+567 kind22/16,16,0,0 linear mode2 create 20
+568 kind22/16,16,0,0 linear mode3 create 20
+569 kind22/16,16,0,0 pitch mode0 create 20
+570 kind22/16,16,0,0 pitch mode1 create 20
+571 kind22/16,16,0,0 pitch mode2 create 20
+572 kind22/16,16,0,0 pitch mode3 create 20
+573 kind22/16,16,0,0 plane cudaMallocArray 20
+574 kind22/16,16,0,0 layers cudaMalloc3DArray 20
+575 kind22/16,16,0,0 levels cudaMallocMipmappedArray 20
+576 kind22/16,16,16,0 linear mode0 create 20
+577 kind22/16,16,16,0 linear mode1 create 20
+578 kind22/16,16,16,0 linear mode2 create 20
+579 kind22/16,16,16,0 linear mode3 create 20
+580 kind22/16,16,16,0 pitch mode0 create 20
+581 kind22/16,16,16,0 pitch mode1 create 20
+582 kind22/16,16,16,0 pitch mode2 create 20
+583 kind22/16,16,16,0 pitch mode3 create 20
+584 kind22/16,16,16,0 plane cudaMallocArray 20
+585 kind22/16,16,16,0 layers cudaMalloc3DArray 20
+586 kind22/16,16,16,0 levels cudaMallocMipmappedArray 20
+587 kind22/32,0,0,0 linear mode0 create 20
+588 kind22/32,0,0,0 linear mode1 create 20
+589 kind22/32,0,0,0 linear mode2 create 20
+590 kind22/32,0,0,0 linear mode3 create 20
+591 kind22/32,0,0,0 pitch mode0 create 20
+592 kind22/32,0,0,0 pitch mode1 create 20
+593 kind22/32,0,0,0 pitch mode2 create 20
+594 kind22/32,0,0,0 pitch mode3 create 20
+595 kind22/32,0,0,0 plane cudaMallocArray 20
+596 kind22/32,0,0,0 layers cudaMalloc3DArray 20
+597 kind22/32,0,0,0 levels cudaMallocMipmappedArray 20
+598 kind22/10,10,10,2 linear mode0 create 20
+599 kind22/10,10,10,2 linear mode1 create 20
+600 kind22/10,10,10,2 linear mode2 create 20
+601 kind22/10,10,10,2 linear mode3 create 20
+602 kind22/10,10,10,2 pitch mode0 create 20
+603 kind22/10,10,10,2 pitch mode1 create 20
+604 kind22/10,10,10,2 pitch mode2 create 20
+605 kind22/10,10,10,2 pitch mode3 create 20
+606 kind22/10,10,10,2 plane cudaMallocArray 20
+607 kind22/10,10,10,2 layers cudaMalloc3DArray 20
+608 kind22/10,10,10,2 levels cudaMallocMipmappedArray 20
+609 kind23/8,0,0,0/its-own linear mode0 create 27
+610 kind23/8,0,0,0/its-own linear mode1 create 27
+611 kind23/8,0,0,0/its-own linear mode2 create 1
+612 kind23/8,0,0,0/its-own linear mode3 create 1
+613 kind23/8,0,0,0/its-own pitch mode0 create 27
+614 kind23/8,0,0,0/its-own pitch mode1 create 27
+615 kind23/8,0,0,0/its-own pitch mode2 create 1
+616 kind23/8,0,0,0/its-own pitch mode3 create 1
+617 kind23/8,8,8,8 linear mode0 create 20
+618 kind23/8,8,8,8 linear mode1 create 20
+619 kind23/8,8,8,8 linear mode2 create 20
+620 kind23/8,8,8,8 linear mode3 create 20
+621 kind23/8,8,8,8 pitch mode0 create 20
+622 kind23/8,8,8,8 pitch mode1 create 20
+623 kind23/8,8,8,8 pitch mode2 create 20
+624 kind23/8,8,8,8 pitch mode3 create 20
+625 kind23/8,8,8,8 plane cudaMallocArray 20
+626 kind23/8,8,8,8 layers cudaMalloc3DArray 20
+627 kind23/8,8,8,8 levels cudaMallocMipmappedArray 20
+628 kind23/16,16,0,0 linear mode0 create 20
+629 kind23/16,16,0,0 linear mode1 create 20
+630 kind23/16,16,0,0 linear mode2 create 20
+631 kind23/16,16,0,0 linear mode3 create 20
+632 kind23/16,16,0,0 pitch mode0 create 20
+633 kind23/16,16,0,0 pitch mode1 create 20
+634 kind23/16,16,0,0 pitch mode2 create 20
+635 kind23/16,16,0,0 pitch mode3 create 20
+636 kind23/16,16,0,0 plane cudaMallocArray 20
+637 kind23/16,16,0,0 layers cudaMalloc3DArray 20
+638 kind23/16,16,0,0 levels cudaMallocMipmappedArray 20
+639 kind23/16,16,16,0 linear mode0 create 20
+640 kind23/16,16,16,0 linear mode1 create 20
+641 kind23/16,16,16,0 linear mode2 create 20
+642 kind23/16,16,16,0 linear mode3 create 20
+643 kind23/16,16,16,0 pitch mode0 create 20
+644 kind23/16,16,16,0 pitch mode1 create 20
+645 kind23/16,16,16,0 pitch mode2 create 20
+646 kind23/16,16,16,0 pitch mode3 create 20
+647 kind23/16,16,16,0 plane cudaMallocArray 20
+648 kind23/16,16,16,0 layers cudaMalloc3DArray 20
+649 kind23/16,16,16,0 levels cudaMallocMipmappedArray 20
+650 kind23/32,0,0,0 linear mode0 create 20
+651 kind23/32,0,0,0 linear mode1 create 20
+652 kind23/32,0,0,0 linear mode2 create 20
+653 kind23/32,0,0,0 linear mode3 create 20
+654 kind23/32,0,0,0 pitch mode0 create 20
+655 kind23/32,0,0,0 pitch mode1 create 20
+656 kind23/32,0,0,0 pitch mode2 create 20
+657 kind23/32,0,0,0 pitch mode3 create 20
+658 kind23/32,0,0,0 plane cudaMallocArray 20
+659 kind23/32,0,0,0 layers cudaMalloc3DArray 20
+660 kind23/32,0,0,0 levels cudaMallocMipmappedArray 20
+661 kind23/10,10,10,2 linear mode0 create 20
+662 kind23/10,10,10,2 linear mode1 create 20
+663 kind23/10,10,10,2 linear mode2 create 20
+664 kind23/10,10,10,2 linear mode3 create 20
+665 kind23/10,10,10,2 pitch mode0 create 20
+666 kind23/10,10,10,2 pitch mode1 create 20
+667 kind23/10,10,10,2 pitch mode2 create 20
+668 kind23/10,10,10,2 pitch mode3 create 20
+669 kind23/10,10,10,2 plane cudaMallocArray 20
+670 kind23/10,10,10,2 layers cudaMalloc3DArray 20
+671 kind23/10,10,10,2 levels cudaMallocMipmappedArray 20
+672 kind24/8,0,0,0/its-own linear mode0 create 27
+673 kind24/8,0,0,0/its-own linear mode1 create 27
+674 kind24/8,0,0,0/its-own linear mode2 create 1
+675 kind24/8,0,0,0/its-own linear mode3 create 1
+676 kind24/8,0,0,0/its-own pitch mode0 create 27
+677 kind24/8,0,0,0/its-own pitch mode1 create 27
+678 kind24/8,0,0,0/its-own pitch mode2 create 1
+679 kind24/8,0,0,0/its-own pitch mode3 create 1
+680 kind24/8,8,8,8 linear mode0 create 20
+681 kind24/8,8,8,8 linear mode1 create 20
+682 kind24/8,8,8,8 linear mode2 create 20
+683 kind24/8,8,8,8 linear mode3 create 20
+684 kind24/8,8,8,8 pitch mode0 create 20
+685 kind24/8,8,8,8 pitch mode1 create 20
+686 kind24/8,8,8,8 pitch mode2 create 20
+687 kind24/8,8,8,8 pitch mode3 create 20
+688 kind24/8,8,8,8 plane cudaMallocArray 20
+689 kind24/8,8,8,8 layers cudaMalloc3DArray 20
+690 kind24/8,8,8,8 levels cudaMallocMipmappedArray 20
+691 kind24/16,16,0,0 linear mode0 create 20
+692 kind24/16,16,0,0 linear mode1 create 20
+693 kind24/16,16,0,0 linear mode2 create 20
+694 kind24/16,16,0,0 linear mode3 create 20
+695 kind24/16,16,0,0 pitch mode0 create 20
+696 kind24/16,16,0,0 pitch mode1 create 20
+697 kind24/16,16,0,0 pitch mode2 create 20
+698 kind24/16,16,0,0 pitch mode3 create 20
+699 kind24/16,16,0,0 plane cudaMallocArray 20
+700 kind24/16,16,0,0 layers cudaMalloc3DArray 20
+701 kind24/16,16,0,0 levels cudaMallocMipmappedArray 20
+702 kind24/16,16,16,0 linear mode0 create 20
+703 kind24/16,16,16,0 linear mode1 create 20
+704 kind24/16,16,16,0 linear mode2 create 20
+705 kind24/16,16,16,0 linear mode3 create 20
+706 kind24/16,16,16,0 pitch mode0 create 20
+707 kind24/16,16,16,0 pitch mode1 create 20
+708 kind24/16,16,16,0 pitch mode2 create 20
+709 kind24/16,16,16,0 pitch mode3 create 20
+710 kind24/16,16,16,0 plane cudaMallocArray 20
+711 kind24/16,16,16,0 layers cudaMalloc3DArray 20
+712 kind24/16,16,16,0 levels cudaMallocMipmappedArray 20
+713 kind24/32,0,0,0 linear mode0 create 20
+714 kind24/32,0,0,0 linear mode1 create 20
+715 kind24/32,0,0,0 linear mode2 create 20
+716 kind24/32,0,0,0 linear mode3 create 20
+717 kind24/32,0,0,0 pitch mode0 create 20
+718 kind24/32,0,0,0 pitch mode1 create 20
+719 kind24/32,0,0,0 pitch mode2 create 20
+720 kind24/32,0,0,0 pitch mode3 create 20
+721 kind24/32,0,0,0 plane cudaMallocArray 20
+722 kind24/32,0,0,0 layers cudaMalloc3DArray 20
+723 kind24/32,0,0,0 levels cudaMallocMipmappedArray 20
+724 kind24/10,10,10,2 linear mode0 create 20
+725 kind24/10,10,10,2 linear mode1 create 20
+726 kind24/10,10,10,2 linear mode2 create 20
+727 kind24/10,10,10,2 linear mode3 create 20
+728 kind24/10,10,10,2 pitch mode0 create 20
+729 kind24/10,10,10,2 pitch mode1 create 20
+730 kind24/10,10,10,2 pitch mode2 create 20
+731 kind24/10,10,10,2 pitch mode3 create 20
+732 kind24/10,10,10,2 plane cudaMallocArray 20
+733 kind24/10,10,10,2 layers cudaMalloc3DArray 20
+734 kind24/10,10,10,2 levels cudaMallocMipmappedArray 20
+735 kind25/8,8,0,0/its-own linear mode0 create 27
+736 kind25/8,8,0,0/its-own linear mode1 create 27
+737 kind25/8,8,0,0/its-own linear mode2 create 1
+738 kind25/8,8,0,0/its-own linear mode3 create 1
+739 kind25/8,8,0,0/its-own pitch mode0 create 27
+740 kind25/8,8,0,0/its-own pitch mode1 create 27
+741 kind25/8,8,0,0/its-own pitch mode2 create 1
+742 kind25/8,8,0,0/its-own pitch mode3 create 1
+743 kind25/8,0,0,0 linear mode0 create 20
+744 kind25/8,0,0,0 linear mode1 create 20
+745 kind25/8,0,0,0 linear mode2 create 20
+746 kind25/8,0,0,0 linear mode3 create 20
+747 kind25/8,0,0,0 pitch mode0 create 20
+748 kind25/8,0,0,0 pitch mode1 create 20
+749 kind25/8,0,0,0 pitch mode2 create 20
+750 kind25/8,0,0,0 pitch mode3 create 20
+751 kind25/8,0,0,0 plane cudaMallocArray 20
+752 kind25/8,0,0,0 layers cudaMalloc3DArray 20
+753 kind25/8,0,0,0 levels cudaMallocMipmappedArray 20
+754 kind25/8,8,8,8 linear mode0 create 20
+755 kind25/8,8,8,8 linear mode1 create 20
+756 kind25/8,8,8,8 linear mode2 create 20
+757 kind25/8,8,8,8 linear mode3 create 20
+758 kind25/8,8,8,8 pitch mode0 create 20
+759 kind25/8,8,8,8 pitch mode1 create 20
+760 kind25/8,8,8,8 pitch mode2 create 20
+761 kind25/8,8,8,8 pitch mode3 create 20
+762 kind25/8,8,8,8 plane cudaMallocArray 20
+763 kind25/8,8,8,8 layers cudaMalloc3DArray 20
+764 kind25/8,8,8,8 levels cudaMallocMipmappedArray 20
+765 kind25/16,16,0,0 linear mode0 create 20
+766 kind25/16,16,0,0 linear mode1 create 20
+767 kind25/16,16,0,0 linear mode2 create 20
+768 kind25/16,16,0,0 linear mode3 create 20
+769 kind25/16,16,0,0 pitch mode0 create 20
+770 kind25/16,16,0,0 pitch mode1 create 20
+771 kind25/16,16,0,0 pitch mode2 create 20
+772 kind25/16,16,0,0 pitch mode3 create 20
+773 kind25/16,16,0,0 plane cudaMallocArray 20
+774 kind25/16,16,0,0 layers cudaMalloc3DArray 20
+775 kind25/16,16,0,0 levels cudaMallocMipmappedArray 20
+776 kind25/16,16,16,0 linear mode0 create 20
+777 kind25/16,16,16,0 linear mode1 create 20
+778 kind25/16,16,16,0 linear mode2 create 20
+779 kind25/16,16,16,0 linear mode3 create 20
+780 kind25/16,16,16,0 pitch mode0 create 20
+781 kind25/16,16,16,0 pitch mode1 create 20
+782 kind25/16,16,16,0 pitch mode2 create 20
+783 kind25/16,16,16,0 pitch mode3 create 20
+784 kind25/16,16,16,0 plane cudaMallocArray 20
+785 kind25/16,16,16,0 layers cudaMalloc3DArray 20
+786 kind25/16,16,16,0 levels cudaMallocMipmappedArray 20
+787 kind25/32,0,0,0 linear mode0 create 20
+788 kind25/32,0,0,0 linear mode1 create 20
+789 kind25/32,0,0,0 linear mode2 create 20
+790 kind25/32,0,0,0 linear mode3 create 20
+791 kind25/32,0,0,0 pitch mode0 create 20
+792 kind25/32,0,0,0 pitch mode1 create 20
+793 kind25/32,0,0,0 pitch mode2 create 20
+794 kind25/32,0,0,0 pitch mode3 create 20
+795 kind25/32,0,0,0 plane cudaMallocArray 20
+796 kind25/32,0,0,0 layers cudaMalloc3DArray 20
+797 kind25/32,0,0,0 levels cudaMallocMipmappedArray 20
+798 kind25/10,10,10,2 linear mode0 create 20
+799 kind25/10,10,10,2 linear mode1 create 20
+800 kind25/10,10,10,2 linear mode2 create 20
+801 kind25/10,10,10,2 linear mode3 create 20
+802 kind25/10,10,10,2 pitch mode0 create 20
+803 kind25/10,10,10,2 pitch mode1 create 20
+804 kind25/10,10,10,2 pitch mode2 create 20
+805 kind25/10,10,10,2 pitch mode3 create 20
+806 kind25/10,10,10,2 plane cudaMallocArray 20
+807 kind25/10,10,10,2 layers cudaMalloc3DArray 20
+808 kind25/10,10,10,2 levels cudaMallocMipmappedArray 20
+809 kind26/8,8,0,0/its-own linear mode0 create 27
+810 kind26/8,8,0,0/its-own linear mode1 create 27
+811 kind26/8,8,0,0/its-own linear mode2 create 1
+812 kind26/8,8,0,0/its-own linear mode3 create 1
+813 kind26/8,8,0,0/its-own pitch mode0 create 27
+814 kind26/8,8,0,0/its-own pitch mode1 create 27
+815 kind26/8,8,0,0/its-own pitch mode2 create 1
+816 kind26/8,8,0,0/its-own pitch mode3 create 1
+817 kind26/8,0,0,0 linear mode0 create 20
+818 kind26/8,0,0,0 linear mode1 create 20
+819 kind26/8,0,0,0 linear mode2 create 20
+820 kind26/8,0,0,0 linear mode3 create 20
+821 kind26/8,0,0,0 pitch mode0 create 20
+822 kind26/8,0,0,0 pitch mode1 create 20
+823 kind26/8,0,0,0 pitch mode2 create 20
+824 kind26/8,0,0,0 pitch mode3 create 20
+825 kind26/8,0,0,0 plane cudaMallocArray 20
+826 kind26/8,0,0,0 layers cudaMalloc3DArray 20
+827 kind26/8,0,0,0 levels cudaMallocMipmappedArray 20
+828 kind26/8,8,8,8 linear mode0 create 20
+829 kind26/8,8,8,8 linear mode1 create 20
+830 kind26/8,8,8,8 linear mode2 create 20
+831 kind26/8,8,8,8 linear mode3 create 20
+832 kind26/8,8,8,8 pitch mode0 create 20
+833 kind26/8,8,8,8 pitch mode1 create 20
+834 kind26/8,8,8,8 pitch mode2 create 20
+835 kind26/8,8,8,8 pitch mode3 create 20
+836 kind26/8,8,8,8 plane cudaMallocArray 20
+837 kind26/8,8,8,8 layers cudaMalloc3DArray 20
+838 kind26/8,8,8,8 levels cudaMallocMipmappedArray 20
+839 kind26/16,16,0,0 linear mode0 create 20
+840 kind26/16,16,0,0 linear mode1 create 20
+841 kind26/16,16,0,0 linear mode2 create 20
+842 kind26/16,16,0,0 linear mode3 create 20
+843 kind26/16,16,0,0 pitch mode0 create 20
+844 kind26/16,16,0,0 pitch mode1 create 20
+845 kind26/16,16,0,0 pitch mode2 create 20
+846 kind26/16,16,0,0 pitch mode3 create 20
+847 kind26/16,16,0,0 plane cudaMallocArray 20
+848 kind26/16,16,0,0 layers cudaMalloc3DArray 20
+849 kind26/16,16,0,0 levels cudaMallocMipmappedArray 20
+850 kind26/16,16,16,0 linear mode0 create 20
+851 kind26/16,16,16,0 linear mode1 create 20
+852 kind26/16,16,16,0 linear mode2 create 20
+853 kind26/16,16,16,0 linear mode3 create 20
+854 kind26/16,16,16,0 pitch mode0 create 20
+855 kind26/16,16,16,0 pitch mode1 create 20
+856 kind26/16,16,16,0 pitch mode2 create 20
+857 kind26/16,16,16,0 pitch mode3 create 20
+858 kind26/16,16,16,0 plane cudaMallocArray 20
+859 kind26/16,16,16,0 layers cudaMalloc3DArray 20
+860 kind26/16,16,16,0 levels cudaMallocMipmappedArray 20
+861 kind26/32,0,0,0 linear mode0 create 20
+862 kind26/32,0,0,0 linear mode1 create 20
+863 kind26/32,0,0,0 linear mode2 create 20
+864 kind26/32,0,0,0 linear mode3 create 20
+865 kind26/32,0,0,0 pitch mode0 create 20
+866 kind26/32,0,0,0 pitch mode1 create 20
+867 kind26/32,0,0,0 pitch mode2 create 20
+868 kind26/32,0,0,0 pitch mode3 create 20
+869 kind26/32,0,0,0 plane cudaMallocArray 20
+870 kind26/32,0,0,0 layers cudaMalloc3DArray 20
+871 kind26/32,0,0,0 levels cudaMallocMipmappedArray 20
+872 kind26/10,10,10,2 linear mode0 create 20
+873 kind26/10,10,10,2 linear mode1 create 20
+874 kind26/10,10,10,2 linear mode2 create 20
+875 kind26/10,10,10,2 linear mode3 create 20
+876 kind26/10,10,10,2 pitch mode0 create 20
+877 kind26/10,10,10,2 pitch mode1 create 20
+878 kind26/10,10,10,2 pitch mode2 create 20
+879 kind26/10,10,10,2 pitch mode3 create 20
+880 kind26/10,10,10,2 plane cudaMallocArray 20
+881 kind26/10,10,10,2 layers cudaMalloc3DArray 20
+882 kind26/10,10,10,2 levels cudaMallocMipmappedArray 20
+883 kind27/16,16,16,0/its-own linear mode0 create 1
+884 kind27/16,16,16,0/its-own linear mode1 create 1
+885 kind27/16,16,16,0/its-own linear mode2 create 27
+886 kind27/16,16,16,0/its-own linear mode3 create 27
+887 kind27/16,16,16,0/its-own pitch mode0 create 1
+888 kind27/16,16,16,0/its-own pitch mode1 create 1
+889 kind27/16,16,16,0/its-own pitch mode2 create 27
+890 kind27/16,16,16,0/its-own pitch mode3 create 27
+891 kind27/8,0,0,0 linear mode0 create 20
+892 kind27/8,0,0,0 linear mode1 create 20
+893 kind27/8,0,0,0 linear mode2 create 20
+894 kind27/8,0,0,0 linear mode3 create 20
+895 kind27/8,0,0,0 pitch mode0 create 20
+896 kind27/8,0,0,0 pitch mode1 create 20
+897 kind27/8,0,0,0 pitch mode2 create 20
+898 kind27/8,0,0,0 pitch mode3 create 20
+899 kind27/8,0,0,0 plane cudaMallocArray 20
+900 kind27/8,0,0,0 layers cudaMalloc3DArray 20
+901 kind27/8,0,0,0 levels cudaMallocMipmappedArray 20
+902 kind27/8,8,8,8 linear mode0 create 20
+903 kind27/8,8,8,8 linear mode1 create 20
+904 kind27/8,8,8,8 linear mode2 create 20
+905 kind27/8,8,8,8 linear mode3 create 20
+906 kind27/8,8,8,8 pitch mode0 create 20
+907 kind27/8,8,8,8 pitch mode1 create 20
+908 kind27/8,8,8,8 pitch mode2 create 20
+909 kind27/8,8,8,8 pitch mode3 create 20
+910 kind27/8,8,8,8 plane cudaMallocArray 20
+911 kind27/8,8,8,8 layers cudaMalloc3DArray 20
+912 kind27/8,8,8,8 levels cudaMallocMipmappedArray 20
+913 kind27/16,16,0,0 linear mode0 create 20
+914 kind27/16,16,0,0 linear mode1 create 20
+915 kind27/16,16,0,0 linear mode2 create 20
+916 kind27/16,16,0,0 linear mode3 create 20
+917 kind27/16,16,0,0 pitch mode0 create 20
+918 kind27/16,16,0,0 pitch mode1 create 20
+919 kind27/16,16,0,0 pitch mode2 create 20
+920 kind27/16,16,0,0 pitch mode3 create 20
+921 kind27/16,16,0,0 plane cudaMallocArray 20
+922 kind27/16,16,0,0 layers cudaMalloc3DArray 20
+923 kind27/16,16,0,0 levels cudaMallocMipmappedArray 20
+924 kind27/32,0,0,0 linear mode0 create 20
+925 kind27/32,0,0,0 linear mode1 create 20
+926 kind27/32,0,0,0 linear mode2 create 20
+927 kind27/32,0,0,0 linear mode3 create 20
+928 kind27/32,0,0,0 pitch mode0 create 20
+929 kind27/32,0,0,0 pitch mode1 create 20
+930 kind27/32,0,0,0 pitch mode2 create 20
+931 kind27/32,0,0,0 pitch mode3 create 20
+932 kind27/32,0,0,0 plane cudaMallocArray 20
+933 kind27/32,0,0,0 layers cudaMalloc3DArray 20
+934 kind27/32,0,0,0 levels cudaMallocMipmappedArray 20
+935 kind27/10,10,10,2 linear mode0 create 20
+936 kind27/10,10,10,2 linear mode1 create 20
+937 kind27/10,10,10,2 linear mode2 create 20
+938 kind27/10,10,10,2 linear mode3 create 20
+939 kind27/10,10,10,2 pitch mode0 create 20
+940 kind27/10,10,10,2 pitch mode1 create 20
+941 kind27/10,10,10,2 pitch mode2 create 20
+942 kind27/10,10,10,2 pitch mode3 create 20
+943 kind27/10,10,10,2 plane cudaMallocArray 20
+944 kind27/10,10,10,2 layers cudaMalloc3DArray 20
+945 kind27/10,10,10,2 levels cudaMallocMipmappedArray 20
+946 kind28/16,16,16,0/its-own linear mode0 create 1
+947 kind28/16,16,16,0/its-own linear mode1 create 1
+948 kind28/16,16,16,0/its-own linear mode2 create 27
+949 kind28/16,16,16,0/its-own linear mode3 create 27
+950 kind28/16,16,16,0/its-own pitch mode0 create 1
+951 kind28/16,16,16,0/its-own pitch mode1 create 1
+952 kind28/16,16,16,0/its-own pitch mode2 create 27
+953 kind28/16,16,16,0/its-own pitch mode3 create 27
+954 kind28/8,0,0,0 linear mode0 create 20
+955 kind28/8,0,0,0 linear mode1 create 20
+956 kind28/8,0,0,0 linear mode2 create 20
+957 kind28/8,0,0,0 linear mode3 create 20
+958 kind28/8,0,0,0 pitch mode0 create 20
+959 kind28/8,0,0,0 pitch mode1 create 20
+960 kind28/8,0,0,0 pitch mode2 create 20
+961 kind28/8,0,0,0 pitch mode3 create 20
+962 kind28/8,0,0,0 plane cudaMallocArray 20
+963 kind28/8,0,0,0 layers cudaMalloc3DArray 20
+964 kind28/8,0,0,0 levels cudaMallocMipmappedArray 20
+965 kind28/8,8,8,8 linear mode0 create 20
+966 kind28/8,8,8,8 linear mode1 create 20
+967 kind28/8,8,8,8 linear mode2 create 20
+968 kind28/8,8,8,8 linear mode3 create 20
+969 kind28/8,8,8,8 pitch mode0 create 20
+970 kind28/8,8,8,8 pitch mode1 create 20
+971 kind28/8,8,8,8 pitch mode2 create 20
+972 kind28/8,8,8,8 pitch mode3 create 20
+973 kind28/8,8,8,8 plane cudaMallocArray 20
+974 kind28/8,8,8,8 layers cudaMalloc3DArray 20
+975 kind28/8,8,8,8 levels cudaMallocMipmappedArray 20
+976 kind28/16,16,0,0 linear mode0 create 20
+977 kind28/16,16,0,0 linear mode1 create 20
+978 kind28/16,16,0,0 linear mode2 create 20
+979 kind28/16,16,0,0 linear mode3 create 20
+980 kind28/16,16,0,0 pitch mode0 create 20
+981 kind28/16,16,0,0 pitch mode1 create 20
+982 kind28/16,16,0,0 pitch mode2 create 20
+983 kind28/16,16,0,0 pitch mode3 create 20
+984 kind28/16,16,0,0 plane cudaMallocArray 20
+985 kind28/16,16,0,0 layers cudaMalloc3DArray 20
+986 kind28/16,16,0,0 levels cudaMallocMipmappedArray 20
+987 kind28/32,0,0,0 linear mode0 create 20
+988 kind28/32,0,0,0 linear mode1 create 20
+989 kind28/32,0,0,0 linear mode2 create 20
+990 kind28/32,0,0,0 linear mode3 create 20
+991 kind28/32,0,0,0 pitch mode0 create 20
+992 kind28/32,0,0,0 pitch mode1 create 20
+993 kind28/32,0,0,0 pitch mode2 create 20
+994 kind28/32,0,0,0 pitch mode3 create 20
+995 kind28/32,0,0,0 plane cudaMallocArray 20
+996 kind28/32,0,0,0 layers cudaMalloc3DArray 20
+997 kind28/32,0,0,0 levels cudaMallocMipmappedArray 20
+998 kind28/10,10,10,2 linear mode0 create 20
+999 kind28/10,10,10,2 linear mode1 create 20
+1000 kind28/10,10,10,2 linear mode2 create 20
+1001 kind28/10,10,10,2 linear mode3 create 20
+1002 kind28/10,10,10,2 pitch mode0 create 20
+1003 kind28/10,10,10,2 pitch mode1 create 20
+1004 kind28/10,10,10,2 pitch mode2 create 20
+1005 kind28/10,10,10,2 pitch mode3 create 20
+1006 kind28/10,10,10,2 plane cudaMallocArray 20
+1007 kind28/10,10,10,2 layers cudaMalloc3DArray 20
+1008 kind28/10,10,10,2 levels cudaMallocMipmappedArray 20
+1009 kind29/8,8,8,8/its-own linear mode0 create 27
+1010 kind29/8,8,8,8/its-own linear mode1 create 27
+1011 kind29/8,8,8,8/its-own linear mode2 create 1
+1012 kind29/8,8,8,8/its-own linear mode3 create 1
+1013 kind29/8,8,8,8/its-own pitch mode0 create 27
+1014 kind29/8,8,8,8/its-own pitch mode1 create 27
+1015 kind29/8,8,8,8/its-own pitch mode2 create 1
+1016 kind29/8,8,8,8/its-own pitch mode3 create 1
+1017 kind29/8,0,0,0 linear mode0 create 20
+1018 kind29/8,0,0,0 linear mode1 create 20
+1019 kind29/8,0,0,0 linear mode2 create 20
+1020 kind29/8,0,0,0 linear mode3 create 20
+1021 kind29/8,0,0,0 pitch mode0 create 20
+1022 kind29/8,0,0,0 pitch mode1 create 20
+1023 kind29/8,0,0,0 pitch mode2 create 20
+1024 kind29/8,0,0,0 pitch mode3 create 20
+1025 kind29/8,0,0,0 plane cudaMallocArray 20
+1026 kind29/8,0,0,0 layers cudaMalloc3DArray 20
+1027 kind29/8,0,0,0 levels cudaMallocMipmappedArray 20
+1028 kind29/16,16,0,0 linear mode0 create 20
+1029 kind29/16,16,0,0 linear mode1 create 20
+1030 kind29/16,16,0,0 linear mode2 create 20
+1031 kind29/16,16,0,0 linear mode3 create 20
+1032 kind29/16,16,0,0 pitch mode0 create 20
+1033 kind29/16,16,0,0 pitch mode1 create 20
+1034 kind29/16,16,0,0 pitch mode2 create 20
+1035 kind29/16,16,0,0 pitch mode3 create 20
+1036 kind29/16,16,0,0 plane cudaMallocArray 20
+1037 kind29/16,16,0,0 layers cudaMalloc3DArray 20
+1038 kind29/16,16,0,0 levels cudaMallocMipmappedArray 20
+1039 kind29/16,16,16,0 linear mode0 create 20
+1040 kind29/16,16,16,0 linear mode1 create 20
+1041 kind29/16,16,16,0 linear mode2 create 20
+1042 kind29/16,16,16,0 linear mode3 create 20
+1043 kind29/16,16,16,0 pitch mode0 create 20
+1044 kind29/16,16,16,0 pitch mode1 create 20
+1045 kind29/16,16,16,0 pitch mode2 create 20
+1046 kind29/16,16,16,0 pitch mode3 create 20
+1047 kind29/16,16,16,0 plane cudaMallocArray 20
+1048 kind29/16,16,16,0 layers cudaMalloc3DArray 20
+1049 kind29/16,16,16,0 levels cudaMallocMipmappedArray 20
+1050 kind29/32,0,0,0 linear mode0 create 20
+1051 kind29/32,0,0,0 linear mode1 create 20
+1052 kind29/32,0,0,0 linear mode2 create 20
+1053 kind29/32,0,0,0 linear mode3 create 20
+1054 kind29/32,0,0,0 pitch mode0 create 20
+1055 kind29/32,0,0,0 pitch mode1 create 20
+1056 kind29/32,0,0,0 pitch mode2 create 20
+1057 kind29/32,0,0,0 pitch mode3 create 20
+1058 kind29/32,0,0,0 plane cudaMallocArray 20
+1059 kind29/32,0,0,0 layers cudaMalloc3DArray 20
+1060 kind29/32,0,0,0 levels cudaMallocMipmappedArray 20
+1061 kind29/10,10,10,2 linear mode0 create 20
+1062 kind29/10,10,10,2 linear mode1 create 20
+1063 kind29/10,10,10,2 linear mode2 create 20
+1064 kind29/10,10,10,2 linear mode3 create 20
+1065 kind29/10,10,10,2 pitch mode0 create 20
+1066 kind29/10,10,10,2 pitch mode1 create 20
+1067 kind29/10,10,10,2 pitch mode2 create 20
+1068 kind29/10,10,10,2 pitch mode3 create 20
+1069 kind29/10,10,10,2 plane cudaMallocArray 20
+1070 kind29/10,10,10,2 layers cudaMalloc3DArray 20
+1071 kind29/10,10,10,2 levels cudaMallocMipmappedArray 20
+1072 kind30/8,8,8,8/its-own linear mode0 create 27
+1073 kind30/8,8,8,8/its-own linear mode1 create 27
+1074 kind30/8,8,8,8/its-own linear mode2 create 1
+1075 kind30/8,8,8,8/its-own linear mode3 create 1
+1076 kind30/8,8,8,8/its-own pitch mode0 create 27
+1077 kind30/8,8,8,8/its-own pitch mode1 create 27
+1078 kind30/8,8,8,8/its-own pitch mode2 create 1
+1079 kind30/8,8,8,8/its-own pitch mode3 create 1
+1080 kind30/8,0,0,0 linear mode0 create 20
+1081 kind30/8,0,0,0 linear mode1 create 20
+1082 kind30/8,0,0,0 linear mode2 create 20
+1083 kind30/8,0,0,0 linear mode3 create 20
+1084 kind30/8,0,0,0 pitch mode0 create 20
+1085 kind30/8,0,0,0 pitch mode1 create 20
+1086 kind30/8,0,0,0 pitch mode2 create 20
+1087 kind30/8,0,0,0 pitch mode3 create 20
+1088 kind30/8,0,0,0 plane cudaMallocArray 20
+1089 kind30/8,0,0,0 layers cudaMalloc3DArray 20
+1090 kind30/8,0,0,0 levels cudaMallocMipmappedArray 20
+1091 kind30/16,16,0,0 linear mode0 create 20
+1092 kind30/16,16,0,0 linear mode1 create 20
+1093 kind30/16,16,0,0 linear mode2 create 20
+1094 kind30/16,16,0,0 linear mode3 create 20
+1095 kind30/16,16,0,0 pitch mode0 create 20
+1096 kind30/16,16,0,0 pitch mode1 create 20
+1097 kind30/16,16,0,0 pitch mode2 create 20
+1098 kind30/16,16,0,0 pitch mode3 create 20
+1099 kind30/16,16,0,0 plane cudaMallocArray 20
+1100 kind30/16,16,0,0 layers cudaMalloc3DArray 20
+1101 kind30/16,16,0,0 levels cudaMallocMipmappedArray 20
+1102 kind30/16,16,16,0 linear mode0 create 20
+1103 kind30/16,16,16,0 linear mode1 create 20
+1104 kind30/16,16,16,0 linear mode2 create 20
+1105 kind30/16,16,16,0 linear mode3 create 20
+1106 kind30/16,16,16,0 pitch mode0 create 20
+1107 kind30/16,16,16,0 pitch mode1 create 20
+1108 kind30/16,16,16,0 pitch mode2 create 20
+1109 kind30/16,16,16,0 pitch mode3 create 20
+1110 kind30/16,16,16,0 plane cudaMallocArray 20
+1111 kind30/16,16,16,0 layers cudaMalloc3DArray 20
+1112 kind30/16,16,16,0 levels cudaMallocMipmappedArray 20
+1113 kind30/32,0,0,0 linear mode0 create 20
+1114 kind30/32,0,0,0 linear mode1 create 20
+1115 kind30/32,0,0,0 linear mode2 create 20
+1116 kind30/32,0,0,0 linear mode3 create 20
+1117 kind30/32,0,0,0 pitch mode0 create 20
+1118 kind30/32,0,0,0 pitch mode1 create 20
+1119 kind30/32,0,0,0 pitch mode2 create 20
+1120 kind30/32,0,0,0 pitch mode3 create 20
+1121 kind30/32,0,0,0 plane cudaMallocArray 20
+1122 kind30/32,0,0,0 layers cudaMalloc3DArray 20
+1123 kind30/32,0,0,0 levels cudaMallocMipmappedArray 20
+1124 kind30/10,10,10,2 linear mode0 create 20
+1125 kind30/10,10,10,2 linear mode1 create 20
+1126 kind30/10,10,10,2 linear mode2 create 20
+1127 kind30/10,10,10,2 linear mode3 create 20
+1128 kind30/10,10,10,2 pitch mode0 create 20
+1129 kind30/10,10,10,2 pitch mode1 create 20
+1130 kind30/10,10,10,2 pitch mode2 create 20
+1131 kind30/10,10,10,2 pitch mode3 create 20
+1132 kind30/10,10,10,2 plane cudaMallocArray 20
+1133 kind30/10,10,10,2 layers cudaMalloc3DArray 20
+1134 kind30/10,10,10,2 levels cudaMallocMipmappedArray 20
+1135 kind32/8,8,8,8/its-own linear mode0 create 1
+1136 kind32/8,8,8,8/its-own linear mode1 create 1
+1137 kind32/8,8,8,8/its-own linear mode2 create 27
+1138 kind32/8,8,8,8/its-own linear mode3 create 27
+1139 kind32/8,8,8,8/its-own pitch mode0 create 1
+1140 kind32/8,8,8,8/its-own pitch mode1 create 1
+1141 kind32/8,8,8,8/its-own pitch mode2 create 27
+1142 kind32/8,8,8,8/its-own pitch mode3 create 27
+1143 kind32/8,8,8,8/its-own plane cudaMallocArray 1
+1144 kind32/8,8,8,8/its-own layers cudaMalloc3DArray 1
+1145 kind32/8,8,8,8/its-own levels cudaMallocMipmappedArray 1
+1146 kind32/8,0,0,0 linear mode0 create 20
+1147 kind32/8,0,0,0 linear mode1 create 20
+1148 kind32/8,0,0,0 linear mode2 create 20
+1149 kind32/8,0,0,0 linear mode3 create 20
+1150 kind32/8,0,0,0 pitch mode0 create 20
+1151 kind32/8,0,0,0 pitch mode1 create 20
+1152 kind32/8,0,0,0 pitch mode2 create 20
+1153 kind32/8,0,0,0 pitch mode3 create 20
+1154 kind32/8,0,0,0 plane cudaMallocArray 20
+1155 kind32/8,0,0,0 layers cudaMalloc3DArray 20
+1156 kind32/8,0,0,0 levels cudaMallocMipmappedArray 20
+1157 kind32/16,16,0,0 linear mode0 create 20
+1158 kind32/16,16,0,0 linear mode1 create 20
+1159 kind32/16,16,0,0 linear mode2 create 20
+1160 kind32/16,16,0,0 linear mode3 create 20
+1161 kind32/16,16,0,0 pitch mode0 create 20
+1162 kind32/16,16,0,0 pitch mode1 create 20
+1163 kind32/16,16,0,0 pitch mode2 create 20
+1164 kind32/16,16,0,0 pitch mode3 create 20
+1165 kind32/16,16,0,0 plane cudaMallocArray 20
+1166 kind32/16,16,0,0 layers cudaMalloc3DArray 20
+1167 kind32/16,16,0,0 levels cudaMallocMipmappedArray 20
+1168 kind32/16,16,16,0 linear mode0 create 20
+1169 kind32/16,16,16,0 linear mode1 create 20
+1170 kind32/16,16,16,0 linear mode2 create 20
+1171 kind32/16,16,16,0 linear mode3 create 20
+1172 kind32/16,16,16,0 pitch mode0 create 20
+1173 kind32/16,16,16,0 pitch mode1 create 20
+1174 kind32/16,16,16,0 pitch mode2 create 20
+1175 kind32/16,16,16,0 pitch mode3 create 20
+1176 kind32/16,16,16,0 plane cudaMallocArray 20
+1177 kind32/16,16,16,0 layers cudaMalloc3DArray 20
+1178 kind32/16,16,16,0 levels cudaMallocMipmappedArray 20
+1179 kind32/32,0,0,0 linear mode0 create 20
+1180 kind32/32,0,0,0 linear mode1 create 20
+1181 kind32/32,0,0,0 linear mode2 create 20
+1182 kind32/32,0,0,0 linear mode3 create 20
+1183 kind32/32,0,0,0 pitch mode0 create 20
+1184 kind32/32,0,0,0 pitch mode1 create 20
+1185 kind32/32,0,0,0 pitch mode2 create 20
+1186 kind32/32,0,0,0 pitch mode3 create 20
+1187 kind32/32,0,0,0 plane cudaMallocArray 20
+1188 kind32/32,0,0,0 layers cudaMalloc3DArray 20
+1189 kind32/32,0,0,0 levels cudaMallocMipmappedArray 20
+1190 kind32/10,10,10,2 linear mode0 create 20
+1191 kind32/10,10,10,2 linear mode1 create 20
+1192 kind32/10,10,10,2 linear mode2 create 20
+1193 kind32/10,10,10,2 linear mode3 create 20
+1194 kind32/10,10,10,2 pitch mode0 create 20
+1195 kind32/10,10,10,2 pitch mode1 create 20
+1196 kind32/10,10,10,2 pitch mode2 create 20
+1197 kind32/10,10,10,2 pitch mode3 create 20
+1198 kind32/10,10,10,2 plane cudaMallocArray 20
+1199 kind32/10,10,10,2 layers cudaMalloc3DArray 20
+1200 kind32/10,10,10,2 levels cudaMallocMipmappedArray 20
+1201 kind33/8,8,8,8/its-own linear mode0 create 1
+1202 kind33/8,8,8,8/its-own linear mode1 create 1
+1203 kind33/8,8,8,8/its-own linear mode2 create 27
+1204 kind33/8,8,8,8/its-own linear mode3 create 27
+1205 kind33/8,8,8,8/its-own pitch mode0 create 1
+1206 kind33/8,8,8,8/its-own pitch mode1 create 1
+1207 kind33/8,8,8,8/its-own pitch mode2 create 27
+1208 kind33/8,8,8,8/its-own pitch mode3 create 27
+1209 kind33/8,8,8,8/its-own plane cudaMallocArray 1
+1210 kind33/8,8,8,8/its-own layers cudaMalloc3DArray 1
+1211 kind33/8,8,8,8/its-own levels cudaMallocMipmappedArray 1
+1212 kind33/8,0,0,0 linear mode0 create 20
+1213 kind33/8,0,0,0 linear mode1 create 20
+1214 kind33/8,0,0,0 linear mode2 create 20
+1215 kind33/8,0,0,0 linear mode3 create 20
+1216 kind33/8,0,0,0 pitch mode0 create 20
+1217 kind33/8,0,0,0 pitch mode1 create 20
+1218 kind33/8,0,0,0 pitch mode2 create 20
+1219 kind33/8,0,0,0 pitch mode3 create 20
+1220 kind33/8,0,0,0 plane cudaMallocArray 20
+1221 kind33/8,0,0,0 layers cudaMalloc3DArray 20
+1222 kind33/8,0,0,0 levels cudaMallocMipmappedArray 20
+1223 kind33/16,16,0,0 linear mode0 create 20
+1224 kind33/16,16,0,0 linear mode1 create 20
+1225 kind33/16,16,0,0 linear mode2 create 20
+1226 kind33/16,16,0,0 linear mode3 create 20
+1227 kind33/16,16,0,0 pitch mode0 create 20
+1228 kind33/16,16,0,0 pitch mode1 create 20
+1229 kind33/16,16,0,0 pitch mode2 create 20
+1230 kind33/16,16,0,0 pitch mode3 create 20
+1231 kind33/16,16,0,0 plane cudaMallocArray 20
+1232 kind33/16,16,0,0 layers cudaMalloc3DArray 20
+1233 kind33/16,16,0,0 levels cudaMallocMipmappedArray 20
+1234 kind33/16,16,16,0 linear mode0 create 20
+1235 kind33/16,16,16,0 linear mode1 create 20
+1236 kind33/16,16,16,0 linear mode2 create 20
+1237 kind33/16,16,16,0 linear mode3 create 20
+1238 kind33/16,16,16,0 pitch mode0 create 20
+1239 kind33/16,16,16,0 pitch mode1 create 20
+1240 kind33/16,16,16,0 pitch mode2 create 20
+1241 kind33/16,16,16,0 pitch mode3 create 20
+1242 kind33/16,16,16,0 plane cudaMallocArray 20
+1243 kind33/16,16,16,0 layers cudaMalloc3DArray 20
+1244 kind33/16,16,16,0 levels cudaMallocMipmappedArray 20
+1245 kind33/32,0,0,0 linear mode0 create 20
+1246 kind33/32,0,0,0 linear mode1 create 20
+1247 kind33/32,0,0,0 linear mode2 create 20
+1248 kind33/32,0,0,0 linear mode3 create 20
+1249 kind33/32,0,0,0 pitch mode0 create 20
+1250 kind33/32,0,0,0 pitch mode1 create 20
+1251 kind33/32,0,0,0 pitch mode2 create 20
+1252 kind33/32,0,0,0 pitch mode3 create 20
+1253 kind33/32,0,0,0 plane cudaMallocArray 20
+1254 kind33/32,0,0,0 layers cudaMalloc3DArray 20
+1255 kind33/32,0,0,0 levels cudaMallocMipmappedArray 20
+1256 kind33/10,10,10,2 linear mode0 create 20
+1257 kind33/10,10,10,2 linear mode1 create 20
+1258 kind33/10,10,10,2 linear mode2 create 20
+1259 kind33/10,10,10,2 linear mode3 create 20
+1260 kind33/10,10,10,2 pitch mode0 create 20
+1261 kind33/10,10,10,2 pitch mode1 create 20
+1262 kind33/10,10,10,2 pitch mode2 create 20
+1263 kind33/10,10,10,2 pitch mode3 create 20
+1264 kind33/10,10,10,2 plane cudaMallocArray 20
+1265 kind33/10,10,10,2 layers cudaMalloc3DArray 20
+1266 kind33/10,10,10,2 levels cudaMallocMipmappedArray 20
+1267 kind34/8,8,8,0/its-own linear mode0 create 1
+1268 kind34/8,8,8,0/its-own linear mode1 create 1
+1269 kind34/8,8,8,0/its-own linear mode2 create 27
+1270 kind34/8,8,8,0/its-own linear mode3 create 27
+1271 kind34/8,8,8,0/its-own pitch mode0 create 1
+1272 kind34/8,8,8,0/its-own pitch mode1 create 1
+1273 kind34/8,8,8,0/its-own pitch mode2 create 27
+1274 kind34/8,8,8,0/its-own pitch mode3 create 27
+1275 kind34/8,8,8,0/its-own plane cudaMallocArray 1
+1276 kind34/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1277 kind34/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1278 kind34/8,0,0,0 linear mode0 create 20
+1279 kind34/8,0,0,0 linear mode1 create 20
+1280 kind34/8,0,0,0 linear mode2 create 20
+1281 kind34/8,0,0,0 linear mode3 create 20
+1282 kind34/8,0,0,0 pitch mode0 create 20
+1283 kind34/8,0,0,0 pitch mode1 create 20
+1284 kind34/8,0,0,0 pitch mode2 create 20
+1285 kind34/8,0,0,0 pitch mode3 create 20
+1286 kind34/8,0,0,0 plane cudaMallocArray 20
+1287 kind34/8,0,0,0 layers cudaMalloc3DArray 20
+1288 kind34/8,0,0,0 levels cudaMallocMipmappedArray 20
+1289 kind34/8,8,8,8 linear mode0 create 20
+1290 kind34/8,8,8,8 linear mode1 create 20
+1291 kind34/8,8,8,8 linear mode2 create 20
+1292 kind34/8,8,8,8 linear mode3 create 20
+1293 kind34/8,8,8,8 pitch mode0 create 20
+1294 kind34/8,8,8,8 pitch mode1 create 20
+1295 kind34/8,8,8,8 pitch mode2 create 20
+1296 kind34/8,8,8,8 pitch mode3 create 20
+1297 kind34/8,8,8,8 plane cudaMallocArray 20
+1298 kind34/8,8,8,8 layers cudaMalloc3DArray 20
+1299 kind34/8,8,8,8 levels cudaMallocMipmappedArray 20
+1300 kind34/16,16,0,0 linear mode0 create 20
+1301 kind34/16,16,0,0 linear mode1 create 20
+1302 kind34/16,16,0,0 linear mode2 create 20
+1303 kind34/16,16,0,0 linear mode3 create 20
+1304 kind34/16,16,0,0 pitch mode0 create 20
+1305 kind34/16,16,0,0 pitch mode1 create 20
+1306 kind34/16,16,0,0 pitch mode2 create 20
+1307 kind34/16,16,0,0 pitch mode3 create 20
+1308 kind34/16,16,0,0 plane cudaMallocArray 20
+1309 kind34/16,16,0,0 layers cudaMalloc3DArray 20
+1310 kind34/16,16,0,0 levels cudaMallocMipmappedArray 20
+1311 kind34/16,16,16,0 linear mode0 create 20
+1312 kind34/16,16,16,0 linear mode1 create 20
+1313 kind34/16,16,16,0 linear mode2 create 20
+1314 kind34/16,16,16,0 linear mode3 create 20
+1315 kind34/16,16,16,0 pitch mode0 create 20
+1316 kind34/16,16,16,0 pitch mode1 create 20
+1317 kind34/16,16,16,0 pitch mode2 create 20
+1318 kind34/16,16,16,0 pitch mode3 create 20
+1319 kind34/16,16,16,0 plane cudaMallocArray 20
+1320 kind34/16,16,16,0 layers cudaMalloc3DArray 20
+1321 kind34/16,16,16,0 levels cudaMallocMipmappedArray 20
+1322 kind34/32,0,0,0 linear mode0 create 20
+1323 kind34/32,0,0,0 linear mode1 create 20
+1324 kind34/32,0,0,0 linear mode2 create 20
+1325 kind34/32,0,0,0 linear mode3 create 20
+1326 kind34/32,0,0,0 pitch mode0 create 20
+1327 kind34/32,0,0,0 pitch mode1 create 20
+1328 kind34/32,0,0,0 pitch mode2 create 20
+1329 kind34/32,0,0,0 pitch mode3 create 20
+1330 kind34/32,0,0,0 plane cudaMallocArray 20
+1331 kind34/32,0,0,0 layers cudaMalloc3DArray 20
+1332 kind34/32,0,0,0 levels cudaMallocMipmappedArray 20
+1333 kind34/10,10,10,2 linear mode0 create 20
+1334 kind34/10,10,10,2 linear mode1 create 20
+1335 kind34/10,10,10,2 linear mode2 create 20
+1336 kind34/10,10,10,2 linear mode3 create 20
+1337 kind34/10,10,10,2 pitch mode0 create 20
+1338 kind34/10,10,10,2 pitch mode1 create 20
+1339 kind34/10,10,10,2 pitch mode2 create 20
+1340 kind34/10,10,10,2 pitch mode3 create 20
+1341 kind34/10,10,10,2 plane cudaMallocArray 20
+1342 kind34/10,10,10,2 layers cudaMalloc3DArray 20
+1343 kind34/10,10,10,2 levels cudaMallocMipmappedArray 20
+1344 kind35/16,16,16,0/its-own linear mode0 create 1
+1345 kind35/16,16,16,0/its-own linear mode1 create 1
+1346 kind35/16,16,16,0/its-own linear mode2 create 27
+1347 kind35/16,16,16,0/its-own linear mode3 create 27
+1348 kind35/16,16,16,0/its-own pitch mode0 create 1
+1349 kind35/16,16,16,0/its-own pitch mode1 create 1
+1350 kind35/16,16,16,0/its-own pitch mode2 create 27
+1351 kind35/16,16,16,0/its-own pitch mode3 create 27
+1352 kind35/16,16,16,0/its-own plane cudaMallocArray 1
+1353 kind35/16,16,16,0/its-own layers cudaMalloc3DArray 1
+1354 kind35/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+1355 kind35/8,0,0,0 linear mode0 create 20
+1356 kind35/8,0,0,0 linear mode1 create 20
+1357 kind35/8,0,0,0 linear mode2 create 20
+1358 kind35/8,0,0,0 linear mode3 create 20
+1359 kind35/8,0,0,0 pitch mode0 create 20
+1360 kind35/8,0,0,0 pitch mode1 create 20
+1361 kind35/8,0,0,0 pitch mode2 create 20
+1362 kind35/8,0,0,0 pitch mode3 create 20
+1363 kind35/8,0,0,0 plane cudaMallocArray 20
+1364 kind35/8,0,0,0 layers cudaMalloc3DArray 20
+1365 kind35/8,0,0,0 levels cudaMallocMipmappedArray 20
+1366 kind35/8,8,8,8 linear mode0 create 20
+1367 kind35/8,8,8,8 linear mode1 create 20
+1368 kind35/8,8,8,8 linear mode2 create 20
+1369 kind35/8,8,8,8 linear mode3 create 20
+1370 kind35/8,8,8,8 pitch mode0 create 20
+1371 kind35/8,8,8,8 pitch mode1 create 20
+1372 kind35/8,8,8,8 pitch mode2 create 20
+1373 kind35/8,8,8,8 pitch mode3 create 20
+1374 kind35/8,8,8,8 plane cudaMallocArray 20
+1375 kind35/8,8,8,8 layers cudaMalloc3DArray 20
+1376 kind35/8,8,8,8 levels cudaMallocMipmappedArray 20
+1377 kind35/16,16,0,0 linear mode0 create 20
+1378 kind35/16,16,0,0 linear mode1 create 20
+1379 kind35/16,16,0,0 linear mode2 create 20
+1380 kind35/16,16,0,0 linear mode3 create 20
+1381 kind35/16,16,0,0 pitch mode0 create 20
+1382 kind35/16,16,0,0 pitch mode1 create 20
+1383 kind35/16,16,0,0 pitch mode2 create 20
+1384 kind35/16,16,0,0 pitch mode3 create 20
+1385 kind35/16,16,0,0 plane cudaMallocArray 20
+1386 kind35/16,16,0,0 layers cudaMalloc3DArray 20
+1387 kind35/16,16,0,0 levels cudaMallocMipmappedArray 20
+1388 kind35/32,0,0,0 linear mode0 create 20
+1389 kind35/32,0,0,0 linear mode1 create 20
+1390 kind35/32,0,0,0 linear mode2 create 20
+1391 kind35/32,0,0,0 linear mode3 create 20
+1392 kind35/32,0,0,0 pitch mode0 create 20
+1393 kind35/32,0,0,0 pitch mode1 create 20
+1394 kind35/32,0,0,0 pitch mode2 create 20
+1395 kind35/32,0,0,0 pitch mode3 create 20
+1396 kind35/32,0,0,0 plane cudaMallocArray 20
+1397 kind35/32,0,0,0 layers cudaMalloc3DArray 20
+1398 kind35/32,0,0,0 levels cudaMallocMipmappedArray 20
+1399 kind35/10,10,10,2 linear mode0 create 20
+1400 kind35/10,10,10,2 linear mode1 create 20
+1401 kind35/10,10,10,2 linear mode2 create 20
+1402 kind35/10,10,10,2 linear mode3 create 20
+1403 kind35/10,10,10,2 pitch mode0 create 20
+1404 kind35/10,10,10,2 pitch mode1 create 20
+1405 kind35/10,10,10,2 pitch mode2 create 20
+1406 kind35/10,10,10,2 pitch mode3 create 20
+1407 kind35/10,10,10,2 plane cudaMallocArray 20
+1408 kind35/10,10,10,2 layers cudaMalloc3DArray 20
+1409 kind35/10,10,10,2 levels cudaMallocMipmappedArray 20
+1410 kind36/8,8,8,0/its-own linear mode0 create 1
+1411 kind36/8,8,8,0/its-own linear mode1 create 1
+1412 kind36/8,8,8,0/its-own linear mode2 create 27
+1413 kind36/8,8,8,0/its-own linear mode3 create 27
+1414 kind36/8,8,8,0/its-own pitch mode0 create 1
+1415 kind36/8,8,8,0/its-own pitch mode1 create 1
+1416 kind36/8,8,8,0/its-own pitch mode2 create 27
+1417 kind36/8,8,8,0/its-own pitch mode3 create 27
+1418 kind36/8,8,8,0/its-own plane cudaMallocArray 1
+1419 kind36/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1420 kind36/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1421 kind36/8,0,0,0 linear mode0 create 20
+1422 kind36/8,0,0,0 linear mode1 create 20
+1423 kind36/8,0,0,0 linear mode2 create 20
+1424 kind36/8,0,0,0 linear mode3 create 20
+1425 kind36/8,0,0,0 pitch mode0 create 20
+1426 kind36/8,0,0,0 pitch mode1 create 20
+1427 kind36/8,0,0,0 pitch mode2 create 20
+1428 kind36/8,0,0,0 pitch mode3 create 20
+1429 kind36/8,0,0,0 plane cudaMallocArray 20
+1430 kind36/8,0,0,0 layers cudaMalloc3DArray 20
+1431 kind36/8,0,0,0 levels cudaMallocMipmappedArray 20
+1432 kind36/8,8,8,8 linear mode0 create 20
+1433 kind36/8,8,8,8 linear mode1 create 20
+1434 kind36/8,8,8,8 linear mode2 create 20
+1435 kind36/8,8,8,8 linear mode3 create 20
+1436 kind36/8,8,8,8 pitch mode0 create 20
+1437 kind36/8,8,8,8 pitch mode1 create 20
+1438 kind36/8,8,8,8 pitch mode2 create 20
+1439 kind36/8,8,8,8 pitch mode3 create 20
+1440 kind36/8,8,8,8 plane cudaMallocArray 20
+1441 kind36/8,8,8,8 layers cudaMalloc3DArray 20
+1442 kind36/8,8,8,8 levels cudaMallocMipmappedArray 20
+1443 kind36/16,16,0,0 linear mode0 create 20
+1444 kind36/16,16,0,0 linear mode1 create 20
+1445 kind36/16,16,0,0 linear mode2 create 20
+1446 kind36/16,16,0,0 linear mode3 create 20
+1447 kind36/16,16,0,0 pitch mode0 create 20
+1448 kind36/16,16,0,0 pitch mode1 create 20
+1449 kind36/16,16,0,0 pitch mode2 create 20
+1450 kind36/16,16,0,0 pitch mode3 create 20
+1451 kind36/16,16,0,0 plane cudaMallocArray 20
+1452 kind36/16,16,0,0 layers cudaMalloc3DArray 20
+1453 kind36/16,16,0,0 levels cudaMallocMipmappedArray 20
+1454 kind36/16,16,16,0 linear mode0 create 20
+1455 kind36/16,16,16,0 linear mode1 create 20
+1456 kind36/16,16,16,0 linear mode2 create 20
+1457 kind36/16,16,16,0 linear mode3 create 20
+1458 kind36/16,16,16,0 pitch mode0 create 20
+1459 kind36/16,16,16,0 pitch mode1 create 20
+1460 kind36/16,16,16,0 pitch mode2 create 20
+1461 kind36/16,16,16,0 pitch mode3 create 20
+1462 kind36/16,16,16,0 plane cudaMallocArray 20
+1463 kind36/16,16,16,0 layers cudaMalloc3DArray 20
+1464 kind36/16,16,16,0 levels cudaMallocMipmappedArray 20
+1465 kind36/32,0,0,0 linear mode0 create 20
+1466 kind36/32,0,0,0 linear mode1 create 20
+1467 kind36/32,0,0,0 linear mode2 create 20
+1468 kind36/32,0,0,0 linear mode3 create 20
+1469 kind36/32,0,0,0 pitch mode0 create 20
+1470 kind36/32,0,0,0 pitch mode1 create 20
+1471 kind36/32,0,0,0 pitch mode2 create 20
+1472 kind36/32,0,0,0 pitch mode3 create 20
+1473 kind36/32,0,0,0 plane cudaMallocArray 20
+1474 kind36/32,0,0,0 layers cudaMalloc3DArray 20
+1475 kind36/32,0,0,0 levels cudaMallocMipmappedArray 20
+1476 kind36/10,10,10,2 linear mode0 create 20
+1477 kind36/10,10,10,2 linear mode1 create 20
+1478 kind36/10,10,10,2 linear mode2 create 20
+1479 kind36/10,10,10,2 linear mode3 create 20
+1480 kind36/10,10,10,2 pitch mode0 create 20
+1481 kind36/10,10,10,2 pitch mode1 create 20
+1482 kind36/10,10,10,2 pitch mode2 create 20
+1483 kind36/10,10,10,2 pitch mode3 create 20
+1484 kind36/10,10,10,2 plane cudaMallocArray 20
+1485 kind36/10,10,10,2 layers cudaMalloc3DArray 20
+1486 kind36/10,10,10,2 levels cudaMallocMipmappedArray 20
+1487 kind37/16,16,16,0/its-own linear mode0 create 1
+1488 kind37/16,16,16,0/its-own linear mode1 create 1
+1489 kind37/16,16,16,0/its-own linear mode2 create 27
+1490 kind37/16,16,16,0/its-own linear mode3 create 27
+1491 kind37/16,16,16,0/its-own pitch mode0 create 1
+1492 kind37/16,16,16,0/its-own pitch mode1 create 1
+1493 kind37/16,16,16,0/its-own pitch mode2 create 27
+1494 kind37/16,16,16,0/its-own pitch mode3 create 27
+1495 kind37/16,16,16,0/its-own plane cudaMallocArray 1
+1496 kind37/16,16,16,0/its-own layers cudaMalloc3DArray 1
+1497 kind37/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+1498 kind37/8,0,0,0 linear mode0 create 20
+1499 kind37/8,0,0,0 linear mode1 create 20
+1500 kind37/8,0,0,0 linear mode2 create 20
+1501 kind37/8,0,0,0 linear mode3 create 20
+1502 kind37/8,0,0,0 pitch mode0 create 20
+1503 kind37/8,0,0,0 pitch mode1 create 20
+1504 kind37/8,0,0,0 pitch mode2 create 20
+1505 kind37/8,0,0,0 pitch mode3 create 20
+1506 kind37/8,0,0,0 plane cudaMallocArray 20
+1507 kind37/8,0,0,0 layers cudaMalloc3DArray 20
+1508 kind37/8,0,0,0 levels cudaMallocMipmappedArray 20
+1509 kind37/8,8,8,8 linear mode0 create 20
+1510 kind37/8,8,8,8 linear mode1 create 20
+1511 kind37/8,8,8,8 linear mode2 create 20
+1512 kind37/8,8,8,8 linear mode3 create 20
+1513 kind37/8,8,8,8 pitch mode0 create 20
+1514 kind37/8,8,8,8 pitch mode1 create 20
+1515 kind37/8,8,8,8 pitch mode2 create 20
+1516 kind37/8,8,8,8 pitch mode3 create 20
+1517 kind37/8,8,8,8 plane cudaMallocArray 20
+1518 kind37/8,8,8,8 layers cudaMalloc3DArray 20
+1519 kind37/8,8,8,8 levels cudaMallocMipmappedArray 20
+1520 kind37/16,16,0,0 linear mode0 create 20
+1521 kind37/16,16,0,0 linear mode1 create 20
+1522 kind37/16,16,0,0 linear mode2 create 20
+1523 kind37/16,16,0,0 linear mode3 create 20
+1524 kind37/16,16,0,0 pitch mode0 create 20
+1525 kind37/16,16,0,0 pitch mode1 create 20
+1526 kind37/16,16,0,0 pitch mode2 create 20
+1527 kind37/16,16,0,0 pitch mode3 create 20
+1528 kind37/16,16,0,0 plane cudaMallocArray 20
+1529 kind37/16,16,0,0 layers cudaMalloc3DArray 20
+1530 kind37/16,16,0,0 levels cudaMallocMipmappedArray 20
+1531 kind37/32,0,0,0 linear mode0 create 20
+1532 kind37/32,0,0,0 linear mode1 create 20
+1533 kind37/32,0,0,0 linear mode2 create 20
+1534 kind37/32,0,0,0 linear mode3 create 20
+1535 kind37/32,0,0,0 pitch mode0 create 20
+1536 kind37/32,0,0,0 pitch mode1 create 20
+1537 kind37/32,0,0,0 pitch mode2 create 20
+1538 kind37/32,0,0,0 pitch mode3 create 20
+1539 kind37/32,0,0,0 plane cudaMallocArray 20
+1540 kind37/32,0,0,0 layers cudaMalloc3DArray 20
+1541 kind37/32,0,0,0 levels cudaMallocMipmappedArray 20
+1542 kind37/10,10,10,2 linear mode0 create 20
+1543 kind37/10,10,10,2 linear mode1 create 20
+1544 kind37/10,10,10,2 linear mode2 create 20
+1545 kind37/10,10,10,2 linear mode3 create 20
+1546 kind37/10,10,10,2 pitch mode0 create 20
+1547 kind37/10,10,10,2 pitch mode1 create 20
+1548 kind37/10,10,10,2 pitch mode2 create 20
+1549 kind37/10,10,10,2 pitch mode3 create 20
+1550 kind37/10,10,10,2 plane cudaMallocArray 20
+1551 kind37/10,10,10,2 layers cudaMalloc3DArray 20
+1552 kind37/10,10,10,2 levels cudaMallocMipmappedArray 20
+1553 kind38/8,8,8,0/its-own linear mode0 create 1
+1554 kind38/8,8,8,0/its-own linear mode1 create 1
+1555 kind38/8,8,8,0/its-own linear mode2 create 27
+1556 kind38/8,8,8,0/its-own linear mode3 create 27
+1557 kind38/8,8,8,0/its-own pitch mode0 create 1
+1558 kind38/8,8,8,0/its-own pitch mode1 create 1
+1559 kind38/8,8,8,0/its-own pitch mode2 create 27
+1560 kind38/8,8,8,0/its-own pitch mode3 create 27
+1561 kind38/8,8,8,0/its-own plane cudaMallocArray 1
+1562 kind38/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1563 kind38/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1564 kind38/8,0,0,0 linear mode0 create 20
+1565 kind38/8,0,0,0 linear mode1 create 20
+1566 kind38/8,0,0,0 linear mode2 create 20
+1567 kind38/8,0,0,0 linear mode3 create 20
+1568 kind38/8,0,0,0 pitch mode0 create 20
+1569 kind38/8,0,0,0 pitch mode1 create 20
+1570 kind38/8,0,0,0 pitch mode2 create 20
+1571 kind38/8,0,0,0 pitch mode3 create 20
+1572 kind38/8,0,0,0 plane cudaMallocArray 20
+1573 kind38/8,0,0,0 layers cudaMalloc3DArray 20
+1574 kind38/8,0,0,0 levels cudaMallocMipmappedArray 20
+1575 kind38/8,8,8,8 linear mode0 create 20
+1576 kind38/8,8,8,8 linear mode1 create 20
+1577 kind38/8,8,8,8 linear mode2 create 20
+1578 kind38/8,8,8,8 linear mode3 create 20
+1579 kind38/8,8,8,8 pitch mode0 create 20
+1580 kind38/8,8,8,8 pitch mode1 create 20
+1581 kind38/8,8,8,8 pitch mode2 create 20
+1582 kind38/8,8,8,8 pitch mode3 create 20
+1583 kind38/8,8,8,8 plane cudaMallocArray 20
+1584 kind38/8,8,8,8 layers cudaMalloc3DArray 20
+1585 kind38/8,8,8,8 levels cudaMallocMipmappedArray 20
+1586 kind38/16,16,0,0 linear mode0 create 20
+1587 kind38/16,16,0,0 linear mode1 create 20
+1588 kind38/16,16,0,0 linear mode2 create 20
+1589 kind38/16,16,0,0 linear mode3 create 20
+1590 kind38/16,16,0,0 pitch mode0 create 20
+1591 kind38/16,16,0,0 pitch mode1 create 20
+1592 kind38/16,16,0,0 pitch mode2 create 20
+1593 kind38/16,16,0,0 pitch mode3 create 20
+1594 kind38/16,16,0,0 plane cudaMallocArray 20
+1595 kind38/16,16,0,0 layers cudaMalloc3DArray 20
+1596 kind38/16,16,0,0 levels cudaMallocMipmappedArray 20
+1597 kind38/16,16,16,0 linear mode0 create 20
+1598 kind38/16,16,16,0 linear mode1 create 20
+1599 kind38/16,16,16,0 linear mode2 create 20
+1600 kind38/16,16,16,0 linear mode3 create 20
+1601 kind38/16,16,16,0 pitch mode0 create 20
+1602 kind38/16,16,16,0 pitch mode1 create 20
+1603 kind38/16,16,16,0 pitch mode2 create 20
+1604 kind38/16,16,16,0 pitch mode3 create 20
+1605 kind38/16,16,16,0 plane cudaMallocArray 20
+1606 kind38/16,16,16,0 layers cudaMalloc3DArray 20
+1607 kind38/16,16,16,0 levels cudaMallocMipmappedArray 20
+1608 kind38/32,0,0,0 linear mode0 create 20
+1609 kind38/32,0,0,0 linear mode1 create 20
+1610 kind38/32,0,0,0 linear mode2 create 20
+1611 kind38/32,0,0,0 linear mode3 create 20
+1612 kind38/32,0,0,0 pitch mode0 create 20
+1613 kind38/32,0,0,0 pitch mode1 create 20
+1614 kind38/32,0,0,0 pitch mode2 create 20
+1615 kind38/32,0,0,0 pitch mode3 create 20
+1616 kind38/32,0,0,0 plane cudaMallocArray 20
+1617 kind38/32,0,0,0 layers cudaMalloc3DArray 20
+1618 kind38/32,0,0,0 levels cudaMallocMipmappedArray 20
+1619 kind38/10,10,10,2 linear mode0 create 20
+1620 kind38/10,10,10,2 linear mode1 create 20
+1621 kind38/10,10,10,2 linear mode2 create 20
+1622 kind38/10,10,10,2 linear mode3 create 20
+1623 kind38/10,10,10,2 pitch mode0 create 20
+1624 kind38/10,10,10,2 pitch mode1 create 20
+1625 kind38/10,10,10,2 pitch mode2 create 20
+1626 kind38/10,10,10,2 pitch mode3 create 20
+1627 kind38/10,10,10,2 plane cudaMallocArray 20
+1628 kind38/10,10,10,2 layers cudaMalloc3DArray 20
+1629 kind38/10,10,10,2 levels cudaMallocMipmappedArray 20
+1630 kind39/16,16,16,0/its-own linear mode0 create 1
+1631 kind39/16,16,16,0/its-own linear mode1 create 1
+1632 kind39/16,16,16,0/its-own linear mode2 create 27
+1633 kind39/16,16,16,0/its-own linear mode3 create 27
+1634 kind39/16,16,16,0/its-own pitch mode0 create 1
+1635 kind39/16,16,16,0/its-own pitch mode1 create 1
+1636 kind39/16,16,16,0/its-own pitch mode2 create 27
+1637 kind39/16,16,16,0/its-own pitch mode3 create 27
+1638 kind39/16,16,16,0/its-own plane cudaMallocArray 1
+1639 kind39/16,16,16,0/its-own layers cudaMalloc3DArray 1
+1640 kind39/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+1641 kind39/8,0,0,0 linear mode0 create 20
+1642 kind39/8,0,0,0 linear mode1 create 20
+1643 kind39/8,0,0,0 linear mode2 create 20
+1644 kind39/8,0,0,0 linear mode3 create 20
+1645 kind39/8,0,0,0 pitch mode0 create 20
+1646 kind39/8,0,0,0 pitch mode1 create 20
+1647 kind39/8,0,0,0 pitch mode2 create 20
+1648 kind39/8,0,0,0 pitch mode3 create 20
+1649 kind39/8,0,0,0 plane cudaMallocArray 20
+1650 kind39/8,0,0,0 layers cudaMalloc3DArray 20
+1651 kind39/8,0,0,0 levels cudaMallocMipmappedArray 20
+1652 kind39/8,8,8,8 linear mode0 create 20
+1653 kind39/8,8,8,8 linear mode1 create 20
+1654 kind39/8,8,8,8 linear mode2 create 20
+1655 kind39/8,8,8,8 linear mode3 create 20
+1656 kind39/8,8,8,8 pitch mode0 create 20
+1657 kind39/8,8,8,8 pitch mode1 create 20
+1658 kind39/8,8,8,8 pitch mode2 create 20
+1659 kind39/8,8,8,8 pitch mode3 create 20
+1660 kind39/8,8,8,8 plane cudaMallocArray 20
+1661 kind39/8,8,8,8 layers cudaMalloc3DArray 20
+1662 kind39/8,8,8,8 levels cudaMallocMipmappedArray 20
+1663 kind39/16,16,0,0 linear mode0 create 20
+1664 kind39/16,16,0,0 linear mode1 create 20
+1665 kind39/16,16,0,0 linear mode2 create 20
+1666 kind39/16,16,0,0 linear mode3 create 20
+1667 kind39/16,16,0,0 pitch mode0 create 20
+1668 kind39/16,16,0,0 pitch mode1 create 20
+1669 kind39/16,16,0,0 pitch mode2 create 20
+1670 kind39/16,16,0,0 pitch mode3 create 20
+1671 kind39/16,16,0,0 plane cudaMallocArray 20
+1672 kind39/16,16,0,0 layers cudaMalloc3DArray 20
+1673 kind39/16,16,0,0 levels cudaMallocMipmappedArray 20
+1674 kind39/32,0,0,0 linear mode0 create 20
+1675 kind39/32,0,0,0 linear mode1 create 20
+1676 kind39/32,0,0,0 linear mode2 create 20
+1677 kind39/32,0,0,0 linear mode3 create 20
+1678 kind39/32,0,0,0 pitch mode0 create 20
+1679 kind39/32,0,0,0 pitch mode1 create 20
+1680 kind39/32,0,0,0 pitch mode2 create 20
+1681 kind39/32,0,0,0 pitch mode3 create 20
+1682 kind39/32,0,0,0 plane cudaMallocArray 20
+1683 kind39/32,0,0,0 layers cudaMalloc3DArray 20
+1684 kind39/32,0,0,0 levels cudaMallocMipmappedArray 20
+1685 kind39/10,10,10,2 linear mode0 create 20
+1686 kind39/10,10,10,2 linear mode1 create 20
+1687 kind39/10,10,10,2 linear mode2 create 20
+1688 kind39/10,10,10,2 linear mode3 create 20
+1689 kind39/10,10,10,2 pitch mode0 create 20
+1690 kind39/10,10,10,2 pitch mode1 create 20
+1691 kind39/10,10,10,2 pitch mode2 create 20
+1692 kind39/10,10,10,2 pitch mode3 create 20
+1693 kind39/10,10,10,2 plane cudaMallocArray 20
+1694 kind39/10,10,10,2 layers cudaMalloc3DArray 20
+1695 kind39/10,10,10,2 levels cudaMallocMipmappedArray 20
+1696 kind40/8,8,8,0/its-own linear mode0 create 1
+1697 kind40/8,8,8,0/its-own linear mode1 create 1
+1698 kind40/8,8,8,0/its-own linear mode2 create 27
+1699 kind40/8,8,8,0/its-own linear mode3 create 27
+1700 kind40/8,8,8,0/its-own pitch mode0 create 1
+1701 kind40/8,8,8,0/its-own pitch mode1 create 1
+1702 kind40/8,8,8,0/its-own pitch mode2 create 27
+1703 kind40/8,8,8,0/its-own pitch mode3 create 27
+1704 kind40/8,8,8,0/its-own plane cudaMallocArray 1
+1705 kind40/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1706 kind40/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1707 kind40/8,0,0,0 linear mode0 create 20
+1708 kind40/8,0,0,0 linear mode1 create 20
+1709 kind40/8,0,0,0 linear mode2 create 20
+1710 kind40/8,0,0,0 linear mode3 create 20
+1711 kind40/8,0,0,0 pitch mode0 create 20
+1712 kind40/8,0,0,0 pitch mode1 create 20
+1713 kind40/8,0,0,0 pitch mode2 create 20
+1714 kind40/8,0,0,0 pitch mode3 create 20
+1715 kind40/8,0,0,0 plane cudaMallocArray 20
+1716 kind40/8,0,0,0 layers cudaMalloc3DArray 20
+1717 kind40/8,0,0,0 levels cudaMallocMipmappedArray 20
+1718 kind40/8,8,8,8 linear mode0 create 20
+1719 kind40/8,8,8,8 linear mode1 create 20
+1720 kind40/8,8,8,8 linear mode2 create 20
+1721 kind40/8,8,8,8 linear mode3 create 20
+1722 kind40/8,8,8,8 pitch mode0 create 20
+1723 kind40/8,8,8,8 pitch mode1 create 20
+1724 kind40/8,8,8,8 pitch mode2 create 20
+1725 kind40/8,8,8,8 pitch mode3 create 20
+1726 kind40/8,8,8,8 plane cudaMallocArray 20
+1727 kind40/8,8,8,8 layers cudaMalloc3DArray 20
+1728 kind40/8,8,8,8 levels cudaMallocMipmappedArray 20
+1729 kind40/16,16,0,0 linear mode0 create 20
+1730 kind40/16,16,0,0 linear mode1 create 20
+1731 kind40/16,16,0,0 linear mode2 create 20
+1732 kind40/16,16,0,0 linear mode3 create 20
+1733 kind40/16,16,0,0 pitch mode0 create 20
+1734 kind40/16,16,0,0 pitch mode1 create 20
+1735 kind40/16,16,0,0 pitch mode2 create 20
+1736 kind40/16,16,0,0 pitch mode3 create 20
+1737 kind40/16,16,0,0 plane cudaMallocArray 20
+1738 kind40/16,16,0,0 layers cudaMalloc3DArray 20
+1739 kind40/16,16,0,0 levels cudaMallocMipmappedArray 20
+1740 kind40/16,16,16,0 linear mode0 create 20
+1741 kind40/16,16,16,0 linear mode1 create 20
+1742 kind40/16,16,16,0 linear mode2 create 20
+1743 kind40/16,16,16,0 linear mode3 create 20
+1744 kind40/16,16,16,0 pitch mode0 create 20
+1745 kind40/16,16,16,0 pitch mode1 create 20
+1746 kind40/16,16,16,0 pitch mode2 create 20
+1747 kind40/16,16,16,0 pitch mode3 create 20
+1748 kind40/16,16,16,0 plane cudaMallocArray 20
+1749 kind40/16,16,16,0 layers cudaMalloc3DArray 20
+1750 kind40/16,16,16,0 levels cudaMallocMipmappedArray 20
+1751 kind40/32,0,0,0 linear mode0 create 20
+1752 kind40/32,0,0,0 linear mode1 create 20
+1753 kind40/32,0,0,0 linear mode2 create 20
+1754 kind40/32,0,0,0 linear mode3 create 20
+1755 kind40/32,0,0,0 pitch mode0 create 20
+1756 kind40/32,0,0,0 pitch mode1 create 20
+1757 kind40/32,0,0,0 pitch mode2 create 20
+1758 kind40/32,0,0,0 pitch mode3 create 20
+1759 kind40/32,0,0,0 plane cudaMallocArray 20
+1760 kind40/32,0,0,0 layers cudaMalloc3DArray 20
+1761 kind40/32,0,0,0 levels cudaMallocMipmappedArray 20
+1762 kind40/10,10,10,2 linear mode0 create 20
+1763 kind40/10,10,10,2 linear mode1 create 20
+1764 kind40/10,10,10,2 linear mode2 create 20
+1765 kind40/10,10,10,2 linear mode3 create 20
+1766 kind40/10,10,10,2 pitch mode0 create 20
+1767 kind40/10,10,10,2 pitch mode1 create 20
+1768 kind40/10,10,10,2 pitch mode2 create 20
+1769 kind40/10,10,10,2 pitch mode3 create 20
+1770 kind40/10,10,10,2 plane cudaMallocArray 20
+1771 kind40/10,10,10,2 layers cudaMalloc3DArray 20
+1772 kind40/10,10,10,2 levels cudaMallocMipmappedArray 20
+1773 kind41/16,16,16,0/its-own linear mode0 create 1
+1774 kind41/16,16,16,0/its-own linear mode1 create 1
+1775 kind41/16,16,16,0/its-own linear mode2 create 27
+1776 kind41/16,16,16,0/its-own linear mode3 create 27
+1777 kind41/16,16,16,0/its-own pitch mode0 create 1
+1778 kind41/16,16,16,0/its-own pitch mode1 create 1
+1779 kind41/16,16,16,0/its-own pitch mode2 create 27
+1780 kind41/16,16,16,0/its-own pitch mode3 create 27
+1781 kind41/16,16,16,0/its-own plane cudaMallocArray 1
+1782 kind41/16,16,16,0/its-own layers cudaMalloc3DArray 1
+1783 kind41/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+1784 kind41/8,0,0,0 linear mode0 create 20
+1785 kind41/8,0,0,0 linear mode1 create 20
+1786 kind41/8,0,0,0 linear mode2 create 20
+1787 kind41/8,0,0,0 linear mode3 create 20
+1788 kind41/8,0,0,0 pitch mode0 create 20
+1789 kind41/8,0,0,0 pitch mode1 create 20
+1790 kind41/8,0,0,0 pitch mode2 create 20
+1791 kind41/8,0,0,0 pitch mode3 create 20
+1792 kind41/8,0,0,0 plane cudaMallocArray 20
+1793 kind41/8,0,0,0 layers cudaMalloc3DArray 20
+1794 kind41/8,0,0,0 levels cudaMallocMipmappedArray 20
+1795 kind41/8,8,8,8 linear mode0 create 20
+1796 kind41/8,8,8,8 linear mode1 create 20
+1797 kind41/8,8,8,8 linear mode2 create 20
+1798 kind41/8,8,8,8 linear mode3 create 20
+1799 kind41/8,8,8,8 pitch mode0 create 20
+1800 kind41/8,8,8,8 pitch mode1 create 20
+1801 kind41/8,8,8,8 pitch mode2 create 20
+1802 kind41/8,8,8,8 pitch mode3 create 20
+1803 kind41/8,8,8,8 plane cudaMallocArray 20
+1804 kind41/8,8,8,8 layers cudaMalloc3DArray 20
+1805 kind41/8,8,8,8 levels cudaMallocMipmappedArray 20
+1806 kind41/16,16,0,0 linear mode0 create 20
+1807 kind41/16,16,0,0 linear mode1 create 20
+1808 kind41/16,16,0,0 linear mode2 create 20
+1809 kind41/16,16,0,0 linear mode3 create 20
+1810 kind41/16,16,0,0 pitch mode0 create 20
+1811 kind41/16,16,0,0 pitch mode1 create 20
+1812 kind41/16,16,0,0 pitch mode2 create 20
+1813 kind41/16,16,0,0 pitch mode3 create 20
+1814 kind41/16,16,0,0 plane cudaMallocArray 20
+1815 kind41/16,16,0,0 layers cudaMalloc3DArray 20
+1816 kind41/16,16,0,0 levels cudaMallocMipmappedArray 20
+1817 kind41/32,0,0,0 linear mode0 create 20
+1818 kind41/32,0,0,0 linear mode1 create 20
+1819 kind41/32,0,0,0 linear mode2 create 20
+1820 kind41/32,0,0,0 linear mode3 create 20
+1821 kind41/32,0,0,0 pitch mode0 create 20
+1822 kind41/32,0,0,0 pitch mode1 create 20
+1823 kind41/32,0,0,0 pitch mode2 create 20
+1824 kind41/32,0,0,0 pitch mode3 create 20
+1825 kind41/32,0,0,0 plane cudaMallocArray 20
+1826 kind41/32,0,0,0 layers cudaMalloc3DArray 20
+1827 kind41/32,0,0,0 levels cudaMallocMipmappedArray 20
+1828 kind41/10,10,10,2 linear mode0 create 20
+1829 kind41/10,10,10,2 linear mode1 create 20
+1830 kind41/10,10,10,2 linear mode2 create 20
+1831 kind41/10,10,10,2 linear mode3 create 20
+1832 kind41/10,10,10,2 pitch mode0 create 20
+1833 kind41/10,10,10,2 pitch mode1 create 20
+1834 kind41/10,10,10,2 pitch mode2 create 20
+1835 kind41/10,10,10,2 pitch mode3 create 20
+1836 kind41/10,10,10,2 plane cudaMallocArray 20
+1837 kind41/10,10,10,2 layers cudaMalloc3DArray 20
+1838 kind41/10,10,10,2 levels cudaMallocMipmappedArray 20
+1839 kind42/8,8,8,0/its-own linear mode0 create 1
+1840 kind42/8,8,8,0/its-own linear mode1 create 1
+1841 kind42/8,8,8,0/its-own linear mode2 create 27
+1842 kind42/8,8,8,0/its-own linear mode3 create 27
+1843 kind42/8,8,8,0/its-own pitch mode0 create 1
+1844 kind42/8,8,8,0/its-own pitch mode1 create 1
+1845 kind42/8,8,8,0/its-own pitch mode2 create 27
+1846 kind42/8,8,8,0/its-own pitch mode3 create 27
+1847 kind42/8,8,8,0/its-own plane cudaMallocArray 1
+1848 kind42/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1849 kind42/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1850 kind42/8,0,0,0 linear mode0 create 20
+1851 kind42/8,0,0,0 linear mode1 create 20
+1852 kind42/8,0,0,0 linear mode2 create 20
+1853 kind42/8,0,0,0 linear mode3 create 20
+1854 kind42/8,0,0,0 pitch mode0 create 20
+1855 kind42/8,0,0,0 pitch mode1 create 20
+1856 kind42/8,0,0,0 pitch mode2 create 20
+1857 kind42/8,0,0,0 pitch mode3 create 20
+1858 kind42/8,0,0,0 plane cudaMallocArray 20
+1859 kind42/8,0,0,0 layers cudaMalloc3DArray 20
+1860 kind42/8,0,0,0 levels cudaMallocMipmappedArray 20
+1861 kind42/8,8,8,8 linear mode0 create 20
+1862 kind42/8,8,8,8 linear mode1 create 20
+1863 kind42/8,8,8,8 linear mode2 create 20
+1864 kind42/8,8,8,8 linear mode3 create 20
+1865 kind42/8,8,8,8 pitch mode0 create 20
+1866 kind42/8,8,8,8 pitch mode1 create 20
+1867 kind42/8,8,8,8 pitch mode2 create 20
+1868 kind42/8,8,8,8 pitch mode3 create 20
+1869 kind42/8,8,8,8 plane cudaMallocArray 20
+1870 kind42/8,8,8,8 layers cudaMalloc3DArray 20
+1871 kind42/8,8,8,8 levels cudaMallocMipmappedArray 20
+1872 kind42/16,16,0,0 linear mode0 create 20
+1873 kind42/16,16,0,0 linear mode1 create 20
+1874 kind42/16,16,0,0 linear mode2 create 20
+1875 kind42/16,16,0,0 linear mode3 create 20
+1876 kind42/16,16,0,0 pitch mode0 create 20
+1877 kind42/16,16,0,0 pitch mode1 create 20
+1878 kind42/16,16,0,0 pitch mode2 create 20
+1879 kind42/16,16,0,0 pitch mode3 create 20
+1880 kind42/16,16,0,0 plane cudaMallocArray 20
+1881 kind42/16,16,0,0 layers cudaMalloc3DArray 20
+1882 kind42/16,16,0,0 levels cudaMallocMipmappedArray 20
+1883 kind42/16,16,16,0 linear mode0 create 20
+1884 kind42/16,16,16,0 linear mode1 create 20
+1885 kind42/16,16,16,0 linear mode2 create 20
+1886 kind42/16,16,16,0 linear mode3 create 20
+1887 kind42/16,16,16,0 pitch mode0 create 20
+1888 kind42/16,16,16,0 pitch mode1 create 20
+1889 kind42/16,16,16,0 pitch mode2 create 20
+1890 kind42/16,16,16,0 pitch mode3 create 20
+1891 kind42/16,16,16,0 plane cudaMallocArray 20
+1892 kind42/16,16,16,0 layers cudaMalloc3DArray 20
+1893 kind42/16,16,16,0 levels cudaMallocMipmappedArray 20
+1894 kind42/32,0,0,0 linear mode0 create 20
+1895 kind42/32,0,0,0 linear mode1 create 20
+1896 kind42/32,0,0,0 linear mode2 create 20
+1897 kind42/32,0,0,0 linear mode3 create 20
+1898 kind42/32,0,0,0 pitch mode0 create 20
+1899 kind42/32,0,0,0 pitch mode1 create 20
+1900 kind42/32,0,0,0 pitch mode2 create 20
+1901 kind42/32,0,0,0 pitch mode3 create 20
+1902 kind42/32,0,0,0 plane cudaMallocArray 20
+1903 kind42/32,0,0,0 layers cudaMalloc3DArray 20
+1904 kind42/32,0,0,0 levels cudaMallocMipmappedArray 20
+1905 kind42/10,10,10,2 linear mode0 create 20
+1906 kind42/10,10,10,2 linear mode1 create 20
+1907 kind42/10,10,10,2 linear mode2 create 20
+1908 kind42/10,10,10,2 linear mode3 create 20
+1909 kind42/10,10,10,2 pitch mode0 create 20
+1910 kind42/10,10,10,2 pitch mode1 create 20
+1911 kind42/10,10,10,2 pitch mode2 create 20
+1912 kind42/10,10,10,2 pitch mode3 create 20
+1913 kind42/10,10,10,2 plane cudaMallocArray 20
+1914 kind42/10,10,10,2 layers cudaMalloc3DArray 20
+1915 kind42/10,10,10,2 levels cudaMallocMipmappedArray 20
+1916 kind43/16,16,16,0/its-own linear mode0 create 1
+1917 kind43/16,16,16,0/its-own linear mode1 create 1
+1918 kind43/16,16,16,0/its-own linear mode2 create 27
+1919 kind43/16,16,16,0/its-own linear mode3 create 27
+1920 kind43/16,16,16,0/its-own pitch mode0 create 1
+1921 kind43/16,16,16,0/its-own pitch mode1 create 1
+1922 kind43/16,16,16,0/its-own pitch mode2 create 27
+1923 kind43/16,16,16,0/its-own pitch mode3 create 27
+1924 kind43/16,16,16,0/its-own plane cudaMallocArray 1
+1925 kind43/16,16,16,0/its-own layers cudaMalloc3DArray 1
+1926 kind43/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+1927 kind43/8,0,0,0 linear mode0 create 20
+1928 kind43/8,0,0,0 linear mode1 create 20
+1929 kind43/8,0,0,0 linear mode2 create 20
+1930 kind43/8,0,0,0 linear mode3 create 20
+1931 kind43/8,0,0,0 pitch mode0 create 20
+1932 kind43/8,0,0,0 pitch mode1 create 20
+1933 kind43/8,0,0,0 pitch mode2 create 20
+1934 kind43/8,0,0,0 pitch mode3 create 20
+1935 kind43/8,0,0,0 plane cudaMallocArray 20
+1936 kind43/8,0,0,0 layers cudaMalloc3DArray 20
+1937 kind43/8,0,0,0 levels cudaMallocMipmappedArray 20
+1938 kind43/8,8,8,8 linear mode0 create 20
+1939 kind43/8,8,8,8 linear mode1 create 20
+1940 kind43/8,8,8,8 linear mode2 create 20
+1941 kind43/8,8,8,8 linear mode3 create 20
+1942 kind43/8,8,8,8 pitch mode0 create 20
+1943 kind43/8,8,8,8 pitch mode1 create 20
+1944 kind43/8,8,8,8 pitch mode2 create 20
+1945 kind43/8,8,8,8 pitch mode3 create 20
+1946 kind43/8,8,8,8 plane cudaMallocArray 20
+1947 kind43/8,8,8,8 layers cudaMalloc3DArray 20
+1948 kind43/8,8,8,8 levels cudaMallocMipmappedArray 20
+1949 kind43/16,16,0,0 linear mode0 create 20
+1950 kind43/16,16,0,0 linear mode1 create 20
+1951 kind43/16,16,0,0 linear mode2 create 20
+1952 kind43/16,16,0,0 linear mode3 create 20
+1953 kind43/16,16,0,0 pitch mode0 create 20
+1954 kind43/16,16,0,0 pitch mode1 create 20
+1955 kind43/16,16,0,0 pitch mode2 create 20
+1956 kind43/16,16,0,0 pitch mode3 create 20
+1957 kind43/16,16,0,0 plane cudaMallocArray 20
+1958 kind43/16,16,0,0 layers cudaMalloc3DArray 20
+1959 kind43/16,16,0,0 levels cudaMallocMipmappedArray 20
+1960 kind43/32,0,0,0 linear mode0 create 20
+1961 kind43/32,0,0,0 linear mode1 create 20
+1962 kind43/32,0,0,0 linear mode2 create 20
+1963 kind43/32,0,0,0 linear mode3 create 20
+1964 kind43/32,0,0,0 pitch mode0 create 20
+1965 kind43/32,0,0,0 pitch mode1 create 20
+1966 kind43/32,0,0,0 pitch mode2 create 20
+1967 kind43/32,0,0,0 pitch mode3 create 20
+1968 kind43/32,0,0,0 plane cudaMallocArray 20
+1969 kind43/32,0,0,0 layers cudaMalloc3DArray 20
+1970 kind43/32,0,0,0 levels cudaMallocMipmappedArray 20
+1971 kind43/10,10,10,2 linear mode0 create 20
+1972 kind43/10,10,10,2 linear mode1 create 20
+1973 kind43/10,10,10,2 linear mode2 create 20
+1974 kind43/10,10,10,2 linear mode3 create 20
+1975 kind43/10,10,10,2 pitch mode0 create 20
+1976 kind43/10,10,10,2 pitch mode1 create 20
+1977 kind43/10,10,10,2 pitch mode2 create 20
+1978 kind43/10,10,10,2 pitch mode3 create 20
+1979 kind43/10,10,10,2 plane cudaMallocArray 20
+1980 kind43/10,10,10,2 layers cudaMalloc3DArray 20
+1981 kind43/10,10,10,2 levels cudaMallocMipmappedArray 20
+1982 kind44/8,8,8,0/its-own linear mode0 create 1
+1983 kind44/8,8,8,0/its-own linear mode1 create 1
+1984 kind44/8,8,8,0/its-own linear mode2 create 27
+1985 kind44/8,8,8,0/its-own linear mode3 create 27
+1986 kind44/8,8,8,0/its-own pitch mode0 create 1
+1987 kind44/8,8,8,0/its-own pitch mode1 create 1
+1988 kind44/8,8,8,0/its-own pitch mode2 create 27
+1989 kind44/8,8,8,0/its-own pitch mode3 create 27
+1990 kind44/8,8,8,0/its-own plane cudaMallocArray 1
+1991 kind44/8,8,8,0/its-own layers cudaMalloc3DArray 1
+1992 kind44/8,8,8,0/its-own levels cudaMallocMipmappedArray 1
+1993 kind44/8,0,0,0 linear mode0 create 20
+1994 kind44/8,0,0,0 linear mode1 create 20
+1995 kind44/8,0,0,0 linear mode2 create 20
+1996 kind44/8,0,0,0 linear mode3 create 20
+1997 kind44/8,0,0,0 pitch mode0 create 20
+1998 kind44/8,0,0,0 pitch mode1 create 20
+1999 kind44/8,0,0,0 pitch mode2 create 20
+2000 kind44/8,0,0,0 pitch mode3 create 20
+2001 kind44/8,0,0,0 plane cudaMallocArray 20
+2002 kind44/8,0,0,0 layers cudaMalloc3DArray 20
+2003 kind44/8,0,0,0 levels cudaMallocMipmappedArray 20
+2004 kind44/8,8,8,8 linear mode0 create 20
+2005 kind44/8,8,8,8 linear mode1 create 20
+2006 kind44/8,8,8,8 linear mode2 create 20
+2007 kind44/8,8,8,8 linear mode3 create 20
+2008 kind44/8,8,8,8 pitch mode0 create 20
+2009 kind44/8,8,8,8 pitch mode1 create 20
+2010 kind44/8,8,8,8 pitch mode2 create 20
+2011 kind44/8,8,8,8 pitch mode3 create 20
+2012 kind44/8,8,8,8 plane cudaMallocArray 20
+2013 kind44/8,8,8,8 layers cudaMalloc3DArray 20
+2014 kind44/8,8,8,8 levels cudaMallocMipmappedArray 20
+2015 kind44/16,16,0,0 linear mode0 create 20
+2016 kind44/16,16,0,0 linear mode1 create 20
+2017 kind44/16,16,0,0 linear mode2 create 20
+2018 kind44/16,16,0,0 linear mode3 create 20
+2019 kind44/16,16,0,0 pitch mode0 create 20
+2020 kind44/16,16,0,0 pitch mode1 create 20
+2021 kind44/16,16,0,0 pitch mode2 create 20
+2022 kind44/16,16,0,0 pitch mode3 create 20
+2023 kind44/16,16,0,0 plane cudaMallocArray 20
+2024 kind44/16,16,0,0 layers cudaMalloc3DArray 20
+2025 kind44/16,16,0,0 levels cudaMallocMipmappedArray 20
+2026 kind44/16,16,16,0 linear mode0 create 20
+2027 kind44/16,16,16,0 linear mode1 create 20
+2028 kind44/16,16,16,0 linear mode2 create 20
+2029 kind44/16,16,16,0 linear mode3 create 20
+2030 kind44/16,16,16,0 pitch mode0 create 20
+2031 kind44/16,16,16,0 pitch mode1 create 20
+2032 kind44/16,16,16,0 pitch mode2 create 20
+2033 kind44/16,16,16,0 pitch mode3 create 20
+2034 kind44/16,16,16,0 plane cudaMallocArray 20
+2035 kind44/16,16,16,0 layers cudaMalloc3DArray 20
+2036 kind44/16,16,16,0 levels cudaMallocMipmappedArray 20
+2037 kind44/32,0,0,0 linear mode0 create 20
+2038 kind44/32,0,0,0 linear mode1 create 20
+2039 kind44/32,0,0,0 linear mode2 create 20
+2040 kind44/32,0,0,0 linear mode3 create 20
+2041 kind44/32,0,0,0 pitch mode0 create 20
+2042 kind44/32,0,0,0 pitch mode1 create 20
+2043 kind44/32,0,0,0 pitch mode2 create 20
+2044 kind44/32,0,0,0 pitch mode3 create 20
+2045 kind44/32,0,0,0 plane cudaMallocArray 20
+2046 kind44/32,0,0,0 layers cudaMalloc3DArray 20
+2047 kind44/32,0,0,0 levels cudaMallocMipmappedArray 20
+2048 kind44/10,10,10,2 linear mode0 create 20
+2049 kind44/10,10,10,2 linear mode1 create 20
+2050 kind44/10,10,10,2 linear mode2 create 20
+2051 kind44/10,10,10,2 linear mode3 create 20
+2052 kind44/10,10,10,2 pitch mode0 create 20
+2053 kind44/10,10,10,2 pitch mode1 create 20
+2054 kind44/10,10,10,2 pitch mode2 create 20
+2055 kind44/10,10,10,2 pitch mode3 create 20
+2056 kind44/10,10,10,2 plane cudaMallocArray 20
+2057 kind44/10,10,10,2 layers cudaMalloc3DArray 20
+2058 kind44/10,10,10,2 levels cudaMallocMipmappedArray 20
+2059 kind45/16,16,16,0/its-own linear mode0 create 1
+2060 kind45/16,16,16,0/its-own linear mode1 create 1
+2061 kind45/16,16,16,0/its-own linear mode2 create 27
+2062 kind45/16,16,16,0/its-own linear mode3 create 27
+2063 kind45/16,16,16,0/its-own pitch mode0 create 1
+2064 kind45/16,16,16,0/its-own pitch mode1 create 1
+2065 kind45/16,16,16,0/its-own pitch mode2 create 27
+2066 kind45/16,16,16,0/its-own pitch mode3 create 27
+2067 kind45/16,16,16,0/its-own plane cudaMallocArray 1
+2068 kind45/16,16,16,0/its-own layers cudaMalloc3DArray 1
+2069 kind45/16,16,16,0/its-own levels cudaMallocMipmappedArray 1
+2070 kind45/8,0,0,0 linear mode0 create 20
+2071 kind45/8,0,0,0 linear mode1 create 20
+2072 kind45/8,0,0,0 linear mode2 create 20
+2073 kind45/8,0,0,0 linear mode3 create 20
+2074 kind45/8,0,0,0 pitch mode0 create 20
+2075 kind45/8,0,0,0 pitch mode1 create 20
+2076 kind45/8,0,0,0 pitch mode2 create 20
+2077 kind45/8,0,0,0 pitch mode3 create 20
+2078 kind45/8,0,0,0 plane cudaMallocArray 20
+2079 kind45/8,0,0,0 layers cudaMalloc3DArray 20
+2080 kind45/8,0,0,0 levels cudaMallocMipmappedArray 20
+2081 kind45/8,8,8,8 linear mode0 create 20
+2082 kind45/8,8,8,8 linear mode1 create 20
+2083 kind45/8,8,8,8 linear mode2 create 20
+2084 kind45/8,8,8,8 linear mode3 create 20
+2085 kind45/8,8,8,8 pitch mode0 create 20
+2086 kind45/8,8,8,8 pitch mode1 create 20
+2087 kind45/8,8,8,8 pitch mode2 create 20
+2088 kind45/8,8,8,8 pitch mode3 create 20
+2089 kind45/8,8,8,8 plane cudaMallocArray 20
+2090 kind45/8,8,8,8 layers cudaMalloc3DArray 20
+2091 kind45/8,8,8,8 levels cudaMallocMipmappedArray 20
+2092 kind45/16,16,0,0 linear mode0 create 20
+2093 kind45/16,16,0,0 linear mode1 create 20
+2094 kind45/16,16,0,0 linear mode2 create 20
+2095 kind45/16,16,0,0 linear mode3 create 20
+2096 kind45/16,16,0,0 pitch mode0 create 20
+2097 kind45/16,16,0,0 pitch mode1 create 20
+2098 kind45/16,16,0,0 pitch mode2 create 20
+2099 kind45/16,16,0,0 pitch mode3 create 20
+2100 kind45/16,16,0,0 plane cudaMallocArray 20
+2101 kind45/16,16,0,0 layers cudaMalloc3DArray 20
+2102 kind45/16,16,0,0 levels cudaMallocMipmappedArray 20
+2103 kind45/32,0,0,0 linear mode0 create 20
+2104 kind45/32,0,0,0 linear mode1 create 20
+2105 kind45/32,0,0,0 linear mode2 create 20
+2106 kind45/32,0,0,0 linear mode3 create 20
+2107 kind45/32,0,0,0 pitch mode0 create 20
+2108 kind45/32,0,0,0 pitch mode1 create 20
+2109 kind45/32,0,0,0 pitch mode2 create 20
+2110 kind45/32,0,0,0 pitch mode3 create 20
+2111 kind45/32,0,0,0 plane cudaMallocArray 20
+2112 kind45/32,0,0,0 layers cudaMalloc3DArray 20
+2113 kind45/32,0,0,0 levels cudaMallocMipmappedArray 20
+2114 kind45/10,10,10,2 linear mode0 create 20
+2115 kind45/10,10,10,2 linear mode1 create 20
+2116 kind45/10,10,10,2 linear mode2 create 20
+2117 kind45/10,10,10,2 linear mode3 create 20
+2118 kind45/10,10,10,2 pitch mode0 create 20
+2119 kind45/10,10,10,2 pitch mode1 create 20
+2120 kind45/10,10,10,2 pitch mode2 create 20
+2121 kind45/10,10,10,2 pitch mode3 create 20
+2122 kind45/10,10,10,2 plane cudaMallocArray 20
+2123 kind45/10,10,10,2 layers cudaMalloc3DArray 20
+2124 kind45/10,10,10,2 levels cudaMallocMipmappedArray 20
+2125 kind46/0,0,0,0/its-own linear mode0 create 20
+2126 kind46/0,0,0,0/its-own linear mode1 create 20
+2127 kind46/0,0,0,0/its-own linear mode2 create 20
+2128 kind46/0,0,0,0/its-own linear mode3 create 20
+2129 kind46/0,0,0,0/its-own pitch mode0 create 20
+2130 kind46/0,0,0,0/its-own pitch mode1 create 20
+2131 kind46/0,0,0,0/its-own pitch mode2 create 20
+2132 kind46/0,0,0,0/its-own pitch mode3 create 20
+2133 kind46/0,0,0,0/its-own plane cudaMallocArray 20
+2134 kind46/0,0,0,0/its-own layers cudaMalloc3DArray 20
+2135 kind46/0,0,0,0/its-own levels cudaMallocMipmappedArray 20
+2136 kind46/8,0,0,0 linear mode0 create 20
+2137 kind46/8,0,0,0 linear mode1 create 20
+2138 kind46/8,0,0,0 linear mode2 create 20
+2139 kind46/8,0,0,0 linear mode3 create 20
+2140 kind46/8,0,0,0 pitch mode0 create 20
+2141 kind46/8,0,0,0 pitch mode1 create 20
+2142 kind46/8,0,0,0 pitch mode2 create 20
+2143 kind46/8,0,0,0 pitch mode3 create 20
+2144 kind46/8,0,0,0 plane cudaMallocArray 20
+2145 kind46/8,0,0,0 layers cudaMalloc3DArray 20
+2146 kind46/8,0,0,0 levels cudaMallocMipmappedArray 20
+2147 kind46/8,8,8,8 linear mode0 create 20
+2148 kind46/8,8,8,8 linear mode1 create 20
+2149 kind46/8,8,8,8 linear mode2 create 20
+2150 kind46/8,8,8,8 linear mode3 create 20
+2151 kind46/8,8,8,8 pitch mode0 create 20
+2152 kind46/8,8,8,8 pitch mode1 create 20
+2153 kind46/8,8,8,8 pitch mode2 create 20
+2154 kind46/8,8,8,8 pitch mode3 create 20
+2155 kind46/8,8,8,8 plane cudaMallocArray 20
+2156 kind46/8,8,8,8 layers cudaMalloc3DArray 20
+2157 kind46/8,8,8,8 levels cudaMallocMipmappedArray 20
+2158 kind46/16,16,0,0 linear mode0 create 20
+2159 kind46/16,16,0,0 linear mode1 create 20
+2160 kind46/16,16,0,0 linear mode2 create 20
+2161 kind46/16,16,0,0 linear mode3 create 20
+2162 kind46/16,16,0,0 pitch mode0 create 20
+2163 kind46/16,16,0,0 pitch mode1 create 20
+2164 kind46/16,16,0,0 pitch mode2 create 20
+2165 kind46/16,16,0,0 pitch mode3 create 20
+2166 kind46/16,16,0,0 plane cudaMallocArray 20
+2167 kind46/16,16,0,0 layers cudaMalloc3DArray 20
+2168 kind46/16,16,0,0 levels cudaMallocMipmappedArray 20
+2169 kind46/16,16,16,0 linear mode0 create 20
+2170 kind46/16,16,16,0 linear mode1 create 20
+2171 kind46/16,16,16,0 linear mode2 create 20
+2172 kind46/16,16,16,0 linear mode3 create 20
+2173 kind46/16,16,16,0 pitch mode0 create 20
+2174 kind46/16,16,16,0 pitch mode1 create 20
+2175 kind46/16,16,16,0 pitch mode2 create 20
+2176 kind46/16,16,16,0 pitch mode3 create 20
+2177 kind46/16,16,16,0 plane cudaMallocArray 20
+2178 kind46/16,16,16,0 layers cudaMalloc3DArray 20
+2179 kind46/16,16,16,0 levels cudaMallocMipmappedArray 20
+2180 kind46/32,0,0,0 linear mode0 create 20
+2181 kind46/32,0,0,0 linear mode1 create 20
+2182 kind46/32,0,0,0 linear mode2 create 20
+2183 kind46/32,0,0,0 linear mode3 create 20
+2184 kind46/32,0,0,0 pitch mode0 create 20
+2185 kind46/32,0,0,0 pitch mode1 create 20
+2186 kind46/32,0,0,0 pitch mode2 create 20
+2187 kind46/32,0,0,0 pitch mode3 create 20
+2188 kind46/32,0,0,0 plane cudaMallocArray 20
+2189 kind46/32,0,0,0 layers cudaMalloc3DArray 20
+2190 kind46/32,0,0,0 levels cudaMallocMipmappedArray 20
+2191 kind46/10,10,10,2 linear mode0 create 20
+2192 kind46/10,10,10,2 linear mode1 create 20
+2193 kind46/10,10,10,2 linear mode2 create 20
+2194 kind46/10,10,10,2 linear mode3 create 20
+2195 kind46/10,10,10,2 pitch mode0 create 20
+2196 kind46/10,10,10,2 pitch mode1 create 20
+2197 kind46/10,10,10,2 pitch mode2 create 20
+2198 kind46/10,10,10,2 pitch mode3 create 20
+2199 kind46/10,10,10,2 plane cudaMallocArray 20
+2200 kind46/10,10,10,2 layers cudaMalloc3DArray 20
+2201 kind46/10,10,10,2 levels cudaMallocMipmappedArray 20
+2202 cudaCreateChannelDesc 8,8,8,0,4
+2203 cudaCreateChannelDesc 8,8,8,0,4
+2204 cudaCreateChannelDesc 8,8,8,8,17
+2205 cudaCreateChannelDesc 8,8,8,8,18
+2206 cudaCreateChannelDesc 8,8,8,8,19
+2207 cudaCreateChannelDesc 8,8,8,8,20
+2208 cudaCreateChannelDesc 8,8,8,8,21
+2209 cudaCreateChannelDesc 8,8,8,8,22
+2210 cudaCreateChannelDesc 8,0,0,0,23
+2211 cudaCreateChannelDesc 8,0,0,0,24
+2212 cudaCreateChannelDesc 8,8,0,0,25
+2213 cudaCreateChannelDesc 8,8,0,0,26
+2214 cudaCreateChannelDesc 16,16,16,0,27
+2215 cudaCreateChannelDesc 16,16,16,0,28
+2216 cudaCreateChannelDesc 8,8,8,8,29
+2217 cudaCreateChannelDesc 8,8,8,8,30
+2218 cudaCreateChannelDesc 8,8,8,8,32
+2219 cudaCreateChannelDesc 8,8,8,8,33
+2220 cudaCreateChannelDesc 8,8,8,0,34
+2221 cudaCreateChannelDesc 16,16,16,0,35
+2222 cudaCreateChannelDesc 8,8,8,0,36
+2223 cudaCreateChannelDesc 16,16,16,0,37
+2224 cudaCreateChannelDesc 8,8,8,0,38
+2225 cudaCreateChannelDesc 16,16,16,0,39
+2226 cudaCreateChannelDesc 8,8,8,0,40
+2227 cudaCreateChannelDesc 16,16,16,0,41
+2228 cudaCreateChannelDesc 8,8,8,0,42
+2229 cudaCreateChannelDesc 16,16,16,0,43
+2230 cudaCreateChannelDesc 8,8,8,0,44
+2231 cudaCreateChannelDesc 16,16,16,0,45
+2232 cudaCreateChannelDesc 0,0,0,0,3

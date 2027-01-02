@@ -1,0 +1,152 @@
+pitch 1 x 1: error 0, last 0, pitch 512, pointer set
+pitch 1 x 3: error 0, last 0, pitch 512, pointer set
+pitch 1 x 0: error 0, last 0, pitch 0, pointer null
+pitch 31 x 1: error 0, last 0, pitch 512, pointer set
+pitch 31 x 3: error 0, last 0, pitch 512, pointer set
+pitch 31 x 0: error 0, last 0, pitch 0, pointer null
+pitch 32 x 1: error 0, last 0, pitch 512, pointer set
+pitch 32 x 3: error 0, last 0, pitch 512, pointer set
+pitch 32 x 0: error 0, last 0, pitch 0, pointer null
+pitch 511 x 1: error 0, last 0, pitch 512, pointer set
+pitch 511 x 3: error 0, last 0, pitch 512, pointer set
+pitch 511 x 0: error 0, last 0, pitch 0, pointer null
+pitch 512 x 1: error 0, last 0, pitch 512, pointer set
+pitch 512 x 3: error 0, last 0, pitch 512, pointer set
+pitch 512 x 0: error 0, last 0, pitch 0, pointer null
+pitch 513 x 1: error 0, last 0, pitch 1024, pointer set
+pitch 513 x 3: error 0, last 0, pitch 1024, pointer set
+pitch 513 x 0: error 0, last 0, pitch 0, pointer null
+pitch 4096 x 1: error 0, last 0, pitch 4096, pointer set
+pitch 4096 x 3: error 0, last 0, pitch 4096, pointer set
+pitch 4096 x 0: error 0, last 0, pitch 0, pointer null
+pitch 0 x 1: error 0, last 0, pitch 0, pointer null
+pitch 0 x 3: error 0, last 0, pitch 0, pointer null
+pitch 0 x 0: error 0, last 0, pitch 0, pointer null
+pitch null pointer: error 1, last 1
+pitch null pitch: error 1, last 1
+pitch huge 18446744073709551615 x 1: error 1, last 1, pitch 0, pointer null
+pitch huge 1099511627776 x 1099511627776: error 1, last 1, pitch 1099511627776, pointer null
+pitch huge 1048576 x 1073741824: error 2, last 2, pitch 1048576, pointer null
+pitch huge 1 x 18446744073709551615: error 2, last 2, pitch 512, pointer null
+copy2d buffer pitch 512
+copy2d h2d full: error 0, last 0, rows 27857e15
+copy2d h2d width equals pitch: error 0, last 0, rows 7c662915
+copy2d h2d spitch below width: error 12, last 12, rows 246e4fc5
+copy2d h2d dpitch below width: error 12, last 12, rows 246e4fc5
+copy2d h2d width above pitch: error 12, last 12, rows 246e4fc5
+copy2d h2d width 0: error 0, last 0, rows 246e4fc5
+copy2d h2d height 0: error 0, last 0, rows 246e4fc5
+copy2d h2d height 1 small pitch: error 1, last 1, rows 246e4fc5
+copy2d kind 7: error 21, last 21, rows 246e4fc5
+copy2d kind 7 width 0: error 0, last 0, rows 246e4fc5
+copy2d kind -1: error 21, last 21, rows 246e4fc5
+copy2d default kind: error 0, last 0, rows 18e27a1d
+copy2d wrong direction d2h: error 0, last 0, rows 18e27a1d
+copy2d h2h kind: error 0, last 0, rows 18e27a1d
+copy2d null destination: error 1, last 1
+copy2d null source: error 1, last 1
+copy2d null both width 0: error 0, last 0
+copy2d host to host: error 0, last 0
+copy2d host to host bytes caf91345
+copy2d device to device: error 0, last 0
+copy2d device to device bytes a1663756
+set2d full: error 0, last 0, sync 0, bytes e8830585
+set2d value 0x1ff: error 0, last 0, sync 0, bytes c52abe95
+set2d value -1: error 0, last 0, sync 0, bytes d5fd142d
+set2d width 0: error 0, last 0, sync 0, bytes d2063dc5
+set2d height 0: error 0, last 0, sync 0, bytes d2063dc5
+set2d pitch below width: error 1, last 1, sync 0, bytes d2063dc5
+set2d pitch equals width: error 0, last 0, sync 0, bytes ee73cc25
+set2d width above pitch: error 1, last 1, sync 0, bytes d2063dc5
+set2d height 1 pitch 1: error 0, last 0, sync 0, bytes 79f6bf45
+set2d part of rows: error 0, last 0, sync 0, bytes 68766402
+set2d null pointer: error 1, last 1
+set2d null pointer width 0: error 0, last 0
+set3d buffer pitch 512 xsize 100 ysize 3
+set3d full: error 0, last 0, sync 0, bytes 19de7c1d
+set3d width 0: error 0, last 0, sync 0, bytes 99fb0dc5
+set3d height 0: error 0, last 0, sync 0, bytes 99fb0dc5
+set3d depth 0: error 0, last 0, sync 0, bytes 99fb0dc5
+set3d part: error 0, last 0, sync 0, bytes e114c115
+set3d pitch below width: error 1, last 1, sync 0, bytes 99fb0dc5
+set3d width above pitch: error 0, last 0, sync 0, bytes 01a607e0
+set3d value 0x3ff: error 0, last 0, sync 0, bytes e38c3241
+set3d pitch 0: error 0, last 0, sync 0, bytes 2813bec5
+set3d null pointer: error 1, last 1
+set3d null pointer empty: error 0, last 0
+copy3d h2d full: error 0, last 0, bytes 1a9b25c5
+copy3d h2d positions: error 0, last 0, bytes 9923970d
+copy3d h2d width 0: error 0, last 0, bytes 696615c5
+copy3d h2d depth 0: error 0, last 0, bytes 696615c5
+copy3d h2d source pitch below width: error 12, last 12, bytes 696615c5
+copy3d h2d past destination pitch: error 1, last 1, bytes 696615c5
+copy3d kind 9: error 21, last 21, bytes 696615c5
+copy3d default kind: error 0, last 0, bytes 1a9b25c5
+copy3d no source: error 1, last 1, bytes 696615c5
+copy3d no source width 0: error 0, last 0, bytes 696615c5
+copy3d null parameters: error 1, last 1
+copy3d no destination: error 1, last 1
+info both: error 0, last 0
+info total 130594021376, free within total 1, free nonzero 1
+info null free: error 0, last 0
+info null free total 130594021376
+info null total: error 0, last 0
+info null total free nonzero 1
+info both null: error 0, last 0
+attributes device: error 0, last 0, type 2, device 0, device pointer +0, host pointer null
+attributes device interior: error 0, last 0, type 2, device 0, device pointer +100, host pointer null
+attributes device last byte: error 0, last 0, type 2, device 0, device pointer +4095, host pointer null
+attributes pitched: error 0, last 0, type 2, device 0, device pointer +0, host pointer null
+attributes managed: error 0, last 0, type 3, device 0, device pointer +0, host pointer +0
+attributes managed interior: error 0, last 0, type 3, device 0, device pointer +2000, host pointer +2000
+attributes malloc host: error 0, last 0, type 1, device 0, device pointer +0, host pointer +0
+attributes malloc host interior: error 0, last 0, type 1, device 0, device pointer +4000, host pointer +4000
+attributes host alloc mapped: error 0, last 0, type 1, device 0, device pointer +0, host pointer +0
+attributes host alloc write combined: error 0, last 0, type 1, device 0, device pointer +0, host pointer +0
+attributes registered: error 0, last 0, type 1, device 0, device pointer +0, host pointer +0
+attributes registered interior: error 0, last 0, type 1, device 0, device pointer +10, host pointer +10
+attributes heap: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+attributes stack: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+attributes null: error 0, last 0, type 0, device -1, device pointer null, host pointer null
+attributes null output: error 1, last 1
+attributes unregistered again: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+attributes freed device: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+attributes freed malloc host: error 0, last 0, type 0, device -1, device pointer +0, host pointer +0
+host alloc flags 0: error 0, last 0, pointer set, get flags 0 value 2, device pointer 0 +0
+then free host: error 0
+host alloc flags 1: error 0, last 0, pointer set, get flags 0 value 3, device pointer 0 +0
+then free host: error 0
+host alloc flags 2: error 0, last 0, pointer set, get flags 0 value 2, device pointer 0 +0
+then free host: error 0
+host alloc flags 3: error 0, last 0, pointer set, get flags 0 value 3, device pointer 0 +0
+then free host: error 0
+host alloc flags 4: error 0, last 0, pointer set, get flags 0 value 6, device pointer 0 +0
+then free host: error 0
+host alloc flags 5: error 0, last 0, pointer set, get flags 0 value 7, device pointer 0 +0
+then free host: error 0
+host alloc flags 6: error 0, last 0, pointer set, get flags 0 value 6, device pointer 0 +0
+then free host: error 0
+host alloc flags 7: error 0, last 0, pointer set, get flags 0 value 7, device pointer 0 +0
+then free host: error 0
+host alloc flags 8: error 1, last 1, pointer null, get flags -1 value 0, device pointer -1 null
+host alloc flags 15: error 1, last 1, pointer null, get flags -1 value 0, device pointer -1 null
+host alloc flags 16: error 1, last 1, pointer null, get flags -1 value 0, device pointer -1 null
+host alloc flags 2147483648: error 1, last 1, pointer null, get flags -1 value 0, device pointer -1 null
+malloc host 0: error 0, last 0, pointer null, get flags -1 value 0
+host alloc mapped 0: error 0, last 0, pointer null
+malloc host 1: error 0, last 0, pointer set, get flags 0 value 2
+host alloc mapped 1: error 0, last 0, pointer set
+malloc host 1048576: error 0, last 0, pointer set, get flags 0 value 2
+host alloc mapped 1048576: error 0, last 0, pointer set
+malloc host 18446744073709551615: error 2, last 2, pointer null, get flags -1 value 0
+host alloc mapped 18446744073709551615: error 2, last 2, pointer null
+malloc host 1125899906842624: error 2, last 2, pointer null, get flags -1 value 0
+host alloc mapped 1125899906842624: error 2, last 2, pointer null
+malloc host null: error 1, last 1
+host alloc null: error 1, last 1
+free host null: error 0, last 0
+free host of a stack pointer: error 1, last 1
+free host of device memory: error 1, last 1
+free of malloc host memory: error 1, last 1
+then free host: error 0, last 0
+end: last 0

@@ -21,5 +21,5 @@ python3 -IB tests/bessel_i1_half/check.py PREFIX     # the include directory of 
 bash tests/bessel_i1_half/installed.sh BUILD CONFIG  # installs the package of a build, moves it, and does the same with its headers
 ```
 
-It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks `cyl_bessel_i1f` and `cyl_bessel_i1`, which are those of 13.0, and the function of 13.5. The controls are the expected words with the last
+It needs g++ and the headers alone, builds as Debug and as Release in both modes, and asks `cyl_bessel_i1f` and `cyl_bessel_i1`, which are those of 13.0 with `CUDA_EMU_MATH_TOOLKIT=13000`, which the build sets (by default the names are 13.5's), and the function of 13.5. The controls are the expected words with the last
 bit turned, and copies of the header in which the step comes one input early or late, or never comes. Each has to be refused for exactly the answers that it changes.

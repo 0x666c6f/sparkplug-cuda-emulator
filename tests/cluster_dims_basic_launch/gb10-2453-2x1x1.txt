@@ -1,0 +1,10 @@
+LAUNCH 2x1x1 status=0 last=0 sync=0 after=0
+BLOCK 0 0 2 2 1 1 0 0 0 0 0 0 4104
+BLOCK 1 1 2 2 1 1 1 0 0 0 0 0 1
+BLOCK 2 0 2 2 1 1 0 0 0 1 0 0 12296
+BLOCK 3 1 2 2 1 1 1 0 0 1 0 0 8193
+BLOCK 4 0 2 2 1 1 0 0 0 2 0 0 20488
+BLOCK 5 1 2 2 1 1 1 0 0 2 0 0 16385
+BLOCK 6 0 2 2 1 1 0 0 0 3 0 0 28680
+BLOCK 7 1 2 2 1 1 1 0 0 3 0 0 24577
+cluster_dims_basic_launch 2x1x1: 8 blocks in clusters of 2 from __cluster_dims__

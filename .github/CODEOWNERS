@@ -1,0 +1,8 @@
+# Maintainer-owned CI workflows and hardware evidence verification tools.
+/.github/workflows/ @0x666c6f
+/.github/CODEOWNERS @0x666c6f
+/tools/hw_evidence/ @0x666c6f
+/tools/hw_evidence_verify.py @0x666c6f
+/tools/hw_evidence_harness.py @0x666c6f
+/tests/test_hw_evidence.py @0x666c6f
+/tools/__init__.py @0x666c6f

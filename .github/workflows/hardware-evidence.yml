@@ -1,0 +1,186 @@
+name: Hardware Evidence
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/**'
+      - '.gitattributes'
+      - '**/.gitattributes'
+      - 'tools/__init__.py'
+      - 'tools/hw_evidence/**'
+      - 'tools/hw_evidence_harness.py'
+      - 'tools/hw_evidence_verify.py'
+      - 'tests/test_hw_evidence.py'
+      - 'examples/quickstart/block_sum.cu'
+      - 'CMakeLists.txt'
+      - 'emu/**'
+      - 'cmake/**'
+      - 'docs/HARDWARE_EVIDENCE_THREAT_MODEL.md'
+      - 'docs/CONTRIBUTING_HARDWARE_EVIDENCE.md'
+      - '.github/workflows/hardware-evidence.yml'
+      - '.github/CODEOWNERS'
+  push:
+    branches: [main]
+    paths:
+      - 'evidence/**'
+      - '.gitattributes'
+      - '**/.gitattributes'
+      - 'tools/__init__.py'
+      - 'tools/hw_evidence/**'
+      - 'tools/hw_evidence_harness.py'
+      - 'tools/hw_evidence_verify.py'
+      - 'tests/test_hw_evidence.py'
+      - 'examples/quickstart/block_sum.cu'
+      - 'CMakeLists.txt'
+      - 'emu/**'
+      - 'cmake/**'
+      - '.github/workflows/hardware-evidence.yml'
+      - '.github/CODEOWNERS'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-pr-tools:
+    name: Test PR verifier & harness tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: pr
+          persist-credentials: false
+
+      - name: Build PR cuda-emulator and emu_runner
+        run: |
+          cmake -S "$PWD/pr" -B build-emu -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-emu --parallel "$(nproc)"
+          cmake --install build-emu --prefix "$PWD/build-emu/pkg"
+          cmake -S "$PWD/pr/tools/hw_evidence" -B build-runner -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/build-emu/pkg"
+          cmake --build build-runner --parallel "$(nproc)"
+
+      - name: Run PR unit and adversarial tests
+        run: |
+          HW_EMU_BIN="$PWD/build-runner/emu_runner" python3 -B -m unittest -v "$PWD/pr/tests/test_hw_evidence.py"
+
+      - name: Verify PR self-test example bundle
+        run: |
+          set +e
+          python3 "$PWD/pr/tools/hw_evidence_verify.py"             "$PWD/pr/evidence/hardware/examples/block_sum-self-test"             --repo-root "$PWD/pr"             --allowed-signers "$PWD/pr/evidence/hardware/examples/self-test-allowed-signers"             --allow-self-test             --offline-no-github             --no-live-expiry             --emulator-bin "$PWD/build-runner/emu_runner"             --markdown-out "$RUNNER_TEMP/selftest-report.md"
+          rc=$?
+          set -e
+          if [ -f "$RUNNER_TEMP/selftest-report.md" ]; then
+            cat "$RUNNER_TEMP/selftest-report.md"
+          fi
+          exit "$rc"
+
+  verify-hardware-evidence:
+    name: Verify hardware evidence (base verifier)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout PR head (data under review)
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        env:
+          # Empty tree: ignore .gitattributes so the PR cannot rewrite line endings during checkout.
+          GIT_ATTR_SOURCE: 4b825dc642cb6eb9a060e54bf8d69288fbee4904
+        with:
+          path: pr
+          persist-credentials: false
+
+      - name: Checkout base branch (trusted verifier & emulator)
+        if: github.event_name != 'push' && github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          fetch-depth: 0
+          path: base
+          persist-credentials: false
+
+      - name: Select trusted verifier root (fail closed if base lacks verifier)
+        id: root
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "verifier_root=$PWD/pr" >> "$GITHUB_OUTPUT"
+            echo "has_base_scan=false" >> "$GITHUB_OUTPUT"
+            echo "Trusted push to main: using main verifier."
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "verifier_root=$PWD/pr" >> "$GITHUB_OUTPUT"
+            echo "has_base_scan=false" >> "$GITHUB_OUTPUT"
+            echo "Trusted workflow_dispatch on main: using main verifier."
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            if [ "${{ github.base_ref }}" != "main" ]; then
+              echo "::error::Hardware evidence verification only accepts pull requests targeting main (got ${{ github.base_ref }})."
+              exit 1
+            fi
+            if [ -f "$PWD/base/tools/hw_evidence_verify.py" ]; then
+              echo "verifier_root=$PWD/base" >> "$GITHUB_OUTPUT"
+              echo "has_base_scan=true" >> "$GITHUB_OUTPUT"
+              echo "Using trusted base branch (main) verifier and emulator."
+            elif [ "${{ github.event.pull_request.number }}" = "1625" ] && [ "${{ github.event.pull_request.head.repo.full_name }}" = "${{ github.repository }}" ]; then
+              # One-time bootstrap strictly for PR #1625 itself before main has the verifier.
+              echo "verifier_root=$PWD/pr" >> "$GITHUB_OUTPUT"
+              echo "has_base_scan=false" >> "$GITHUB_OUTPUT"
+              echo "One-time bootstrap for PR #1625 on ${{ github.repository }}."
+            else
+              echo "::error::Base branch main does not contain tools/hw_evidence_verify.py; refusing to fall back to untrusted PR verifier."
+              exit 1
+            fi
+          else
+            if [ -f "$PWD/base/tools/hw_evidence_verify.py" ]; then
+              echo "verifier_root=$PWD/base" >> "$GITHUB_OUTPUT"
+              echo "has_base_scan=true" >> "$GITHUB_OUTPUT"
+              echo "Untrusted event (${{ github.event_name }}): using trusted base verifier."
+            else
+              echo "::error::Untrusted event (${{ github.event_name }}) and base lacks tools/hw_evidence_verify.py; failing closed."
+              exit 1
+            fi
+          fi
+
+      - name: Build trusted C++ cuda-emulator and emu_runner
+        run: |
+          VROOT="${{ steps.root.outputs.verifier_root }}"
+          cmake -S "$VROOT" -B build-emu -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-emu --parallel "$(nproc)"
+          cmake --install build-emu --prefix "$PWD/build-emu/pkg"
+          cmake -S "$VROOT/tools/hw_evidence" -B build-runner -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/build-emu/pkg"
+          cmake --build build-runner --parallel "$(nproc)"
+          ls -la build-runner/emu_runner
+
+      - name: Verify submitted real-GPU evidence bundles
+        id: verify_gpu
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VROOT="${{ steps.root.outputs.verifier_root }}"
+          BASE_SCAN_ARGS=()
+          EXPIRY_ARGS=()
+          if [ "${{ steps.root.outputs.has_base_scan }}" = "true" ] && [ -d "$PWD/base/evidence/hardware" ]; then
+            BASE_SCAN_ARGS=(--base-scan "$PWD/base/evidence/hardware")
+          elif [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # Bundles already merged to main passed live expiry in their PR; do not fail pushes to main after 14 days.
+            EXPIRY_ARGS=(--no-live-expiry)
+          fi
+          set +e
+          python3 -P "$VROOT/tools/hw_evidence_verify.py"             --scan "$PWD/pr/evidence/hardware"             "${BASE_SCAN_ARGS[@]}" "${EXPIRY_ARGS[@]}"             --repo-root "$VROOT"             --require-real-gpu             --emulator-bin "$PWD/build-runner/emu_runner"             --markdown-out "$RUNNER_TEMP/hw-report.md"             --json-out "$RUNNER_TEMP/hw-report.json"
+          rc=$?
+          set -e
+          if [ -f "$RUNNER_TEMP/hw-report.md" ]; then
+            cat "$RUNNER_TEMP/hw-report.md" >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/hw-report.md"
+          fi
+          if [ "$rc" -eq 10 ]; then
+            python3 - "$RUNNER_TEMP/hw-report.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1], "r", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data.get("ok") is True, f"report ok is not True: {data.get('ok')!r}"
+          assert data.get("has_disagreements") is True, "report has_disagreements is not True"
+          PY
+            echo "::warning::One or more valid hardware bundles DISAGREED with the CPU emulator. See Job Summary."
+            exit 0
+          fi
+          exit "$rc"

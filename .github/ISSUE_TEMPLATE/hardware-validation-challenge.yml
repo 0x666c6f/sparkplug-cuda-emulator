@@ -1,0 +1,45 @@
+name: Hardware Validation Challenge Request
+description: Request a fresh unpredictable challenge seed to submit GPU validation evidence for a kernel.
+title: "[hw-challenge] <kernel_id> on <sm_XX>"
+labels: ["hardware-evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request a fresh challenge seed for running the maintainer-owned hardware validation harness.
+        See [CONTRIBUTING_HARDWARE_EVIDENCE.md](../../docs/CONTRIBUTING_HARDWARE_EVIDENCE.md) and [HARDWARE_EVIDENCE_THREAT_MODEL.md](../../docs/HARDWARE_EVIDENCE_THREAT_MODEL.md).
+  - type: input
+    id: kernel_id
+    attributes:
+      label: Kernel ID
+      description: Registered kernel ID from tools/hw_evidence/common.py (e.g. block_sum).
+      placeholder: block_sum
+    validations:
+      required: true
+  - type: input
+    id: target_arch
+    attributes:
+      label: Target SM Architecture
+      description: Must match the physical GPU you will run on (e.g. sm_80, sm_90a, sm_100, sm_121a).
+      placeholder: sm_80
+    validations:
+      required: true
+  - type: input
+    id: gpu_model
+    attributes:
+      label: Physical GPU Model & Driver / CUDA Toolkit Version
+      description: Exact GPU SKU, driver version, and CUDA toolkit version.
+      placeholder: "NVIDIA CMP 170HX (GA100 sm_80), Driver 580.x, CUDA 13.5"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Prerequisites
+      options:
+        - label: My GitHub account has an Ed25519 or ECDSA SSH Signing Key registered under GitHub Settings -> SSH and GPG keys -> Signing Keys (visible at api.github.com/users/<user>/ssh_signing_keys; authentication-only .keys are rejected).
+          required: true
+        - label: I will execute the kernel on physical silicon matching the declared target_arch.
+          required: true
+        - label: I understand the threat model and will not submit emulated outputs as real GPU evidence.
+          required: true

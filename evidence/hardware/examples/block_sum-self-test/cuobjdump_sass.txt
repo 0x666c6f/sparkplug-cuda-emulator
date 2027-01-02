@@ -1,0 +1,8 @@
+// SELF-TEST-NOT-REAL-HARDWARE
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+	code for sm_80
+		Function : _Z9block_sumPKjPj
+        /*0000*/                   EXIT ;

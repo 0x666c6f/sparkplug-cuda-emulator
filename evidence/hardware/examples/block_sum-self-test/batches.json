@@ -1,0 +1,109 @@
+{
+  "batch_count": 16,
+  "batches": [
+    {
+      "batch_index": 0,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "0fd74d6eba559dbcee6245eb7c04dc4c20956adc9d8fb236679fdaaa89c778ce"
+    },
+    {
+      "batch_index": 1,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "eb9830f85e3a5c9164416d9da2ba378448769c593b3e4ed9688b4302cd600624"
+    },
+    {
+      "batch_index": 2,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "5290c8342e83c4d45a4705a650424685eca33d2704adcfd4704c5b9fa3a224fd"
+    },
+    {
+      "batch_index": 3,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "1d370a7117a1f95237f46cd8e754097f559ee06f8402e556fbddf78f530c2614"
+    },
+    {
+      "batch_index": 4,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "a7095be1a54ea73ca4a89753bb74d4fd85792b34211a836990ed1718c5484b04"
+    },
+    {
+      "batch_index": 5,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "1f630b3576bdf125aedb60e00c6cb44a814ab0373a8be742af255a914ca4e2ae"
+    },
+    {
+      "batch_index": 6,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "3fa8b4f1bb768fd699b155731353f9be70b1e8c96a041cef8b3bc1409af9bfb3"
+    },
+    {
+      "batch_index": 7,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "48790f60de8708a8ffc9046b02e53d530702c2421857a8655232027a62cdeb25"
+    },
+    {
+      "batch_index": 8,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "68b0258ad1a34bf1b566bb47d4229a273a940af9dff005c336082163b274ff1c"
+    },
+    {
+      "batch_index": 9,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "733a70f17cc150ae470e9180a9de86fe35a7a66ae9de4c5ee3df8a74c9469f96"
+    },
+    {
+      "batch_index": 10,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "0353f4170238fa024bd1c14a858a912b1b92b45eace15ce5184ada29f154dca8"
+    },
+    {
+      "batch_index": 11,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "70554a01404a90af920f111b1fa7dccb44a3559f113d58b97c49bc76a7c3555e"
+    },
+    {
+      "batch_index": 12,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "3bfd51fba92e5cb26d409c86fdcae52db210e1b43de588c9cf60cd77f412536a"
+    },
+    {
+      "batch_index": 13,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "9568ad0043b5e2e7db62d9860e0e5990b13ff9a4eedd385dc806bca9bdaf1d7d"
+    },
+    {
+      "batch_index": 14,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "1be5f78cdcf31e7c0327b32b679e5f5656d1e407fde2dd9d56c22a5175113b2d"
+    },
+    {
+      "batch_index": 15,
+      "elapsed_ms": 0.0,
+      "output_bytes": 32,
+      "output_sha256": "b12e402182049b280c1a98b863f42b8d04e87e1ab692b93728a28202804100dc"
+    }
+  ],
+  "input_count": 512,
+  "input_dtype": "uint32",
+  "kernel_id": "block_sum",
+  "output_count": 8,
+  "output_dtype": "uint32",
+  "prng": "splitmix64",
+  "schema": "cuda-emulator-hw-evidence/2",
+  "seed_hex": "af02dd64304e25e0"
+}

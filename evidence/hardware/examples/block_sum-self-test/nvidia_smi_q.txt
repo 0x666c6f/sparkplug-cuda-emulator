@@ -1,0 +1,7 @@
+# SELF-TEST-NOT-REAL-HARDWARE
+Driver Version                            : 000.00.00-selftest
+Attached GPUs                             : 1
+GPU 00000000:00:00.0
+    Product Name                          : SELF-TEST-NOT-REAL-HARDWARE Virtual CPU
+    GPU UUID                              : GPU-00000000-0000-0000-0000-000000000000
+    VBIOS Version                         : 00.00.00.00.00

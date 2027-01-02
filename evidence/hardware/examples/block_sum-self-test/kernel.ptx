@@ -1,0 +1,5 @@
+// SELF-TEST-NOT-REAL-HARDWARE
+.version 8.5
+.target sm_80
+.address_size 64
+.visible .entry _Z9block_sumPKjPj() { ret; }

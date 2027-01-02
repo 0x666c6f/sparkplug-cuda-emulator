@@ -1,0 +1,15 @@
+{
+  "cuda_driver_version": 0,
+  "cuda_runtime_version": 0,
+  "device_index": 0,
+  "major": 8,
+  "minor": 0,
+  "multi_processor_count": 0,
+  "name": "SELF-TEST-NOT-REAL-HARDWARE Virtual CPU",
+  "pci_bus_id": 0,
+  "pci_device_id": 0,
+  "shared_mem_per_block": 0,
+  "total_global_mem": 0,
+  "uuid": "GPU-00000000-0000-0000-0000-000000000000",
+  "warp_size": 32
+}

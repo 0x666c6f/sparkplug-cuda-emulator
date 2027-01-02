@@ -141,6 +141,11 @@ emulator. The repository also has a checker for a consumer's
 [proof manifest](docs/PROOF_MANIFEST.md), which is not installed. It compares records and
 signatures, and runs no kernel.
 
+External contributors with real NVIDIA GPUs can also submit signed, challenge-bound
+hardware validation bundles verified on CPU-only CI: see the
+[contributor guide](docs/CONTRIBUTING_HARDWARE_EVIDENCE.md) and
+[threat model](docs/HARDWARE_EVIDENCE_THREAT_MODEL.md).
+
 ## CPU concurrency diagnostics
 
 The emulator can expose scheduling-sensitive functional bugs without a GPU. Strict block and masked-warp rendezvous reject missing participants and inconsistent sites/masks for supported operations. The existing opt-in race-check target also checks byte conflicts in explicitly registered global buffers and dynamic shared memory; atomics do not imply an unrelated memory fence. Adversarial scheduling can compare complete output bytes across fixed and seeded block/warp permutations.

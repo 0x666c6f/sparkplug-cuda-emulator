@@ -18,6 +18,7 @@
 #include "mma_gb10.h"
 #include "ptx_fp46_half.h"
 #include "mma_s8.h"
+#include "ptx_video_minmax_sat.h"
 #include "ptx_packed_half_fp46.h"
 #include "ptx_bits.h"
 #include "ptx_packed_bf16_expand.h"

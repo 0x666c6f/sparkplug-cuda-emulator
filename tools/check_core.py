@@ -44,6 +44,7 @@ CORE.add('emu/include/cooperative_groups/details/atomic_update.h')  # group redu
 CORE.add('emu/include/bits/std_abs.h')  # room for a GB10's abs(float) beside the library's
 SYSTEM |= {'bits/c++config.h', 'bits/std_abs.h'}
 CORE.add('emu/ptx_generic.h')  # atomics, loads and stores at generic addresses from inline PTX
+CORE.add('emu/ptx_video_minmax_sat.h')  # SIMD video minimum, maximum and average with .sat from inline PTX
 CORE.add('emu/last_error.h')  # cudaGetLastError and cudaPeekAtLastError
 CORE.add('emu/ptx_bits.h')  # integer register operations from inline PTX
 CORE.add('emu/ptx_int.h')  # integer arithmetic operations from inline PTX

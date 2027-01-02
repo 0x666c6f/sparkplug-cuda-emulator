@@ -1096,6 +1096,15 @@ WIDE_INT_SOURCES = {
 }
 
 
+# SIMD video minimum, maximum and average with .sat, every lane of d written, as a GB10 gives them
+# (tests/ptx_video_simd_minmax_sat): .sat changes nothing, every result already fits the lane.
+for _op, _bits, _kind in (('vmin2', 16, 'min'), ('vmax2', 16, 'max'), ('vavrg2', 16, 'average'),
+                          ('vmin4', 8, 'min'), ('vmax4', 8, 'max'), ('vavrg4', 8, 'average')):
+    for _t in ('u32', 's32'):
+        SCALAR[f'{_op}.{_t}.{_t}.{_t}.sat'] = (
+            'rrrr', f'::emu::ptx::video_minmax_sat::simd<{_bits}, {str(_t[0] == "s").lower()}, ::emu::ptx::video_minmax_sat::{_kind}>')
+
+
 # PTX defines add, sub and mul without a rounding modifier as nearest-even, but
 # ptxas may fuse an unqualified product into an unqualified sum, across asm
 # statements and C++ code too (docs/PTX_DEFAULT_ROUNDING.md). The sums CUB writes,

@@ -16,12 +16,7 @@
 #error "the headers of CUB and Thrust name CUDA's textures and its class __half: build all files with -DCUDA_EMU_ENABLE_TEXTURES -DCUDA_EMU_ENABLE_HALF_CLASSES"
 #endif
 
-// Types without a class of CUDA's shape here. The half types have another name for their word, which CCCL asks for.
-#define CCCL_DISABLE_FP16_SUPPORT
-#define CCCL_DISABLE_BF16_SUPPORT
-#define CCCL_DISABLE_NVFP8_SUPPORT
-#define CCCL_DISABLE_NVFP6_SUPPORT
-#define CCCL_DISABLE_NVFP4_SUPPORT
+// __half, __nv_bfloat16 and the FP8, FP6 and FP4 types have classes of CUDA's shape here, so CCCL keeps its support of them on. Not __float128.
 #define CCCL_DISABLE_FLOAT128_SUPPORT
 #ifndef CCCL_ENABLE_EXPERIMENTAL_HOST_ATOMICS_128B  // host and device are one here, so the host's part of a cuda::atomic of 16 bytes is compiled too. It needs -latomic
 #define CCCL_ENABLE_EXPERIMENTAL_HOST_ATOMICS_128B

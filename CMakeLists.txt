@@ -1208,6 +1208,14 @@ if(BUILD_TESTING)
   add_test(NAME shuffle_widths_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
   add_test(NAME shuffle_widths_scattered COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/scattered/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
   set_tests_properties(shuffle_widths_installed shuffle_widths_scattered PROPERTIES TIMEOUT 300 PROCESSORS 4)
+  add_test(NAME shuffle_live_source_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/source/check.py"
+    live "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  add_test(NAME shuffle_absent_source_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/source/check.py"
+    absent "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  set_tests_properties(shuffle_live_source_installed shuffle_absent_source_installed PROPERTIES TIMEOUT 120)
+  add_test(NAME ballot_sparse_conversion_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/source/check.py"
+    ballot "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  set_tests_properties(ballot_sparse_conversion_installed PROPERTIES TIMEOUT 120)
 
   # Votes, matches, shuffles and reductions over masks that name lanes which have ended, from an installed package.
   add_test(NAME ended_lanes_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ended_lanes/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")

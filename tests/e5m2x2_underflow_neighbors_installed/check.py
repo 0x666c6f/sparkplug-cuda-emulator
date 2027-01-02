@@ -57,7 +57,25 @@ def main():
         wrong = b'8000\n0080\n8000\n0080\n' * 2
         if replay() != wrong or wrong == golden:
             raise SystemExit('toward-zero fault did not produce the expected signed-zero codes')
-    print('Eight E5M2 words match CUDA host and GB10; the rounding fault changed only the two lanes just above the tie in magnitude')
+        # Each pair also runs with its lanes reversed, so the GB10 words themselves give the lane-swap result:
+        # every word with its two bytes exchanged, which is the word of the reversed pair.
+        codes = [int(w, 16) for w in golden.split()]
+        swapped = [((c & 0xff) << 8) | (c >> 8) for c in codes]
+        if any(swapped[i] != codes[i ^ 1] for i in range(len(codes))):
+            raise SystemExit('reversed pairs are not lane mirrors in the GB10 words')
+        narrow = ('return __nv_cvt_float_to_fp8(x.x, sat, kind) |\n'
+                  '         (__nv_cvt_float_to_fp8(x.y, sat, kind) << 8);')
+        if orig.count(narrow) != 1:
+            raise SystemExit('could not locate the float2 to FP8x2 lane order')
+        header.write_text(orig.replace(narrow, narrow.replace('x.x', 'x.@').replace('x.y', 'x.x').replace('x.@', 'x.y')))
+        wrong = ''.join(f'{c:04x}\n' for c in swapped).encode()
+        if replay() != wrong or wrong == golden:
+            raise SystemExit('narrowing lane swap did not exchange exactly the two lanes of every word')
+        header.write_text(orig)
+        if replay() != golden:
+            raise SystemExit('restored header differs from CUDA host and GB10')
+    print('Eight E5M2 words match CUDA host and GB10; the rounding fault changed only the two lanes just above the tie in magnitude; '
+          'a lane swap exchanged exactly the lanes of every word; restored header exact')
 
 
 if __name__ == '__main__':

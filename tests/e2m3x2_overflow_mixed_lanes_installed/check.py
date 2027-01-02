@@ -57,7 +57,32 @@ def main():
         wrong = b'3f1e\n1e3f\n3e1f\n1f3e\n' * 4
         if replay() != wrong or wrong == golden:
             raise SystemExit('lowering the clamp did not change exactly the overflowing lanes')
-    print('Sixteen E2M3 words match CUDA host and GB10; lowering the clamp changed only overflow lanes')
+        header.write_text(orig)
+
+        # Each pair also runs with its lanes reversed, so the GB10 words themselves give the lane-swap result:
+        # every word with its two bytes exchanged, which is the word of the reversed pair.
+        codes = [int(w, 16) for w in golden.split()]
+        swapped = [((c & 0xff) << 8) | (c >> 8) for c in codes]
+        if any(swapped[i] != codes[i ^ 1] or swapped[i] == codes[i] for i in range(len(codes))):
+            raise SystemExit('reversed pairs are not distinct lane mirrors in the GB10 words')
+        fp6 = (header.parent / 'include/cuda_fp6.h').resolve()
+        if relocated.resolve() not in fp6.parents:
+            raise SystemExit('cuda_fp6.h resolved outside the relocated installation')
+        lanes = ('const unsigned lo = __nv_cvt_float_to_fp6(x.x, kind, mode);\n'
+                 '  return lo | (__nv_cvt_float_to_fp6(x.y, kind, mode) << 8);')
+        packed = fp6.read_text()
+        if packed.count(lanes) != 1:
+            raise SystemExit('could not locate the float2 to FP6x2 lane order')
+        fp6.write_text(packed.replace(lanes, lanes.replace('x.x', 'x.@').replace('x.y', 'x.x').replace('x.@', 'x.y')))
+        wrong = ''.join(f'{c:04x}\n' for c in swapped).encode()
+        if replay() != wrong or wrong == golden:
+            raise SystemExit('narrowing lane swap did not exchange exactly the two lanes of every word')
+        fp6.write_text(packed)
+        if replay() != golden:
+            raise SystemExit('restored header differs from CUDA host and GB10')
+
+    print('Sixteen E2M3 words match CUDA host and GB10; lowering the clamp changed only overflow lanes; '
+          'a lane swap in the installed header exchanged exactly the lanes of every word; restored header exact')
 
 
 

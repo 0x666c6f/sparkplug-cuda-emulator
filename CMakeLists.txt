@@ -1628,6 +1628,16 @@ if(BUILD_TESTING)
   add_test(NAME inline_ptx_mem_order COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_mem_order PROPERTIES TIMEOUT 240)
+  set(ordered_vector_diag_checker python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_generic_ordered_vector_diagnostics/check.py")
+  set(ordered_vector_diag_args "${CMAKE_CURRENT_SOURCE_DIR}/tools/inline_ptx.py" "${CMAKE_CXX_COMPILER}"
+    "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${CMAKE_INSTALL_LIBDIR}" "${CMAKE_INSTALL_INCLUDEDIR}"
+    "$<TARGET_FILE_NAME:cuda_emulator_sim>")
+  add_test(NAME inline_ptx_generic_v8_b8_refusal_installed COMMAND ${ordered_vector_diag_checker} load refuse ${ordered_vector_diag_args})
+  add_test(NAME inline_ptx_acquire_shared_b16_control_installed COMMAND ${ordered_vector_diag_checker} load control ${ordered_vector_diag_args})
+  add_test(NAME inline_ptx_generic_v8_b16_store_refusal_installed COMMAND ${ordered_vector_diag_checker} store refuse ${ordered_vector_diag_args})
+  add_test(NAME inline_ptx_release_shared_b16_store_control_installed COMMAND ${ordered_vector_diag_checker} store control ${ordered_vector_diag_args})
+  set_tests_properties(inline_ptx_generic_v8_b8_refusal_installed inline_ptx_acquire_shared_b16_control_installed
+    inline_ptx_generic_v8_b16_store_refusal_installed inline_ptx_release_shared_b16_store_control_installed PROPERTIES TIMEOUT 120)
   add_test(NAME inline_ptx_mem_order_cluster COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order_cluster/check.py" replay
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_mem_order_cluster PROPERTIES TIMEOUT 240)

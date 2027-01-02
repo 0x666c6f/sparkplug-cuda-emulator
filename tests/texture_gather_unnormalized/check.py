@@ -5,6 +5,7 @@ from pathlib import Path
 KINDS = ['array', 'levels1', 'levels3', 'view0-1of3', 'view1-2of3']
 NAMES = [f'{kind}/{size}/{texel}/{mode}/normalized{normalized}' for size in ('12x20', '33x7') for texel in ('f32x4', 'f16x2', 'un8x4', 'u32x1') for kind in KINDS
          for mode in ('wrap', 'clamp', 'mirror', 'border') for normalized in (0, 1)]
+CORNER_BOTH = 280  # lines where another corner first changes both digests, of reads in shares of a side and in texels
 
 
 def run(*command):
@@ -18,7 +19,7 @@ def main():
     golden = [line.split(' ') for line in (Path(__file__).resolve().parent / 'gb10.txt').read_text().splitlines()]
     if [line[0] for line in golden] != NAMES or any(line[1:3] != ['error', '0'] or len(line) != 5 for line in golden):
         sys.exit('gb10.txt is not whole')
-    exact, one, wrap = run(sys.argv[1]), run(sys.argv[1], 'normalized'), run(sys.argv[1], 'wrap')
+    exact, one, wrap, corner = run(sys.argv[1]), run(sys.argv[1], 'normalized'), run(sys.argv[1], 'wrap'), run(sys.argv[1], 'corner')
     wrong = [line[0] for line, taken in zip(exact, golden) if line != taken]
     if wrong or len(exact) != len(golden):
         sys.exit(f'{len(wrong)} of {len(golden)} lines are unlike the GB10: ' + ' '.join(wrong[:10]))
@@ -32,7 +33,12 @@ def main():
         if (taken[3:] != with_wrap[3:]) != (not off and mode in ('wrap', 'clamp')):
             sys.exit(f'wrap for clamp goes unnoticed, or changes other reads: {taken[0]}')
         several += off and not texels
-    print(f'{len(golden)} lines like the GB10, {several} of them gathers from several levels with normalizedCoords = 0: shares of a side, and clamp for wrap and mirror')
+    # A gather that begins at another corner: every line changes, 280 of them in both digests and the other 40 in one (as measured).
+    turned = [(a[3:] != b[3:], a[3] != b[3] and a[4] != b[4]) for a, b in zip(golden, corner)]
+    if len(corner) != len(golden) or not all(t for t, _ in turned) or sum(both for _, both in turned) != CORNER_BOTH:
+        sys.exit(f'a gather that begins at another corner goes unnoticed: {sum(t for t, _ in turned)} lines, {sum(b for _, b in turned)} with both digests')
+    print(f'{len(golden)} lines like the GB10, {several} of them gathers from several levels with normalizedCoords = 0: shares of a side, and clamp for wrap and mirror; '
+          f'another corner first changes all {len(golden)}')
 
 
 if __name__ == '__main__':

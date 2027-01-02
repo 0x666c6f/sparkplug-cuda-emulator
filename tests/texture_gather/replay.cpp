@@ -1,6 +1,7 @@
 // The cases of ../texture/capture.cu that read with tex2Dgather, through CUDA's own name, with the public headers of an installed emulator and no more. A line for each case: its number,
 // its name, the digest of its reads, that of the next channel in place of the one asked for, how many reads ask for a channel that the texels have, how many of these differ on the
-// next channel, how many ask for one that they do not have, and how many change with the other channels of the texels and of the border.
+// next channel, how many ask for one that they do not have, and how many change with the other channels of the texels and of the border. Then the digest of the reads with
+// the four texels taken from another corner first ({0, 0}, {1, 0}, {1, 1}, {0, 1} in place of {0, 1}, {1, 1}, {1, 0}, {0, 0}: the words of each read backwards), and how many reads that changes.
 #define CUDA_EMU_ENABLE_TEXTURES
 #include <cuda_runtime.h>
 
@@ -77,9 +78,15 @@ int main() {
       if (channel >= c.channels) absent++;
       else there++, apart += memcmp(&words[i], &next[i], 16) != 0;
     }
+    std::vector<unsigned> corner(words.size());
+    int turned = 0;
+    for (size_t i = 0; i < words.size(); i += 4) {
+      for (int k = 0; k < 4; k++) corner[i + k] = words[i + 3 - k];
+      turned += memcmp(&words[i], &corner[i], 16) != 0;
+    }
     printf("%d %s", number, c.name);
     for (const auto* w : {&words, &next}) printf(" %016llx", digest(w->data(), w->size() * 4));
-    printf(" %d %d %d %d\n", there, apart, absent, leaks);
+    printf(" %d %d %d %d %016llx %d\n", there, apart, absent, leaks, digest(corner.data(), corner.size() * 4), turned);
   }
   return 0;
 }

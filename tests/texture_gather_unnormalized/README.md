@@ -8,7 +8,9 @@ integers with one to four channels, each address mode, and `normalizedCoords` 0 
 - **Several levels, 0**: coordinates are shares of a side of the first level, of the view if there is one. Wrap and mirror act as clamp; clamp and border read as with 1.
 - **One level or none, 0**: coordinates are texels, and wrap and mirror act as clamp too.
 
-[check.py](check.py) wants all lines, and that `normalizedCoords` 1 for 0, and wrap for clamp, change the reads that they must and no others. [replay.cpp](replay.cpp) is the same program on
+[check.py](check.py) wants all lines, and that `normalizedCoords` 1 for 0, and wrap for clamp, change the reads that they must and no others. A gather that begins at another corner
+({0, 0}, {1, 0}, {1, 1}, {0, 1} in place of {0, 1}, {1, 1}, {1, 0}, {0, 0}; `replay corner` turns the four words of each read) must change all 320 lines, 280 of them in both digests. The same
+fault put into `emu/texture.cpp` gives those very lines. [replay.cpp](replay.cpp) is the same program on
 the emulator. [installed.py](installed.py) does the same with an emulator that is installed and moved. What bias, limits and filters do is in [../texture_mip_gather](../texture_mip_gather/README.md): nothing.
 
 ```

@@ -13,7 +13,10 @@ An installed and moved emulator read with `tex2Dgather` before, but only the sec
 [check.py](check.py) wants that
 
 - no read changes if all other channels do, in the texels and in the border color;
-- the next channel in place of the one asked for changes all 144 cases.
+- the next channel in place of the one asked for changes all 144 cases;
+- the four texels taken from another corner first ({0, 0}, {1, 0}, {1, 1}, {0, 1}, the words of each read backwards, in place of the GB10's {0, 1}, {1, 1}, {1, 0}, {0, 0}) changes 36,980
+  reads, in all 123 cases whose two rows differ. The other 21 are one texel high without a border in y, so both rows are the same texel and no order can show. The same fault put into
+  `emu/texture.cpp` (as `gather begins at another corner` in [../texture/falsify.py](../texture/falsify.py)) makes these 123 cases differ from the GB10.
 
 The words of each case lie between two guards of 1,024 words, which must stay as they were. [installed.py](installed.py) does the same with the moved package.
 

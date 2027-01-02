@@ -1386,6 +1386,21 @@ for _fmt, _fraction in (('e4m3', 3), ('e5m2', 2)):
         _flags = ', '.join(str(mod in _policy).lower() for mod in ('.relu', '.satfinite'))
         SCALAR[_name] = ('rhh', f'::emu::ptx::expand_scaled_fp8<{_fraction}, {_flags}>')
 
+# SIMD video instructions with .add and the default lane selectors and mask, as a GB10 gives them
+# (tests/ptx_video_simd_accumulate): all 96 forms.
+def video_simd_accumulate_forms():
+    import itertools
+    ns = '::emu::ptx::video_simd_accumulate::'
+    for op, kind in (('vadd', 'add'), ('vsub', 'sub'), ('vavrg', 'average'), ('vabsdiff', 'absdiff'), ('vmin', 'min'), ('vmax', 'max')):
+        for n, width in (('2', 16), ('4', 8)):
+            for d, a, b in itertools.product(('u32', 's32'), repeat=3):
+                s = [str(t == 's32').lower() for t in (a, b)]
+                yield f'{op}{n}.{d}.{a}.{b}.add', ('rrrr', f'{ns}word<{width}, {s[0]}, {s[1]}, {ns}{kind}>')
+
+
+SCALAR.update(video_simd_accumulate_forms())
+
+
 # FP6 lanes have zero padding and each has its own UE8M0 scale.
 for _fmt, _fraction in (('e2m3', 3), ('e3m2', 2)):
     for _policy in ('', '.relu', '.satfinite', '.relu.satfinite'):

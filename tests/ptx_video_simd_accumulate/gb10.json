@@ -1,0 +1,27 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3573,
+  3574
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_simd_accumulate.cu",
+ "runs": "jobs 3573 and 3574 (gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest",
+ "source": {
+  "video_simd_accumulate.cu": "b857bf5b14c36fc8536c7c44a58d104c72223ffd92c60b90d4a72fd99f456aa5"
+ },
+ "sha256": {
+  "video_simd_accumulate.out": "818194642e5346b2912e52240a1aeb97f4a263d625681e9769985b7504b5c100"
+ },
+ "mutants": {
+  "vadd2.s32.s32.s32.add as vadd2.s32.u32.u32.add": 14397,
+  "vmin4.u32.s32.u32.add as vmin4.u32.u32.u32.add": 14235,
+  "vmax2.s32.u32.s32.add as vmax2.s32.u32.u32.add": 7826,
+  "vsub4.u32.u32.u32.add as vsub2.u32.u32.u32.add": 12856,
+  "vabsdiff2.s32.s32.s32.add as vabsdiff4.s32.s32.s32.add": 13578,
+  "vavrg4.s32.s32.s32.add as vadd4.s32.s32.s32.add": 15872,
+  "vadd2.u32.u32.u32.add as vsub2.u32.u32.u32.add": 16128,
+  "vmin2.s32.s32.s32.add as vmax2.s32.s32.s32.add": 14133,
+  "vabsdiff4.u32.u32.u32.add as vsub4.u32.u32.u32.add": 11556,
+  "vavrg2.u32.s32.s32.add as vavrg2.u32.u32.u32.add": 14397
+ }
+}

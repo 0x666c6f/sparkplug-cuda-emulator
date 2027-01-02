@@ -1,0 +1,8 @@
+{
+ "gate": "2485",
+ "source": "tests/cluster_driver_preferred_dim/probe.cpp",
+ "source_sha256": "9393395a7d125b03afeab8e05bfa1f16ab06db8215fc1e72b708e9afb256aa2e",
+ "golden": "tests/cluster_driver_preferred_dim/gb10-2485.txt",
+ "sha256": "89d7cecedab46246953132aabb4880b66e5a6a2b34aa92e95adf9c4f45bb620c",
+ "lines": 21
+}

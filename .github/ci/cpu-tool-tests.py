@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 
@@ -38,8 +39,10 @@ def worker(names):
 
 def main():
     sys.path.insert(0, str(Path.cwd()))
-    if sys.argv[1:2] == ['--worker'] and sys.argv[2:]:
-        return worker(sys.argv[2:])
+    if sys.argv[1:2] == ['--worker'] and len(sys.argv) > 3:
+        from tests import test_tools
+        test_tools.coverage_registration.share(sys.argv[2], test_tools.ROOT)
+        return worker(sys.argv[3:])
     if len(sys.argv) != 1:
         return 1
     names = sorted(test_ids(unittest.defaultTestLoader.loadTestsFromName('tests.test_tools')))
@@ -54,16 +57,22 @@ def main():
     if not all(0 < len(shard) <= size for shard in shards):
         return 1
 
-    def execute(shard):
-        return subprocess.run([sys.executable, '-IB', __file__, '--worker', *shard],
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-
+    from tests import test_tools
+    registration = test_tools.coverage_registration
     passed = True
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        for i, result in enumerate(pool.map(execute, shards), 1):
-            print(f'Tool tests shard {i}/{workers} ({len(shards[i - 1])} cases)')
-            print(result.stdout, end='')
-            passed &= result.returncode == 0
+    with tempfile.TemporaryDirectory(prefix='tool-registration-') as tmp:
+        snapshot = str(Path(tmp) / 'registration.json')
+        registration.write(snapshot, test_tools.ROOT, registration.baseline(test_tools.ROOT))
+
+        def execute(shard):
+            return subprocess.run([sys.executable, '-IB', __file__, '--worker', snapshot, *shard],
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            for i, result in enumerate(pool.map(execute, shards), 1):
+                print(f'Tool tests shard {i}/{workers} ({len(shards[i - 1])} cases)')
+                print(result.stdout, end='')
+                passed &= result.returncode == 0
     print(f'Tool test roster count {len(names)}')
     return 0 if passed else 1
 

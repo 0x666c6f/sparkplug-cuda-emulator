@@ -272,14 +272,19 @@ def _registered(digest, root):
     return folders, frozenset(ran), commands
 
 
+def registration(root):
+    """Return the configured test-to-source map, executed source paths and normalized commands."""
+    return _registered(cmake_inputs(root), str(root))
+
+
 def registered(root):
     """Configured once for each content of the CMake files: the answer holds paths relative to the tree only."""
-    return _registered(cmake_inputs(root), str(root))[:2]
+    return registration(root)[:2]
 
 
 def commands(root):
     """The command of each registered test, with the tree, the build folder and other absolute paths normalized."""
-    return _registered(cmake_inputs(root), str(root))[2]
+    return registration(root)[2]
 
 
 @functools.lru_cache(None)

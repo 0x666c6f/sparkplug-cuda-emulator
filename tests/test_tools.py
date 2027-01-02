@@ -4,8 +4,9 @@ from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT)]
 import check_core, coverage, coverage_bindings, proof_manifest as pm, removed_tests  # noqa: E402
+from tests import coverage_registration  # noqa: E402
 
 
 class Core(unittest.TestCase):
@@ -91,6 +92,16 @@ class Coverage(unittest.TestCase):
     def setUpClass(cls):
         cls.inventory = coverage.rows_of(ROOT / 'coverage/inventory.tsv', 5)
         cls.has = coverage.declared(ROOT, cls.inventory)
+        cls.registration = coverage_registration.baseline(ROOT)
+
+    def setUp(self):
+        self.registrations = {ROOT: self.registration}
+        patch = mock.patch.object(coverage, 'registration', side_effect=self.lookup_registration)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def lookup_registration(self, root):
+        return self.registrations[Path(root)]
 
     def tree(self, *own):
         """This tree with files that can be changed; what is only read is linked (CMake configures it, so all of it is there).
@@ -109,6 +120,7 @@ class Coverage(unittest.TestCase):
         for f in ROOT.iterdir():
             if not (root / f.name).exists() and f.name not in ('.git', 'build'):
                 (root / f.name).symlink_to(f)
+        self.registrations[root] = self.registration
         return root
 
     @contextmanager
@@ -208,6 +220,7 @@ class Coverage(unittest.TestCase):
         before = self.gb10_rows(root, 'tests/wmma')
         self.assertEqual(len(before), 185)
         self.edit(root / 'CMakeLists.txt', 'foreach(part device stops)', 'foreach(part stops)')
+        self.registrations[root] = coverage_registration.remove(self.registration, 'wmma_device')
         self.assertNotIn('wmma_device', coverage.registered(root)[0])
         self.says(root, 'evidence.tsv is not', 'table of README.md is not')
         self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
@@ -227,7 +240,19 @@ class Coverage(unittest.TestCase):
         self.assertEqual([l for l in coverage.measure(root, self.has)[0] if 'tests/aaa_new_test' in l], [])
         with (root / 'CMakeLists.txt').open('a') as f:
             f.write('add_test(NAME aaa_new_test COMMAND aaa_new_test)\n')
+        self.registrations[root] = coverage_registration.add(
+            self.registration, 'aaa_new_test', 'tests/aaa_new_test/check.cpp')
         self.assertEqual(coverage.registered(root)[0]['aaa_new_test'], frozenset({'tests/aaa_new_test'}))
+
+        # One cold, real configure verifies the synthetic add and remove
+        # together against CTest and the configured executable source map.
+        self.edit(root / 'CMakeLists.txt', 'foreach(part device stops)', 'foreach(part stops)')
+        expected = coverage_registration.remove(self.registrations[root], 'wmma_device')
+        actual = coverage_registration.configure(root)
+        self.assertEqual(actual[0], expected[0])
+        self.assertEqual(actual[2]['aaa_new_test'], expected[2]['aaa_new_test'])
+        self.assertIn('tests/aaa_new_test/check.cpp', actual[1])
+        self.assertNotIn('wmma_device', actual[2])
 
     def test_answers_count_only_through_a_bound_registered_test(self):
         """A file of GB10 answers without a measured binding, or bound to a test that is not registered, gives no GB10 credit."""
@@ -266,7 +291,9 @@ class Coverage(unittest.TestCase):
         for seed, lang, cwd in (('0', 'C', root), ('1', 'C.UTF-8', '/'), ('random', 'POSIX', ROOT / 'tests')):
             with tempfile.TemporaryDirectory() as tmp:
                 env = {**os.environ, 'PYTHONHASHSEED': seed, 'LC_ALL': lang, 'LANG': lang, 'TMPDIR': tmp}
-                subprocess.run([sys.executable, '-IB', str(tool), '--write', '--root', str(root)], cwd=cwd, env=env, check=True, capture_output=True)
+                command = coverage_registration.command(Path(tmp), root, self.registrations[root], tool,
+                                                        '--write', '--root', str(root))
+                subprocess.run(command, cwd=cwd, env=env, check=True, capture_output=True)
             outs.append([(root / f).read_bytes() for f in ('README.md', 'coverage/evidence.tsv')])
         self.assertEqual(outs[0], outs[1])
         self.assertEqual(outs[0], outs[2])
@@ -360,26 +387,33 @@ class Coverage(unittest.TestCase):
 
     def test_only_a_mismatch_binds(self):
         """Supervisor control (b), 1 Jan: a measured binding needs a test that runs to its end and fails when the answers change.
-        A toy tree, configured and measured by coverage_bindings.py for real: the same comparison ends with a mismatch (binds),
+        A toy CTest tree measured by coverage_bindings.py for real: the same comparison ends with a mismatch (binds),
         a timeout, a skip, a crash by a signal, a missing program, or no result (exit 0 without comparing). Only the first binds."""
         with tempfile.TemporaryDirectory() as d:
             root = Path(d, 'toy'); (root / 'coverage/claims').mkdir(parents=True); (root / 'tests').mkdir()
             modes = {'mismatch': 'printf "GB10 mismatch: expected=%s observed=%s\\n" "$expected" "$observed"; exit 1',
                      'unrelated': 'echo setup failed; exit 1',
                      'equal': 'echo "GB10 mismatch: expected=42 observed=42"; exit 1', 'timeout': 'sleep 30', 'skip': 'exit 77', 'crash': 'kill -SEGV $$', 'missing': 'exec /nonexistent/program', 'noresult': 'exit 0'}
-            cm = ['cmake_minimum_required(VERSION 3.20)', 'project(toy NONE)', 'option(CUDA_EMULATOR_FIXTURES "" OFF)', 'enable_testing()']
+            cm, folders, commands = [], {}, {}
             for m, act in modes.items():
                 f = root / 'tests' / m; f.mkdir()
                 (f / 'gb10.txt').write_text('answer 0123456789abcdef\n')
                 (f / 'check.sh').write_text(f'#!/bin/sh\nexpected="$(cat "$1")"\nexpected="${{expected#answer }}"\n'
                                             f'observed=0123456789abcdef\n[ "$expected" = "$observed" ] && exit 0\n{act}\n')
-                cm.append(f'add_test(NAME toy_{m} COMMAND sh "${{CMAKE_CURRENT_SOURCE_DIR}}/tests/{m}/check.sh" "${{CMAKE_CURRENT_SOURCE_DIR}}/tests/{m}/gb10.txt")')
+                name = f'toy_{m}'
+                cm.append(f'add_test({name} "/usr/bin/sh" "{f}/check.sh" "{f}/gb10.txt")')
+                folders[name] = frozenset({f'tests/{m}'})
+                commands[name] = ('<abs>/sh', f'<root>/tests/{m}/check.sh', f'<root>/tests/{m}/gb10.txt')
             cm.append('set_tests_properties(toy_timeout PROPERTIES TIMEOUT 2)')
             cm.append('set_tests_properties(toy_skip PROPERTIES SKIP_RETURN_CODE 77)')
-            (root / 'CMakeLists.txt').write_text('\n'.join(cm) + '\n')
             build = Path(d, 'build')
-            subprocess.run(['cmake', '-S', str(root), '-B', str(build), '-DCUDA_EMULATOR_FIXTURES=ON'], check=True, capture_output=True)
-            subprocess.run([sys.executable, '-B', str(ROOT / 'tools/coverage_bindings.py'), str(build), '--root', str(root), '--jobs', '2'], check=True, capture_output=True)
+            build.mkdir()
+            (build / 'CTestTestfile.cmake').write_text('\n'.join(cm) + '\n')
+            self.registrations[root] = folders, frozenset(), commands
+            command = coverage_registration.command(build, root, self.registrations[root],
+                                                    ROOT / 'tools/coverage_bindings.py',
+                                                    str(build), '--root', str(root), '--jobs', '2')
+            subprocess.run(command, check=True, capture_output=True)
             rows = {r: (n, dg) for r, n, dg in coverage.binding_rows(root)}
             self.assertEqual({r: n for r, (n, _) in rows.items()}, {'tests/mismatch/gb10.txt': 'toy_mismatch', **{f'tests/{m}/gb10.txt': '-' for m in modes if m != 'mismatch'}})
             self.assertEqual(rows['tests/mismatch/gb10.txt'][1], coverage.binding_digest(root, 'tests/mismatch/gb10.txt', ['toy_mismatch']))

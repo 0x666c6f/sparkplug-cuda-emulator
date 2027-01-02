@@ -187,7 +187,7 @@ int main() {
   CHECK(cudaGraphExecDestroy(rge) == cudaSuccess);
   CHECK(cudaGraphDestroy(rg) == cudaSuccess);
 
-  /* 6. cuGetProcAddress_v2 for all 31 Driver symbols + _v2 aliases */
+  /* 6. Versioned Driver entry-point lookup. */
   const char* syms13000[] = {
       "cuLinkCreate", "cuLinkCreate_v2", "cuLinkAddData", "cuLinkAddData_v2",
       "cuLinkAddFile", "cuLinkAddFile_v2", "cuLinkComplete", "cuLinkDestroy",
@@ -197,10 +197,6 @@ int main() {
       "cuOccupancyMaxActiveBlocksPerMultiprocessor", "cuOccupancyMaxActiveBlocksPerMultiprocessorWithFlags",
       "cuOccupancyMaxPotentialBlockSize", "cuOccupancyMaxPotentialBlockSizeWithFlags",
       "cuOccupancyAvailableDynamicSMemPerBlock", "cuOccupancyMaxPotentialClusterSize", "cuOccupancyMaxActiveClusters",
-      "cuGraphAddKernelNode", "cuGraphAddKernelNode_v2",
-      "cuGraphKernelNodeGetParams", "cuGraphKernelNodeGetParams_v2",
-      "cuGraphKernelNodeSetParams", "cuGraphKernelNodeSetParams_v2",
-      "cuGraphExecKernelNodeSetParams", "cuGraphExecKernelNodeSetParams_v2",
       "cuGraphKernelNodeCopyAttributes", "cuGraphKernelNodeGetAttribute", "cuGraphKernelNodeSetAttribute",
   };
   for (size_t i = 0; i < sizeof(syms13000) / sizeof(syms13000[0]); ++i) {
@@ -208,6 +204,25 @@ int main() {
     CUdriverProcAddressQueryResult st = CU_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND;
     CHECK(cuGetProcAddress_v2(syms13000[i], &p, 13000, 0, &st) == CUDA_SUCCESS);
     CHECK(st == CU_GET_PROC_ADDRESS_SUCCESS && p != nullptr);
+  }
+  // The _v2 exports are linkable, but Driver lookup uses the unsuffixed names.
+  const struct {
+    const char* canonical;
+    const char* export_name;
+    void* fn;
+  } kernel_nodes[] = {
+      {"cuGraphAddKernelNode", "cuGraphAddKernelNode_v2", reinterpret_cast<void*>(&cuGraphAddKernelNode_v2)},
+      {"cuGraphKernelNodeGetParams", "cuGraphKernelNodeGetParams_v2", reinterpret_cast<void*>(&cuGraphKernelNodeGetParams_v2)},
+      {"cuGraphKernelNodeSetParams", "cuGraphKernelNodeSetParams_v2", reinterpret_cast<void*>(&cuGraphKernelNodeSetParams_v2)},
+      {"cuGraphExecKernelNodeSetParams", "cuGraphExecKernelNodeSetParams_v2", reinterpret_cast<void*>(&cuGraphExecKernelNodeSetParams_v2)},
+  };
+  for (const auto& entry : kernel_nodes) {
+    void* p = nullptr;
+    auto status = CU_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND;
+    CHECK(cuGetProcAddress_v2(entry.canonical, &p, 13000, 0, &status) == CUDA_SUCCESS);
+    CHECK(status == CU_GET_PROC_ADDRESS_SUCCESS && p == entry.fn);
+    CHECK(cuGetProcAddress_v2(entry.export_name, &p, 13000, 0, &status) == CUDA_SUCCESS);
+    CHECK(status == CU_GET_PROC_ADDRESS_SYMBOL_NOT_FOUND && p == nullptr);
   }
   void* pfc = nullptr;
   CUdriverProcAddressQueryResult stfc = CU_GET_PROC_ADDRESS_SUCCESS;

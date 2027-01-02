@@ -127,8 +127,9 @@ Tests for `emu/include/driver_types.h`, `emu/include/cuda_runtime_api.h`,
 - `runtime_func_link_occ_check` / `runtime_func_link_occ_check_races` (`check_func_link_occ.cpp`):
   Exercises all 5 Driver `cuLink*` JIT Linker APIs, all 12 Driver `cuFunc*` metadata APIs, all 7 Driver
   `cuOccupancy*` GB10 `sm_121a` occupancy APIs, all 7 Driver `cuGraph*KernelNode*` and 5 Runtime
-  `cudaGraph*KernelNode*` APIs, and `cuGetProcAddress_v2` lookup of all 31 Driver symbols (+ `_v2` aliases),
-  with and without `cuda_emulator::races`.
+  `cudaGraph*KernelNode*` APIs, and versioned Driver entry-point lookup, with and without
+  `cuda_emulator::races`. The four typed graph kernel queries check both the exact CUDA 13
+  function pointers for unsuffixed names and GB10's rejection of the `_v2` lookup strings.
 - `runtime_driver_gb10_parity_func_link_occ` (`gb10_parity_func_link_occ.cu`, `gb10_golden_func_link_occ.json`,
   `check_parity_func_link_occ.py`): Unchanged CUDA host + kernel program comparing multi-unit PTX JIT
   linking + `.global` SHA-256 digest, `cuFunc*` metadata/ABI params/attributes, GB10 `sm_121a` occupancy

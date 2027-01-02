@@ -1646,6 +1646,19 @@ def global_ldst_forms():
 GLOBAL_LDST = global_ldst_forms()
 
 
+def uniform_load_forms():
+    """The 78 ldu{.global} forms ptxas 13.5 takes for sm_121a (PTX ISA 9.5 Section 9.7.10.10): 15 types as scalars,
+    .v2 and .v4 of at most 16 bytes; no .b128 vector. On emu::uniform_load (the check of the lanes that meet)."""
+    types = [('b8', 1), ('u8', 1), ('s8', 1), ('b16', 2), ('u16', 2), ('s16', 2), ('b32', 4), ('u32', 4), ('s32', 4),
+             ('f32', 4), ('b64', 8), ('u64', 8), ('s64', 8), ('f64', 8), ('b128', 16)]
+    return {f'ldu{space}{vec}.{field}': (n, field, width, field[0] == 's', bool(space))
+            for space in ('', '.global') for vec, n in (('', 1), ('.v2', 2), ('.v4', 4))
+            for field, width in types if n * width <= 16}
+
+
+UNIFORM_LOADS = uniform_load_forms()
+
+
 def atom_order_forms():
     """All 1,170 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.12 ordered/scoped integer scalar atom/red forms."""
     table = {}
@@ -2473,6 +2486,21 @@ class Program:
         else:
             values = ', '.join(self.read(x, kind) for x in items)
             self.code.append(f'{{ const {ty} v[{n}] = {{{values}}}; ::emu::ptx::shared_ldst::store<{width}, {vol}>({ptr}, v{checked}); }}')
+
+    def uniform_load(self, args):
+        """ldu{.global}: one site for each asm statement, so the lanes that meet are those at this statement."""
+        n, field, width, signed, is_global = UNIFORM_LOADS[self.op]
+        require(len(args) == 2, 'expected a register or vector and an address')
+        ptr = self.global_nc_address(args[1])
+        items = [args[0]] if n == 1 else self.vector(args[0], n)
+        reg = self.regs.get(items[0])
+        allowed = {'f32': 'fr', 'f64': 'dl'}.get(field, {1: 'hrl', 2: 'hrl', 4: 'rl', 8: 'l', 16: 'q'}[width])
+        require(reg and reg.kind in allowed, f'expected {field} data register, got {items[0]}')
+        site = f'{self.prefix}ldu_site{len(self.code)}'
+        self.code.append(f'static const char {site} = 0;')
+        call = (f'::emu::ptx::load_uniform<{TYPES[reg.kind]}, {width}, {n}, {str(signed).lower()}, '
+                f'{str(is_global).lower()}>({ptr}, &{site})')
+        self.result(args[0], reg.kind, n, call)
 
     def global_ldst(self, args):
         require(len(args) == 2, 'expected a register or vector and a global address')
@@ -3882,6 +3910,8 @@ class Program:
             self.global_ldst(args)
         elif op in ATOM_ORDER or op in ATOM_ORDER_SPELLINGS:
             self.atom_order(args)
+        elif op in UNIFORM_LOADS:
+            self.uniform_load(args)
         elif op in LOCAL_LDST:
             self.local_ldst(args)
         elif op in ATOM_SCALAR:

@@ -1,0 +1,16 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (nvcc -arch=sm_121a -O3)",
+ "gpuq": "gate 3153, each shift and each case twice",
+ "sources": {
+  "run.cu": "de30e2beae56d8caebd1791e3a80040c2759af97f7cb5b6c0fbe726c867d2c49",
+  "forms.inc": "17a28eab47619da6e04bfe2839cf6cef4ad71695ba9f2b3ea657ff1bfc8bfdb5"
+ },
+ "bytes": 159744,
+ "shift0": "fe7896c127a24920825dcc14110c9336fa1805e5f402428691f804942e6b660f",
+ "shift1": "06b1176f073f5b30f593c2576a2e99b2b40e257fe7560ee4b0e854a134e9e8a2",
+ "outside_ldu": {
+  "divergent": "runs: each lane its own word",
+  "written": "runs: the stored word",
+  "misaligned": "716 misaligned address"
+ }
+}

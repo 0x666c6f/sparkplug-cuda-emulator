@@ -1347,6 +1347,19 @@ inline Vector<Reg, N> read_memory_elements(const void* ptr) {
   return result;
 }
 
+// ldu{.global} (PTX ISA 9.5 Section 9.7.10.10): read-only data from an address that the lanes meeting at this asm
+// statement share. emu::uniform_load stops on another address among them, on memory that is not a weight, and on
+// an address that is not a multiple of the size; the bytes then go to the registers as for ld.
+template <class Reg, unsigned Width, unsigned N, bool Signed, bool Global>
+inline Vector<Reg, N> load_uniform(uint64_t addr, const void* site) {
+  constexpr unsigned bytes = Width * N;
+  if (addr % bytes) ::emu::stop("ldu: the address is not a multiple of the size");
+  if constexpr (Global) global_address<false>(addr, bytes);
+  alignas(16) unsigned char raw[bytes];
+  ::emu::uniform_load<bytes>(raw, reinterpret_cast<const void*>(addr), site);
+  return read_memory_elements<Reg, Width, N, Signed>(raw);
+}
+
 template <class Reg, unsigned Width, unsigned N, bool Weights, bool Signed>
 inline Vector<Reg, N> cache_load(uint64_t addr) {
   constexpr unsigned bytes = Width * N;

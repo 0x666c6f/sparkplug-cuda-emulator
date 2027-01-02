@@ -25,4 +25,4 @@ python3 -IB tests/libcudacxx_fpclass/check.py /usr/local/cuda-13.5/include/cccl 
 It takes the libcu++ of 13.0 as well. The controls are the expected answers with the last bit turned, x < 0 for `signbit`, and copies of the two headers with another rule. Refused for exactly the answers that
 the definition changes are x < 0, the builtins without the two headers, and a subnormal number as a normal one.
 
-Not here: `double`, which has no `-ftz=true`, and a plain `x > y` in a kernel, which the host's compiler compares and which keeps subnormal numbers.
+`double`, and a `float` beside a `double` or a whole number, are in [another test](../libcudacxx_mixed_compare/README.md). Not here: a plain `x > y` in a kernel, which the host's compiler compares and which keeps subnormal numbers.

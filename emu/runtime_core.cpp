@@ -4988,8 +4988,7 @@ CUresult CUDAAPI cuStreamGetId(CUstream hStream, unsigned long long* streamId) {
   CUresult err = CUDA_SUCCESS;
   if (!cu_require_init_and_object_ctx(s, cu_stream_owner_locked(s, hStream), &ctx, nullptr, &err)) return err;
   if (!streamId) return CUDA_ERROR_INVALID_VALUE;
-  if (hStream == nullptr) { *streamId = 7ull; return CUDA_SUCCESS; }
-  if (hStream == CU_STREAM_LEGACY) { *streamId = 8ull; return CUDA_SUCCESS; }
+  if (!hStream || hStream == CU_STREAM_LEGACY) { *streamId = 8ull; return CUDA_SUCCESS; }
   if (hStream == CU_STREAM_PER_THREAD) { *streamId = 9ull; return CUDA_SUCCESS; }
   auto it = s.streams.find(hStream);
   if (it == s.streams.end()) return CUDA_ERROR_INVALID_HANDLE;
@@ -6965,6 +6964,22 @@ CUresult CUDAAPI cuStreamGetCtx_v2(CUstream hStream, CUcontext* pCtx, CUgreenCtx
 
 CUresult CUDAAPI cuStreamGetCtx_v2_ptsz(CUstream hStream, CUcontext* pCtx, CUgreenCtx* pGreenCtx) {
   return cuStreamGetCtx_v2(hStream ? hStream : CU_STREAM_PER_THREAD, pCtx, pGreenCtx);
+}
+
+static CUresult CUDAAPI driver_stream_get_flags_ptsz(CUstream stream, unsigned int* value) {
+  return cuStreamGetFlags(stream ? stream : CU_STREAM_PER_THREAD, value);
+}
+
+static CUresult CUDAAPI driver_stream_get_priority_ptsz(CUstream stream, int* value) {
+  return cuStreamGetPriority(stream ? stream : CU_STREAM_PER_THREAD, value);
+}
+
+static CUresult CUDAAPI driver_stream_get_id_ptsz(CUstream stream, unsigned long long* value) {
+  return cuStreamGetId(stream ? stream : CU_STREAM_PER_THREAD, value);
+}
+
+static CUresult CUDAAPI driver_stream_get_device_ptsz(CUstream stream, CUdevice* value) {
+  return cuStreamGetDevice(stream ? stream : CU_STREAM_PER_THREAD, value);
 }
 
 /* ---- Driver Peer Access & P2P ------------------------------------------------------------- */
@@ -17838,6 +17853,22 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
       }
       *pfn = reinterpret_cast<void*>(&cuLaunchHostFunc_v2_ptsz);
       if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+      return CUDA_SUCCESS;
+    }
+    static const ProcEntry metadata_ptsz[] = {
+      {"cuStreamGetFlags", 7000, reinterpret_cast<void*>(&driver_stream_get_flags_ptsz)},
+      {"cuStreamGetPriority", 7000, reinterpret_cast<void*>(&driver_stream_get_priority_ptsz)},
+      {"cuStreamGetId", 12000, reinterpret_cast<void*>(&driver_stream_get_id_ptsz)},
+      {"cuStreamGetDevice", 12080, reinterpret_cast<void*>(&driver_stream_get_device_ptsz)},
+    };
+    for (const auto& entry : metadata_ptsz) {
+      if (strcmp(symbol, entry.name) != 0) continue;
+      const bool available = cudaVersion >= entry.min_version;
+      *pfn = available ? entry.fn : nullptr;
+      if (symbolStatus) {
+        *symbolStatus = available ? CU_GET_PROC_ADDRESS_SUCCESS
+                                  : CU_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT;
+      }
       return CUDA_SUCCESS;
     }
   }

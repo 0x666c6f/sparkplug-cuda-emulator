@@ -1,0 +1,38 @@
+lookup cuStreamGetFlags 5049 1 0 2 0
+lookup cuStreamGetFlags 5050 1 0 0 1
+lookup cuStreamGetFlags 6999 2 0 2 0
+lookup cuStreamGetFlags 7000 2 0 0 1
+lookup cuStreamGetFlags 13000 2 0 0 1
+lookup cuStreamGetFlags 13000 0 0 0 1
+identity cuStreamGetFlags 1 0 1 1
+lookup cuStreamGetPriority 5049 1 0 2 0
+lookup cuStreamGetPriority 5050 1 0 0 1
+lookup cuStreamGetPriority 6999 2 0 2 0
+lookup cuStreamGetPriority 7000 2 0 0 1
+lookup cuStreamGetPriority 13000 2 0 0 1
+lookup cuStreamGetPriority 13000 0 0 0 1
+identity cuStreamGetPriority 1 0 1 1
+lookup cuStreamGetId 11999 1 0 2 0
+lookup cuStreamGetId 12000 1 0 0 1
+lookup cuStreamGetId 11999 2 0 2 0
+lookup cuStreamGetId 12000 2 0 0 1
+lookup cuStreamGetId 13000 2 0 0 1
+lookup cuStreamGetId 13000 0 0 0 1
+identity cuStreamGetId 1 0 1 1
+lookup cuStreamGetDevice 12079 1 0 2 0
+lookup cuStreamGetDevice 12080 1 0 0 1
+lookup cuStreamGetDevice 12079 2 0 2 0
+lookup cuStreamGetDevice 12080 2 0 0 1
+lookup cuStreamGetDevice 13000 2 0 0 1
+lookup cuStreamGetDevice 13000 0 0 0 1
+identity cuStreamGetDevice 1 0 1 1
+status flags 0 0 0 0 0 0
+values flags 1 1 0 1 1
+status priority 0 0 0 0 0 0
+values priority 1 1 0 1 1
+status id 0 0 0 0 0 0
+values id 1 1 1 1 1
+status device 0 0 0 0 0 0
+values device 1 1 0 1 0
+distinct created 0 0 1
+linked legacy id 0 0 1

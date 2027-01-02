@@ -4072,14 +4072,15 @@ if(BUILD_TESTING)
   # The folders that register their own tests. New ones do it there, not here.
   include("${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures.cmake")
 
-  # No program has a part of the race check unless it links it. launch_limits has a function of its own in the place of one, to count the calls.
+  # Inspect the programs built by default. launch_limits defines its own race-check function to count calls.
   get_property(targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
   list(REMOVE_ITEM targets launch_limits)
   set(plain "")
   foreach(target IN LISTS targets)
     get_target_property(type ${target} TYPE)
     get_target_property(libraries ${target} LINK_LIBRARIES)
-    if(type STREQUAL "EXECUTABLE" AND NOT "cuda_emulator::races" IN_LIST libraries)
+    get_target_property(excluded ${target} EXCLUDE_FROM_ALL)
+    if(type STREQUAL "EXECUTABLE" AND NOT excluded AND NOT "cuda_emulator::races" IN_LIST libraries)
       string(APPEND plain "$<TARGET_FILE:${target}>\n")
     endif()
   endforeach()

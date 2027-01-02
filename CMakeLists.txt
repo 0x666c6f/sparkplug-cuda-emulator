@@ -2053,6 +2053,17 @@ if(BUILD_TESTING)
       "${CMAKE_INSTALL_INCLUDEDIR}" "${CMAKE_INSTALL_LIBDIR}" "$<TARGET_FILE_NAME:cuda_emulator_sim>")
     set_tests_properties(libcu_wait libcu_wait_races libcu_wait_installed PROPERTIES TIMEOUT 420)
 
+    # libcu++ unchanged on the __x word of __half and __nv_bfloat16, with the CCCL folder given, so it cannot be skipped.
+    add_test(NAME half_member_name_cccl COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/half_member_name_cccl/check.py"
+      "${CMAKE_CXX_COMPILER}" "${CMAKE_CURRENT_SOURCE_DIR}/emu" "${CUDA_EMULATOR_LIBCUDACXX}")
+    set_tests_properties(half_member_name_cccl PROPERTIES TIMEOUT 300)
+    # The installed-package test looks for CCCL in this variable, and the hosted runners have no CUDA toolkit to fall back on;
+    # required, so it fails instead of skipping or taking another folder.
+    if(TEST half_member_name_installed)
+      set_tests_properties(half_member_name_installed PROPERTIES
+        ENVIRONMENT "CUDA_EMULATOR_LIBCUDACXX=${CUDA_EMULATOR_LIBCUDACXX};CUDA_EMULATOR_REQUIRE_CCCL=1")
+    endif()
+
     set(libcudacxx_pcg_discard_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_pcg_discard/check.py")
     foreach(target libcudacxx_pcg_discard libcudacxx_pcg_discard_wrong_state)
       add_executable(${target} tests/libcudacxx_pcg_discard/check.cpp)

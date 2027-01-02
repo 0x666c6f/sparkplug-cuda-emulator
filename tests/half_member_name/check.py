@@ -7,8 +7,10 @@ Verifies:
      access without breaking the existing `code` spelling.
   3. Missing-member falsifier: dropping `__x` from each of fp16_class.h, cuda_fp16.h, and
      cuda_bf16.h in disposable header copies fails closed at compile time.
-  4. Optional CCCL 13.5 unchanged-source verification when CUDA_EMULATOR_LIBCUDACXX is set
-     or a local CCCL header tree is present.
+  4. CCCL 13.5 unchanged-source verification when CUDA_EMULATOR_LIBCUDACXX is set
+     or a local CCCL header tree is present. With CUDA_EMULATOR_REQUIRE_CCCL=1 (set by CMake
+     whenever CUDA_EMULATOR_LIBCUDACXX is configured) the step must run on exactly that folder:
+     no skip and no other folder.
 """
 import os
 import pathlib
@@ -128,6 +130,10 @@ def verify_consumer(cmake, cxx, prefix, tmp, mode_label, extra_defs):
 
 def find_cccl_root():
     env_cccl = os.environ.get("CUDA_EMULATOR_LIBCUDACXX", "").strip()
+    if os.environ.get("CUDA_EMULATOR_REQUIRE_CCCL") == "1":
+        if not env_cccl or not (pathlib.Path(env_cccl) / "cuda/std/__floating_point/storage.h").is_file():
+            sys.exit(f"FAIL CCCL required, but CUDA_EMULATOR_LIBCUDACXX={env_cccl!r} has no cuda/std/__floating_point/storage.h")
+        return pathlib.Path(env_cccl)
     if env_cccl and pathlib.Path(env_cccl).is_dir():
         return pathlib.Path(env_cccl)
     for candidate in ("/usr/local/cuda-13.5/include/cccl", "/usr/local/cuda/include/cccl"):

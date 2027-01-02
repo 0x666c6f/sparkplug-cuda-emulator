@@ -90,6 +90,10 @@ CUDA_EMU_CCCL_OLDER(__cuda_ptx_cp_async_shared_global_is_not_supported_before_SM
 CUDA_EMU_CCCL_OLDER(__cuda_ptx_memcpy_async_tx_is_not_supported_before_SM_90__)
 CUDA_EMU_CCCL_OLDER(__cuda_ptx_pragma_enable_smem_spilling_is_not_supported_before_SM_75__)
 #undef CUDA_EMU_CCCL_OLDER
+/* CUB's two of them are templates in its versioned namespace: `extern T simd_operation_is_not_supported_before_sm53();`. These make that declaration
+   its definition where it stands, and leave its calls, `...<__half2>()`, alone (a function-like macro needs the parenthesis next). */
+#define simd_operation_is_not_supported_before_sm53() simd_operation_is_not_supported_before_sm53() { emu::stop("cub::detail::simd_operation_is_not_supported_before_sm53"); }
+#define simd_operation_is_not_supported_before_sm80() simd_operation_is_not_supported_before_sm80() { emu::stop("cub::detail::simd_operation_is_not_supported_before_sm80"); }
 /* A launch is over before the next one of its thread starts, so there is nothing to wait for. */
 inline void cudaGridDependencySynchronize() {
   if (!emu::cccl::in_kernel()) emu::stop("cudaGridDependencySynchronize outside a kernel");

@@ -1,0 +1,12 @@
+# Needs libcu++ and CUB in CUDA_EMULATOR_LIBCUDACXX: a toolkit's include/cccl, or, with CUDA_EMULATOR_FIXTURES, the archive in tests/cccl_headers once it has CUB.
+if(CUDA_EMULATOR_LIBCUDACXX AND EXISTS "${CUDA_EMULATOR_LIBCUDACXX}/cub/cub.cuh")
+  set(CUDA_EMULATOR_LIBCUDACXX_CUB ON)
+else()
+  set(CUDA_EMULATOR_LIBCUDACXX_CUB OFF)
+endif()
+fixture_tests(NAMES cccl_cub_reduce_small_float_replay cccl_cub_reduce_small_float_faults cccl_cub_reduce_small_float_installed NEEDS CUDA_EMULATOR_LIBCUDACXX CUDA_EMULATOR_LIBCUDACXX_CUB)
+set(cccl_cub_reduce_small_float_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_replay.py")
+add_test(NAME cccl_cub_reduce_small_float_replay COMMAND ${cccl_cub_reduce_small_float_check} replay "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl_cub_reduce_small_float" cub_reduce.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
+add_test(NAME cccl_cub_reduce_small_float_faults COMMAND ${cccl_cub_reduce_small_float_check} faults "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl_cub_reduce_small_float" cub_reduce.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}" FAULT_SHORT)
+add_test(NAME cccl_cub_reduce_small_float_installed COMMAND ${cccl_cub_reduce_small_float_check} installed "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl_cub_reduce_small_float" cub_reduce.cu "${CMAKE_CXX_COMPILER}" 1 "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}")
+set_tests_properties(cccl_cub_reduce_small_float_replay cccl_cub_reduce_small_float_faults cccl_cub_reduce_small_float_installed PROPERTIES TIMEOUT 300 PROCESSORS 2)

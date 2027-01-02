@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Each cooperative-groups fixture below runs with its own arguments and input under 6 block and warp orders of the emulator and has to print
+# its GB10 capture (orders.py, FIXTURES).
+fixture_tests(NAMES cg_schedule_orders_08_async_copy cg_schedule_orders_08_cluster cg_schedule_orders_08_coalesced_sync cg_schedule_orders_08_collectives_fp64 cg_schedule_orders_08_collectives_scans cg_schedule_orders_08_collectives_reduce_probe11 cg_schedule_orders_08_grid_query cg_schedule_orders_08_invoke cg_schedule_orders_08_multiwarp_collectives cg_schedule_orders_08_multiwarp_sync cg_schedule_orders_08_multiwarp_tiles cg_schedule_orders_08_sparse_partition cg_schedule_orders_08_sparse_sync cg_schedule_orders_08_control cg_schedule_orders_08_installed)
+set_source_files_properties(tests/cg_schedule_orders_08/tickets.cu PROPERTIES LANGUAGE CXX COMPILE_FLAGS "-x c++")
+add_executable(cg_schedule_orders_08_tickets tests/cg_schedule_orders_08/tickets.cu)
+target_link_libraries(cg_schedule_orders_08_tickets PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME cg_schedule_orders_08_async_copy COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" async_copy "$<TARGET_FILE:cg_copy>")
+add_test(NAME cg_schedule_orders_08_cluster COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" cluster "$<TARGET_FILE:cg_cluster>")
+add_test(NAME cg_schedule_orders_08_coalesced_sync COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" coalesced_sync "$<TARGET_FILE:cg_coalesced_sync>")
+add_test(NAME cg_schedule_orders_08_collectives_fp64 COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" collectives_fp64 "$<TARGET_FILE:cg_fp64_replay>")
+add_test(NAME cg_schedule_orders_08_collectives_scans COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" collectives_scans "$<TARGET_FILE:cg_scan_replay>")
+add_test(NAME cg_schedule_orders_08_collectives_reduce_probe11 COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" collectives_reduce_probe11 "$<TARGET_FILE:cg_reduce_probe11_replay>")
+add_test(NAME cg_schedule_orders_08_grid_query COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" grid_query "$<TARGET_FILE:cg_grid>")
+add_test(NAME cg_schedule_orders_08_invoke COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" invoke "$<TARGET_FILE:cg_invoke>")
+add_test(NAME cg_schedule_orders_08_multiwarp_collectives COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" multiwarp_collectives "$<TARGET_FILE:cg_multiwarp_collectives>")
+add_test(NAME cg_schedule_orders_08_multiwarp_sync COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" multiwarp_sync "$<TARGET_FILE:cg_multiwarp_sync_fixture>")
+add_test(NAME cg_schedule_orders_08_multiwarp_tiles COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" multiwarp_tiles "$<TARGET_FILE:cg_multiwarp_tiles>")
+add_test(NAME cg_schedule_orders_08_sparse_partition COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" sparse_partition "$<TARGET_FILE:cg_sparse_partition>")
+add_test(NAME cg_schedule_orders_08_sparse_sync COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" sparse_sync "$<TARGET_FILE:cg_sparse_sync>")
+add_test(NAME cg_schedule_orders_08_control COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" --control "$<TARGET_FILE:cg_schedule_orders_08_tickets>")
+add_test(NAME cg_schedule_orders_08_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cg_schedule_orders_08/orders.py" --installed "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(cg_schedule_orders_08_async_copy cg_schedule_orders_08_cluster cg_schedule_orders_08_coalesced_sync cg_schedule_orders_08_collectives_fp64 cg_schedule_orders_08_collectives_scans cg_schedule_orders_08_collectives_reduce_probe11 cg_schedule_orders_08_grid_query cg_schedule_orders_08_invoke cg_schedule_orders_08_multiwarp_collectives cg_schedule_orders_08_multiwarp_sync cg_schedule_orders_08_multiwarp_tiles cg_schedule_orders_08_sparse_partition cg_schedule_orders_08_sparse_sync cg_schedule_orders_08_control
+  PROPERTIES TIMEOUT 300)
+set_tests_properties(cg_schedule_orders_08_installed PROPERTIES TIMEOUT 600 RUN_SERIAL TRUE)

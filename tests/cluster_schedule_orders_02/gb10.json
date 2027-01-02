@@ -1,0 +1,50 @@
+{
+ "cluster_dsmem_rank_remap_atomic_subadd": {
+  "sha256": "463125bfe030feedc276b5c72403aaeba58932e76e6aef0791e6989b54f49325",
+  "gate": "2306",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-SUBADD-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_minmax": {
+  "sha256": "3b66475bf1bb46ce7e4f80cb8d261f9ee698ca31401bd14ffb19efd43080f338",
+  "gate": "2268",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-MINMAX-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_incdec": {
+  "sha256": "03b2e43894f709f3c337710f933465b9e4dcdb6e1ad233be47768ca689792096",
+  "gate": "2270",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-INCDEC-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_fadd": {
+  "sha256": "93359537db3121ec9eb0e0bff2ccaf2bd90a50c4b67bcef494d0ffe5334cc9ff",
+  "gate": "2303",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-FADD-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_exch": {
+  "sha256": "f69f02c36b2165f3cdfd33e3a488d3b04b2c2c4b9db7bae0fcc3fd618cfed263",
+  "gate": "2267",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-EXCH-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_cas16": {
+  "sha256": "07d97dc9cafdb77fce8d3388bd01d62103562450cc605016607a11d212061d74",
+  "gate": "2318",
+  "evidence": "EMU-CLUSTER-BATCH2-NATIVE/cluster_dsmem_rank_remap_atomic_cas16",
+  "lines": 9
+ },
+ "cluster_dsmem_rank_remap_atomic_bitwise64": {
+  "sha256": "e44079a4cbaaa680d3bfe142b1aefd8c96e2bd0eee464f6874dbab2fb46c396d",
+  "gate": "2282",
+  "evidence": "EMU-CLUSTER-DSMEM-RANK-REMAP-ATOMIC-BITWISE64-NATIVE",
+  "lines": 9
+ },
+ "cluster_dsmem_fence_relaxed_12block": {
+  "sha256": "c0e27e31632be61d8c369259e4abe3b2ff63c0bbf4f80a138a0a39eb0ad39621",
+  "gate": "2310",
+  "evidence": "EMU-CLUSTER-DSMEM-FENCE-RELAXED-12BLOCK-NATIVE",
+  "lines": 25
+ }
+}

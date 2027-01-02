@@ -1,0 +1,37 @@
+{
+ "cluster_launch_grid_attribute_boundary": {
+  "gate": "2730",
+  "golden": "gb10-2730.txt",
+  "records": 32,
+  "sha256": "17f6c0276bc2b38e06715983890b9306615e3062ec5d9d8f6bde30f6772d1a6e",
+  "summary": "cluster_launch_grid_attribute_boundary: the records of every valid launch"
+ },
+ "cluster_launch_grid_attribute_multiaxis": {
+  "gate": "2730",
+  "golden": "gb10-2730.txt",
+  "records": 32,
+  "sha256": "5979cf6df8ede545aa040a1e6f46d265a5ba186f8c5c4ac872695f2046a43599",
+  "summary": "cluster_launch_grid_attribute_multiaxis: the records of every valid launch"
+ },
+ "cluster_launch_grid_attribute_three_axis": {
+  "gate": "2730",
+  "golden": "gb10-2730.txt",
+  "records": 32,
+  "sha256": "7d8408f0e8935dd0e4f5e1d9f2130516d4181d9990b80a57524f7b7a05c505df",
+  "summary": "cluster_launch_grid_attribute_three_axis: the records of every valid launch"
+ },
+ "cluster_launch_grid_incompatible_yz_noncubic": {
+  "gate": "2730",
+  "golden": "gb10-2730.txt",
+  "records": 96,
+  "sha256": "00d4f19d491dc071f5b190122a397bc926a7105e8bbb4f7f02184aef1d708260",
+  "summary": "cluster_launch_grid_incompatible_yz_noncubic: the records of every valid launch"
+ },
+ "cluster_launch_duplicate_dim": {
+  "gate": "2730",
+  "golden": "gb10-2730.txt",
+  "records": 20,
+  "sha256": "fc5ed1291c381d98d4377ff21b7f170d4a9a499e63a06551d08ee2bc44f93bb4",
+  "summary": "cluster_launch_duplicate_dim: the records of every valid launch"
+ }
+}

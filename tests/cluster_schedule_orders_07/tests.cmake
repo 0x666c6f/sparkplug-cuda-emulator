@@ -1,0 +1,13 @@
+# Each fixture below runs under 6 block and warp orders of the emulator against its GB10 records (orders.py).
+fixture_tests(NAMES cluster_schedule_orders_07_launch_grid_attribute_boundary cluster_schedule_orders_07_launch_grid_attribute_multiaxis cluster_schedule_orders_07_launch_grid_attribute_three_axis cluster_schedule_orders_07_launch_grid_incompatible_yz_noncubic cluster_schedule_orders_07_launch_duplicate_dim cluster_schedule_orders_07_control cluster_schedule_orders_07_installed NEEDS CUDA_EMULATOR_FIXTURES)
+add_executable(cluster_schedule_orders_07_tickets tests/cluster_schedule_orders_07/control.cpp)
+target_link_libraries(cluster_schedule_orders_07_tickets PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME cluster_schedule_orders_07_launch_grid_attribute_boundary COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" "$<TARGET_FILE:cluster_launch_grid_attribute_boundary>")
+add_test(NAME cluster_schedule_orders_07_launch_grid_attribute_multiaxis COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" "$<TARGET_FILE:cluster_launch_grid_attribute_multiaxis>")
+add_test(NAME cluster_schedule_orders_07_launch_grid_attribute_three_axis COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" "$<TARGET_FILE:cluster_launch_grid_attribute_three_axis>")
+add_test(NAME cluster_schedule_orders_07_launch_grid_incompatible_yz_noncubic COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" "$<TARGET_FILE:cluster_launch_grid_incompatible_yz_noncubic>")
+add_test(NAME cluster_schedule_orders_07_launch_duplicate_dim COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" "$<TARGET_FILE:cluster_launch_duplicate_dim>")
+add_test(NAME cluster_schedule_orders_07_control COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" --control "$<TARGET_FILE:cluster_schedule_orders_07_tickets>")
+add_test(NAME cluster_schedule_orders_07_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_07/orders.py" --installed "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(cluster_schedule_orders_07_launch_grid_attribute_boundary cluster_schedule_orders_07_launch_grid_attribute_multiaxis cluster_schedule_orders_07_launch_grid_attribute_three_axis cluster_schedule_orders_07_launch_grid_incompatible_yz_noncubic cluster_schedule_orders_07_launch_duplicate_dim cluster_schedule_orders_07_control cluster_schedule_orders_07_installed
+  PROPERTIES LABELS standalone_fixture TIMEOUT 600)

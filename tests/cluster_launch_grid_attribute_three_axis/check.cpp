@@ -4,9 +4,24 @@
 // with an adjacent valid 3D shape (4x4x2 by 2x2x2, matching retained GB10
 // evidence in tests/cluster/gb10.json and gpuq job 1274).
 
+// The same file builds for both sides: nvcc compiles it for a GB10, the host compiler for the emulator. A GB10
+// build runs only the valid launches, with --capture: the emulator's refusals abort the process, so they stay here.
+#ifndef __CUDACC__
 #define CUDA_EMU_ENABLE_CLUSTER
 #include "cuda_builtins.h"
 #include "launch_ex.h"
+#define KERNEL
+#define REFUSAL(call) \
+  do {                \
+    if (!capture) call; \
+  } while (0)
+#else
+#include <cuda_runtime.h>
+#define KERNEL __global__
+#define REFUSAL(call) \
+  do {                \
+  } while (0)
+#endif
 
 #include <atomic>
 #include <cstdint>
@@ -26,9 +41,11 @@ constexpr uint64_t kUntouchedSlot = 0x0F1E2D3C4B5A6978ULL;
 constexpr size_t kGuardWords = 8;
 constexpr uint32_t kThreadsPerBlock = 32;
 
-alignas(128) thread_local uint32_t g_smem[2048];
 __shared__ uint32_t g_peer_slot[1];
+#ifndef __CUDACC__
+alignas(128) thread_local uint32_t g_smem[2048];
 void register_smem() { emu::shared_region(g_smem, sizeof g_smem); }
+#endif
 
 struct BlockRecord {
   uint32_t specified;
@@ -51,14 +68,71 @@ struct SharedRefusalState {
   uint64_t guard_after[kGuardWords];
 };
 
+bool capture = false;
+
+// Memory the kernel writes and the host reads in place: a vector on the emulator, managed memory on a GB10.
+template <class T>
+struct HostBuffer {
+#ifdef __CUDACC__
+  T* p = nullptr;
+  HostBuffer(size_t count, T fill) {
+    if (cudaMallocManaged(&p, count * sizeof(T)) != cudaSuccess) {
+      std::fprintf(stderr, "ERROR managed allocation failed\n");
+      std::exit(2);
+    }
+    for (size_t i = 0; i < count; ++i) p[i] = fill;
+  }
+  ~HostBuffer() { cudaFree(p); }
+  T* data() { return p; }
+  T& operator[](size_t i) { return p[i]; }
+#else
+  std::vector<T> v;
+  HostBuffer(size_t count, T fill) : v(count, fill) {}
+  T* data() { return v.data(); }
+  T& operator[](size_t i) { return v[i]; }
+#endif
+  HostBuffer(const HostBuffer&) = delete;
+  HostBuffer& operator=(const HostBuffer&) = delete;
+};
+
+// Callback counts: a std::atomic on the emulator, a managed word with atomicAdd on a GB10.
+#ifdef __CUDACC__
+using Callbacks = unsigned;
+__device__ void count_callback(Callbacks* c) { atomicAdd(c, 1u); }
+struct CallbackCounter {
+  HostBuffer<unsigned> word{1, 0u};
+  Callbacks* get() { return word.data(); }
+  uint32_t load(std::memory_order) { return word[0]; }
+};
+#else
+using Callbacks = std::atomic<uint32_t>;
+void count_callback(Callbacks* c) { c->fetch_add(1u, std::memory_order_relaxed); }
+struct CallbackCounter {
+  std::atomic<uint32_t> word{0};
+  Callbacks* get() { return &word; }
+  uint32_t load(std::memory_order order) { return word.load(order); }
+};
+#endif
+
 void fail(const std::string& msg) {
   std::fprintf(stderr, "FAIL: %s\n", msg.c_str());
   std::_Exit(1);
 }
 
-void valid_3d_kernel(BlockRecord* records, std::atomic<uint32_t>* block_callbacks,
-                     std::atomic<uint32_t>* thread_callbacks, uint32_t salt) {
-  thread_callbacks->fetch_add(1u, std::memory_order_relaxed);
+// --capture: one line per block of a valid launch, the launch, the block, then every field of its record.
+void print_records(const std::string& name, const BlockRecord* records, uint32_t blocks) {
+  for (uint32_t bid = 0; bid < blocks; ++bid) {
+    const BlockRecord& r = records[bid];
+    std::printf("BLOCK %s %u", name.c_str(), bid);
+    for (uint32_t v : {r.specified, r.cdim_x, r.cdim_y, r.cdim_z, r.cidx_x, r.cidx_y, r.cidx_z, r.rel_x, r.rel_y, r.rel_z, r.rank, r.size, r.gdim_x, r.gdim_y, r.gdim_z, r.peer_tag}) std::printf(" %08x", v);
+    std::putchar('\n');
+  }
+  std::fflush(stdout);
+}
+
+KERNEL void valid_3d_kernel(BlockRecord* records, Callbacks* block_callbacks,
+                     Callbacks* thread_callbacks, uint32_t salt) {
+  count_callback(thread_callbacks);
   const uint32_t rank = __clusterRelativeBlockRank();
   const uint32_t size = __clusterSizeInBlocks();
   const dim3 cidx = __clusterIdx();
@@ -66,7 +140,7 @@ void valid_3d_kernel(BlockRecord* records, std::atomic<uint32_t>* block_callback
                           (cidx.y * 0xC2B2AE35u) ^ (cidx.z * 0x27D4EB2Fu);
 
   if (threadIdx.x == 0) {
-    block_callbacks->fetch_add(1u, std::memory_order_relaxed);
+    count_callback(block_callbacks);
     g_peer_slot[0] = my_tag;
   }
 
@@ -105,6 +179,7 @@ void valid_3d_kernel(BlockRecord* records, std::atomic<uint32_t>* block_callback
   __cluster_barrier_wait();
 }
 
+#ifndef __CUDACC__
 void refusal_probe_kernel(SharedRefusalState* state) {
   state->thread_callbacks.fetch_add(1u, std::memory_order_relaxed);
   if (threadIdx.x == 0) {
@@ -113,6 +188,7 @@ void refusal_probe_kernel(SharedRefusalState* state) {
     if (linear < 16u) state->output_words[linear] = 0xBAD0000000000000ULL | linear;
   }
 }
+#endif
 
 void run_valid_3d(const char* name, dim3 grid, dim3 cluster, uint32_t salt) {
   const uint32_t total_blocks = grid.x * grid.y * grid.z;
@@ -120,7 +196,7 @@ void run_valid_3d(const char* name, dim3 grid, dim3 cluster, uint32_t salt) {
   const size_t record_bytes = total_blocks * sizeof(BlockRecord);
   const size_t total_words = kGuardWords + (record_bytes / sizeof(uint64_t)) + kGuardWords;
 
-  std::vector<uint64_t> buf(total_words, kUntouchedSlot);
+  HostBuffer<uint64_t> buf(total_words, kUntouchedSlot);
   for (size_t i = 0; i < kGuardWords; ++i) {
     buf[i] = kGuardBefore ^ static_cast<uint64_t>(i);
     buf[total_words - kGuardWords + i] = kGuardAfter ^ static_cast<uint64_t>(i);
@@ -131,12 +207,18 @@ void run_valid_3d(const char* name, dim3 grid, dim3 cluster, uint32_t salt) {
   attr.id = cudaLaunchAttributeClusterDimension;
   attr.val.clusterDim = {cluster.x, cluster.y, cluster.z};
 
-  std::atomic<uint32_t> block_callbacks{0};
-  std::atomic<uint32_t> thread_callbacks{0};
+  CallbackCounter block_callbacks;
+  CallbackCounter thread_callbacks;
+#ifndef __CUDACC__
   emu::blocks_together(12, register_smem);
+#endif
   const cudaLaunchConfig_t cfg = {grid, dim3(kThreadsPerBlock, 1, 1), 0, nullptr, &attr, 1};
-  const int rc = cudaLaunchKernelEx(&cfg, valid_3d_kernel, records, &block_callbacks, &thread_callbacks, salt);
+  const int rc = cudaLaunchKernelEx(&cfg, valid_3d_kernel, records, block_callbacks.get(), thread_callbacks.get(), salt);
   if (rc != 0) fail(std::string("adjacent valid launch failed for ") + name);
+#ifdef __CUDACC__
+  if (cudaDeviceSynchronize() != cudaSuccess) fail(std::string("kernel failed for ") + name);
+#endif
+  if (capture) print_records(name, records, total_blocks);
 
   if (block_callbacks.load(std::memory_order_acquire) != total_blocks ||
       thread_callbacks.load(std::memory_order_acquire) != total_blocks * kThreadsPerBlock) {
@@ -177,6 +259,7 @@ void run_valid_3d(const char* name, dim3 grid, dim3 cluster, uint32_t salt) {
   }
 }
 
+#ifndef __CUDACC__
 void run_three_axis_refusal(const char* name, dim3 grid, dim3 cluster, bool expect_abort) {
   void* mem = mmap(nullptr, sizeof(SharedRefusalState), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
   if (mem == MAP_FAILED) fail("mmap failed");
@@ -246,23 +329,49 @@ void run_three_axis_refusal(const char* name, dim3 grid, dim3 cluster, bool expe
   }
   munmap(mem, sizeof(SharedRefusalState));
 }
+#endif
 
 }  // namespace
 
 int main(int argc, char** argv) {
-  if (argc == 2 && std::strcmp(argv[1], "--wrong-three-axis-control") == 0) {
+  bool control = false;
+  for (int i = 1; i < argc; ++i) {
+    if (!capture && std::strcmp(argv[i], "--capture") == 0) {
+      capture = true;
+    } else if (!control && std::strcmp(argv[i], "--wrong-three-axis-control") == 0) {
+      control = true;
+    } else {
+      fail("usage: check [--capture] [--wrong-three-axis-control]");
+    }
+  }
+#ifdef __CUDACC__
+  cudaDeviceProp device{};
+  if (cudaGetDeviceProperties(&device, 0) != cudaSuccess || device.major != 12 || device.minor != 1 ||
+      !std::strstr(device.name, "GB10")) {
+    std::fprintf(stderr, "ERROR expected NVIDIA GB10\n");
+    return 2;
+  }
+  std::fprintf(stderr, "DEVICE %s cc=%d.%d\n", device.name, device.major, device.minor);
+  if (!capture || control) fail("a GB10 build runs --capture only");
+#endif
+#ifndef __CUDACC__
+  if (control) {
     run_three_axis_refusal("wrong_three_axis_control", dim3(3, 3, 3), dim3(2, 2, 2), false);
     return 0;
   }
-  if (argc != 1) fail("usage: check [--wrong-three-axis-control]");
+#endif
 
   // All three axes incompatible with regular 2x2x2 cluster.
-  run_three_axis_refusal("xyz_all_3x3x3_by_2x2x2", dim3(3, 3, 3), dim3(2, 2, 2), true);
-  run_three_axis_refusal("xyz_all_5x5x3_by_2x2x2", dim3(5, 5, 3), dim3(2, 2, 2), true);
+  REFUSAL(run_three_axis_refusal("xyz_all_3x3x3_by_2x2x2", dim3(3, 3, 3), dim3(2, 2, 2), true));
+  REFUSAL(run_three_axis_refusal("xyz_all_5x5x3_by_2x2x2", dim3(5, 5, 3), dim3(2, 2, 2), true));
 
   // Adjacent valid 3D shape matching retained GB10 4x4x2 / 2x2x2 geometry.
   run_valid_3d("adjacent_valid_4x4x2_by_2x2x2", dim3(4, 4, 2), dim3(2, 2, 2), 0xB1C2D3E4u);
 
+  if (capture) {
+    std::puts("cluster_launch_grid_attribute_three_axis: the records of every valid launch");
+    return 0;
+  }
   std::printf("PASS: 2 three-axis refusals (X+Y+Z; 0 callbacks, untouched outputs), 1 adjacent valid 3D shape\n");
   return 0;
 }

@@ -12,7 +12,9 @@ spec.loader.exec_module(replay)
 # name: (text in the header, its replacement)
 CONTROLS = {
     "a NaN's sign cleared by abs": ('  for (int k = 0; k < N; ++k) a[k] = v[k] != v[k] ? v[k] : bits<double>(bits<uint64_t>(v[k]) & 0x7FFFFFFFFFFFFFFFu);', '  for (int k = 0; k < N; ++k) a[k] = bits<double>(bits<uint64_t>(v[k]) & 0x7FFFFFFFFFFFFFFFu);'),
-    'the scale one power of 2 off': ('(top ^ 0x7FD00000u)', '(top ^ 0x7FC00000u)'),
+    'the scale one power of 2 off': (
+        '  const double scale = bits<double>(uint64_t(top ^ 0x7FD00000u) << 32), ms = F::mul(m, scale);',
+        '  const double scale = bits<double>(uint64_t(top ^ 0x7FC00000u) << 32), ms = F::mul(m, scale);'),
     'the scale back one power of 2 off': ('bits<double>(uint64_t(top | 0x100000u) << 32)', 'bits<double>(uint64_t((top | 0x100000u) + 0x100000u) << 32)'),
     'the sum not compared': ('(sum > m ? back : sum)', 'back'),
     "the host's root of the sum": ('return emu::device_math::norm_fp64<3>({double(x), double(y), double(z)}, false);', 'return ::sqrt(double(x) * double(x) + double(y) * double(y) + double(z) * double(z));')}

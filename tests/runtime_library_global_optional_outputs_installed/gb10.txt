@@ -1,0 +1,5 @@
+present status=0 size=4 value_ok=1
+missing-address-only status=500 address_preserved=1 size_preserved=1 guards=1
+missing-size-only status=500 address_preserved=1 size_preserved=1 guards=1
+present-no-outputs status=1
+unload status=0

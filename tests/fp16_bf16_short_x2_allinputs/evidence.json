@@ -1,0 +1,538 @@
+{
+ "gb10": {
+  "job": 3241,
+  "class": "gate (through gb10-probe)",
+  "compiler": "nvcc 13.5 -arch=sm_121 -O2",
+  "runs": 1,
+  "file_sha256": "84c265fd76ed2396efbb6b952de069ec649adaeac37b82dffe04e9e9f5be1663",
+  "file_bytes": 12582912,
+  "short_conversions_equal_931": 16,
+  "direct_runs": "none; the only GPU run is gpuq job 3241"
+ },
+ "results": {
+  "short2half_rn": {
+   "gb10_sha256_of_65536_results": "4ced34d8e5088c21004024d02a67681d0729b1526ae0420585f8c056ebe833bf",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rn.f16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2half_rz": {
+   "gb10_sha256_of_65536_results": "05502a46537e4eb85ef237635604b5821766f9c048fdf8ea374e5d598aca09d7",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rz.f16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2half_rd": {
+   "gb10_sha256_of_65536_results": "7f6f7b226018fa94314a29d420dbbd710cb187c8b332a16933db33ad244ebed4",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rm.f16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2half_ru": {
+   "gb10_sha256_of_65536_results": "4781ec9b3b1dc9f1d1205ce21e0ea1296547f4b97cc009e9be53d4686f9a7f44",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rp.f16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2half_rn": {
+   "gb10_sha256_of_65536_results": "ccf21a6840864e8d12ea28ea5f9c9c91abe130d50dd6af9f747ba95158295e29",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rn.f16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2half_rz": {
+   "gb10_sha256_of_65536_results": "0f8f86e31bdc8c6af6548a871c9a35da650e24edbd15f7cfd176380c5232b360",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rz.f16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2half_rd": {
+   "gb10_sha256_of_65536_results": "0f8f86e31bdc8c6af6548a871c9a35da650e24edbd15f7cfd176380c5232b360",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rm.f16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2half_ru": {
+   "gb10_sha256_of_65536_results": "67bc1580ff44e7c8a2212b29390719f4d8eae071490ecd4674df876f394ca1ce",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rp.f16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2bfloat16_rn": {
+   "gb10_sha256_of_65536_results": "d01bc2c5350911f0157d4523da06921504a7bca480cb652333460fb4da0d0b20",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rn.bf16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2bfloat16_rz": {
+   "gb10_sha256_of_65536_results": "d49c3ffd3bdd7e02fdd3b8bef61550db681dff9c9383a2c2c2a2e6800fdafbdb",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rz.bf16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2bfloat16_rd": {
+   "gb10_sha256_of_65536_results": "cb6eed5561a384ca1a16613d49594ba996876af4a3acc366e69cc4062889971e",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rm.bf16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "short2bfloat16_ru": {
+   "gb10_sha256_of_65536_results": "166c43f01074a010581f2e02074391446bc2b6b904370c87813ab1b48b9655a5",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rp.bf16.s16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2bfloat16_rn": {
+   "gb10_sha256_of_65536_results": "b645b1100423eb01cabb25e4c8896aa30da905463fb1fe578f685cb3d064e649",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rn.bf16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2bfloat16_rz": {
+   "gb10_sha256_of_65536_results": "12c544b6fae30e23e207c44cb688623684648ef6a596f12b50723e6edd56d56b",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rz.bf16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2bfloat16_rd": {
+   "gb10_sha256_of_65536_results": "12c544b6fae30e23e207c44cb688623684648ef6a596f12b50723e6edd56d56b",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rm.bf16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "ushort2bfloat16_ru": {
+   "gb10_sha256_of_65536_results": "9cbaa2fc9d0961a109fb3eb30873b18011cd58e8af0fad3bc82b9d5ef409b68b",
+   "reference": "tests/ptx_int16_to_short/gb10.json cvt.rp.bf16.u16 (#931, GB10 gate 1439); job 3241 gave the same",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "refused",
+    "FAULT_LANES": "not applicable (does not change it)"
+   }
+  },
+  "half2:h2trunc": {
+   "gb10_sha256_of_65536_results": "2e8edb065386da3b94eefb0f54601c2b642ffe69cd24dd469ebc4ad0b1ba46ad",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2ceil": {
+   "gb10_sha256_of_65536_results": "ff6547b490d603105d4ba9aaf8426831845e96135644b365c9a160aa86dcd450",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2floor": {
+   "gb10_sha256_of_65536_results": "f1697056a5dbe200a4b0a739fab4ace85067ba3f6daae8c3c66ff913dfce0909",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2rint": {
+   "gb10_sha256_of_65536_results": "fa5a9ae20b7400767f7489277cbbf33489a722085c77f5da4a2beac342889ff7",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2sqrt": {
+   "gb10_sha256_of_65536_results": "b21e941565748432e50c088693c4d42a52f6667332e5eab1bd32da9ce8a210e7",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2rsqrt": {
+   "gb10_sha256_of_65536_results": "09d883232b07a011c39383c999be6845dad93b3dbfc5c84342ff940be4170962",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2rcp": {
+   "gb10_sha256_of_65536_results": "2116cb208078360432ec5cf2d0373d07923300a6c0bb75a1b2cf0adb31bad48e",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2log": {
+   "gb10_sha256_of_65536_results": "a2e3f76ddbe0ddd12e540b3ffe7eb58d81aced6592bae431578b58e767afd7c1",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2log2": {
+   "gb10_sha256_of_65536_results": "983df8d8426945efa4ec26fa992184ce0c0c4421c997e34fd96fb17772eb1487",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2log10": {
+   "gb10_sha256_of_65536_results": "e0c5721fdd232d8ec20b986ed2cdc0bfd7001001466da80a45cb9ca0120bdab9",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2exp": {
+   "gb10_sha256_of_65536_results": "ed89cfb673d522dce1d26afc1f5168c02b767b8f5f36023947e7a5e49dec98f9",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2exp2": {
+   "gb10_sha256_of_65536_results": "4c813120ef536c58d03e1e45cca2c8e00d4904664f78abe3c55a6ea0b697f17b",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2exp10": {
+   "gb10_sha256_of_65536_results": "28efd35d42b6234034c1668d9084d0b7ece9de4a04fc9f1dcdc5c10ec115ea62",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2sin": {
+   "gb10_sha256_of_65536_results": "6cdc54f4b2e30c14f8063b7a8f52318f40c68dacd83850495c3efa147ccef886",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2cos": {
+   "gb10_sha256_of_65536_results": "4e66ef60886b5bed2e68ae6f37d4c8a0b287ac3f1029fd39d775546e06ac8dd7",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2tanh": {
+   "gb10_sha256_of_65536_results": "eedcd3595f25ef787c7feeaf8ff3f71be386663b8a0b760bbf6fa3a501337827",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:h2tanh_approx": {
+   "gb10_sha256_of_65536_results": "158d000056a8d005a2086d1ff384bb8825ac1ead859689709d0a1ea19b329691",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:__habs2": {
+   "gb10_sha256_of_65536_results": "a957ed5fc7d7c4fb12d77aaa1e33569f8ebd82c139ab77a1124f684b39a9ce8b",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:__hneg2": {
+   "gb10_sha256_of_65536_results": "2ff066c312c6d6a970bdfa4d452551baab93bfbb4ff904cd6bde2add7abcdc3e",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "half2:__hisnan2": {
+   "gb10_sha256_of_65536_results": "17d85d20c75dfc8dbf9a2e59834911da49f1a335ee7b38407d16e6abe7156740",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2trunc": {
+   "gb10_sha256_of_65536_results": "856b582a8c9a65c57dfa8dc76df7c1deb60b93590bdc7c60355eb500a64b3d8e",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2ceil": {
+   "gb10_sha256_of_65536_results": "18e1ad0e639891691ff977ea4a2ae4258088efca0d7480103d08e8b5e1ef867e",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2floor": {
+   "gb10_sha256_of_65536_results": "928932378bd5ed188287fa6113e3386ba2312d5be3409711405dc0b41cbeba04",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2rint": {
+   "gb10_sha256_of_65536_results": "08084bafb86417a29ccbe65e5c08eb035df2d24f2573cca393db437efd735815",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2sqrt": {
+   "gb10_sha256_of_65536_results": "569258c41b9ca8563f5b59665eb19ad8eb7768e8e0dd615aa7ae2aa2281e32b7",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2rsqrt": {
+   "gb10_sha256_of_65536_results": "dc3b8ed0994898f452d2d199a5ecb5bcce237832877a4e92e849ab138e71eaed",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2rcp": {
+   "gb10_sha256_of_65536_results": "ebb3f14de0232f435ab3490b88241c3d601bf71085ef0f4fd83a14210f5c6702",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2log": {
+   "gb10_sha256_of_65536_results": "ec785d24416400513af96e43df82982c872a08e02f32439aae67615a5ddaeb34",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2log2": {
+   "gb10_sha256_of_65536_results": "13796ac83e98f741b62adf78c73922954948fce90e04772d1c24ccf9210b8ab5",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2log10": {
+   "gb10_sha256_of_65536_results": "3bd2808028010b5acb306371d995845f13fb20527366c74fe762e38233d3d6db",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2exp": {
+   "gb10_sha256_of_65536_results": "f4477371f60f85f4ba23eefe8ce2263bfc988f9db313016d74917240f9fb659d",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2exp2": {
+   "gb10_sha256_of_65536_results": "3b4500a85b4300b8adc9e2d4b07e4d2ba3268f365b160e7bce61bd2ed54ae970",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2exp10": {
+   "gb10_sha256_of_65536_results": "eba5443092ed94efd4dc2458e10431f91c84485a636ce3bdfa4bbff35b4e9b5a",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2sin": {
+   "gb10_sha256_of_65536_results": "d19b4e1c14bdc5f4307930fb850c9f8f906fc295e42785f882686b21b6d2fa1b",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2cos": {
+   "gb10_sha256_of_65536_results": "f29fa871e83efc6266852e0d30ebe56122341d9205910000f1ff6a65ee499f65",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2tanh": {
+   "gb10_sha256_of_65536_results": "9796ac66ed413261a4dcf6d483f98b4ed677b23df216d5b5dd28e7fbcbb29485",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:h2tanh_approx": {
+   "gb10_sha256_of_65536_results": "dcdd7782f92cfe2c4ca8b66439849d824577f116caed8f3a38b7b949ed3858e7",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:__habs2": {
+   "gb10_sha256_of_65536_results": "edd6c18119b8d26f75a100ebc2181e44c8351ab9f0d77c6c9f4113fdae028585",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:__hneg2": {
+   "gb10_sha256_of_65536_results": "df0faa7eb221bc8b0ed912a14f336966f5dd11539265d8acdab8bfeec375f436",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  },
+  "bfloat162:__hisnan2": {
+   "gb10_sha256_of_65536_results": "35ce41379025f634d8ef6b4cf367af9c14ba77401f507b50125eb920edd8675c",
+   "reference": "gb10.txt (gpuq gate job 3241)",
+   "controls_against_this_reference": {
+    "FAULT_FLIP": "refused",
+    "FAULT_DIRECTION": "not applicable (does not change it)",
+    "FAULT_LANES": "refused"
+   }
+  }
+ },
+ "ctest": {
+  "test": "fp16_bf16_short_x2_allinputs",
+  "inputs": "all 65,536 of each of the 56 results",
+  "seconds_on_4_cores": {
+   "Debug": 31.6,
+   "Release": 48.6
+  },
+  "timeout": 95,
+  "controls": "FAULT_FLIP 56, FAULT_DIRECTION 8, FAULT_LANES 40 results refused, each exactly the results it changes",
+  "note": "Release measured while another build ran; Debug at load ~30"
+ },
+ "ctest_installed": {
+  "test": "fp16_bf16_short_x2_allinputs_installed",
+  "seconds_on_4_cores": {
+   "Debug": 26.0,
+   "Release": 41.5
+  },
+  "timeout": 80,
+  "controls": "all three, as above"
+ }
+}

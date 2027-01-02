@@ -961,6 +961,10 @@ for _head in ('ld.global.ca', 'ld.global.cg', 'ld.global.cs', 'ld.global.lu', 'l
     for _field in COP_TYPES:
         _m = re.fullmatch(r'(?:v(\d)\.)?(\w+)', _field)
         CACHE.setdefault(f'{_head}.{_field}', (int(_m[1] or 1), _m[2]))
+# These 564 global cache-operator spellings compose as ptxas 13.5 and a GB10 take them (tests/ptx_cop_compositions):
+# a [reg+imm] address, a guard predicate, and 32- and 64-bit bit or integer elements in .f32 and .f64 registers.
+GLOBAL_COP = frozenset(op for op in CACHE if re.fullmatch(
+    r'(?:ld\.global\.(?:ca|cg|cs|lu|cv)(?:\.nc)?|st\.global\.(?:wb|cg|cs|wt))\.(?:v[248]\.)?[bsuf]\d+', op))
 
 
 for direction, orders in (('ld', ('relaxed', 'acquire')), ('st', ('relaxed', 'release'))):
@@ -2358,13 +2362,17 @@ class Program:
         require(len(args) == 2, 'expected a register or vector and an address')
         load = self.op.startswith('ld.')
         value, address = args if load else args[::-1]
-        ptr = (self.global_nc_address(address) if self.op.startswith(('ld.global.nc.', 'ld.global.ca.nc.', 'ld.global.cg.nc.',
+        # As spelled: not as the base of a hinted spelling, whose compositions no capture here holds.
+        composed = self.op in GLOBAL_COP and self.opcodes[-1] == self.op
+        ptr = (self.global_nc_address(address) if composed or self.op.startswith(('ld.global.nc.', 'ld.global.ca.nc.', 'ld.global.cg.nc.',
                                                                        'ld.global.cs.nc.'))
                else self.address(address, 'l'))
         entry = self.op in ENTRY_PARAM_LD
         n, field = ENTRY_PARAM_LD[self.op] if entry else CACHE[self.op]
         width = int(field[1:]) // 8
         allowed = {'f32': 'fr', 'f64': 'dl'}.get(field, {1: 'bhrl', 2: 'hrl', 4: 'rl', 8: 'l', 16: 'q'}[width])
+        if composed and field[0] != 'f' and width in (4, 8):  # the bits, in a float register
+            allowed += 'f' if width == 4 else 'd'
         items = [value] if n == 1 else self.vector(value, n)
         reg = self.regs.get(items[0])
         require(reg and reg.kind in allowed, f'expected {field} data register, got {items[0]}')
@@ -4060,14 +4068,17 @@ class Program:
         fields = rest.split(None, 1)
         self.op = SPELLINGS.get(fields[0], fields[0])
         truth = self.read(guard[2], 'p')
-        require(self.op in SCALAR or self.op in WIDE_HALF_WIDEN or self.op in BIT_OPS or self.op.startswith('mov.'), 'a predicate before this instruction is not supported')
+        require(self.op in SCALAR or self.op in WIDE_HALF_WIDEN or self.op in BIT_OPS or self.op.startswith('mov.')
+                or self.op in GLOBAL_COP, 'a predicate before this instruction is not supported')
         self.opcodes.append(self.op)
         before = {name: (reg.readable, reg.written) for name, reg in self.regs.items()}
         self.code.append(f'if ({guard[1]}{truth}) {{')
         self.instruction(operands(fields[1].strip() if len(fields) > 1 else ''))
         self.code.append('}')
         for name, reg in self.regs.items():
-            reg.readable, reg.written = before[name]
+            readable, written = before[name]
+            # A global cache-operator load into a register that holds a value leaves it defined either way.
+            reg.readable, reg.written = readable, written or (self.op in GLOBAL_COP and readable and reg.written)
 
     def wide_double_to_half(self, args):
         dest = self.regs.get(args[0]) if len(args) == 2 else None

@@ -1,0 +1,11 @@
+{
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -arch=sm_121a -DCOMP=\\\"comp.cu\\\" run.cu, gpuq gate 3875, normal and mutant twice each, all equal; run live: cudaErrorIllegalAddress",
+ "sources": {
+  "comp.cu": "83f05a9d00ab1d3fd35107fcc1f07481a0d6d71ca324f0c80759b5b542bdf4f0",
+  "mutant.cu": "95239c65ba36face19baf2fc005fbfa5fde5c0d1b1a661f55f2424e983d76582",
+  "run.cu": "289806857e6f1ada5cd4a0a2e9c7b5c6e8e703e5151ceea17824e46d0627542f"
+ },
+ "normal": "f0095b951f8d165e674bb7d7c55ca7674a7c88979227842e48393b968fe6bd8e",
+ "mutant": "173c7348065db21cafbdcf17c5dc44ba290a9c5b5e184ffae38a0a1061d0fb08",
+ "live": "cudaErrorIllegalAddress"
+}

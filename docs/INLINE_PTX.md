@@ -93,7 +93,7 @@ not translate host launch syntax, implement CUDA scheduling, parse external PTX 
 make arbitrary host pointers safe. It rejects a global load or nonempty copy source
 inside the current registered shared allocation.
 
-See also the [269 global cache load and store opcodes](PTX_CACHE.md) emitted for the CUDA memory intrinsics. The same cache operators and `.nc` on global accesses in every type ptxas 13.5 takes: [cache-operator types](PTX_CACHE_TYPES.md).
+See also the [269 global cache load and store opcodes](PTX_CACHE.md) emitted for the CUDA memory intrinsics. The same cache operators and `.nc` on global accesses in every type ptxas 13.5 takes: [cache-operator types](PTX_CACHE_TYPES.md). The same under a guard, at a `[reg+imm]` address and in float registers: [cache-operator compositions](PTX_COP_COMPOSITIONS.md).
 
 See [explicit arithmetic](PTX_ARITHMETIC.md) for the underflow experiment and the 20 partial FP64 forms.
 

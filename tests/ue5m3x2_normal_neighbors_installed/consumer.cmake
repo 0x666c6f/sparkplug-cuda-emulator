@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(ue5m3x2_normal_neighbors LANGUAGES CXX)
+find_package(cuda_emulator CONFIG REQUIRED)
+add_executable(neighbors neighbors.cpp)
+target_compile_features(neighbors PRIVATE cxx_std_17)
+target_compile_options(neighbors PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(neighbors PRIVATE cuda_emulator::cuda_emulator)

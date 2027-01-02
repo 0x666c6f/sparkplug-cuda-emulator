@@ -1,0 +1,8 @@
+# SHA-256 digests of little-endian uint64_t outputs (32 cases = 256 bytes, 4 groups x 8 cases)
+# Verified against CUDA 13.5 <cuda/std/optional> compile signatures (nvcc 13.5 -arch=sm_121a)
+TOTAL 32 784dbca0b8be2895007dfc17eb4eee150e99e80a645c3b99d4837cae06ffdf39
+move_only_transfer 8 ff38f522a44543f6c9406a68976fb7c1bde757b01362145265f9e8833f98600b
+engaged_to_empty 8 cb4196621a27f450951adbda5c0897637859522be960996ebb0fc7e5202fb663
+swap_and_value_or 8 55e584926805615fb8640a5bb26ebb1b2397a1b6c560b0631c605701d86c2b82
+monadic_and_emplace 8 572e3cca22722488fba6a471ded628192ea049f0dc590e4975209d79bf770c1f
+WRONG_ENGAGEMENT 32 afe95dd3baf8b1857a066eaeacd04411018266bc174b114551acdb51f5cd27b0

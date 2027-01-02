@@ -1,0 +1,27 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2861
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false video_scalar_add.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "video_scalar_add.cu": "69bc9fefdcb950599604b3ecfe37952fa15692e0356a4923fcd089f77a3c6d1c"
+ },
+ "sha256": {
+  "video_scalar_add.out": "fd61253c3d777b15c58e024aa07fbf0bf4ebd08fbfadb73453913370fc3a331b"
+ },
+ "mutants": {
+  "vadd.u32.u32.u32 as vsub.u32.u32.u32": 65216,
+  "vadd.s32.s32.s32 as vsub.s32.s32.s32": 65216,
+  "vadd.s32.s32.s32.sat as vadd.s32.s32.s32": 16239,
+  "vsub.u32.u32.u32 as vadd.u32.u32.u32": 65216,
+  "vsub.u32.u32.u32.sat as vsub.u32.u32.u32": 33029,
+  "vsub.s32.s32.s32 as vadd.s32.s32.s32": 65216,
+  "vsub.s32.s32.s32.sat as vsub.s32.s32.s32": 16091,
+  "vabsdiff.u32.u32.u32 as vsub.u32.u32.u32": 33004,
+  "vabsdiff.u32.u32.u32.sat as vabsdiff.s32.s32.s32.sat": 32699,
+  "vabsdiff.s32.s32.s32 as vabsdiff.u32.u32.u32": 32681,
+  "vabsdiff.s32.s32.s32.sat as vabsdiff.s32.s32.s32": 16116
+ }
+}

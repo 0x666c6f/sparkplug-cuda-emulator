@@ -43,6 +43,7 @@
 #include "ptx_atom_order.h"
 #include "ptx_global_ldst.h"
 #include "ptx_carry.h"
+#include "ptx_video_scalar.h"
 #include "rounding.h"
 #include "sqrt_bf16_rn.h"
 #include "ue8m0x2.h"

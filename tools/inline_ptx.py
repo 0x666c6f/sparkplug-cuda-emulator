@@ -1171,6 +1171,16 @@ REG_WIDTH = {'b': 8, 'h': 16, 'r': 32, 'l': 64}
 
 
 
+# Scalar video add, subtract and absolute difference on whole words, as a GB10 gives them (tests/ptx_video_scalar_add).
+# vadd.u32.u32.u32.sat stays refused: ptxas 13.0 and 13.5 drop its upper clamp, so a GB10 wraps where PTX ISA clamps.
+for _op, _kind in (('vadd', 'add'), ('vsub', 'sub'), ('vabsdiff', 'absdiff')):
+    for _t in ('u32', 's32'):
+        for _sat in ('', '.sat'):
+            if (_op, _t, _sat) != ('vadd', 'u32', '.sat'):
+                SCALAR[f'{_op}.{_t}.{_t}.{_t}{_sat}'] = (
+                    'rrr', f'::emu::ptx::video_scalar::word<{str(_t[0] == "s").lower()}, ::emu::ptx::video_scalar::{_kind}, {str(bool(_sat)).lower()}>')
+
+
 # Scalar signed or unsigned 16-bit integers to FP16/BF16.
 for dest, bfloat in (('f16', 'false'), ('bf16', 'true')):
     for source, ctype in (('s16', '::int16_t'), ('u16', '::uint16_t')):

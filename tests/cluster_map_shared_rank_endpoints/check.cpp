@@ -5,9 +5,16 @@
 // __isClusterShared / __isCtaShared, independent local shared-memory control,
 // out-of-bounds rank=size refusal, untouched guards, and a wrong-endpoint control.
 
+// The same file builds for both sides: nvcc compiles it for a GB10, the host compiler for the emulator.
+#ifndef __CUDACC__
 #define CUDA_EMU_ENABLE_CLUSTER
 #include "cuda_builtins.h"
 #include "launch_ex.h"
+#define KERNEL
+#else
+#include <cuda_runtime.h>
+#define KERNEL __global__
+#endif
 
 #include <atomic>
 #include <cstdint>
@@ -26,10 +33,12 @@ constexpr uint64_t kUntouchedSlot = 0x0F1E2D3C4B5A6978ULL;
 constexpr size_t kGuardWords = 8;
 constexpr uint32_t kThreadsPerBlock = 32;
 
-alignas(128) thread_local uint32_t g_smem[2048];
 __shared__ uint32_t g_endpoint_slot[4];
 __shared__ uint32_t g_local_only[4];
+#ifndef __CUDACC__
+alignas(128) thread_local uint32_t g_smem[2048];
 void register_smem() { emu::shared_region(g_smem, sizeof g_smem); }
+#endif
 
 struct EndpointRecord {
   uint32_t rank;
@@ -50,12 +59,76 @@ struct NoncubicCase {
   dim3 cluster;
 };
 
+// Memory the kernel writes and the host reads in place: a vector on the emulator, managed memory on a GB10.
+template <class T>
+struct HostBuffer {
+#ifdef __CUDACC__
+  T* p = nullptr;
+  HostBuffer(size_t count, T fill) {
+    if (cudaMallocManaged(&p, count * sizeof(T)) != cudaSuccess) {
+      std::fprintf(stderr, "ERROR managed allocation failed\n");
+      std::exit(2);
+    }
+    for (size_t i = 0; i < count; ++i) p[i] = fill;
+  }
+  ~HostBuffer() { cudaFree(p); }
+  T* data() { return p; }
+  T& operator[](size_t i) { return p[i]; }
+#else
+  std::vector<T> v;
+  HostBuffer(size_t count, T fill) : v(count, fill) {}
+  T* data() { return v.data(); }
+  T& operator[](size_t i) { return v[i]; }
+#endif
+  HostBuffer(const HostBuffer&) = delete;
+  HostBuffer& operator=(const HostBuffer&) = delete;
+};
+
+// How many blocks reported: a std::atomic on the emulator, a managed word with atomicAdd on a GB10.
+#ifdef __CUDACC__
+using Callbacks = unsigned;
+__device__ void count_callback(Callbacks* c) { atomicAdd(c, 1u); }
+struct CallbackCounter {
+  HostBuffer<unsigned> word{1, 0u};
+  Callbacks* get() { return word.data(); }
+  uint32_t count() { return word[0]; }
+};
+#else
+using Callbacks = std::atomic<uint32_t>;
+void count_callback(Callbacks* c) { c->fetch_add(1u, std::memory_order_relaxed); }
+struct CallbackCounter {
+  std::atomic<uint32_t> word{0};
+  Callbacks* get() { return &word; }
+  uint32_t count() { return word.load(std::memory_order_acquire); }
+};
+#endif
+
 void fail(const std::string& msg) {
   std::fprintf(stderr, "FAIL: %s\n", msg.c_str());
   std::_Exit(1);
 }
 
-void endpoints_kernel(EndpointRecord* records, std::atomic<uint32_t>* block_callbacks, uint32_t salt,
+bool capture = false;
+
+// --capture: one line per block, the control flag, the case, the block, then every field of its record.
+void print_records(const char* name, bool inject_wrong_endpoint, const EndpointRecord* records, uint32_t blocks) {
+  for (uint32_t bid = 0; bid < blocks; ++bid) {
+    const EndpointRecord& r = records[bid];
+    std::printf("BLOCK %s %s %u", inject_wrong_endpoint ? "control" : "exact", name, bid);
+    std::printf(" %08x", r.rank);
+    std::printf(" %08x", r.size);
+    std::printf(" %08x", r.first_queried_rank);
+    std::printf(" %08x", r.last_queried_rank);
+    std::printf(" %08x", r.first_val);
+    std::printf(" %08x", r.last_val);
+    std::printf(" %08x", r.local_sentinel_after);
+    std::printf(" %08x", r.flags);
+    std::putchar('\n');
+  }
+  std::fflush(stdout);
+}
+
+KERNEL void endpoints_kernel(EndpointRecord* records, Callbacks* block_callbacks, uint32_t salt,
                       bool inject_wrong_endpoint) {
   const uint32_t rank = __clusterRelativeBlockRank();
   const uint32_t size = __clusterSizeInBlocks();
@@ -66,7 +139,7 @@ void endpoints_kernel(EndpointRecord* records, std::atomic<uint32_t>* block_call
   const uint32_t my_local_sentinel = 0x5A000000u ^ (cluster_id << 8) ^ rank;
 
   if (threadIdx.x == 0) {
-    block_callbacks->fetch_add(1u, std::memory_order_relaxed);
+    count_callback(block_callbacks);
     g_endpoint_slot[0] = my_val;
     g_local_only[0] = my_local_sentinel;
   }
@@ -112,6 +185,8 @@ void endpoints_kernel(EndpointRecord* records, std::atomic<uint32_t>* block_call
   __cluster_barrier_wait();
 }
 
+#ifndef __CUDACC__
+// Only the emulator can refuse a rank past the cluster; on a GB10 it is undefined behavior.
 void oob_rank_kernel() {
   if (threadIdx.x == 0) {
     const uint32_t size = __clusterSizeInBlocks();
@@ -120,13 +195,15 @@ void oob_rank_kernel() {
   }
 }
 
+#endif
+
 void run_noncubic_case(const NoncubicCase& c, uint32_t salt, bool inject_wrong_endpoint) {
   const uint32_t total_blocks = c.grid.x * c.grid.y * c.grid.z;
   const uint32_t csize = c.cluster.x * c.cluster.y * c.cluster.z;
   const size_t record_bytes = total_blocks * sizeof(EndpointRecord);
   const size_t total_words = kGuardWords + (record_bytes / sizeof(uint64_t)) + kGuardWords;
 
-  std::vector<uint64_t> buf(total_words, kUntouchedSlot);
+  HostBuffer<uint64_t> buf(total_words, kUntouchedSlot);
   for (size_t i = 0; i < kGuardWords; ++i) {
     buf[i] = kGuardBefore ^ static_cast<uint64_t>(i);
     buf[total_words - kGuardWords + i] = kGuardAfter ^ static_cast<uint64_t>(i);
@@ -137,12 +214,18 @@ void run_noncubic_case(const NoncubicCase& c, uint32_t salt, bool inject_wrong_e
   attr.id = cudaLaunchAttributeClusterDimension;
   attr.val.clusterDim = {c.cluster.x, c.cluster.y, c.cluster.z};
 
-  std::atomic<uint32_t> block_callbacks{0};
+  CallbackCounter block_callbacks;
+#ifndef __CUDACC__
   emu::blocks_together(12, register_smem);
+#endif
   const cudaLaunchConfig_t cfg = {c.grid, dim3(kThreadsPerBlock, 1, 1), 0, nullptr, &attr, 1};
-  const int rc = cudaLaunchKernelEx(&cfg, endpoints_kernel, records, &block_callbacks, salt, inject_wrong_endpoint);
+  const int rc = cudaLaunchKernelEx(&cfg, endpoints_kernel, records, block_callbacks.get(), salt, inject_wrong_endpoint);
   if (rc != 0) fail(std::string("cudaLaunchKernelEx failed for ") + c.name);
-  if (block_callbacks.load(std::memory_order_acquire) != total_blocks) {
+#ifdef __CUDACC__
+  if (cudaDeviceSynchronize() != cudaSuccess) fail(std::string("kernel failed for ") + c.name);
+#endif
+  if (capture) print_records(c.name, inject_wrong_endpoint, records, total_blocks);
+  if (block_callbacks.count() != total_blocks) {
     fail(std::string("callback count mismatch for ") + c.name);
   }
 
@@ -186,6 +269,7 @@ void run_noncubic_case(const NoncubicCase& c, uint32_t salt, bool inject_wrong_e
   }
 }
 
+#ifndef __CUDACC__
 void run_oob_refusal() {
   int pipefd[2];
   if (pipe(pipefd) != 0) fail("pipe failed");
@@ -216,16 +300,35 @@ void run_oob_refusal() {
     fail(std::string("missing OOB diagnostic: ") + err);
   }
 }
+#endif
 
 }  // namespace
 
 int main(int argc, char** argv) {
-  if (argc == 2 && std::strcmp(argv[1], "--wrong-endpoint-control") == 0) {
+  bool wrong_endpoint = false;
+  for (int i = 1; i < argc; ++i) {
+    if (!capture && std::strcmp(argv[i], "--capture") == 0) {
+      capture = true;
+    } else if (!wrong_endpoint && std::strcmp(argv[i], "--wrong-endpoint-control") == 0) {
+      wrong_endpoint = true;
+    } else {
+      fail("usage: check [--capture] [--wrong-endpoint-control]");
+    }
+  }
+#ifdef __CUDACC__
+  cudaDeviceProp device{};
+  if (cudaGetDeviceProperties(&device, 0) != cudaSuccess || device.major != 12 || device.minor != 1 ||
+      !std::strstr(device.name, "GB10")) {
+    std::fprintf(stderr, "ERROR expected NVIDIA GB10\n");
+    return 2;
+  }
+  std::fprintf(stderr, "DEVICE %s cc=%d.%d\n", device.name, device.major, device.minor);
+#endif
+  if (wrong_endpoint) {
     const NoncubicCase c = {"noncubic_1x2x4", dim3(2, 2, 4), dim3(1, 2, 4)};
     run_noncubic_case(c, 0x13572468u, true);
     return 0;
   }
-  if (argc != 1) fail("usage: check [--wrong-endpoint-control]");
 
   const NoncubicCase cases[] = {
       {"noncubic_1x2x4", dim3(2, 2, 4), dim3(1, 2, 4)},
@@ -237,8 +340,14 @@ int main(int argc, char** argv) {
     run_noncubic_case(c, salt, false);
     salt += 0x1020304u;
   }
-  run_oob_refusal();
-
-  std::printf("PASS: 3 noncubic endpoint rank-mapping shapes (first=0, last=size-1), local control & OOB refusal verified\n");
+#ifndef __CUDACC__
+  // --capture prints what a GB10 prints too, so it leaves out the emulator-only refusal.
+  if (!capture) {
+    run_oob_refusal();
+    std::printf("PASS: 3 noncubic endpoint rank-mapping shapes (first=0, last=size-1), local control & OOB refusal verified\n");
+    return 0;
+  }
+#endif
+  std::printf("PASS: 3 noncubic endpoint rank-mapping shapes (first=0, last=size-1) and local control verified\n");
   return 0;
 }

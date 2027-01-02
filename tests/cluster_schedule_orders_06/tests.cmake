@@ -1,0 +1,13 @@
+# Each fixture below runs under 6 block and warp orders of the emulator against its GB10 records (orders.py).
+fixture_tests(NAMES cluster_schedule_orders_06_static_endpoint_controls cluster_schedule_orders_06_static_interior_load cluster_schedule_orders_06_static_interior_store cluster_schedule_orders_06_dynamic_write_dataflow cluster_schedule_orders_06_map_shared_rank_endpoints cluster_schedule_orders_06_control cluster_schedule_orders_06_installed NEEDS CUDA_EMULATOR_FIXTURES)
+add_executable(cluster_schedule_orders_06_tickets tests/cluster_schedule_orders_06/control.cpp)
+target_link_libraries(cluster_schedule_orders_06_tickets PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME cluster_schedule_orders_06_static_endpoint_controls COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" "$<TARGET_FILE:cluster_dsmem_static_endpoint_controls>")
+add_test(NAME cluster_schedule_orders_06_static_interior_load COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" "$<TARGET_FILE:cluster_dsmem_static_interior_load>")
+add_test(NAME cluster_schedule_orders_06_static_interior_store COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" "$<TARGET_FILE:cluster_dsmem_static_interior_store>")
+add_test(NAME cluster_schedule_orders_06_dynamic_write_dataflow COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" "$<TARGET_FILE:cluster_dsmem_dynamic_write_dataflow>")
+add_test(NAME cluster_schedule_orders_06_map_shared_rank_endpoints COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" "$<TARGET_FILE:cluster_map_shared_rank_endpoints>")
+add_test(NAME cluster_schedule_orders_06_control COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" --control "$<TARGET_FILE:cluster_schedule_orders_06_tickets>")
+add_test(NAME cluster_schedule_orders_06_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cluster_schedule_orders_06/orders.py" --installed "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(cluster_schedule_orders_06_static_endpoint_controls cluster_schedule_orders_06_static_interior_load cluster_schedule_orders_06_static_interior_store cluster_schedule_orders_06_dynamic_write_dataflow cluster_schedule_orders_06_map_shared_rank_endpoints cluster_schedule_orders_06_control cluster_schedule_orders_06_installed
+  PROPERTIES LABELS standalone_fixture TIMEOUT 600)

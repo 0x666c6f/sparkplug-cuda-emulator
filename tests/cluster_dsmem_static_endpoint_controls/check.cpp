@@ -10,9 +10,16 @@
 // bit-exact, local-vs-remote address predicates are verified, and an
 // intentional --wrong-rank-control proves mismatch detection.
 
+// The same file builds for both sides: nvcc compiles it for a GB10, the host compiler for the emulator.
+#ifndef __CUDACC__
 #define CUDA_EMU_ENABLE_CLUSTER
 #include "cuda_builtins.h"
 #include "launch_ex.h"
+#define KERNEL
+#else
+#include <cuda_runtime.h>
+#define KERNEL __global__
+#endif
 
 #include <atomic>
 #include <cstdint>
@@ -26,38 +33,84 @@ namespace {
 constexpr uint32_t kThreadsPerBlock = 32;
 constexpr uint64_t kGuardSentinel = 0xCAFEBABE12345678ULL;
 
-alignas(128) thread_local uint32_t g_backing_smem[2048];
 __shared__ uint32_t g_static_slot[8];
 
+#ifndef __CUDACC__
+alignas(128) thread_local uint32_t g_backing_smem[2048];
 void register_smem() { emu::shared_region(g_backing_smem, sizeof(g_backing_smem)); }
+#endif
 
-uint32_t linear_block_id(uint3 bidx, dim3 gdim) {
+__host__ __device__ uint32_t linear_block_id(uint3 bidx, dim3 gdim) {
   return bidx.x + gdim.x * (bidx.y + gdim.y * bidx.z);
 }
 
-uint32_t linear_cluster_id(dim3 cidx, dim3 cgdim) {
+__host__ __device__ uint32_t linear_cluster_id(dim3 cidx, dim3 cgdim) {
   return cidx.x + cgdim.x * (cidx.y + cgdim.y * cidx.z);
 }
 
-uint32_t make_endpoint_lo(uint32_t cluster_id, uint32_t src_rank) {
+__host__ __device__ uint32_t make_endpoint_lo(uint32_t cluster_id, uint32_t src_rank) {
   return 0xE1000000u ^ (cluster_id * 0x01030507u) ^ (src_rank * 0x00001729u);
 }
 
-uint32_t make_endpoint_hi(uint32_t cluster_id, uint32_t src_rank) {
+__host__ __device__ uint32_t make_endpoint_hi(uint32_t cluster_id, uint32_t src_rank) {
   return 0x1E000000u ^ (cluster_id * 0x0005070Bu) ^ (src_rank * 0x00003141u);
 }
 
-uint32_t make_inbox_sentinel_lo(uint32_t block_id) {
+__host__ __device__ uint32_t make_inbox_sentinel_lo(uint32_t block_id) {
   return 0x77000000u ^ (block_id * 0x00010203u);
 }
 
-uint32_t make_inbox_sentinel_hi(uint32_t block_id) {
+__host__ __device__ uint32_t make_inbox_sentinel_hi(uint32_t block_id) {
   return 0x88000000u ^ (block_id * 0x00030201u);
 }
 
-uint32_t make_neighbor_word(uint32_t block_id, uint32_t slot) {
+__host__ __device__ uint32_t make_neighbor_word(uint32_t block_id, uint32_t slot) {
   return 0x4E470000u ^ (block_id * 0x00010007u) ^ (slot * 0x00006B3Du);
 }
+
+// Memory the kernel writes and the host reads in place: a vector on the emulator, managed memory on a GB10.
+template <class T>
+struct HostBuffer {
+#ifdef __CUDACC__
+  T* p = nullptr;
+  HostBuffer(size_t count, T fill) {
+    if (cudaMallocManaged(&p, count * sizeof(T)) != cudaSuccess) {
+      std::fprintf(stderr, "ERROR managed allocation failed\n");
+      std::exit(2);
+    }
+    for (size_t i = 0; i < count; ++i) p[i] = fill;
+  }
+  ~HostBuffer() { cudaFree(p); }
+  T* data() { return p; }
+  T& operator[](size_t i) { return p[i]; }
+#else
+  std::vector<T> v;
+  HostBuffer(size_t count, T fill) : v(count, fill) {}
+  T* data() { return v.data(); }
+  T& operator[](size_t i) { return v[i]; }
+#endif
+  HostBuffer(const HostBuffer&) = delete;
+  HostBuffer& operator=(const HostBuffer&) = delete;
+};
+
+// How many blocks reported: a std::atomic on the emulator, a managed word with atomicAdd on a GB10.
+#ifdef __CUDACC__
+using Callbacks = unsigned;
+__device__ void count_callback(Callbacks* c) { atomicAdd(c, 1u); }
+struct CallbackCounter {
+  HostBuffer<unsigned> word{1, 0u};
+  Callbacks* get() { return word.data(); }
+  uint32_t count() { return word[0]; }
+};
+#else
+using Callbacks = std::atomic<uint32_t>;
+void count_callback(Callbacks* c) { c->fetch_add(1u, std::memory_order_relaxed); }
+struct CallbackCounter {
+  std::atomic<uint32_t> word{0};
+  Callbacks* get() { return &word; }
+  uint32_t count() { return word.load(std::memory_order_acquire); }
+};
+#endif
 
 struct CaseSpec {
   const char* name;
@@ -78,10 +131,10 @@ struct BlockRecord {
 
 struct LaunchState {
   BlockRecord* records;
-  std::atomic<uint32_t>* callbacks;
+  Callbacks* callbacks;
 };
 
-void static_endpoint_kernel(LaunchState state) {
+KERNEL void static_endpoint_kernel(LaunchState state) {
   const uint32_t tid = threadIdx.x;
   const uint32_t bid = linear_block_id(blockIdx, gridDim);
   const uint32_t cid = linear_cluster_id(__clusterIdx(), __clusterGridDimInClusters());
@@ -155,8 +208,28 @@ void static_endpoint_kernel(LaunchState state) {
         remote_pred_ok,
         neighbors_ok,
     };
-    state.callbacks->fetch_add(1u, std::memory_order_relaxed);
+    count_callback(state.callbacks);
   }
+}
+
+bool capture = false;
+
+// --capture: one line per block, the control flag, the case, the block, then every field of its record.
+void print_records(const char* name, bool wrong_rank_control, const BlockRecord* records, uint32_t blocks) {
+  for (uint32_t bid = 0; bid < blocks; ++bid) {
+    const BlockRecord& r = records[bid];
+    std::printf("BLOCK %s %s %u", wrong_rank_control ? "control" : "exact", name, bid);
+    std::printf(" %08x", r.cluster_id);
+    std::printf(" %08x", r.rank);
+    std::printf(" %08x", r.size);
+    std::printf(" %08x", r.recv_lo);
+    std::printf(" %08x", r.recv_hi);
+    std::printf(" %08x", r.local_pred_ok);
+    std::printf(" %08x", r.remote_pred_ok);
+    std::printf(" %08x", r.neighbors_ok);
+    std::putchar('\n');
+  }
+  std::fflush(stdout);
 }
 
 bool run_case(const CaseSpec& spec, bool wrong_rank_control) {
@@ -165,15 +238,17 @@ bool run_case(const CaseSpec& spec, bool wrong_rank_control) {
 
   const size_t payload_bytes = total_blocks * sizeof(BlockRecord);
   const size_t total_bytes = sizeof(uint64_t) + payload_bytes + sizeof(uint64_t);
-  std::vector<uint8_t> raw(total_bytes, 0);
+  HostBuffer<uint8_t> raw(total_bytes, 0);
   std::memcpy(raw.data(), &kGuardSentinel, sizeof(kGuardSentinel));
   std::memcpy(raw.data() + sizeof(uint64_t) + payload_bytes, &kGuardSentinel, sizeof(kGuardSentinel));
   auto* records = reinterpret_cast<BlockRecord*>(raw.data() + sizeof(uint64_t));
 
-  std::atomic<uint32_t> callbacks{0};
+  CallbackCounter callbacks;
 
+#ifndef __CUDACC__
   register_smem();
   emu::blocks_together(cluster_size, register_smem);
+#endif
 
   cudaLaunchAttribute attr{};
   attr.id = cudaLaunchAttributeClusterDimension;
@@ -190,15 +265,22 @@ bool run_case(const CaseSpec& spec, bool wrong_rank_control) {
       1,
   };
 
-  const int err = cudaLaunchKernelEx(&cfg, static_endpoint_kernel, LaunchState{records, &callbacks});
+  const int err = cudaLaunchKernelEx(&cfg, static_endpoint_kernel, LaunchState{records, callbacks.get()});
   if (err != static_cast<int>(cudaSuccess)) {
     std::fprintf(stderr, "FAIL %s: cudaLaunchKernelEx returned %d\n", spec.name, err);
     return false;
   }
+#ifdef __CUDACC__
+  if (cudaDeviceSynchronize() != cudaSuccess) {
+    std::fprintf(stderr, "FAIL %s: kernel failed\n", spec.name);
+    return false;
+  }
+#endif
+  if (capture) print_records(spec.name, wrong_rank_control, records, total_blocks);
 
-  if (callbacks.load(std::memory_order_relaxed) != total_blocks) {
+  if (callbacks.count() != total_blocks) {
     std::fprintf(stderr, "FAIL %s: callbacks=%u expected=%u\n", spec.name,
-                 callbacks.load(std::memory_order_relaxed), total_blocks);
+                 callbacks.count(), total_blocks);
     return false;
   }
 
@@ -257,13 +339,25 @@ bool run_case(const CaseSpec& spec, bool wrong_rank_control) {
 int main(int argc, char** argv) {
   bool wrong_rank_control = false;
   for (int i = 1; i < argc; ++i) {
-    if (std::strcmp(argv[i], "--wrong-rank-control") == 0) {
+    if (std::strcmp(argv[i], "--capture") == 0) {
+      capture = true;
+    } else if (std::strcmp(argv[i], "--wrong-rank-control") == 0) {
       wrong_rank_control = true;
     } else {
       std::fprintf(stderr, "unknown argument: %s\n", argv[i]);
       return 2;
     }
   }
+
+#ifdef __CUDACC__
+  cudaDeviceProp device{};
+  if (cudaGetDeviceProperties(&device, 0) != cudaSuccess || device.major != 12 || device.minor != 1 ||
+      !std::strstr(device.name, "GB10")) {
+    std::fprintf(stderr, "ERROR expected NVIDIA GB10\n");
+    return 2;
+  }
+  std::fprintf(stderr, "DEVICE %s cc=%d.%d\n", device.name, device.major, device.minor);
+#endif
 
   const CaseSpec cases[] = {
       {"noncubic_1x2x4_grid_2x2x4", dim3(2, 2, 4), dim3(1, 2, 4)},

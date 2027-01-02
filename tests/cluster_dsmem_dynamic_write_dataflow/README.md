@@ -22,3 +22,8 @@ through `cudaLaunchKernelEx` with `cudaLaunchAttributeClusterDimension` and
   buffer guards.
 - Deliberately wrong negative control (`--wrong-dataflow-control`) checking
   that a flipped expected source rank fails non-zero.
+
+The same check.cpp builds with nvcc for a GB10. With --capture it prints one line per block before its summary.
+gb10-2688.txt is what GB10 gate 2688 printed for the unchanged file, the same in 5 runs, and the emulator prints it
+byte for byte; tests/cluster_schedule_orders_06 holds it to that under 6 block and warp orders. On the GB10 the
+control gave exit 1 with the same FAIL lines as the emulator.

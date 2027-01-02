@@ -1,0 +1,37 @@
+{
+ "cluster_dsmem_static_endpoint_controls": {
+  "gate": "2688",
+  "golden": "gb10-2688.txt",
+  "records": 44,
+  "sha256": "f4c8f82c284e8e8c7b72b10af07ef8f5791afdb8354a7a88f952ca5a46c10e57",
+  "summary": "cluster_dsmem_static_endpoint_controls: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_dsmem_static_interior_load": {
+  "gate": "2688",
+  "golden": "gb10-2688.txt",
+  "records": 44,
+  "sha256": "ac6e602f936988325ac4640bab4eabb7dfcf8d3daaf9f57806c2468a467c9f74",
+  "summary": "cluster_dsmem_static_interior_load: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_dsmem_static_interior_store": {
+  "gate": "2688",
+  "golden": "gb10-2688.txt",
+  "records": 44,
+  "sha256": "c3eff15467784c65bc521887191064494f259412d5541a07f5535c5d7f4e674a",
+  "summary": "cluster_dsmem_static_interior_store: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_dsmem_dynamic_write_dataflow": {
+  "gate": "2688",
+  "golden": "gb10-2688.txt",
+  "records": 44,
+  "sha256": "f3ce55a4bd3327a8581299afd7d667bf029cba63a4d2057ec0334a13cb114604",
+  "summary": "cluster_dsmem_dynamic_write_dataflow: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_map_shared_rank_endpoints": {
+  "gate": "2688",
+  "golden": "gb10-2688.txt",
+  "records": 44,
+  "sha256": "215b1690c2f0bacd10cd8ae348e0922cf6d6340136fc45ecaa629cc4bd415d48",
+  "summary": "PASS: 3 noncubic endpoint rank-mapping shapes (first=0, last=size-1) and local control verified"
+ }
+}

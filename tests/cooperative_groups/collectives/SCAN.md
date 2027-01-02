@@ -88,3 +88,10 @@ FP64 zero sign. See [the probe 11 notes](REDUCE-PROBE11.md) for its coverage.
 The installed consumer includes each public header as the first include in a
 separate translation unit. It checks every lane of a four-thread tile by
 running binary64 reduction and both scans through the exported CMake target.
+
+To run the three original capture checkers against a relocated package,
+configure this directory as a standalone CMake project. Set
+`CMAKE_PREFIX_PATH` to the relocated prefix, build the consumer, and
+run CTest. This keeps the original test registrations, oracle checks,
+and per-capture fault controls. The `consumer/` project still provides
+the separate first-include and public-header smoke test.

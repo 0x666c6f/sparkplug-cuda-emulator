@@ -1,0 +1,142 @@
+{
+ "gb10": {
+  "compiler": "nvcc 13.5 V13.5.79 -arch=sm_121 -O2 (through gb10-probe)",
+  "driver": "580.196.11",
+  "host": "one GB10, gpuq gate (nonexclusive) jobs",
+  "captured_source": "shard.cu (sha256 6c510a120191098c7c608c76de0ae3944e1826497d22cf6b166635fe1afbd0db); allpairs.cu keeps its cell, row digest and answers and reads the rows from a file",
+  "roster_row_digests_sha256": {
+   "half": "d86114f4728ef8752552b269ebe4fabbea7f5b65273ec855ad2f588f9f8d6bbf",
+   "bf16": "c8af987546b3021ffe2d6644e3ae5e2106fb7b7fa7da1cc4b717f59affaefb1a"
+  },
+  "roster_bytes_per_type": 14680064
+ },
+ "shards": [
+  {
+   "id": "half-P",
+   "type": "half",
+   "rows": 64,
+   "gpuq_job": 3317,
+   "repeat_identical": true,
+   "sha256": "5cb8273c919f3f67a061c7fde753d928ee643b7119917a25de776462a0011c17",
+   "interval": "the 64 pilot rows"
+  },
+  {
+   "id": "half-0",
+   "type": "half",
+   "rows": 16368,
+   "gpuq_job": 3335,
+   "repeat_identical": true,
+   "sha256": "8c184872c48d388a902570cdef3260db0b6e96008a0585572378f8e6b737a8b7",
+   "interval": "0x0002 .. 0x3FFF, the first quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "half-1",
+   "type": "half",
+   "rows": 16368,
+   "gpuq_job": 3358,
+   "repeat_identical": true,
+   "sha256": "6b4d85ab363695e4fb9d1f1c720f8f22ebcf658998f55a11340c87a501c6617e",
+   "interval": "0x4000 .. 0x7FFE, the second quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "half-2",
+   "type": "half",
+   "rows": 16368,
+   "gpuq_job": 3384,
+   "repeat_identical": true,
+   "sha256": "572511d5082f613eac1e0cff49cb373efbae08b8483896c3ee86be3ca5681bde",
+   "interval": "0x7FFF .. 0xBFF9, the third quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "half-3",
+   "type": "half",
+   "rows": 16368,
+   "gpuq_job": 3400,
+   "repeat_identical": true,
+   "sha256": "815dda2e490214637b90fbc85606240341c6426582036bdaf08520744a069f70",
+   "interval": "0xBFFA .. 0xFFFF, the fourth quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "bf16-P",
+   "type": "bf16",
+   "rows": 64,
+   "gpuq_job": 3317,
+   "repeat_identical": true,
+   "sha256": "061304e840bbdb119466f1ddab7dac2584d7fc5c0828b523d8c48278c87a893e",
+   "interval": "the 64 pilot rows"
+  },
+  {
+   "id": "bf16-0",
+   "type": "bf16",
+   "rows": 16368,
+   "gpuq_job": 3420,
+   "repeat_identical": true,
+   "sha256": "7544daf13715377b44360be6ad65910342d739a29a5232d66c4460a0109d5343",
+   "interval": "0x0002 .. 0x3FFF, the first quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "bf16-1",
+   "type": "bf16",
+   "rows": 16368,
+   "gpuq_job": 3458,
+   "repeat_identical": true,
+   "sha256": "463058c78eb623c49064d14856b2c6bb0857e2d4ce286a223109365c631a45d4",
+   "interval": "0x4000 .. 0x7FFE, the second quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "bf16-2",
+   "type": "bf16",
+   "rows": 16368,
+   "gpuq_job": 3496,
+   "repeat_identical": true,
+   "sha256": "7ccd9130cef4c4d52a6c1318c4ec7f0a024c82fb0b44716e31c1cb30ae5fc338",
+   "interval": "0x7FFF .. 0xBFF9, the third quarter in increasing order of the 65,472 non-pilot rows"
+  },
+  {
+   "id": "bf16-3",
+   "type": "bf16",
+   "rows": 16368,
+   "gpuq_job": 3520,
+   "repeat_identical": true,
+   "sha256": "922b6422381cc2b4a8ba1d24c83769823182a6872b477d77ef00e2b7b70d021c",
+   "interval": "0xBFFA .. 0xFFFF, the fourth quarter in increasing order of the 65,472 non-pilot rows"
+  }
+ ],
+ "offline_exhaustive": {
+  "what": "the emulator's row digests (g++ -O2, emulator headers) compared with GB10 for every row of every shard",
+  "rows_equal": {
+   "half": 65536,
+   "bf16": 65536
+  },
+  "results_per_row": 7,
+  "controls_per_shard": "FAULT_SAT, RELU, LANES and SPLIT on each shard's first 32 rows, refused in their results; FLIP, all five on the pilot's control rows"
+ },
+ "ctest": {
+  "test": "fp16_bf16_fma_allpairs",
+  "rows_per_type": 48,
+  "kind": "sample of the complete roster",
+  "seconds_on_4_cores": {
+   "check.py": 14.9,
+   "Debug": 18.0,
+   "Release": 20.2
+  },
+  "controls": {
+   "FAULT_FLIP": 7,
+   "FAULT_SAT": 2,
+   "FAULT_RELU": 2,
+   "FAULT_LANES": 4,
+   "FAULT_SPLIT": 7
+  },
+  "timeout": 60
+ },
+ "ctest_installed": {
+  "test": "fp16_bf16_fma_allpairs_installed",
+  "rows": "the 4 control rows per type",
+  "seconds_on_4_cores": {
+   "Debug": 11.9,
+   "Release": 11.6
+  },
+  "timeout": 40,
+  "relocated": "installed with cmake --install, then the prefix is renamed before the build"
+ }
+}

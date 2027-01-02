@@ -1,0 +1,1 @@
+nonblocking plus flag bit 0x2 must return 1

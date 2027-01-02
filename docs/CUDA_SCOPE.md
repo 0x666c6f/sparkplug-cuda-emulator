@@ -158,6 +158,11 @@ GB10 has them for every `kind`. See [what was measured](../tests/texture/README.
 `texCubemapLayeredGrad<short>` reads with `dPdx.y` in place of `dPdy.z`, as a GB10 does with CUDA 13.5: nvcc builds the `tex.grad.acube` instruction of that
 type, and of no other type or read, with that register. The emulator does the same. See [texture_texcubemaplayeredgrad_types](../tests/texture_texcubemaplayeredgrad_types/README.md).
 
+`cudaCreateTextureObject` answers as a GB10 does for every field of `cudaTextureDesc` ([texture_desc_read_mode](../tests/texture_desc_read_mode/README.md) and the seven folders beside it):
+a read mode that is not 0 or 1 reads whole numbers of 8 and 16 bits as normalized floats and the rest as they are; `cudaErrorInvalidNormSetting` for floats comes before
+`cudaErrorInvalidFilterSetting`, and that one before `cudaErrorInvalidNormSetting` for 32-bit words and before a filter mode that is none; linear memory looks at the address mode of x
+alone. `cudaGetTextureObjectTextureDesc` gives back flags that are not 0 as 1, the read mode that is used, and clamp for an address mode of y or z that linear memory did not look at.
+
 Results are the bits of a GB10, also where that is not what the CUDA guide's formula gives:
 
 - **Weights** have 8 bits. A coordinate that is not normalized is taken as floor(256x - 127.5). A normalized one is first cut to 21 bits,

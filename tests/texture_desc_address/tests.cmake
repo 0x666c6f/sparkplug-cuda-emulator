@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_desc_address texture_desc_address_installed)
+add_executable(texture_desc_address_replay tests/texture_desc_address/replay.cpp)
+target_link_libraries(texture_desc_address_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_desc_address COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_desc_address/check.py" "$<TARGET_FILE:texture_desc_address_replay>")
+add_test(NAME texture_desc_address_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_desc_address/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_desc_address PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_desc_address_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

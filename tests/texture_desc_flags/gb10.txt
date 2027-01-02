@@ -1,0 +1,135 @@
+0 normalized0/trilinear0/seamless0/u16/1/array made 8f9736e7acf93ac4 9c90a6350dfec9e0
+1 normalized0/trilinear0/seamless1/u16/1/array error 1
+2 normalized0/trilinear0/seamless2/u16/1/array error 1
+3 normalized0/trilinear1/seamless0/u16/1/array made ae91fdf0b7e884e5 cc1821c44e574c3f
+4 normalized0/trilinear1/seamless1/u16/1/array error 1
+5 normalized0/trilinear1/seamless2/u16/1/array error 1
+6 normalized0/trilinear3/seamless0/u16/1/array made ae91fdf0b7e884e5 3bb10c6710aa202d
+7 normalized0/trilinear3/seamless1/u16/1/array error 1
+8 normalized0/trilinear3/seamless2/u16/1/array error 1
+9 normalized1/trilinear0/seamless0/u16/1/array made 94efe9ce4fef7b45 36fe3341c7efc968
+10 normalized1/trilinear0/seamless1/u16/1/array error 1
+11 normalized1/trilinear0/seamless2/u16/1/array error 1
+12 normalized1/trilinear1/seamless0/u16/1/array made 75f522c545003124 e726558654bfc60a
+13 normalized1/trilinear1/seamless1/u16/1/array error 1
+14 normalized1/trilinear1/seamless2/u16/1/array error 1
+15 normalized1/trilinear3/seamless0/u16/1/array made 75f522c545003124 5f1637ffe15dbf00
+16 normalized1/trilinear3/seamless1/u16/1/array error 1
+17 normalized1/trilinear3/seamless2/u16/1/array error 1
+18 normalized2/trilinear0/seamless0/u16/1/array made 94efe9ce4fef7b45 8369ed8b8b05bd98
+19 normalized2/trilinear0/seamless1/u16/1/array error 1
+20 normalized2/trilinear0/seamless2/u16/1/array error 1
+21 normalized2/trilinear1/seamless0/u16/1/array made 75f522c545003124 e3536a6b7b1068b1
+22 normalized2/trilinear1/seamless1/u16/1/array error 1
+23 normalized2/trilinear1/seamless2/u16/1/array error 1
+24 normalized2/trilinear3/seamless0/u16/1/array made 75f522c545003124 b2e868c6fd30590a
+25 normalized2/trilinear3/seamless1/u16/1/array error 1
+26 normalized2/trilinear3/seamless2/u16/1/array error 1
+27 normalized-1/trilinear0/seamless0/u16/1/array made 94efe9ce4fef7b45 f398b62798a33ce0
+28 normalized-1/trilinear0/seamless1/u16/1/array error 1
+29 normalized-1/trilinear0/seamless2/u16/1/array error 1
+30 normalized-1/trilinear1/seamless0/u16/1/array made 75f522c545003124 fb1321d9aa5bbc82
+31 normalized-1/trilinear1/seamless1/u16/1/array error 1
+32 normalized-1/trilinear1/seamless2/u16/1/array error 1
+33 normalized-1/trilinear3/seamless0/u16/1/array made 75f522c545003124 e3b7bdb3d4bd1cab
+34 normalized-1/trilinear3/seamless1/u16/1/array error 1
+35 normalized-1/trilinear3/seamless2/u16/1/array error 1
+36 normalized255/trilinear0/seamless0/u16/1/array made 94efe9ce4fef7b45 e7d00f15daaab6f8
+37 normalized255/trilinear0/seamless1/u16/1/array error 1
+38 normalized255/trilinear0/seamless2/u16/1/array error 1
+39 normalized255/trilinear1/seamless0/u16/1/array made 75f522c545003124 fe176795276e94e7
+40 normalized255/trilinear1/seamless1/u16/1/array error 1
+41 normalized255/trilinear1/seamless2/u16/1/array error 1
+42 normalized255/trilinear3/seamless0/u16/1/array made 75f522c545003124 1e77f9e2f9f41f55
+43 normalized255/trilinear3/seamless1/u16/1/array error 1
+44 normalized255/trilinear3/seamless2/u16/1/array error 1
+45 normalized0/trilinear0/seamless0/u16/1/cube made 8f9736e7acf93ac4 57e30fc0f98751a3
+46 normalized0/trilinear0/seamless1/u16/1/cube made 2f91e2f0032ef755 2ad89707183602c7
+47 normalized0/trilinear0/seamless2/u16/1/cube made 2f91e2f0032ef755 9db0a42e268331bc
+48 normalized0/trilinear1/seamless0/u16/1/cube made ae91fdf0b7e884e5 b16434c5365eef04
+49 normalized0/trilinear1/seamless1/u16/1/cube made 0e9751e861b2c854 05aedbfbbd878f6a
+50 normalized0/trilinear1/seamless2/u16/1/cube made 0e9751e861b2c854 6cc4ceab8106b9f2
+51 normalized0/trilinear3/seamless0/u16/1/cube made ae91fdf0b7e884e5 3dee17708256d826
+52 normalized0/trilinear3/seamless1/u16/1/cube made 0e9751e861b2c854 16cb4026a1e14cd4
+53 normalized0/trilinear3/seamless2/u16/1/cube made 0e9751e861b2c854 c835ba84ffd7f19a
+54 normalized1/trilinear0/seamless0/u16/1/cube made 94efe9ce4fef7b45 3ce6f0ffcaa6ab83
+55 normalized1/trilinear0/seamless1/u16/1/cube made f4f53dc5f9b9beb4 571c1384aaddbab6
+56 normalized1/trilinear0/seamless2/u16/1/cube made f4f53dc5f9b9beb4 e5e525b8f2e3d2fd
+57 normalized1/trilinear1/seamless0/u16/1/cube made 75f522c545003124 8595daf43e08106a
+58 normalized1/trilinear1/seamless1/u16/1/cube made 15efcecd9b35edb5 e6fb80659a4ec732
+59 normalized1/trilinear1/seamless2/u16/1/cube made 15efcecd9b35edb5 4ad757b1cd90d06c
+60 normalized1/trilinear3/seamless0/u16/1/cube made 75f522c545003124 f5da148540aefcc1
+61 normalized1/trilinear3/seamless1/u16/1/cube made 15efcecd9b35edb5 279f557c9ffbd5d2
+62 normalized1/trilinear3/seamless2/u16/1/cube made 15efcecd9b35edb5 e1d318358410a1a1
+63 normalized2/trilinear0/seamless0/u16/1/cube made 94efe9ce4fef7b45 195bb5dc35d66508
+64 normalized2/trilinear0/seamless1/u16/1/cube made f4f53dc5f9b9beb4 7a20002da7cebf20
+65 normalized2/trilinear0/seamless2/u16/1/cube made f4f53dc5f9b9beb4 9c064435b3a5e189
+66 normalized2/trilinear1/seamless0/u16/1/cube made 75f522c545003124 c73bc249c6190b3c
+67 normalized2/trilinear1/seamless1/u16/1/cube made 15efcecd9b35edb5 9e7ae63a31f2944c
+68 normalized2/trilinear1/seamless2/u16/1/cube made 15efcecd9b35edb5 e6350bef0b574f45
+69 normalized2/trilinear3/seamless0/u16/1/cube made 75f522c545003124 3903fd0964352edd
+70 normalized2/trilinear3/seamless1/u16/1/cube made 15efcecd9b35edb5 c4d8abbdd43e1a97
+71 normalized2/trilinear3/seamless2/u16/1/cube made 15efcecd9b35edb5 9a94a374be182ba2
+72 normalized-1/trilinear0/seamless0/u16/1/cube made 94efe9ce4fef7b45 1c27496a00a6aad1
+73 normalized-1/trilinear0/seamless1/u16/1/cube made f4f53dc5f9b9beb4 8b66501c6d27601a
+74 normalized-1/trilinear0/seamless2/u16/1/cube made f4f53dc5f9b9beb4 74a8e17ed6c95bcb
+75 normalized-1/trilinear1/seamless0/u16/1/cube made 75f522c545003124 21cab39b284ee090
+76 normalized-1/trilinear1/seamless1/u16/1/cube made 15efcecd9b35edb5 6d347c9f74d71b23
+77 normalized-1/trilinear1/seamless2/u16/1/cube made 15efcecd9b35edb5 8ca617612650f96a
+78 normalized-1/trilinear3/seamless0/u16/1/cube made 75f522c545003124 369c58f773407572
+79 normalized-1/trilinear3/seamless1/u16/1/cube made 15efcecd9b35edb5 254dbf870da74c37
+80 normalized-1/trilinear3/seamless2/u16/1/cube made 15efcecd9b35edb5 b93b476f5f1a291c
+81 normalized255/trilinear0/seamless0/u16/1/cube made 94efe9ce4fef7b45 5699023479bac99d
+82 normalized255/trilinear0/seamless1/u16/1/cube made f4f53dc5f9b9beb4 31e96add3c7ebf3c
+83 normalized255/trilinear0/seamless2/u16/1/cube made f4f53dc5f9b9beb4 204d8d51cba3a538
+84 normalized255/trilinear1/seamless0/u16/1/cube made 75f522c545003124 1bc0e6c8c22c36d4
+85 normalized255/trilinear1/seamless1/u16/1/cube made 15efcecd9b35edb5 1d6a4c96fbef0da8
+86 normalized255/trilinear1/seamless2/u16/1/cube made 15efcecd9b35edb5 e2766f22c455858c
+87 normalized255/trilinear3/seamless0/u16/1/cube made 75f522c545003124 e14e0ffede5c0083
+88 normalized255/trilinear3/seamless1/u16/1/cube made 15efcecd9b35edb5 4c6abe2c23fdc99d
+89 normalized255/trilinear3/seamless2/u16/1/cube made 15efcecd9b35edb5 98ca97d6b483f125
+90 normalized0/trilinear0/seamless0/u16/1/linear made 8f9736e7acf93ac4 3cc3800055f369a4
+91 normalized0/trilinear0/seamless1/u16/1/linear error 1
+92 normalized0/trilinear0/seamless2/u16/1/linear error 1
+93 normalized0/trilinear1/seamless0/u16/1/linear made ae91fdf0b7e884e5 f703e6751bc84ea9
+94 normalized0/trilinear1/seamless1/u16/1/linear error 1
+95 normalized0/trilinear1/seamless2/u16/1/linear error 1
+96 normalized0/trilinear3/seamless0/u16/1/linear made ae91fdf0b7e884e5 fac3ff7a0277fe79
+97 normalized0/trilinear3/seamless1/u16/1/linear error 1
+98 normalized0/trilinear3/seamless2/u16/1/linear error 1
+99 normalized1/trilinear0/seamless0/u16/1/linear made 94efe9ce4fef7b45 daa812772ba86d00
+100 normalized1/trilinear0/seamless1/u16/1/linear error 1
+101 normalized1/trilinear0/seamless2/u16/1/linear error 1
+102 normalized1/trilinear1/seamless0/u16/1/linear made 75f522c545003124 9067cbd52a8c0966
+103 normalized1/trilinear1/seamless1/u16/1/linear error 1
+104 normalized1/trilinear1/seamless2/u16/1/linear error 1
+105 normalized1/trilinear3/seamless0/u16/1/linear made 75f522c545003124 2425c00a1fef5c63
+106 normalized1/trilinear3/seamless1/u16/1/linear error 1
+107 normalized1/trilinear3/seamless2/u16/1/linear error 1
+108 normalized2/trilinear0/seamless0/u16/1/linear made 94efe9ce4fef7b45 7be89894b0ccb7ce
+109 normalized2/trilinear0/seamless1/u16/1/linear error 1
+110 normalized2/trilinear0/seamless2/u16/1/linear error 1
+111 normalized2/trilinear1/seamless0/u16/1/linear made 75f522c545003124 24bd11d1b6f7ea7e
+112 normalized2/trilinear1/seamless1/u16/1/linear error 1
+113 normalized2/trilinear1/seamless2/u16/1/linear error 1
+114 normalized2/trilinear3/seamless0/u16/1/linear made 75f522c545003124 e8d057685f5f5a65
+115 normalized2/trilinear3/seamless1/u16/1/linear error 1
+116 normalized2/trilinear3/seamless2/u16/1/linear error 1
+117 normalized-1/trilinear0/seamless0/u16/1/linear made 94efe9ce4fef7b45 7def147d0ad7cd99
+118 normalized-1/trilinear0/seamless1/u16/1/linear error 1
+119 normalized-1/trilinear0/seamless2/u16/1/linear error 1
+120 normalized-1/trilinear1/seamless0/u16/1/linear made 75f522c545003124 b88d8dbd5e1de225
+121 normalized-1/trilinear1/seamless1/u16/1/linear error 1
+122 normalized-1/trilinear1/seamless2/u16/1/linear error 1
+123 normalized-1/trilinear3/seamless0/u16/1/linear made 75f522c545003124 1b3177ad7b0c54d4
+124 normalized-1/trilinear3/seamless1/u16/1/linear error 1
+125 normalized-1/trilinear3/seamless2/u16/1/linear error 1
+126 normalized255/trilinear0/seamless0/u16/1/linear made 94efe9ce4fef7b45 e1c376a8f8817be9
+127 normalized255/trilinear0/seamless1/u16/1/linear error 1
+128 normalized255/trilinear0/seamless2/u16/1/linear error 1
+129 normalized255/trilinear1/seamless0/u16/1/linear made 75f522c545003124 acf6991b88fbc73e
+130 normalized255/trilinear1/seamless1/u16/1/linear error 1
+131 normalized255/trilinear1/seamless2/u16/1/linear error 1
+132 normalized255/trilinear3/seamless0/u16/1/linear made 75f522c545003124 8fe389b497f8a24c
+133 normalized255/trilinear3/seamless1/u16/1/linear error 1
+134 normalized255/trilinear3/seamless2/u16/1/linear error 1

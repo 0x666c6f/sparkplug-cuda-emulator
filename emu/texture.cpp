@@ -1408,7 +1408,9 @@ cudaError_t cudaCreateTextureObject(cudaTextureObject_t* object, const cudaResou
     return fail(cudaErrorInvalidResourceHandle);
   auto t = std::make_shared<Texture>();
   t->desc = *d;
-  t->desc.normalizedCoords = d->normalizedCoords != 0; // so CUDA gives it back
+  /* As a GB10 gives them back (tests/texture_desc_flags, texture_desc_srgb): flags that are not 0 are 1. */
+  t->desc.normalizedCoords = d->normalizedCoords != 0, t->desc.sRGB = d->sRGB != 0, t->desc.disableTrilinearOptimization = d->disableTrilinearOptimization != 0;
+  t->desc.seamlessCubemap = d->seamlessCubemap != 0;
   // CUDA gives back the fields of the type, and zeros for the rest of the union and the flags.
   memset(&t->resource, 0, sizeof t->resource);
   t->resource.resType = resource->resType;
@@ -1426,10 +1428,12 @@ cudaError_t cudaCreateTextureObject(cudaTextureObject_t* object, const cudaResou
       l.devPtr = r.devPtr, l.desc = r.desc, l.width = r.width, l.height = r.height, l.pitchInBytes = r.pitchInBytes;
     }
   }
-  for (const auto mode : d->addressMode)
-    if (unsigned(mode) > cudaAddressModeBorder) return fail(cudaErrorInvalidValue);
-  if (unsigned(d->filterMode) > cudaFilterModeLinear || unsigned(d->mipmapFilterMode) > cudaFilterModeLinear || unsigned(d->readMode) > cudaReadModeNormalizedFloat)
-    return fail(cudaErrorInvalidValue);
+  // Linear memory has the address mode of x alone (tests/texture_desc_address).
+  for (int i = 0; i < 3; i++)
+    if (unsigned(d->addressMode[i]) > cudaAddressModeBorder) {
+      if (i == 0 || resource->resType != cudaResourceTypeLinear) return fail(cudaErrorInvalidValue);
+      t->desc.addressMode[i] = cudaAddressModeClamp; // and it gives clamp back for y and z
+    }
   cudaChannelFormatDesc f;
   const auto add = [&](const cudaArray& a) {
     const size_t row = a.texel() * a.width();
@@ -1494,9 +1498,16 @@ cudaError_t cudaCreateTextureObject(cudaTextureObject_t* object, const cudaResou
     t->levels.push_back({static_cast<const unsigned char*>(l.devPtr), uint32_t(l.width), uint32_t(l.height), 1, l.pitchInBytes, l.pitchInBytes * l.height});
   }
   const bool number = f.f == cudaChannelFormatKindFloat || m.packed;
+  /* A GB10 refuses normalized floats of floats and of 32-bit words only for cudaReadModeNormalizedFloat itself, before it looks at the filters; any other read mode that is
+   * not 0 reads as normalized floats where there are any, and the rest as they are (tests/texture_desc_read_mode, texture_desc_filter). */
   const bool words = !number && m.bits == 32;
+  const bool fractions = d->readMode == cudaReadModeNormalizedFloat;
+  if (fractions && number) return fail(cudaErrorInvalidNormSetting);
   if (d->filterMode == cudaFilterModeLinear && !number && (elements || words)) return fail(cudaErrorInvalidFilterSetting);
-  if (!elements && (number || words)) return fail(cudaErrorInvalidNormSetting);
+  if (fractions && words) return fail(cudaErrorInvalidNormSetting);
+  if (unsigned(d->filterMode) > cudaFilterModeLinear || unsigned(d->mipmapFilterMode) > cudaFilterModeLinear) return fail(cudaErrorInvalidValue);
+  // The read mode that is used comes back: normalized floats for texels of 8 and 16 bits that are whole numbers, else the element type (tests/texture_desc_read_mode).
+  t->desc.readMode = !elements && !number && !words ? cudaReadModeNormalizedFloat : cudaReadModeElementType;
   bool as_number = number, as_sign = sign;
   t->whole = t->levels[0];
   if (d->seamlessCubemap && !(t->flags & cudaArrayCubemap)) return fail(cudaErrorInvalidValue); // also of plain memory

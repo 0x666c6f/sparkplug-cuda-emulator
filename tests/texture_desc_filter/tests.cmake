@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_desc_filter texture_desc_filter_installed)
+add_executable(texture_desc_filter_replay tests/texture_desc_filter/replay.cpp)
+target_link_libraries(texture_desc_filter_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_desc_filter COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_desc_filter/check.py" "$<TARGET_FILE:texture_desc_filter_replay>")
+add_test(NAME texture_desc_filter_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_desc_filter/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_desc_filter PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_desc_filter_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

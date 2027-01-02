@@ -1,0 +1,2 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 2853, twice the same: SHA-256 of the 40 tickets
+b55d6c159c6d01e2de5ff58135d76d0b2aac1bb86bcdedfef1f8391041d88af9

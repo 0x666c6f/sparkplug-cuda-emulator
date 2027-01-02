@@ -33,6 +33,19 @@ constexpr bool on(nv::target::detail::target_description t) {  // a constant is 
 }
 #undef _NV_TARGET_IF
 #define _NV_TARGET_IF(cond, t, ...) (if (::emu::cccl::on _NV_ARCH_COND(cond)) { _NV_BLOCK_EXPAND(t) } else {_NV_BLOCK_EXPAND(__VA_ARGS__)})
+/* As nvc++, CCCL takes every NV_HAS_FEATURE_SM_*a and *f for NV_NO_TARGET. nvcc -arch=sm_121a, the build of a GB10, has three of them:
+   sm_121a, and the families sm_121f and sm_120f. In a kernel these are true, as there; on the host false, as in nvcc's host code. */
+#ifndef CUDA_EMU_FAULT_NO_SM121_FEATURES  // a control: the feature branches as nvc++ has them, not taken
+#undef NV_HAS_FEATURE_SM_121a
+#undef NV_HAS_FEATURE_SM_121f
+#undef NV_HAS_FEATURE_SM_120f
+#define NV_HAS_FEATURE_SM_121a __NV_HAS_FEATURE_SM_121a
+#define NV_HAS_FEATURE_SM_121f __NV_HAS_FEATURE_SM_121f
+#define NV_HAS_FEATURE_SM_120f __NV_HAS_FEATURE_SM_120f
+#define _NV_TARGET___NV_HAS_FEATURE_SM_121a (nv::target::is_exactly(nv::target::sm_121))
+#define _NV_TARGET___NV_HAS_FEATURE_SM_121f (nv::target::is_exactly(nv::target::sm_121))
+#define _NV_TARGET___NV_HAS_FEATURE_SM_120f (nv::target::is_exactly(nv::target::sm_121))
+#endif
 #endif
 
 #ifdef CUDA_EMU_NVCC

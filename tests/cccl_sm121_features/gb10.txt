@@ -1,0 +1,2 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 2773, twice the same: SHA-256 of the 4,096 rows of 12 words and the host word, and of the inputs
+9252b6b170f5c00b6d8a538b1bd6ae170827c6b0528fbb46159701ad9f2f1d00 68eafc15dced74873768619f3de578994dc12921ee86ba5aa7c7ee9c9d21bda2

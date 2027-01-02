@@ -1,0 +1,11 @@
+{
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a -DHINTS=\\\"hints.cu\\\" run.cu, gpuq gate 2568, normal and mutant twice each, all equal",
+ "sources": {
+  "hints.cu": "ac4fbf19acc0e3ceef478397f1d2edfdba11e9af3cd2b4a1e0c0250f198a0052",
+  "mutant.cu": "75ea58d0e0cfde8f84bc8f24284971de4e636f44bf1be7f07eaa22908157f18f",
+  "common.h": "a5def971c723683ffc2766f15c603559c94e8027dc3ec839d9d19d512b2b35f8",
+  "run.cu": "5a1bfec9d065d5517750767e3d6b4f40c61cc3de22d428af6617607e3eabb1b8"
+ },
+ "normal": "323f9acf96e4b0bf6c05dbbce0fb0718edeccbcb48ce37fae981b64106fadb10",
+ "mutant": "db024ca996ec8a063c34ff6aa7fa78ebb9d2e452992f120b4d41b34512aee0df"
+}

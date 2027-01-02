@@ -42,3 +42,46 @@ that had a lowering of their own keep it.
   - the mutant to change its one record;
   - eight spellings to stop by name;
   - a translator that reads signed elements as unsigned to be caught.
+
+## With a cache operator or `.nc`
+
+The same qualifiers on `ld.global.{ca,cg,cs,lu,cv}`, `ld.global.nc`, `ld.global.{ca,cg,cs}.nc` and
+`st.global.{wb,cg,cs,wt}` are lowered the same way: as the access with its cache operator and `.nc` but without the
+hints, where main lowers that access.
+
+[tests/ptx_cop_hints/forms.py](../tests/ptx_cop_hints/forms.py) holds 153,408 candidates. They cover:
+- loads with no cache operator or one of the five, each with and without `.nc`;
+- stores with no cache operator or one of the four;
+- every combination of the qualifiers above;
+- 47 types (those above plus `v8` of the 32-bit types).
+
+ptxas 13.5 takes 12,780 of them. These rules equal its answers on all 153,408:
+- a store takes no prefetch size;
+- a cache operator takes no `.L1::` qualifier;
+- `.lu` and `.cv` take no `.nc`;
+- `v8` exists only for 32-bit types;
+- `.L2::evict_*` goes only with `v4` of a 64-bit type or `v8` of a 32-bit type.
+
+`v8` of a 16-bit type crashes ptxas 13.5 (segmentation fault) and is not a candidate.
+
+**Scope.** The translator now also takes 3,014 hinted spellings: a cache operator or `.nc`, at least one hint, and an
+access without hints that main lowers. Of these:
+- 2,922 were new;
+- 92 are `.nc` forms of `<cuda/ptx>` that already had a lowering of their own, and they keep it.
+
+Main lowers each cache operator in 29 types and `.nc` in 37. Hinted spellings of the other types stop by name, as
+their hint-free forms do. So do all `ld.global.{ca,cg,cs}.nc` forms and every `v8` form. In all, the translator takes
+6,613 of the 12,780, and nothing that ptxas refuses.
+
+**Evidence.**
+- **GB10 (gpuq gate 2568, CUDA 13.5):** the generated `hints.cu` runs each of the 3,014 once, against fixed bytes, with
+  the input bound read-only as `.nc` requires. Its 96,448 bytes were equal in two runs, and so were those of a mutant
+  that reads one `.nc` `.s8` as `.u8`. The hints reach the machine code, for example
+  `LDG.E.NA.LTC256B.64.CONSTANT` and `LDG.E.EU.LTC128B.128.CONSTANT`.
+- **`inline_ptx_cop_hints` requires:**
+  - the rule's accepted list to have ptxas's digest;
+  - every in-scope spelling to be taken, and nothing that ptxas refuses;
+  - the emulator's bytes to equal the GB10's and the independent model;
+  - the mutant to change its one record;
+  - nine spellings to stop by name;
+  - a translator that reads signed elements as unsigned to be caught (175 records).

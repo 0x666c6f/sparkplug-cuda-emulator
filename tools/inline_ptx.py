@@ -708,6 +708,30 @@ def hinted_base(op):
         return None
     return f'{m[1]}{"" if order == ".weak" else order}.global.{field}'
 
+
+# The same hints on loads with a cache operator or .nc and on stores with a cache operator, lowered as the access
+# without them. ptxas's rules, exact over 153,408 spellings (tests/ptx_cop_hints): as above, and a cache operator
+# takes no .L1:: qualifier, .lu and .cv take no .nc.
+COP_HINTED = re.compile(r'(ld|st)\.global(\.(?:ca|cg|cs|lu|cv|wb|wt))?(\.nc)?'
+                        r'(\.L1::(?:evict_normal|evict_unchanged|evict_first|evict_last|no_allocate))?'
+                        r'(\.L2::evict_(?:normal|first|last))?(\.L2::cache_hint)?(\.L2::(?:64|128|256)B)?'
+                        r'\.((?:v[24]\.)?(?:[bsu](?:8|16|32|64)|f32|f64|b128))')
+
+
+def cop_hinted_base(op):
+    """The access that a hinted global load or store with a cache operator or .nc makes, or None."""
+    m = COP_HINTED.fullmatch(op)
+    if not m or not (m[2] or m[3]) or not any(m.group(i) for i in (4, 5, 6, 7)):
+        return None
+    load, cop, nc, l1, l2, size, field = m[1] == 'ld', m[2] or '', m[3] or '', m[4], m[5], m[7], m[8]
+    if cop and cop not in (('.ca', '.cg', '.cs', '.lu', '.cv') if load else ('.wb', '.cg', '.cs', '.wt')) or nc and not load:
+        return None
+    if (size and not load) or (cop and l1) or (nc and cop in ('.lu', '.cv')):
+        return None
+    if l2 and not re.fullmatch(r'v4\.[bsuf]64', field):
+        return None
+    return f'{m[1]}.global{cop}{nc}.{field}'
+
 LOCAL['.b128'] = 'q'
 
 # A scalar FP16 conversion zero-extends its bits when the destination
@@ -3333,7 +3357,7 @@ class Program:
             finally:
                 self.op = op
             return
-        base = None if op in CACHE or op in LOADS or op in GLOBAL_LDST or op in GENERIC else hinted_base(op)
+        base = None if op in CACHE or op in LOADS or op in GLOBAL_LDST or op in GENERIC else hinted_base(op) or cop_hinted_base(op)
         if base:
             if '.L2::cache_hint' in op:
                 require(args, 'expected a cache policy')

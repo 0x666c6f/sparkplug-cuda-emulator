@@ -228,6 +228,8 @@ See [masked warp instructions](PTX_WARP.md) for shuffles, votes, comparisons, re
 See [floating atomic additions](PTX_ATOMIC_ADD.md) for per-component updates and exhaustive short-format tests.
 
 See [address spaces](PTX_ADDRESS.md) for object bindings and cluster address forms.
+
+See [stack manipulation](PTX_STACK.md) for `stacksave`, `stackrestore` and `alloca`.
 [Relaxed memory operands](PTX_RELAXED.md) covers atomic operations, reductions, loads and stores in CUDA templates.
 
 ## Reproducing the evidence

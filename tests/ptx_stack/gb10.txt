@@ -1,0 +1,25 @@
+error 0
+property 0: 32 of 32
+property 1: 32 of 32
+property 2: 32 of 32
+property 3: 32 of 32
+property 4: 32 of 32
+property 5: 32 of 32
+property 6: 32 of 32
+property 7: 32 of 32
+property 8: 32 of 32
+property 9: 32 of 32
+property 10: 32 of 32
+property 11: 32 of 32
+property 12: 32 of 32
+property 13: 32 of 32
+property 14: 32 of 32
+property 15: 32 of 32
+property 16: 32 of 32
+property 17: 32 of 32
+property 18: 32 of 32
+property 19: 32 of 32
+property 20: 32 of 32
+property 21: 32 of 32
+property 22: 32 of 32
+property 23: 32 of 32

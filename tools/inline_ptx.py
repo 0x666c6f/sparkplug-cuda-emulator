@@ -1525,6 +1525,8 @@ def local_ldst_forms():
 
 
 LOCAL_LDST = local_ldst_forms()
+# Stack manipulation (PTX ISA 9.5, 9.7.19): the 40 spellings that ptxas 13.5 takes for an sm_121a (tests/ptx_stack)
+STACK = {f'{op}.{t}': t for op in ('stacksave', 'stackrestore', 'alloca') for t in ('u32', 'u64')}
 
 
 def atom_scalar_forms():
@@ -2258,6 +2260,32 @@ class Program:
         else:
             values = ', '.join(self.read(x, kind) for x in items)
             self.code.append(f'{{ const {ty} v[{n}] = {{{values}}}; ::emu::ptx::generic_ldst::store<{width}, {vol}>({ptr}, v); }}')
+
+    def stack(self, args):
+        """stacksave, stackrestore and alloca with the stack pointer of PTX, one for each lane over the lowest bytes of its own
+        stack (emu/ptx_stack.h)"""
+        op, t = self.op.split('.')[0], STACK[self.op]
+        kind, ns = ('r' if t == 'u32' else 'l'), '::emu::ptx::stack::'
+        number = (lambda x: f'::uint32_t({x})') if kind == 'r' else (lambda x: f'::uint64_t({x})')
+        if op == 'stacksave':
+            require(len(args) == 1, 'expected one register')
+            self.write(args[0], kind, number(f'{ns}save()'))
+        elif op == 'stackrestore':
+            require(len(args) == 1, 'expected one register')
+            self.code.append(f'{ns}restore({self.read(args[0], kind)}, {str(kind == "r").lower()});')
+        else:
+            require(len(args) in (2, 3), 'expected a register, a size and maybe an alignment')
+            if re.fullmatch(r'0|[1-9][0-9]{0,19}|0[xX][0-9a-fA-F]{1,16}', args[1]):
+                size = f'::uint64_t({int(args[1], 0)}ull)'
+            else:
+                size = f'::uint64_t({self.read(args[1], kind)})'
+            align = 8
+            if len(args) == 3:
+                require(re.fullmatch(r'[1-9][0-9]{0,7}', args[2]), 'the alignment of alloca is a number')
+                align = int(args[2])
+                require(align & (align - 1) == 0 and align <= 1 << 23, 'the alignment of alloca is a power of 2 up to 2^23')
+            align = max(align, 8)  # the least that PTX guarantees
+            self.write(args[0], kind, number(f'{ns}allocate({size}, {align}u)'))
 
     def local_ldst(self, args):
         require(len(args) == 2, 'expected a register or vector and a local address')
@@ -3547,6 +3575,8 @@ class Program:
         elif op in ('mov.u32', 'mov.b32') and len(args) == 2 and args[1] in GB10_SMEM_SPECIAL:
             self.code.append('::emu::running_lane();')
             self.write(args[0], 'r', GB10_SMEM_SPECIAL[args[1]])
+        elif op in STACK:
+            self.stack(args)
         elif op in MOVES:
             self.move(args)
         elif op in SELECT:

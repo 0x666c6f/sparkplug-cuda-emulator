@@ -60,6 +60,7 @@ CORE.add('emu/ptx_atom_f64.h')  # global and shared f64 atom/red (in the file li
 CORE.add('emu/ptx_atom_scalar.h')  # plain integer scalar atom/red from inline PTX
 CORE.add('emu/ptx_dsmem.h')  # ld, st, atom and red of .shared::cluster (distributed shared memory)
 CORE.add('emu/ptx_local_ldst.h')  # plain/.volatile local scalar and vector ld/st from inline PTX
+CORE.add('emu/ptx_stack.h')  # stacksave, stackrestore and alloca from inline PTX
 CORE.add('emu/ptx_atom_order.h')  # memory-ordered integer scalar atom/red from inline PTX
 CORE.add('emu/ptx_global_ldst.h')  # plain/.volatile global scalar, vector, and 256-bit ld/st from inline PTX
 CORE.add('emu/ptx_generic_ldst.h')  # plain/.volatile generic ld/st from inline PTX (in the file list in #734)

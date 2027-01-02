@@ -1,0 +1,2 @@
+# nvcc 13.5 (V13.5.79, CCCL 3.5.0), host build of discard_block.cu: SHA-256 of the 49 words
+b6c6ff35c40199b9721fefce5117a44015f165d239222c7d0449deacdceda7d7

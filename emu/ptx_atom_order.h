@@ -48,7 +48,7 @@ inline void* resolve(uint64_t addr) {
 }
 
 template <class T, Op O, bool Signed, bool Shared, Order Ord>
-inline T rmw(uint64_t addr, T arg) {
+inline T rmw_once(uint64_t addr, T arg) {
   static_assert(std::is_same_v<T, uint32_t> || std::is_same_v<T, uint64_t>);
   constexpr int kOrd = static_cast<int>(Ord);
   constexpr int kFailOrd =
@@ -94,6 +94,30 @@ inline T rmw(uint64_t addr, T arg) {
   }
 }
 
+// What the operation leaves in memory, from the value it found.
+template <class T, Op O, bool Signed>
+inline T rmw_result(T old, T arg) {
+  using S = std::make_signed_t<T>;
+  if constexpr (O == Op::Add) return T(old + arg);
+  else if constexpr (O == Op::And) return T(old & arg);
+  else if constexpr (O == Op::Or) return T(old | arg);
+  else if constexpr (O == Op::Xor) return T(old ^ arg);
+  else if constexpr (O == Op::Exch) return arg;
+  else if constexpr (O == Op::Min) return Signed ? (S(arg) < S(old) ? arg : old) : (arg < old ? arg : old);
+  else if constexpr (O == Op::Max) return Signed ? (S(arg) > S(old) ? arg : old) : (arg > old ? arg : old);
+  else if constexpr (O == Op::Inc) return old >= arg ? T(0) : T(old + 1u);
+  else return (old == T(0) || old > arg) ? arg : T(old - 1u);
+}
+
+// An atom that changes nothing is a load: a lane that waits with it, finding the same word
+// again and again, lets another one run (emu::polled), as the plain atomics of nv_atomics.h do.
+template <class T, Op O, bool Signed, bool Shared, Order Ord>
+inline T rmw(uint64_t addr, T arg) {
+  const T old = rmw_once<T, O, Signed, Shared, Ord>(addr, arg);
+  if (rmw_result<T, O, Signed>(old, arg) == old) ::emu::polled(addr, uint64_t(old));
+  return old;
+}
+
 template <class T, bool Shared, Order Ord>
 inline T cas(uint64_t addr, T cmp, T val) {
   static_assert(std::is_same_v<T, uint32_t> || std::is_same_v<T, uint64_t>);
@@ -102,7 +126,9 @@ inline T cas(uint64_t addr, T cmp, T val) {
       (Ord == Order::Acquire || Ord == Order::AcqRel) ? __ATOMIC_ACQUIRE : __ATOMIC_RELAXED;
   auto* ptr = static_cast<T*>(resolve<Shared, sizeof(T)>(addr));
   T expected = cmp;
-  __atomic_compare_exchange_n(ptr, &expected, val, false, kOrd, kFailOrd);
+  // One that fails, or stores what was there, is a load (see rmw).
+  if (!__atomic_compare_exchange_n(ptr, &expected, val, false, kOrd, kFailOrd) || val == cmp)
+    ::emu::polled(addr, uint64_t(expected));
   return expected;
 }
 

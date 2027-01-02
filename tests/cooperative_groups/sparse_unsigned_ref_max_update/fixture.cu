@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+// libcu++ first: the emulator's gridDim and blockDim macros must not reach its runtime headers.
+#include <cuda/atomic>
 #include <cooperative_groups.h>
 #include <cooperative_groups/reduce.h>
 #ifdef __CUDACC__
-#include <cuda/atomic>
 #include <cuda_runtime.h>
 #endif
 #include <cstddef>
@@ -12,12 +13,8 @@
 
 namespace cg = cooperative_groups;
 using Word = std::uint32_t;
-#ifdef __CUDACC__
 using Ref = cuda::atomic_ref<Word, cuda::thread_scope_device>;
 constexpr std::size_t alignment = Ref::required_alignment;
-#else
-constexpr std::size_t alignment = alignof(Word);
-#endif
 
 constexpr unsigned blocks = 4;
 constexpr unsigned lanes = 32;
@@ -55,27 +52,11 @@ __global__ void update(Record* destinations, bool signed_order) {
   };
   const Word value = inputs[block][group.thread_rank()];
   auto& target = destinations[block].value;
-#ifdef __CUDACC__
   const Ref destination(target);
   if (signed_order)
     cg::reduce_update_async(group, destination, value, SignedMaximum{});
   else
     cg::reduce_update_async(group, destination, value, cg::greater<Word>{});
-#else
-  // Model one relaxed atomic update with the whole group's reduction.
-  const Word reduced = signed_order
-      ? cg::reduce(group, value, SignedMaximum{})
-      : cg::reduce(group, value, cg::greater<Word>{});
-  if (group.thread_rank() == 0) {
-    Word previous = __atomic_load_n(&target, __ATOMIC_RELAXED);
-    Word replacement;
-    do {
-      replacement = signed_order ? SignedMaximum{}(previous, reduced)
-                                 : cg::greater<Word>{}(previous, reduced);
-    } while (!__atomic_compare_exchange_n(&target, &previous, replacement,
-                                           false, __ATOMIC_RELAXED, __ATOMIC_RELAXED));
-  }
-#endif
   group.sync();
 }
 

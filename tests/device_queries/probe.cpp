@@ -5,7 +5,7 @@
 #include <cstring>
 #include <initializer_list>
 
-#ifdef __CUDACC__
+#if defined(__CUDACC__) || defined(CUDA_EMU_INSTALLED_RUNTIME)  // nvcc, or the installed emulator by CUDA's names (tests/runtime_query_exports_installed)
 #include <cuda_runtime.h>
 static constexpr auto query_properties = &cudaGetDeviceProperties;
 static constexpr auto query_attribute = &cudaDeviceGetAttribute;

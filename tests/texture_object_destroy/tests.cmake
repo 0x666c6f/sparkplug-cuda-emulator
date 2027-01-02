@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_object_destroy texture_object_destroy_installed)
+add_executable(texture_object_destroy_replay tests/texture_object_destroy/replay.cpp)
+target_link_libraries(texture_object_destroy_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_object_destroy COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_object_destroy/check.py" "$<TARGET_FILE:texture_object_destroy_replay>")
+add_test(NAME texture_object_destroy_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_object_destroy/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_object_destroy PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_object_destroy_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

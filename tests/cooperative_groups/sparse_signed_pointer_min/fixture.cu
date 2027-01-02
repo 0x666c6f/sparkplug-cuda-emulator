@@ -46,18 +46,10 @@ __global__ void store(Record* destinations, bool unsigned_order) {
   };
   const int value = inputs[block][group.thread_rank()];
   int* destination = &destinations[block].value;
-#ifdef __CUDACC__
   if (unsigned_order)
     cg::reduce_store_async(group, destination, value, UnsignedMinimum{});
   else
     cg::reduce_store_async(group, destination, value, cg::less<int>{});
-#else
-  // CPU reference for a single store of the group's bitwise reduction.
-  const int reduced = unsigned_order
-      ? cg::reduce(group, value, UnsignedMinimum{})
-      : cg::reduce(group, value, cg::less<int>{});
-  if (group.thread_rank() == 0) *destination = reduced;
-#endif
   group.sync();
 }
 

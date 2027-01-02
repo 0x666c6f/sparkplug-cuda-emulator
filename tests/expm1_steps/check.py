@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 BUILDS = {"Debug": ["-O0", "-g"], "Release": ["-O3", "-DNDEBUG"]}
 MODES = {"keep": [], "ftz": ["-DCUDA_EMU_FTZ"]}
-LINE = "  template <int Toolkit = 13000> static float expm1(float x) {\n"
+LINE = "  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float expm1(float x) {\n"
 ONE, FIRST = 0xBF800000, 0xC187DB5B  # -1, and the first input that gives it
 BEFORE = ONE - 1
 OVER = 0x42B17218  # the first input that gives infinity
@@ -39,7 +39,7 @@ def replay(job):
         if text.count(LINE) != 1: return [f"{fault}: its place is not once in the header, so the control has to be written anew"], 1
         new = LINE + f"    [[maybe_unused]] const float r = right_expm1<Toolkit>(x);\n    return {FAULTS[fault][0]};\n  }}\n" + LINE.replace("expm1", "right_expm1")
         (out / "device_math.h").write_text(text.replace(LINE, new))
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if fault else ([], ["wrong"]):

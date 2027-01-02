@@ -4,6 +4,11 @@
 
 #include "cuda_fp8.h"
 
+// CUDA announces the FP6 types to C++ code that tests for them.
+#if defined(__cplusplus)
+#define __CUDA_FP6_TYPES_EXIST__
+#endif
+
 using __nv_fp6_storage_t = uint8_t;
 using __nv_fp6x2_storage_t = uint16_t;
 using __nv_fp6x4_storage_t = uint32_t;

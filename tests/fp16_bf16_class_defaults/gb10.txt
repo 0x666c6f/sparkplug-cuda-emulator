@@ -1,0 +1,6 @@
+__half{} 0000
+__half2{} 00000000
+__nv_bfloat16{} 0000
+__nv_bfloat162{} 00000000
+__half volatile = volatile raw: 65536 of 65536 codes back unchanged, first other 65536, fnv1a64 6d8da9a8e2e62383
+__nv_bfloat16 volatile = volatile raw: 65536 of 65536 codes back unchanged, first other 65536, fnv1a64 6d8da9a8e2e62383

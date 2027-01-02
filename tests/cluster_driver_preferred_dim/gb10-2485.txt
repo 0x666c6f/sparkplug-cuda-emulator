@@ -1,0 +1,21 @@
+set-nonportable 0
+CASE none launch=0,0 potential=0,8 active=0,0
+CASE cluster-2 launch=0,0 potential=0,8 active=0,48
+CASE preferred-4-alone launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-2-preferred-4 launch=0,0 potential=0,8 active=0,48
+CASE preferred-4-cluster-2 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2-preferred-2 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2-preferred-3 launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-2-preferred-6-grid-12 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2-preferred-4-grid-6 launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-4-preferred-2 launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-2-preferred-8 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2-preferred-16 launch=0,0 potential=0,8 active=0,48
+CASE wide-cluster-2-preferred-12 launch=0,0 potential=0,12 active=0,48
+CASE wide-cluster-4-preferred-16 launch=0,0 potential=0,12 active=0,24
+CASE cluster-2x1-preferred-2x2 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2x2-preferred-4x2 launch=0,0 potential=0,8 active=0,24
+CASE cluster-1x2-preferred-2x2 launch=0,0 potential=0,8 active=0,48
+CASE cluster-2-preferred-4x1x2 launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-2-preferred-0 launch=912,0 potential=912,-99 active=912,-99
+CASE cluster-2-preferred-4x0 launch=912,0 potential=912,-99 active=912,-99

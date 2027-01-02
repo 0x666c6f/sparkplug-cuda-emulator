@@ -5,8 +5,8 @@ Spark A GB10 job 748 captured the CUDA 13.5 public unsigned-pointer
 destinations are 52, 33, 30 and 0, including singleton and wraparound cases.
 
 Build this directory against an installed cuda-emulator prefix by setting
-CMAKE_PREFIX_PATH, then run CTest. The CPU fixture uses a local reference
-with the public group reduction and a single store. It checks final
+CMAKE_PREFIX_PATH, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` as the CUDA build. It checks final
 values after synchronization in ascending, descending and seeded:17
 orders. The two retained 64-byte captures cover the normal result and
 the deliberate wrong-destination control. In the control, block 0's

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// check EDGES FAMILIES CHUNKS [wrong]    FN (a -DFN= name) of a double against a GB10, for the *_fp64 fixtures: see their README.md. It asks each edge word and the
+// check EDGES FAMILIES CHUNKS [wrong]    FN (a -DFN= name) of ARITY doubles (-DARITY=, 1 by default) against a GB10, for the *_fp64 fixtures: see their README.md. It asks each edge word and the
 // first CHUNKS chunks of each family of the fixture's words.h, and prints the edge answers and the chunks that are not the GB10's, of all. wrong: each expected
 // edge word and each first result word of a chunk with its last bit turned.
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cinttypes>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -45,12 +46,34 @@ static std::string sha256(const unsigned char* p, size_t n) {
   return out;
 }
 
-static uint64_t answer(uint64_t w) {
-  double x;
-  std::memcpy(&x, &w, 8);
-  const double r = FN(x);
-  std::memcpy(&w, &r, 8);
-  return w;
+// With -DMULTI_NAN_AS_CLASS a NaN answer of two or more NaN arguments counts as the NaN 7FF8000000000000, on both sides: the GB10's choice among them follows
+// its register order (see the fixture's README).
+#ifdef MULTI_NAN_AS_CLASS
+static bool many_nans(const uint64_t* w, int n) {
+  int nans = 0;
+  for (int j = 0; j < n; ++j) nans += (w[j] & 0x7FFFFFFFFFFFFFFFu) > 0x7FF0000000000000u;
+  return nans > 1;
+}
+static uint64_t as_class(uint64_t r) { return (r & 0x7FFFFFFFFFFFFFFFu) > 0x7FF0000000000000u ? 0x7FF8000000000000u : r; }
+#endif
+#ifndef ARITY
+#define ARITY 1  // the number of double arguments of FN; each answer of a family takes ARITY words of it, one after the other
+#endif
+static uint64_t answer(const uint64_t (&w)[ARITY]) {
+  double x[ARITY];
+  std::memcpy(x, w, sizeof x);
+#if ARITY == 1
+  const double r = FN(x[0]);
+#elif ARITY == 2
+  const double r = FN(x[0], x[1]);
+#elif ARITY == 3
+  const double r = FN(x[0], x[1], x[2]);
+#else
+  const double r = FN(x[0], x[1], x[2], x[3]);
+#endif
+  uint64_t v;
+  std::memcpy(&v, &r, 8);
+  return v;
 }
 
 int main(int argc, char** argv) {
@@ -62,13 +85,21 @@ int main(int argc, char** argv) {
   int edges = 0, refused = 0, asked = 0, off = 0;
   char line[256];
   while (std::fgets(line, sizeof line, e)) {
-    unsigned long long x, want;
+    uint64_t x[ARITY], want;
     if (*line == '#') continue;
-    if (std::sscanf(line, "%llx %llx", &x, &want) != 2) return std::fprintf(stderr, "a line ends early: %s", line), 2;
+    const char* at = line;
+    int used = 0;
+    bool whole = true;
+    for (uint64_t& v : x) whole = whole && std::sscanf(at, "%" SCNx64 "%n", &v, &used) == 1, at += used;
+    if (!whole || std::sscanf(at, "%" SCNx64, &want) != 1) return std::fprintf(stderr, "a line ends early: %s", line), 2;
     ++edges;
-    if (answer(x) == (want ^ (unsigned long long)wrong)) continue;
+    uint64_t got = answer(x);
+#ifdef MULTI_NAN_AS_CLASS
+    if (many_nans(x, ARITY)) got = as_class(got), want = as_class(want);
+#endif
+    if (got == (want ^ uint64_t(wrong))) continue;
     ++refused;
-    if (!wrong) std::fprintf(stderr, "%s(%016llX) is %016llX, not %016llX\n", NAME, x, (unsigned long long)answer(x), want);
+    if (!wrong) std::fprintf(stderr, "%s of %016" PRIX64 "... is %016" PRIX64 ", not %016" PRIX64 "\n", NAME, x[0], answer(x), want);
   }
   std::vector<unsigned char> bytes(8u << 20);
   while (std::fgets(line, sizeof line, f)) {
@@ -79,7 +110,13 @@ int main(int argc, char** argv) {
     if (c >= chunks) continue;
     uint64_t s = family_seed(g, c);
     for (size_t i = 0; i < bytes.size(); i += 8) {
-      const uint64_t r = answer(family_word(g, s)) ^ uint64_t(wrong && i == 0);
+      uint64_t x[ARITY];
+      for (uint64_t& v : x) v = family_word(g, s);
+      uint64_t r = answer(x);
+#ifdef MULTI_NAN_AS_CLASS
+      if (many_nans(x, ARITY)) r = as_class(r);
+#endif
+      r ^= uint64_t(wrong && i == 0);
       for (int b = 0; b < 8; ++b) bytes[i + b] = (unsigned char)(r >> (8 * b));
     }
     ++asked;

@@ -5,8 +5,8 @@ overload taking `unsigned*` with `cooperative_groups::bit_or<unsigned>`.
 Sparse groups combine repeated high bits and overlapping low bits.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public group
-reduction and one store per group. It replays both 64-byte captures in
+build this directory, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` as the CUDA build. It replays both 64-byte captures in
 ascending, descending and seeded:17 orders. The OR destinations are
 0x80000117, 0x4000f003, 0x80000000 and 0x00010003. Substituting XOR
 changes exactly three destinations, to 0x107, 0xf000 and 3. The singleton

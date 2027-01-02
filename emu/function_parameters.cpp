@@ -21,3 +21,15 @@ extern "C" cudaError_t CUDARTAPI cudaFuncGetParamInfo(
     return record_error(cudaErrorInvalidValue);
   return cudaSuccess;
 }
+
+/* CUDA 13.5's runtime asks the driver for this, and the GB10 driver 580 of Spark A (CUDA 13.0, the version cudaDriverGetVersion gives here)
+ * has no such call: GPU gate 1327 got cudaErrorCallRequiresNewerDriver for live kernels of a loaded library, and the count stayed as it was.
+ * tests/runtime_func_get_param_count_installed. */
+extern "C" cudaError_t CUDARTAPI cudaFuncGetParamCount(const void* func, size_t* paramCount) {
+  using emu::rt::record_error;
+  (void)func;
+  (void)paramCount;
+  if (emu::launching() || emu::rt::in_host_callback())
+    return record_error(cudaErrorNotPermitted);
+  return record_error(cudaErrorCallRequiresNewerDriver);
+}

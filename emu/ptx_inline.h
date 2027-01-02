@@ -25,6 +25,7 @@
 #include "ptx_sreg.h"
 #include "ptx_mem_order.h"
 #include "ptx_cvt_int.h"
+#include "ptx_video.h"
 #include "ptx_cvt_f64_short.h"
 #include "ptx_cvt_short_cross.h"
 #include "ptx_cvt_short_f64.h"
@@ -872,12 +873,15 @@ inline uint32_t size_class(const uint32_t (&steps)[13], uint32_t total) {
 
 // The block start keeps 7 bits; the count is min(end - start, 127) in 64 bits, where the end
 // adds the primary size and the block size less one in 32 bits first, as the GB10 does.
-// A total of 0 gives the same word in every form.
-inline uint64_t range(uint32_t base, uint64_t address, uint32_t primary, uint32_t total, bool known) {
+// A total of 0 gives the same word in every form. In the 2,568 totals where the two classes
+// differ, the word follows the compilation, not the operands: the same literal or register
+// total gives the run-time class under ptxas -O0 or nvcc -G, the folded one under -O1, and
+// under -O3 it can match neither model in a large kernel (GB10, EMU-PTX-CREATEPOLICY-02).
+inline uint64_t range(uint32_t base, uint64_t address, uint32_t primary, uint32_t total) {
   if (total == 0) return 0x1800000000000000ull;
-  const uint32_t c = size_class(known ? fold_steps : run_steps, total);
-  if (!known && c != size_class(fold_steps, total))
-    stop("PTX createpolicy.range: the block size of this total differs on a GB10 when ptxas knows it");
+  const uint32_t c = size_class(run_steps, total);
+  if (c != size_class(fold_steps, total))
+    stop("PTX createpolicy.range: on a GB10 the block size of this total depends on how ptxas compiled it");
   const uint32_t shift = 12u + c;
   const uint64_t start = address >> shift;
   const uint64_t end = (address + uint32_t(primary + (1u << shift) - 1u)) >> shift;
@@ -1157,10 +1161,13 @@ static inline uint64_t address(const char* invalid, uint64_t value, uint32_t tar
     if constexpr (Q == Query::test) return match;
     if (!match) stop(invalid);
   } else {
+    // A 32-bit shared address in either form that ld.shared::cluster takes: the GB10 window of a rank, or the lower
+    // half of the host address, which __cvta_generic_to_shared gives (CCCL's cuda::ptx passes that word).
     if (value > UINT32_MAX) stop(invalid);
-    rank = uint32_t(value / stride);
-    offset = value % stride - base;
-    if (rank >= here.size || (S == Space::cta && rank != here.rank) || offset >= B.sm_size)
+    const uint8_t* const p = ::emu::bulk::window(uint32_t(value), 1, false, invalid);
+    rank = cluster_rank_of(p);
+    offset = uintptr_t(cluster_map(p, here.rank)) - uintptr_t(B.sm);
+    if (rank >= here.size || (S == Space::cta && rank != here.rank) || offset >= B.sm_size || offset >= stride - base)
       stop(invalid);
   }
   if constexpr (Q == Query::rank) return rank;

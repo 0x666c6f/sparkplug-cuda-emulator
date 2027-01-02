@@ -1,0 +1,2 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 2340, twice the same: SHA-256 of the 52 words
+edfe1a409cacb0105d9c17bc182251448f54307393c0e752f1716799f6855b73

@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 BUILDS = {"Debug": ["-O0", "-g"], "Release": ["-O3", "-DNDEBUG"]}
 MODES = {"keep": [], "ftz": ["-DCUDA_EMU_FTZ"]}
-LINE = "  template <int Toolkit = 13000> static float expm1(float x) {\n"
+LINE = "  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float expm1(float x) {\n"
 FIRST = (0x33B504F4, 0x33B504F2)  # from here on a number is not its own answer, for CUDA 13.0 and 13.5
 CONTROLS = {"one input early": (FIRST[0] - 1, FIRST[1] - 1), "one input late": (FIRST[0] + 1, FIRST[1] + 1), "each at the other CUDA's place": FIRST[::-1]}
 ROWS = [tuple(int(word, 16) for word in line.split()) for line in (HERE / "points.txt").read_text().splitlines()]
@@ -35,7 +35,7 @@ def replay(job):
         a, b = CONTROLS[control]
         new = (f"    const uint32_t size = code(x) & 0x7FFFFFFFu;\n    if (size >> 8 == 0x{FIRST[0] >> 8:X}u) return word(size < (Toolkit == 13050 ? 0x{b:X}u : 0x{a:X}u) ? code(x) : code(x) >> 31 ? code(x) - 1u : code(x) + 1u);\n")
         (out / "device_math.h").write_text(text.replace(LINE, LINE + new))
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):

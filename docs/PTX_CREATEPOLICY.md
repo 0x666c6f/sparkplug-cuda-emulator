@@ -19,7 +19,8 @@ sizes with primary > total. The translator refuses each of these by name.
 
 ## The word
 
-ptxas 13.5 lowers `createpolicy` to ordinary arithmetic, so the word is a function of the operands alone.
+ptxas 13.5 lowers `createpolicy` to ordinary arithmetic. The word is a function of the operands everywhere except in
+2,568 totals of the range form, where it also depends on the compilation (below).
 
 | Bits | Fractional | Range |
 |---|---|---|
@@ -42,9 +43,24 @@ libcu++'s host encoding uses the exact logarithm, which matches neither.
 | Run time: first total | 2^19+1 | 2^20+2 | 2^21+3 | 2^22+6 | 2^23+11 | 2^24+22 | 2^25+43 | 2^26+85 | 2^27+169 | 2^28+337 | 2^29+673 | 2^30+1345 | 2^31+2689 |
 | Known to ptxas | 2^19+1 | 2^20+1 | 2^21+2 | 2^22+3 | 2^23+6 | 2^24+11 | 2^25+22 | 2^26+44 | 2^27+88 | 2^28+176 | 2^29+352 | 2^30+704 | 2^31+1408 |
 
-A literal or `"n"` total uses the second row. For a register total, the emulator cannot tell whether ptxas folded a
-constant into it. For example, `"r"(1048577u)` gave class 2 on the GB10, and a loaded 1048577 gave class 1. So for the
-2,568 totals where the two rows differ, a register total stops: "the block size of this total differs on a GB10 when ptxas knows it".
+The rows differ in 2,568 totals: from the second row's step up to the first row's, in classes 2 to 13. There the
+GB10's word does not follow from the PTX instruction and its operands. The same kernel was built 13 ways, and each
+build ran twice on a GB10 ([compiled.tsv](../tests/ptx_createpolicy/compiled.tsv), one line per total):
+
+| How the total reaches createpolicy | ptxas -O0, nvcc -G | ptxas -O1 | ptxas -O2, -O3 (default) |
+|---|---|---|---|
+| Loaded from memory | first row (2,568) | — | first row (2,568) |
+| PTX literal | first row (2,568) | — | second row (2,535), neither row (33) |
+| Register set from a C++ constant | first row (2,568) | second row (2,568) | second row (2,535), neither row (33) |
+| Register computed in the asm from a run-time 0 (`and 0`, then `or`) | first row (2,568) | — | second row (2,535), neither row (33) |
+| `cuda::access_property(p, 1, total, persisting)` with a constant total | first row (2,568) | — | second row (2,535), neither row (33) |
+
+So the word follows the optimization level and how much ptxas can work out about the total, not the PTX text: a
+literal is computed at run time under -O0, and a register is folded when ptxas can derive its value. The 33 words that
+match neither row have a wrong block start or count. The same 33 totals give the second row when each statement is in
+a kernel of its own, so they also depend on the code around them. The 300 control totals outside the band give the
+same word in all 13 builds. The emulator does not know the ptxas options or what ptxas derives. So it stops on every
+total of the band, whether register or literal: "on a GB10 the block size of this total depends on how ptxas compiled it".
 
 ### Words in loads and stores
 
@@ -54,10 +70,14 @@ words createpolicy makes, and stops the others with "unsupported cache policy".
 
 ## Not supported (fail closed)
 
-- **A register total in one of the 2,568 values where the two size-class rows differ.** On a GB10 the word depends on
-  whether ptxas saw the total as a constant, which the emulator cannot know. It stops by name.
-- **A hint word that createpolicy cannot make.** A GB10 accepts some of these (for example 0) and faults on others
-  with error 715. The emulator models neither: it stops on every such word.
+- **A total in one of the 2,568 values where the two size-class rows differ, register or literal.** The PTX ISA allows
+  these operands (primary at most total, total at most 4 GB) and calls the word opaque. On a GB10 the word depends on
+  the compilation (table above), which the emulator cannot know. It stops by name. Before this rule, a literal total
+  here took the second row; that held only for ptxas -O1 or higher and not in every kernel.
+- **A hint word that createpolicy cannot make.** The PTX ISA defines the cache-policy operand of a load or store only as
+  a policy that createpolicy makes. Of 104 such words tried on a GB10, 99 stopped the kernel with error 715 and 5 were
+  taken (0 among them). No rule for the rest of the 2^64 words can be measured, so the emulator models neither case: it
+  stops on every such word.
 
 These are not covered behavior. Coverage here means the 37 spellings with every other operand.
 
@@ -72,12 +92,21 @@ These are not covered behavior. Coverage here means the 37 spellings with every 
 - **ptxas 13.5 on CPU:** the folded size class of 141,116 literal totals, ±3000 around each power of two from 2^12 to 2^32
   plus 20,000 drawn totals. It is monotone, with the steps above.
 - **Job 2277:** [tests/ptx_createpolicy/policy.cu](../tests/ptx_createpolicy/policy.cu), unchanged, with and without
-  `MUTANT`. It writes 65,536 rows of 38 words and 332 literal words; two runs equal; digests in `gb10.json`.
+  `MUTANT`, before the band stop (332 literal words).
+- **Job 2519:** 2,868 totals (the 2,568 band totals, every class edge and drawn totals) in 13 builds of one kernel; two
+  runs equal; [compiled.tsv](../tests/ptx_createpolicy/compiled.tsv). Job 2522 ran the 33 totals that matched neither row and
+  33 others of the band, each in a kernel of its own (all 66 gave the second row under -O3 and -O1).
+- **Job 2525:** `policy.cu` as it is now, with and without `MUTANT`: 65,536 rows of 38 words and 188 literal words, two
+  runs equal, digests in `gb10.json`. Its `band` and `literal` modes record the register (class 1) and -O3 literal
+  (class 2) words of total 0x100001.
 
 `inline_ptx_createpolicy` builds the same source against the emulator and requires:
 - the file to equal the GB10's;
 - every word to equal an independent model (`oracle.py`, exact rationals);
 - the mutant to change exactly its three columns;
 - six refused spellings;
-- the folded-total and foreign-word stops;
-- three changed models to be caught: libcu++'s exact logarithm, a factor of 16, and a count of at least 1.
+- compiled.tsv to change with the build in exactly the band totals, and to give the run-time row there under -O0,
+  -G and for a loaded total;
+- the stops of a register and a literal band total, and of a foreign word;
+- the first and last total of each band to stop and the totals just outside to give the run-time class (52 runs);
+- four changed models to be caught: libcu++'s exact logarithm, a factor of 16, a count of at least 1, and no band stop.

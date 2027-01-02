@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+// libcu++ first: the emulator's gridDim and blockDim macros must not reach its runtime headers.
+#include <cuda/atomic>
 #include <cooperative_groups.h>
 #include <cooperative_groups/reduce.h>
 #ifdef __CUDACC__
-#include <cuda/atomic>
 #include <cuda_runtime.h>
 #endif
 #include <cstddef>
@@ -17,12 +18,10 @@ struct alignas(16) Record {
   unsigned before, store, update, after;
 };
 static_assert(sizeof(unsigned) == 4 && sizeof(Record) == 16);
-#ifdef __CUDACC__
 using Ref = cuda::atomic_ref<unsigned, cuda::thread_scope_device>;
 static_assert(alignof(Record) % Ref::required_alignment == 0);
 static_assert(offsetof(Record, store) % Ref::required_alignment == 0);
 static_assert(offsetof(Record, update) % Ref::required_alignment == 0);
-#endif
 
 __global__ void sweep(Record* words, Record* observed, bool missed_update) {
   const auto group = cg::tiled_partition<width>(cg::this_thread_block());
@@ -30,28 +29,15 @@ __global__ void sweep(Record* words, Record* observed, bool missed_update) {
   const unsigned lane = group.thread_rank();
   const unsigned value = lane + 1;
   auto& record = words[block];
-#ifdef __CUDACC__
-  (void)missed_update;
   const Ref store(record.store), update(record.update);
   cg::reduce_store_async(group, store, value, cg::plus<unsigned>{});
   group.sync();
   const unsigned stored = store.load(cuda::memory_order_relaxed);
 
-  cg::reduce_update_async(group, update, value, cg::plus<unsigned>{});
+  // The control skips block 0's update; CUDA always runs it.
+  if (!(missed_update && block == 0)) cg::reduce_update_async(group, update, value, cg::plus<unsigned>{});
   group.sync();
   const unsigned updated = update.load(cuda::memory_order_relaxed);
-#else
-  // Fixture-local CPU reference for one destination write per reduction.
-  const unsigned sum = cg::reduce(group, value, cg::plus<unsigned>{});
-  if (lane == 0) __atomic_store_n(&record.store, sum, __ATOMIC_RELAXED);
-  group.sync();
-  const unsigned stored = __atomic_load_n(&record.store, __ATOMIC_RELAXED);
-
-  if (lane == 0 && !(missed_update && block == 0))
-    __atomic_fetch_add(&record.update, sum, __ATOMIC_RELAXED);
-  group.sync();
-  const unsigned updated = __atomic_load_n(&record.update, __ATOMIC_RELAXED);
-#endif
   if (lane == 0) observed[block] = {record.before, stored, updated, record.after};
 }
 

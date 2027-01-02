@@ -1,0 +1,8 @@
+{
+ "gate": 2411,
+ "source": "both.cu, nvcc -std=c++17 -O2 -arch=sm_121a, CUDA 13.5",
+ "bytes": 466944,
+ "sha256": "4ef0e52ad2eadd955315ba0054a904b1379e464a7cecca63b6ea57f5af6d167f",
+ "set_sha256": "a530307f3adcb69ce658a6371142a070d41a22a4284976862aaaea727fb99340",
+ "unset_fill": "0xEFEFEFEF"
+}

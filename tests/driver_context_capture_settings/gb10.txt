@@ -1,0 +1,14 @@
+cuCtxSetLimit_stack outside 0:set 900/2/901:unset 900/2/901:unset 900/2/901:unset 0/1/0:set 0/1/0:set 0/1/0:set
+cuCtxSetLimit_fifo outside 0:set 900/2/901:unset 900/2/901:unset 900/2/901:unset 0/1/0:set 0/1/0:set 0/1/0:set
+cuCtxSetCacheConfig outside 0:set 900/2/901:unset 900/2/901:unset 900/2/901:unset 0/1/0:set 0/1/0:set 0/1/0:set
+cuCtxGetLimit outside 0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written
+cuCtxGetCacheConfig outside 0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written 0/1/0:written
+cuCtxSetLimit_unknown_limit 900/2/901 outside 1
+cuCtxSetLimit_l2_fetch_256 900/2/901 outside 1
+cuCtxSetCacheConfig_unknown 900/2/901 outside 1
+other context cuCtxSetLimit mode 0 900/2/901
+other context cuCtxSetCacheConfig mode 0 900/2/901
+other context cuCtxSetLimit mode 1 900/2/901
+other context cuCtxSetCacheConfig mode 1 900/2/901
+other context cuCtxSetLimit mode 2 0/1/0
+other context cuCtxSetCacheConfig mode 2 0/1/0

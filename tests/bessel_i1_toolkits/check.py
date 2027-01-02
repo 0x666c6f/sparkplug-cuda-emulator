@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).resolve().parent
 BUILDS = {"Debug": ["-O0", "-g"], "Release": ["-O3", "-DNDEBUG"]}
 MODES = {"keep": [], "ftz": ["-DCUDA_EMU_FTZ"]}
-LINE = "  template <int Toolkit = 13000> static float cyl_bessel_i1(float x) {\n"
+LINE = "  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float cyl_bessel_i1(float x) {\n"
 ROWS = [line.split() for line in (HERE / "points.txt").read_text().splitlines()]
 ANSWERS = {int(x, 16): (int(a, 16), int(b, 16)) for x, a, b, _ in ROWS}
 MARKS = {end: [int(x, 16) for x, _, _, mark in ROWS if mark == end] for end in ("first", "last")}  # where the two differ
@@ -33,7 +33,7 @@ def replay(job):
         if text.count(LINE) != 1: return [f"{control}: its place is not once in the header, so the control has to be written anew"], 1
         new = "".join(f"    if (code(x) == 0x{x:08X}u) return word(Toolkit == 13050 ? 0x{b:08X}u : 0x{a:08X}u);\n" for x, (a, b) in CONTROLS[control].items())
         (out / "device_math.h").write_text(text.replace(LINE, LINE + new))
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):

@@ -118,6 +118,15 @@ inline Vec<Reg, N> load(uint64_t addr) {
       out.v[i] = static_cast<Reg>(Signed ? ((v ^ sign_bit) - sign_bit) : v);
     }
   }
+  // As the generic loads: a lane that finds the same words again and again, such as one
+  // that polls a flag with ld.volatile.global, lets another one run (emu::polled).
+  uint64_t sum = 0;
+  for (unsigned i = 0; i < N; ++i) {
+    uint64_t word = 0;
+    memcpy(&word, &out.v[i], sizeof(Reg) < 8 ? sizeof(Reg) : 8);
+    sum = sum * 31 + word;
+  }
+  ::emu::polled(addr, sum);
   return out;
 }
 

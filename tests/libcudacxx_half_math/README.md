@@ -7,10 +7,11 @@ exponents from -1000 to 1000; the two-argument functions with 32 second operands
 ordinary numbers); `remquo` with its quotient bits; `fma`, three-argument `hypot` and `lerp` with 64 operand pairs. It prints an FNV-1a
 digest per function and type. On GB10 (gpuq jobs 2573 and 2581, the same output in both and on repeat) the digests are `gb10.json`.
 
-Built as C++ with the emulator's headers and plain libcu++ includes, `gb10.cu` runs what a kernel runs on the emulator. Each test checks
-one group, for both types, in Debug and Release; its `_installed` twin does the same with the headers of the moved installed package.
-Controls: `CCCL_DISABLE_FP16_SUPPORT` with `CCCL_DISABLE_BF16_SUPPORT` must stop the build, and one changed bit in the answers of each
-function and type must be refused for that function and type alone.
+Built as C++ with the emulator's headers and plain libcu++ includes, and linked with the simulator library (which holds libcu++'s FP32
+functions in kernels, `emu/cccl_math.cpp`), `gb10.cu` runs what a kernel runs on the emulator. Each test checks one group, for both types,
+in Debug and Release; its `_installed` twin does the same with the headers and the simulator library of the moved installed package.
+Controls: `CCCL_DISABLE_FP16_SUPPORT` with `CCCL_DISABLE_BF16_SUPPORT` must stop the build in the compiler (a link failure does not
+count), and one changed bit in the answers of each function and type must be refused for that function and type alone.
 
 | Test | Functions |
 |---|---|

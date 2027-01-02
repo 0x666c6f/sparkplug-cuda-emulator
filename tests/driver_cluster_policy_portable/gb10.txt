@@ -1,0 +1,72 @@
+value CU_CLUSTER_SCHEDULING_POLICY_DEFAULT 0
+value CU_CLUSTER_SCHEDULING_POLICY_SPREAD 1
+value CU_CLUSTER_SCHEDULING_POLICY_LOAD_BALANCING 2
+value CU_CLUSTER_SCHEDULING_POLICY_RUBIN_DSMEM_LOCALITY 3
+value CU_LAUNCH_PORTABLE_CLUSTER_MODE_DEFAULT 0
+value CU_LAUNCH_PORTABLE_CLUSTER_MODE_REQUIRE_PORTABLE 1
+value CU_LAUNCH_PORTABLE_CLUSTER_MODE_ALLOW_NON_PORTABLE 2
+value CU_LAUNCH_ATTRIBUTE_PORTABLE_CLUSTER_SIZE_MODE 17
+value CU_KERNEL_NODE_ATTRIBUTE_CLUSTER_DIMENSION 4
+value CU_KERNEL_NODE_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE 5
+size CUclusterSchedulingPolicy 4 CUlaunchAttributePortableClusterMode 4 CUlaunchAttributeValue 64
+func policy 0 set 0 get 0 value 0
+func policy 1 set 0 get 0 value 1
+func policy 2 set 0 get 0 value 2
+func policy 3 set 1 get 0 value 2
+func policy 4 set 1 get 0 value 2
+func policy -1 set 1 get 0 value 2
+launch policy 0 width 2 launch 0 sync 0
+launch policy 1 width 2 launch 0 sync 0
+launch policy 2 width 2 launch 0 sync 0
+launch policy 3 width 2 launch 1 sync 0
+launch policy 4 width 2 launch 1 sync 0
+launch policy -1 width 2 launch 1 sync 0
+launch policy 0 width 0 launch 0 sync 0
+launch policy 1 width 0 launch 0 sync 0
+launch policy 2 width 0 launch 0 sync 0
+launch policy 3 width 0 launch 1 sync 0
+launch policy 4 width 0 launch 1 sync 0
+launch policy -1 width 0 launch 1 sync 0
+launch portable 0 width 8 allowed 0 launch 1 sync 0
+launch portable 1 width 8 allowed 0 launch 1 sync 0
+launch portable 2 width 8 allowed 0 launch 1 sync 0
+launch portable 3 width 8 allowed 0 launch 1 sync 0
+launch portable -1 width 8 allowed 0 launch 1 sync 0
+launch portable none width 8 allowed 0 launch 0 sync 0
+launch portable 0 width 16 allowed 0 launch 1 sync 0
+launch portable 1 width 16 allowed 0 launch 1 sync 0
+launch portable 2 width 16 allowed 0 launch 1 sync 0
+launch portable 3 width 16 allowed 0 launch 1 sync 0
+launch portable -1 width 16 allowed 0 launch 1 sync 0
+launch portable none width 16 allowed 0 launch 912 sync 0
+launch portable 0 width 0 allowed 0 launch 1 sync 0
+launch portable 1 width 0 allowed 0 launch 1 sync 0
+launch portable 2 width 0 allowed 0 launch 1 sync 0
+launch portable 3 width 0 allowed 0 launch 1 sync 0
+launch portable -1 width 0 allowed 0 launch 1 sync 0
+launch portable none width 0 allowed 0 launch 0 sync 0
+launch portable 0 width 8 allowed 1 launch 1 sync 0
+launch portable 1 width 8 allowed 1 launch 1 sync 0
+launch portable 2 width 8 allowed 1 launch 1 sync 0
+launch portable 3 width 8 allowed 1 launch 1 sync 0
+launch portable -1 width 8 allowed 1 launch 1 sync 0
+launch portable none width 8 allowed 1 launch 0 sync 0
+launch portable 0 width 16 allowed 1 launch 1 sync 0
+launch portable 1 width 16 allowed 1 launch 1 sync 0
+launch portable 2 width 16 allowed 1 launch 1 sync 0
+launch portable 3 width 16 allowed 1 launch 1 sync 0
+launch portable -1 width 16 allowed 1 launch 1 sync 0
+launch portable none width 16 allowed 1 launch 912 sync 0
+launch portable 0 width 0 allowed 1 launch 1 sync 0
+launch portable 1 width 0 allowed 1 launch 1 sync 0
+launch portable 2 width 0 allowed 1 launch 1 sync 0
+launch portable 3 width 0 allowed 1 launch 1 sync 0
+launch portable -1 width 0 allowed 1 launch 1 sync 0
+launch portable none width 0 allowed 1 launch 0 sync 0
+graph create 0 add 0
+node cluster dim set 0 get 0 value 2 1 1
+node policy 1 set 0 get 0 value 1
+node policy 2 set 0 get 0 value 2
+node policy 3 set 0 get 0 value 3
+node policy 0 set 0 get 0 value 0
+graph destroy 0

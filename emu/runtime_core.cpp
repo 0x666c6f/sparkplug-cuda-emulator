@@ -16759,6 +16759,17 @@ CUresult CUDAAPI cuLaunchKernelEx(const CUlaunchConfig* config, CUfunction f,
       clZ = a.value.clusterDim.z;
     } else if (a.id == CU_LAUNCH_ATTRIBUTE_COOPERATIVE) {
       cooperative = (a.value.cooperative != 0);
+    } else if (a.id == CU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE) {
+      // A GB10 (driver 580) takes DEFAULT, SPREAD and LOAD_BALANCING; RUBIN_DSMEM_LOCALITY and anything else is
+      // CUDA_ERROR_INVALID_VALUE, with or without a cluster. The policy does not change what a launch computes.
+      const int policy = static_cast<int>(a.value.clusterSchedulingPolicyPreference);
+      if (policy < CU_CLUSTER_SCHEDULING_POLICY_DEFAULT || policy > CU_CLUSTER_SCHEDULING_POLICY_LOAD_BALANCING) {
+        return CUDA_ERROR_INVALID_VALUE;
+      }
+    } else if (a.id == CU_LAUNCH_ATTRIBUTE_PORTABLE_CLUSTER_SIZE_MODE) {
+      // Driver 580 of a GB10 refuses this attribute with CUDA_ERROR_INVALID_VALUE for every mode, before it looks
+      // at the cluster's size (tests/driver_cluster_policy_portable).
+      return CUDA_ERROR_INVALID_VALUE;
     }
   }
   if (const CUresult preferred = cu_preferred_cluster_status(*config)) return preferred;

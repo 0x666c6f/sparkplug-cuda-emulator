@@ -1311,6 +1311,14 @@ inline void global_address(uint64_t addr, unsigned bytes) {
   }
 }
 
+// An unsigned 32-bit element loaded into a 64-bit register: PTX zero-extends it (PTX ISA 9.5 Section 9.7.9.8).
+template <unsigned N>
+inline Vector<uint64_t, N> zero_extend(const Vector<uint32_t, N>& narrow) {
+  Vector<uint64_t, N> wide;
+  for (unsigned i = 0; i < N; ++i) wide.v[i] = narrow.v[i];
+  return wide;
+}
+
 template <class T, unsigned N, bool Weights>
 inline Vector<T, N> load(uint64_t addr) {
   constexpr unsigned bytes = sizeof(T) * N;

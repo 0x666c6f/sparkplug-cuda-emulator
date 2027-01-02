@@ -28,6 +28,7 @@ CORE = set("""
     emu/include/cooperative_groups/details/invoke.h
     emu/cooperative_groups_fp64.cpp emu/include/cooperative_groups/reduce.h emu/include/cooperative_groups/scan.h
     emu/include/cooperative_groups/memcpy_async.h
+    emu/cccl_math.h emu/cccl_math.cpp emu/cccl_math_ftz.cpp emu/include/cuda/__cmath/sincos.h emu/include/cuda/std/__cmath/rounding_functions.h emu/include/cuda/std/__cmath/trigonometric_functions.h emu/include/cuda/std/__cmath/inverse_trigonometric_functions.h emu/include/cuda/std/__cmath/hyperbolic_functions.h emu/include/cuda/std/__cmath/inverse_hyperbolic_functions.h emu/include/cuda/std/__cmath/exponential_functions.h emu/include/cuda/std/__cmath/logarithms.h emu/include/cuda/std/__cmath/roots.h emu/include/cuda/std/__cmath/hypot.h emu/include/cuda/std/__cmath/error_functions.h emu/include/cuda/std/__cmath/gamma.h emu/include/cuda/std/__cmath/fma.h emu/include/cuda/std/__cmath/remainder.h
     emu/include/cooperative_groups/details/operations.h
     emu/approx_unit.h emu/fast_math.h emu/fp16_family.h emu/half.h emu/include/cuda_bf16.h emu/rounding.h emu/round_mode.h
     emu/e4m3x2.h emu/e5m2x2.h emu/ue8m0x2.h

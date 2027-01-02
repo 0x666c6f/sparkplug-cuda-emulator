@@ -1,0 +1,7 @@
+# Needs libcu++ in CUDA_EMULATOR_LIBCUDACXX: a toolkit's include/cccl, or, with CUDA_EMULATOR_FIXTURES, the archive in tests/cccl_headers, as in hosted CI.
+fixture_tests(NAMES libcudacxx_complex_functions_replay libcudacxx_complex_functions_faults libcudacxx_complex_functions_installed NEEDS CUDA_EMULATOR_LIBCUDACXX)
+set(libcudacxx_complex_functions_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_replay.py")
+add_test(NAME libcudacxx_complex_functions_replay COMMAND ${libcudacxx_complex_functions_check} replay "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_complex_functions" complex_functions.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
+add_test(NAME libcudacxx_complex_functions_faults COMMAND ${libcudacxx_complex_functions_check} faults "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_complex_functions" complex_functions.cu "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}" FAULT_HOST)
+add_test(NAME libcudacxx_complex_functions_installed COMMAND ${libcudacxx_complex_functions_check} installed "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_complex_functions" complex_functions.cu "${CMAKE_CXX_COMPILER}" 1 "${CMAKE_BINARY_DIR}" "$<CONFIG>" "${CUDA_EMULATOR_LIBCUDACXX}")
+set_tests_properties(libcudacxx_complex_functions_replay libcudacxx_complex_functions_faults libcudacxx_complex_functions_installed PROPERTIES TIMEOUT 300 PROCESSORS 2)

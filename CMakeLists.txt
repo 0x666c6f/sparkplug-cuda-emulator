@@ -21,6 +21,7 @@ target_compile_options(cuda_emulator_sim PUBLIC
   -ffp-contract=off
 )
 target_sources(cuda_emulator_sim PRIVATE emu/mma_sync.cpp)
+target_sources(cuda_emulator_sim PRIVATE emu/cccl_math.cpp emu/cccl_math_ftz.cpp)
 target_sources(cuda_emulator_sim PRIVATE emu/function_parameters.cpp)
 target_sources(cuda_emulator_sim PRIVATE emu/block_occupancy.cpp)
 target_sources(cuda_emulator_sim PRIVATE emu/device_runtime.cpp)

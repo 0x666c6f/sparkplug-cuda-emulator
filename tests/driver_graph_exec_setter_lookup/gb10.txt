@@ -1,0 +1,22 @@
+lookup cuGraphExecMemcpyNodeSetParams 10009 0 2 0
+lookup cuGraphExecMemcpyNodeSetParams 10010 0 2 0
+lookup cuGraphExecMemcpyNodeSetParams 10019 0 2 0
+lookup cuGraphExecMemcpyNodeSetParams 10020 0 0 1
+lookup cuGraphExecMemcpyNodeSetParams 13000 0 0 1
+identity cuGraphExecMemcpyNodeSetParams 1
+lookup cuGraphExecMemsetNodeSetParams 10009 0 2 0
+lookup cuGraphExecMemsetNodeSetParams 10010 0 2 0
+lookup cuGraphExecMemsetNodeSetParams 10019 0 2 0
+lookup cuGraphExecMemsetNodeSetParams 10020 0 0 1
+lookup cuGraphExecMemsetNodeSetParams 13000 0 0 1
+identity cuGraphExecMemsetNodeSetParams 1
+lookup cuGraphExecHostNodeSetParams 10009 0 2 0
+lookup cuGraphExecHostNodeSetParams 10010 0 2 0
+lookup cuGraphExecHostNodeSetParams 10019 0 2 0
+lookup cuGraphExecHostNodeSetParams 10020 0 0 1
+lookup cuGraphExecHostNodeSetParams 13000 0 0 1
+identity cuGraphExecHostNodeSetParams 1
+before 11 7 17
+setters 0 0 0
+wrong node type 1 1 1
+after 29 37 43

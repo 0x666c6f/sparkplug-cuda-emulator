@@ -72,3 +72,11 @@ python3 -IB tests/cooperative_groups/multiwarp_tiles/measure_cuda.py --launcher 
 cmake --build "$build" --target cg_multiwarp_tiles cooperative_groups_test
 ctest --test-dir "$build" -R '^(cg_multiwarp_tile_metadata|cooperative_groups_gb10)$' -V
 ```
+
+## Installed metadata replay
+
+Configure this directory as a standalone CMake project with
+`CMAKE_PREFIX_PATH` set to the relocated emulator package. Build the
+consumer and run `ctest -R '^cg_multiwarp_tile_metadata$' -V`. It reuses
+the metadata checker, retained GB10 capture, wrong-rank controls and
+invalid-partition and shuffle diagnostics from the in-tree test.

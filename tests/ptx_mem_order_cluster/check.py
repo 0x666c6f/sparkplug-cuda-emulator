@@ -13,8 +13,12 @@ LANES, M = 32, (1 << 64) - 1
 ORDERS = [('legacy', 'ascending'), ('descending', 'descending'), ('interleaved:3', 'seeded:7')]   # (warps, blocks)
 GUARD = 0xA5A5A5A5A5A5A5A5
 FAULTS = {   # (file, old, new, what must happen)
-    'no .cluster scope in the translator': ('tools/inline_ptx.py', "for scope in ('cta', 'cluster', 'gpu', 'sys'):\n                for sp in ('global', 'shared', 'shared::cta'):",
-                                            "for scope in ('cta', 'gpu', 'sys'):\n                for sp in ('global', 'shared', 'shared::cta'):", 'refused'),
+    # The scalar loop assigns shared here. The vector loop uses the same scope and space loops.
+    'no .cluster scope in the translator': (
+        'tools/inline_ptx.py',
+        "for scope in ('cta', 'cluster', 'gpu', 'sys'):\n                for sp in ('global', 'shared', 'shared::cta'):\n                    shared = sp != 'global'",
+        "for scope in ('cta', 'gpu', 'sys'):\n                for sp in ('global', 'shared', 'shared::cta'):\n                    shared = sp != 'global'",
+        'refused'),
     'ordered loads flip bit 0': ('emu/ptx_mem_order.h', '  return ::emu::bits<Out>(bits_val);', '  bits_val ^= Raw(1);\n  return ::emu::bits<Out>(bits_val);', 'loads'),
     'ordered stores flip bit 0': ('emu/ptx_mem_order.h', '  Raw bits_val = ::emu::bits<Raw>(value);', '  Raw bits_val = ::emu::bits<Raw>(value) ^ Raw(1);', 'stores'),
 }

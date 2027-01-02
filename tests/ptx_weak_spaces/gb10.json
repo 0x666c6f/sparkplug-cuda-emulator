@@ -1,0 +1,13 @@
+{
+ "capture": "GB10 sm_121a, CUDA 13.5 (nvcc V13.5.79), nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a -DWEAK=\\\"weak.cu\\\" run.cu (and plain.cu, mutant.cu), gpuq gate 2836, each twice, equal; weak and plain builds have identical SASS",
+ "sources": {
+  "weak.cu": "050900f34e6d1ed354b505af1b52a4b0f0577a81b436c9b7fbacacfbd7d8198b",
+  "plain.cu": "28047a5437e8f7a4c019479850d6712f282061b4e7e11f3ce3dca95ccff8ee19",
+  "mutant.cu": "3c84793d8a418543feb2e504d057e6b10220cb432b4a3cc6b3e14da8ad0ae35a",
+  "common.h": "e1543f475a4dddbf118815586bddde690c7e87528f81b6253504aabf2048170c",
+  "run.cu": "985881cd347d60caac336aee3e238e7c667f51564577bc4a081f1e71b1cbe173"
+ },
+ "normal": "0e9d7cad8c47d4f96d44239fa6747c78da71977e8ed148067529bd2b1dae145e",
+ "plain": "0e9d7cad8c47d4f96d44239fa6747c78da71977e8ed148067529bd2b1dae145e",
+ "mutant": "20394b169a92c4950f1419d2673c4affc2cd563c6d212a5dd99b78f5c469ff6f"
+}

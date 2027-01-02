@@ -1626,6 +1626,24 @@ ENTRY_PARAM_LD = {
     for space in ('param', 'param::entry')
 }
 
+# .weak is the order that ld and st take when none is spelled (PTX ISA 9.5, ld and st), and ptxas 13.5 gives the
+# same SASS for both spellings on sm_121a: an explicit .weak in generic, shared, shared::cta, local or constant
+# memory is lowered as the plain access, where that access is lowered at all (tests/ptx_weak_spaces). .global is
+# hinted_base's; .param is ENTRY_PARAM_LD's; .shared::cluster has no plain lowering and stays refused. A generic
+# 256-bit access stays refused too: a GB10 stops it with cudaErrorInvalidAddressSpace when the address is in shared
+# or local memory, and the plain generic lowering does not.
+WEAK = re.compile(r'(ld|st)\.weak((\.shared(?:::cta)?|\.local|\.const)?\.(v[248]\.)?([bsu](?:8|16|32|64)|f32|f64|b128))')
+
+
+def weak_base(op):
+    """The plain access that an explicit .weak load or store outside global and parameter memory names, or None."""
+    m = WEAK.fullmatch(op)
+    if not m or (m[1] == 'st' and m[3] == '.const'):
+        return None
+    if not m[3] and int((m[4] or 'v1')[1]) * int(m[5][1:]) == 256:
+        return None
+    return m[1] + m[2]
+
 for dtype, e5 in (('e4m3x2', 'false'), ('e5m2x2', 'true')):
     for modifier, relu in (('', 'false'), ('.relu', 'true')):
         SCALAR[f'cvt.rn.satfinite{modifier}.{dtype}.bf16x2'] = (
@@ -2213,6 +2231,14 @@ class Program:
         else:
             values = ', '.join(self.read(x, kind) for x in items)
             self.code.append(f'{{ const {ty} v[{n}] = {{{values}}}; ::emu::ptx::global_ldst::store<{width}, {vol}>({ptr}, v); }}')
+
+    def weak(self, base, args):
+        """An explicit .weak load or store, lowered as the plain access; a refusal names the spelling as written."""
+        op, self.op = self.op, base
+        try:
+            self.instruction(args)
+        finally:
+            self.op = op
 
     def generic_ldst(self, args):
         require(len(args) == 2, 'expected a register or vector and a generic address')
@@ -3508,6 +3534,8 @@ class Program:
             self.atomic(args)
         elif op in GENERIC_DISPLACED_OPS and any(arg.startswith('[') and '+' in arg for arg in args):
             self.displaced_generic(args)
+        elif weak_base(op):
+            self.weak(weak_base(op), args)
         elif op in GENERIC_LDST:  # after displaced forms, before GENERIC: generic addresses of every space that a GB10 reads
             self.generic_ldst(args)
         elif op in ATOM_F64:

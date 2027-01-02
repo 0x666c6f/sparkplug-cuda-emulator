@@ -18,14 +18,6 @@
 #include "cuda_runtime_api.h"
 #include "cuda_device_runtime_api.h"
 
-struct cudaLaunchConfig_t {
-  struct dim3 gridDim, blockDim;
-  size_t dynamicSmemBytes;
-  cudaStream_t stream;
-  cudaLaunchAttribute* attrs;
-  unsigned numAttrs;
-};
-
 #ifdef __cplusplus
 // Host entry points used by compiler-generated launch stubs.
 extern "C" unsigned CUDARTAPI __cudaPushCallConfiguration(

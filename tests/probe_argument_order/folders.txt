@@ -10,6 +10,7 @@ tests/driver_empty_semaphore_calls
 tests/driver_host_registration
 tests/driver_managed_advice
 tests/driver_memory_access_queries
+tests/driver_module_unload
 tests/driver_pointer_attributes
 tests/driver_stream_recording
 tests/driver_user_object_lifetime

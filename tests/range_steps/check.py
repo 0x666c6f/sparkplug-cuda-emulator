@@ -34,7 +34,7 @@ def moved(text, control):
     for function in WAYS:
         plain = function.removesuffix("_13_5")[:-1]
         if function != plain + "f": continue  # both of erf at once
-        found = re.findall(rf"^  (?:template <int Toolkit = 13000> )?static float {plain}\(float x\) {{", text, re.M)
+        found = re.findall(rf"^  (?:template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> )?static float {plain}\(float x\) {{", text, re.M)
         if len(found) != 1: return None
         call = f"right_{plain}" + ("<Toolkit>" if "Toolkit" in found[0] else "")
         cases = "".join(f"    if ({'Toolkit == ' + ('13050' if name.endswith('_13_5') else '13000') + ' && ' if 'Toolkit' in found[0] else ''}code(x) == 0x{x + at:08X}u) return {call}(word(0x{x + like:08X}u));\n"
@@ -51,7 +51,7 @@ def replay(job):
         text = moved((emu / "device_math.h").read_text(), control)
         if text is None: return [f"{control}: a function is not once in the header, so the control has to be written anew"], 1
         (out / "device_math.h").write_text(text)
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):

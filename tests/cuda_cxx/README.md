@@ -1,7 +1,7 @@
 # CUDA's C++ runtime
 
-`<cuda/launch>`, `<cuda/stream>`, `<cuda/devices>`, `<cuda/buffer>` and what belongs to them are part of libcu++ and work on the driver. [docs/CCCL.md](../../docs/CCCL.md) says how a program with them is built. CTest runs `check.py` if
-`CUDA_EMULATOR_LIBCUDACXX` names the `include/cccl` of a toolkit.
+`<cuda/launch>`, `<cuda/stream>`, `<cuda/devices>`, `<cuda/buffer>` and what belongs to them are part of libcu++ and work on the driver. [docs/CCCL.md](../../docs/CCCL.md) says how a program with them is built. CTest runs `check.py` with the
+headers of `tests/cccl_headers/cccl-3.5.0.tar.xz`, which has the CUB that `<cuda/buffer>` needs, so also in hosted CI, or with the `include/cccl` of a toolkit that `CUDA_EMULATOR_LIBCUDACXX` names.
 
 | Part | What it holds |
 |---|---|

@@ -413,6 +413,35 @@ OUTWARD = set(BULK_OPS) - {'add.s64', 'add.f16', 'add.bf16', 'min.f32', 'max.f32
 IN_CLUSTER = {f'{op}.{t}' for op in ('add', 'min', 'max') for t in ('u32', 's32')} | {'add.u64', 'inc.u32', 'dec.u32', 'and.b32', 'or.b32', 'xor.b32'}
 STORES = {vector + t: (n, 'r' if t[1:] == '32' else 'l') for vector, n in (('', 1), ('v2.', 2), ('v4.', 4))
           for t in ('b32', 'u32', 's32', 'f32', 'b64', 'u64', 's64', 'f64') if n < 4 or t[1:] == '32'}
+STORES['b128'] = (1, 'q')  # PTX ISA 9.2
+# st.async and red.async to global memory (PTX ISA 9.5, sections 9.7.10.12 and 9.7.15.7): only .release at .gpu or .sys,
+# or .mmio.release.sys, and red.async only as add. As a GB10 has them they are the strong store and add of st.release
+# and red.release, which the translator lowers: the rest of the store or add waits for nothing.
+ASYNC_GLOBAL = re.compile(r'(st|red)\.async(\.mmio)?((?:\.(?:weak|relaxed|release|acquire|acq_rel))?)((?:\.(?:cta|cluster|gpu|sys))?)(\.global)?\.(\w+(?:\.\w+)?)')
+ASYNC_STORE_TYPES = {'b16', 'u16', 's16', 'b32', 'u32', 's32', 'f32', 'b64', 'u64', 's64', 'f64'}
+ASYNC_ADD_TYPES = {'u32': 'u32', 's32': 's32', 'u64': 'u64', 's64': 'u64'}  # red.release has no add.s64: the same bits
+
+
+def async_global(op):
+    """For st.async or red.async to global memory: (the synchronous spelling that does the same, None), or (None, why it is refused). None if op is another."""
+    m = ASYNC_GLOBAL.fullmatch(op)
+    if not m or 'mbarrier' in op or 'shared' in op:
+        return None
+    store, mmio, sem, scope, space, tail = m[1] == 'st', m[2], m[3], m[4], m[5] or '', m[6]
+    if store and tail in ASYNC_STORE_TYPES or not store and tail.startswith('add.') and tail[4:] in ASYNC_ADD_TYPES:
+        pass
+    elif not store and tail.split('.')[0] in ('min', 'max', 'inc', 'dec', 'and', 'or', 'xor'):
+        return None, (f'{op}: PTX has red.async to global memory only as add. ptxas 13.5 takes this spelling for an sm_121a and '
+                      'makes it an add (REDG.E.ADD): a GB10 adds, so the emulator refuses it rather than do either')
+    else:
+        return None
+    if sem != '.release' or scope not in ('.gpu', '.sys') or mmio and scope != '.sys':
+        dropped = store and sem in ('', '.weak') and not scope
+        return None, (f'{op}: PTX has st.async and red.async to global memory only with .release and .gpu or .sys (.mmio only with .sys). '
+                      + ('ptxas 13.5 takes this spelling for an sm_121a and emits no store at all: a GB10 leaves the memory as it was'
+                         if dropped else 'ptxas 13.5 takes this spelling for an sm_121a, but it is not PTX'))
+    tail = tail if store else 'add.' + ASYNC_ADD_TYPES[tail[4:]]
+    return f'{m[1]}.release{scope}{space}.{tail}', None
 
 for dtype, bfloat in (('f16x2', 'false'), ('bf16x2', 'true')):
     for modifier, relu, sat in (('.relu', 'true', 'false'),
@@ -863,6 +892,18 @@ for direction, policies in [('ld', ('ca', 'cg', 'cs', 'lu', 'cv')), ('st', ('wb'
 for field, n in [('b8', 1), ('b8', 2), ('b16', 1), ('b32', 1), ('b32', 2), ('b32', 4), ('b64', 1), ('b64', 2)]:
     size = '' if n == 1 else f'v{n}.'
     CACHE[f'ld.global.nc.{size}{field}'] = (n, field)
+# Every other global cache-operator and .nc access that ptxas 13.5 takes for sm_121a (tests/ptx_cop_types):
+# b8, b64 and b128, vectors of b types, 32-byte v4 of 64-bit and v8 of 32-bit types, and .ca/.cg/.cs with .nc.
+# The operator and .nc change where a GB10 keeps the line, not the bytes.
+COP_TYPES = tuple(f'{v}{t}' for v in ('', 'v2.', 'v4.') for t in ('b8', 'u8', 's8', 'b16', 'u16', 's16', 'b32', 'u32',
+                                                                 's32', 'b64', 'u64', 's64', 'f32', 'f64')) + \
+    ('b128',) + tuple(f'v8.{t}' for t in ('b32', 'u32', 's32', 'f32'))
+# Plain ld.global.nc keeps its own type set: the displacement fixture of tests/ptx_global_nc_displacement counts it.
+for _head in ('ld.global.ca', 'ld.global.cg', 'ld.global.cs', 'ld.global.lu', 'ld.global.cv', 'ld.global.ca.nc', 'ld.global.cg.nc', 'ld.global.cs.nc',
+              'st.global.wb', 'st.global.cg', 'st.global.cs', 'st.global.wt'):
+    for _field in COP_TYPES:
+        _m = re.fullmatch(r'(?:v(\d)\.)?(\w+)', _field)
+        CACHE.setdefault(f'{_head}.{_field}', (int(_m[1] or 1), _m[2]))
 
 
 for direction, orders in (('ld', ('relaxed', 'acquire')), ('st', ('relaxed', 'release'))):
@@ -1081,6 +1122,13 @@ WIDE_INT_DESTS = {
     for sat in ('', '.sat') for dest in ('s8', 'u8', 's16', 'u16') for source in ('s32', 'u32')
 }
 
+# Integer cvt with an 8-bit source or destination type takes any register at least as wide as each
+# type (tests/ptx_cvt_byte_regs: all 288 such register shapes on GB10). The source is the low bits
+# of its register; the destination is extended to its register by the signedness of its type.
+BYTE_INT_CVT = {op: dest.startswith('s') for op in dict(integer_conversions())
+                for dest, source in [op.split('.')[-2:]] if '8' in (dest[1:], source[1:])}
+REG_WIDTH = {'b': 8, 'h': 16, 'r': 32, 'l': 64}
+
 
 
 # Scalar signed or unsigned 16-bit integers to FP16/BF16.
@@ -1135,6 +1183,12 @@ def integer_arithmetic_forms():
     yield 'mad24.hi.sat.s32', ('rrrr', f'{ns}mad24_hi_sat_s32')
     yield 'min.relu.s32', ('rrr', f'{ns}min_relu_s32')
     yield 'max.relu.s32', ('rrr', f'{ns}max_relu_s32')
+    # SIMD video add and subtract with every lane of d written, as a GB10 gives them (tests/ptx_video_simd_add).
+    for op, bits, sub, sats in (('vadd2', 16, 'false', ('', '.sat')), ('vsub2', 16, 'true', ('',)),
+                                ('vadd4', 8, 'false', ('', '.sat')), ('vsub4', 8, 'true', ('',))):
+        for t in ('u32', 's32'):
+            for sat in sats:
+                yield f'{op}.{t}.{t}.{t}{sat}', ('rrrr', f'::emu::ptx::video::simd_add<{bits}, {str(t[0] == "s").lower()}, {sub}, {str(bool(sat)).lower()}>')
 
 
 INT_ARITH = dict(integer_arithmetic_forms())
@@ -1453,7 +1507,8 @@ ATOM_SCALAR = atom_scalar_forms()
 
 
 def mem_order_forms():
-    """All 396 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 memory-ordered ld/st forms."""
+    """All 528 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 memory-ordered ld/st forms of global, shared and shared::cta memory. .cluster
+    orders as .gpu does here: one device, and a cluster is in it. The 44 forms of shared::cluster are not here."""
     table = {}
     types = [
         ('b16', 'h', '::uint16_t'), ('u16', 'h', '::uint16_t'), ('s16', 'h', '::uint16_t'),
@@ -1463,7 +1518,7 @@ def mem_order_forms():
     for dirm, sems in [('ld', [('relaxed', '::emu::ptx::memorder::Order::Relaxed'), ('acquire', '::emu::ptx::memorder::Order::Acquire')]),
                        ('st', [('relaxed', '::emu::ptx::memorder::Order::Relaxed'), ('release', '::emu::ptx::memorder::Order::Release')])]:
         for sem, order in sems:
-            for scope in ('cta', 'gpu', 'sys'):
+            for scope in ('cta', 'cluster', 'gpu', 'sys'):
                 for sp in ('global', 'shared', 'shared::cta'):
                     shared = sp != 'global'
                     for t, k, raw in types:
@@ -1679,6 +1734,9 @@ class Program:
         reg = self.regs.get(token)
         if (reg and reg.readable and kind in ('b', 'h') and reg.kind in ('r', 'l')
                 and self.op in WIDE_INT_SOURCES):
+            return f'{TYPES[kind]}({reg.name})'
+        if (reg and reg.readable and self.op in BYTE_INT_CVT and kind in REG_WIDTH and reg.kind in REG_WIDTH
+                and REG_WIDTH[reg.kind] > REG_WIDTH[kind]):
             return f'{TYPES[kind]}({reg.name})'
         require(reg and reg.kind == kind and reg.readable, f'expected initialized {kind} register, got {token}')
         return reg.name
@@ -1964,7 +2022,8 @@ class Program:
         require(len(args) == 2, 'expected a register or vector and an address')
         load = self.op.startswith('ld.')
         value, address = args if load else args[::-1]
-        ptr = (self.global_nc_address(address) if self.op.startswith('ld.global.nc.')
+        ptr = (self.global_nc_address(address) if self.op.startswith(('ld.global.nc.', 'ld.global.ca.nc.', 'ld.global.cg.nc.',
+                                                                       'ld.global.cs.nc.'))
                else self.address(address, 'l'))
         entry = self.op in ENTRY_PARAM_LD
         n, field = ENTRY_PARAM_LD[self.op] if entry else CACHE[self.op]
@@ -2176,7 +2235,9 @@ class Program:
         else:
             arg_val = self.read(args[1] if is_red else args[2], vk)
             sgn = 'true' if signed else 'false'
-            call = f'{ns}rmw<{ty}, {ns}Op::{enum_name}, {sgn}, {sh}, {ord_expr}>({ptr}, {arg_val})'
+            # red has no result to wait on: only atom counts as a load for emu::polled.
+            fn = 'rmw_once' if is_red else 'rmw'
+            call = f'{ns}{fn}<{ty}, {ns}Op::{enum_name}, {sgn}, {sh}, {ord_expr}>({ptr}, {arg_val})'
             if is_red:
                 self.code.append(f'(void){call};')
             else:
@@ -2685,20 +2746,23 @@ class Program:
                 policy()
             emit(f'prefetch({self.spot(args[0], "")}, {self.word(args[1])})')
             return True
-        m = re.fullmatch(r'(st\.async\.weak|red\.async\.relaxed\.cluster)((?:\.(?:shared::cluster|' + COMPLETE + r')){2})\.([\w.]+)', op)
-        if m and sorted(m[2][1:].split('.')) == [COMPLETE, 'shared::cluster']:
+        m = re.fullmatch(r'(st\.async(?:\.weak)?(\.cluster)?|red\.async\.relaxed\.cluster)((?:\.(?:shared::cluster|' + COMPLETE + r'))+)\.([\w.]+)', op)
+        if m and sorted(m[3][1:].split('.')) in ([COMPLETE], [COMPLETE, 'shared::cluster']):
             store = m[1].startswith('st')
-            if m[3] not in (STORES if store else IN_CLUSTER | {'add.s64'}):
+            if m[4] not in (STORES if store else IN_CLUSTER | {'add.s64'}):
                 return False
+            require(not m[2], f'{op}: PTX has st.async with an mbarrier but without a scope. ptxas 13.5 takes .cluster for an sm_121a, but it is not PTX')
             require(len(args) == 3, 'wrong operand count')
-            to, word = cluster(args[0]), cluster(args[2])
+            # Without .shared::cluster both addresses are generic ones, of 64 bits, as they come from mapa.u64.
+            at = cluster if 'shared::cluster' in m[3] else (lambda token: self.spot(token, ''))
+            to, word = at(args[0]), at(args[2])
             if store:
-                n, kind = STORES[m[3]]
+                n, kind = STORES[m[4]]
                 items = [args[1]] if n == 1 else self.vector(args[1], n)
-                values = ', '.join(self.raw(x, {'r': 'rf', 'l': 'ld'}[kind]) for x in items)
+                values = ', '.join(self.read(x, 'q') if kind == 'q' else self.raw(x, {'r': 'rf', 'l': 'ld'}[kind]) for x in items)
                 self.code.append(f'{{ const {TYPES[kind]} value[] = {{{values}}}; {ns}store({to}, value, {word}); }}')
             else:
-                emit(f'reduce_one<{BULK_OPS[m[3]]}>({to}, {self.raw(args[1], "l" if m[3].endswith("64") else "r")}, {word})')
+                emit(f'reduce_one<{BULK_OPS[m[4]]}>({to}, {self.raw(args[1], "l" if m[4].endswith("64") else "r")}, {word})')
             return True
         m = re.fullmatch(r'cp\.(reduce\.)?async\.bulk\.(global\.shared::cta|shared::(?:cta|cluster)\.global|shared::cluster\.shared::cta)\.(.+)', op)
         if not m:
@@ -2935,13 +2999,11 @@ class Program:
         sizes = []
         for token in args[2:]:
             literal = re.fullmatch(r'0|[1-9][0-9]{0,9}|0[xX][0-9a-fA-F]{1,8}', token)
-            reg = self.regs.get(token)
-            sizes.append((int(token, 0) if literal else None, bool(literal) or bool(reg and reg.kind == 'n'),
-                          self.word(token)))
-        (primary, _, primary_code), (total, known, total_code) = sizes
+            sizes.append((int(token, 0) if literal else None, self.word(token)))
+        (primary, primary_code), (total, total_code) = sizes
         if primary is not None and total is not None:
             require(primary <= total, 'primary size above total size')  # ptxas refuses it
-        self.write(args[0], 'l', f'{ns}range({base}, {address}, {primary_code}, {total_code}, {str(known).lower()})')
+        self.write(args[0], 'l', f'{ns}range({base}, {address}, {primary_code}, {total_code})')
 
     def raw(self, token, allowed):
         """The bits of a register, or of a constant 0f… where a register may be FP32."""
@@ -3022,8 +3084,36 @@ class Program:
     # The type of the surface, and where x, y and z are among the coordinates. A layer is z. A name of three dimensions or a layer of two has one number more
     SURFACES = {'1d': ('1D', 1, (0, None, None)), '2d': ('2D', 2, (0, 1, None)), '3d': ('3D', 4, (0, 1, 2)), 'a1d': ('1DLayered', 2, (1, None, 0)), 'a2d': ('2DLayered', 4, (1, 2, 0))}
 
+    # sured.b: the operations and operand types that ptxas 13.5 takes for an sm_121a, with the C type of each
+    REDUCTIONS = {('add', 'u32'): '::uint32_t', ('add', 's32'): '::uint32_t', ('add', 'u64'): '::uint64_t',
+                  **{(op, t): c for op in ('min', 'max') for t, c in (('u32', '::uint32_t'), ('s32', '::int32_t'), ('u64', '::uint64_t'), ('s64', '::int64_t'))},
+                  ('and', 'b32'): '::uint32_t', ('or', 'b32'): '::uint32_t'}
+
+    def reduction(self, args):
+        """sured.b with a surface object, at a byte offset as a GB10 has it. tests/ptx_surface_reduce/README.md has the rules."""
+        m = re.fullmatch(r'sured\.b\.(add|min|max|and|or)\.(1d|2d|3d)\.([us](?:32|64)|b32)\.(trap|clamp|zero)', self.op)
+        require(m and (m[1], m[3]) in self.REDUCTIONS, 'unsupported opcode')
+        op, geometry, ctype, mode = m[1], m[2], self.REDUCTIONS[m[1], m[3]], m[4]
+        require(len(args) == 2, 'wrong operand count')
+        found = re.fullmatch(r'\[\s*(%?\w+)\s*,\s*(\{[^{}]*\}|%?\w+)\s*\]', args[0])
+        require(found, 'expected [surface object, {coordinates}]')
+        at = self.group(found[2]) if found[2][0] == '{' else [found[2]]
+        kind, size, order = self.SURFACES[geometry]
+        require(len(at) == size, 'wrong number of coordinates')
+        at = [self.word(x) for x in at]
+        where = ', '.join('0u' if i is None else at[i] for i in order)
+        wide = m[3].endswith('64')
+        reg = self.regs.get(args[1])
+        require(reg and reg.kind == ('l' if wide else 'r'), f'expected a register of {"l" if wide else "r"}, got {args[1]}')
+        value = f'{ctype}({self.read(args[1], reg.kind)})'
+        self.code.append(f'::emu::ptx::surface::reduce<::emu::ptx::surface::k{op.capitalize()}>({self.read(found[1], "l")}, '
+                         f'::emu::ptx::surface::k{kind}, {where}, ::cudaBoundaryMode{mode.capitalize()}, {value});')
+        return True
+
     def surface(self, args):
-        """suld.b and sust.b with a surface object: bytes as they are. False for another instruction."""
+        """suld.b and sust.b with a surface object: bytes as they are, and sured.b. False for another instruction."""
+        if self.op.startswith('sured.b.'):
+            return self.reduction(args)
         m = re.fullmatch(r'su(ld|st)\.b\.(1d|2d|3d|a1d|a2d)(?:\.v([24]))?\.b(8|16|32|64)\.(trap|clamp|zero)', self.op)
         if not m:
             return False
@@ -3231,6 +3321,16 @@ class Program:
 
     def instruction(self, args):
         op = self.op
+        plain = async_global(op)
+        if plain:
+            require(plain[0], plain[1])
+            require(not any(arg.startswith('[') and '+' in arg for arg in args), f'{op}: an address with an offset is not lowered, as on {plain[0]}')
+            self.op = plain[0]
+            try:
+                self.instruction(args)
+            finally:
+                self.op = op
+            return
         base = None if op in CACHE or op in LOADS or op in GLOBAL_LDST or op in GENERIC else hinted_base(op)
         if base:
             if '.L2::cache_hint' in op:
@@ -3283,6 +3383,10 @@ class Program:
                 kind = dest.kind
                 signed = str(WIDE_INT_DESTS[op]).lower()
                 value = f'::emu::ptx::cvtint::extend<{TYPES[kind]}, {signed}>({value})'
+            elif (op in BYTE_INT_CVT and dest and dest.kind in REG_WIDTH and kind in REG_WIDTH
+                  and REG_WIDTH[dest.kind] > REG_WIDTH[kind]):
+                kind = dest.kind
+                value = f'::emu::ptx::cvtint::extend<{TYPES[kind]}, {str(BYTE_INT_CVT[op]).lower()}>({value})'
             self.write(args[0], kind, value)
         elif op in BIT_OPS:
             self.bit_operation(args)

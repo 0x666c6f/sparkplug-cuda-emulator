@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_kind_unorm texture_kind_unorm_installed)
+add_executable(texture_kind_unorm_replay tests/texture_kind_unorm/replay.cpp)
+target_link_libraries(texture_kind_unorm_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_kind_unorm COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_kind_unorm/check.py" "$<TARGET_FILE:texture_kind_unorm_replay>")
+add_test(NAME texture_kind_unorm_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_kind_unorm/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_kind_unorm PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_kind_unorm_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

@@ -7,7 +7,7 @@
 #include <cuda_runtime.h>
 #include <cuda.h>
 
-#include <cassert>
+#include "check.h"
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -22,8 +22,8 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
 
   cudaChannelFormatDesc desc = cudaCreateChannelDesc(32, 0, 0, 0, cudaChannelFormatKindUnsigned);
   cudaArray_t arr = nullptr;
-  assert(cudaMalloc3DArray(&arr, &desc, make_cudaExtent(width, 0, layers), cudaArrayLayered) == cudaSuccess);
-  assert(arr != nullptr);
+  CHECK_RUNTIME(cudaMalloc3DArray(&arr, &desc, make_cudaExtent(width, 0, layers), cudaArrayLayered) == cudaSuccess);
+  CHECK_RUNTIME(arr != nullptr);
 
   // Initialize array with known sentinel pattern via standard host upload (ysize=1)
   std::vector<uint8_t> init_buf(pitch * layers, 0xAA);
@@ -37,14 +37,14 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
     p.dstArray = arr;
     p.extent = make_cudaExtent(width, 1, layers);
     p.kind = cudaMemcpyHostToDevice;
-    assert(cudaMemcpy3D(&p) == cudaSuccess);
+    CHECK_RUNTIME(cudaMemcpy3D(&p) == cudaSuccess);
   }
 
   std::vector<uint8_t> host_buf(total_bytes, 0x55);
   void* dev_buf = nullptr;
   if (is_device_ptr) {
-    assert(cudaMalloc(&dev_buf, total_bytes) == cudaSuccess);
-    assert(cudaMemset(dev_buf, 0x55, total_bytes) == cudaSuccess);
+    CHECK_RUNTIME(cudaMalloc(&dev_buf, total_bytes) == cudaSuccess);
+    CHECK_RUNTIME(cudaMemset(dev_buf, 0x55, total_bytes) == cudaSuccess);
   }
 
   const size_t expected_layer_stride = is_device_ptr ? pitch : (pitch * ysize);
@@ -57,7 +57,7 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
       for (size_t x = 0; x < width; ++x) row[x] = static_cast<uint32_t>(0x2000u + z * 0x100u + x);
     }
     if (is_device_ptr) {
-      assert(cudaMemcpy(dev_buf, staging.data(), total_bytes, cudaMemcpyHostToDevice) == cudaSuccess);
+      CHECK_RUNTIME(cudaMemcpy(dev_buf, staging.data(), total_bytes, cudaMemcpyHostToDevice) == cudaSuccess);
     } else {
       host_buf = staging;
     }
@@ -67,7 +67,7 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
     p.dstArray = arr;
     p.extent = make_cudaExtent(width, 1, layers);
     p.kind = kind;
-    assert(cudaMemcpy3D(&p) == cudaSuccess);
+    CHECK_RUNTIME(cudaMemcpy3D(&p) == cudaSuccess);
 
     // Read back with ysize=1 host copy and verify all 3 layers match
     std::vector<uint8_t> readback(pitch * layers, 0);
@@ -76,7 +76,7 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
     rb.dstPtr = make_cudaPitchedPtr(readback.data(), pitch, width, 1);
     rb.extent = make_cudaExtent(width, 1, layers);
     rb.kind = cudaMemcpyDeviceToHost;
-    assert(cudaMemcpy3D(&rb) == cudaSuccess);
+    CHECK_RUNTIME(cudaMemcpy3D(&rb) == cudaSuccess);
 
     for (size_t z = 0; z < layers; ++z) {
       const uint32_t* row = reinterpret_cast<const uint32_t*>(readback.data() + z * pitch);
@@ -85,7 +85,7 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
         if (row[x] != want) {
           std::fprintf(stderr, "upload mismatch dev=%d kind=%d z=%zu x=%zu got=0x%x want=0x%x\n",
                        (int)is_device_ptr, (int)kind, z, x, row[x], want);
-          assert(false);
+          CHECK_RUNTIME(false);
         }
       }
     }
@@ -95,11 +95,11 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
     p.dstPtr = make_cudaPitchedPtr(is_device_ptr ? dev_buf : host_buf.data(), pitch, width, ysize);
     p.extent = make_cudaExtent(width, 1, layers);
     p.kind = kind;
-    assert(cudaMemcpy3D(&p) == cudaSuccess);
+    CHECK_RUNTIME(cudaMemcpy3D(&p) == cudaSuccess);
 
     std::vector<uint8_t> check_buf(total_bytes, 0);
     if (is_device_ptr) {
-      assert(cudaMemcpy(check_buf.data(), dev_buf, total_bytes, cudaMemcpyDeviceToHost) == cudaSuccess);
+      CHECK_RUNTIME(cudaMemcpy(check_buf.data(), dev_buf, total_bytes, cudaMemcpyDeviceToHost) == cudaSuccess);
     } else {
       check_buf = host_buf;
     }
@@ -111,18 +111,18 @@ static void check_1d_layered_copy_side(bool is_device_ptr, bool is_upload, cudaM
         if (row[x] != want) {
           std::fprintf(stderr, "download mismatch dev=%d kind=%d z=%zu x=%zu got=0x%x want=0x%x\n",
                        (int)is_device_ptr, (int)kind, z, x, row[x], want);
-          assert(false);
+          CHECK_RUNTIME(false);
         }
       }
     }
     // Verify the wrong stride for z=1 was NOT overwritten
     const size_t wrong_stride = is_device_ptr ? (pitch * ysize) : pitch;
     const uint32_t* wrong_row = reinterpret_cast<const uint32_t*>(check_buf.data() + wrong_stride);
-    assert(wrong_row[0] == 0x55555555u);
+    CHECK_RUNTIME(wrong_row[0] == 0x55555555u);
   }
 
-  if (dev_buf) assert(cudaFree(dev_buf) == cudaSuccess);
-  assert(cudaFreeArray(arr) == cudaSuccess);
+  if (dev_buf) CHECK_RUNTIME(cudaFree(dev_buf) == cudaSuccess);
+  CHECK_RUNTIME(cudaFreeArray(arr) == cudaSuccess);
 }
 
 int main() {

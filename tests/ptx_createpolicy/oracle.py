@@ -11,7 +11,8 @@ M64 = (1 << 64) - 1
 PRIMARY = {'evict_unchanged': 0, 'evict_first': 1, 'evict_last': 2, 'evict_normal': 3}
 FORMS = [(p, s) for p in ('evict_last', 'evict_normal', 'evict_first', 'evict_unchanged')
          for s in ('', 'evict_first', 'evict_unchanged')]
-# The first total of each block-size class: at run time (GB10, all 2^32 totals) and when ptxas folds a literal.
+# The first total of each block-size class: at run time (GB10, all 2^32 totals) and when ptxas folds a known total.
+# Between the two the word depends on the compilation (compiled.tsv), and the emulator stops.
 RUN = (0x80001, 0x100002, 0x200003, 0x400006, 0x80000b, 0x1000016, 0x200002b, 0x4000055, 0x80000a9,
        0x10000151, 0x200002a1, 0x40000541, 0x80000a81)
 FOLD = (0x80001, 0x100001, 0x200002, 0x400003, 0x800006, 0x100000b, 0x2000016, 0x400002c, 0x8000058,
@@ -151,18 +152,16 @@ def row(i):
     return words + [address, s]
 
 
-LITERAL_TOTALS = [0, 1, 4096] + [s + d for s in (
-    0x80001, 0x100001, 0x100002, 0x200002, 0x200003, 0x400003, 0x400006, 0x800006, 0x80000b, 0x100000b,
-    0x1000016, 0x2000016, 0x200002b, 0x400002c, 0x4000055, 0x8000058, 0x80000a9, 0x100000b0, 0x10000151,
-    0x20000160, 0x200002a1, 0x400002c0, 0x40000541, 0x80000580, 0x80000a81) for d in (-1, 0, 1)] + [0xffffffff]
+LITERAL_TOTALS = [0, 1, 4096] + [t for f, r in zip(FOLD, RUN) for t in (f - 1, r, r + 1)] + [0xffffffff]
+assert not any(folded_differently(t) for t in LITERAL_TOTALS)
 ADDRESSES = (0, 0x7f1234567000, 0xfedc89abcdef, M64)
 
 
 def literals(address):
-    """The literal panel of policy.cu for one address: evict_last with evict_first, folded by ptxas."""
+    """The literal panel of policy.cu for one address: evict_last with evict_first."""
     form = FORMS.index(('evict_last', 'evict_first'))
     head = [fractional(FORMS.index(('evict_normal', 'evict_first')), 0x3f800000),
             fractional(FORMS.index(('evict_last', '')), f32_bits(0.5)),
             fractional(FORMS.index(('evict_first', '')), 0x3d800000),
             fractional(FORMS.index(('evict_unchanged', 'evict_first')), f32_bits(0.06251))]
-    return head + [range_word(form, address, min(t, 1), t, FOLD) for t in LITERAL_TOTALS]
+    return head + [range_word(form, address, min(t, 1), t) for t in LITERAL_TOTALS]

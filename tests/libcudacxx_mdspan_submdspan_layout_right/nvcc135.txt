@@ -1,0 +1,3 @@
+# nvcc 13.5 (V13.5.79, CCCL 3.5.0), host build of submdspan.cu: SHA-256 of the words, then the layout codes of the 10 results (1 layout_right, 2 layout_left, 3 layout_stride)
+f93dc9638f5b45d64f032f0c1a199afa9ffd0849dc977d20ebf11a58abca2e74
+3 3 3 1 1 3 3 3 1 1

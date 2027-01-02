@@ -144,6 +144,16 @@ extern "C" cudaError_t CUDARTAPI cudaLaunchKernel_ptsz(
   return launch_basic(func, grid, block, args, shared, stream ? stream : cudaStreamPerThread);
 }
 
+/* The cluster occupancy queries by CUDA's C names, for a kernel as `const void*`: the answers of emu::cluster_occupancy (launch_ex.h,
+ * GPU gate 2367). A null configuration stops, where a GB10 crashes. */
+extern "C" cudaError_t CUDARTAPI cudaOccupancyMaxPotentialClusterSize(int* clusterSize, const void* func, const cudaLaunchConfig_t* launchConfig) {
+  return emu::cluster_occupancy(func, launchConfig, clusterSize, false);
+}
+
+extern "C" cudaError_t CUDARTAPI cudaOccupancyMaxActiveClusters(int* numClusters, const void* func, const cudaLaunchConfig_t* launchConfig) {
+  return emu::cluster_occupancy(func, launchConfig, numClusters, true);
+}
+
 extern "C" cudaError_t CUDARTAPI cudaFuncGetName(const char** name, const void* func) {
   using emu::rt::record_error;
   if (emu::launching() || emu::rt::in_host_callback())

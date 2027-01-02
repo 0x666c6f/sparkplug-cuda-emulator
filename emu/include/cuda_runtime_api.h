@@ -47,6 +47,11 @@ extern cudaError_t CUDARTAPI cudaDeviceGetSharedMemConfig(enum cudaSharedMemConf
 extern cudaError_t CUDARTAPI cudaDeviceSetSharedMemConfig(enum cudaSharedMemConfig config);
 extern cudaError_t CUDARTAPI cudaRuntimeGetVersion(int* runtimeVersion);
 extern cudaError_t CUDARTAPI cudaDriverGetVersion(int* driverVersion);
+/* The last error of this host thread, and in a kernel of the GPU thread (emu/last_error.cpp); the GB10's device answers (emu/device_queries.cpp). */
+extern cudaError_t CUDARTAPI cudaGetLastError(void);
+extern cudaError_t CUDARTAPI cudaPeekAtLastError(void);
+extern cudaError_t CUDARTAPI cudaGetDeviceProperties(struct cudaDeviceProp* prop, int device);
+extern cudaError_t CUDARTAPI cudaDeviceGetAttribute(int* value, enum cudaDeviceAttr attr, int device);
 extern cudaError_t CUDARTAPI cudaDeviceCanAccessPeer(int* canAccessPeer, int device, int peerDevice);
 extern cudaError_t CUDARTAPI cudaDeviceGetPCIBusId(char* pciBusId, int len, int device);
 extern cudaError_t CUDARTAPI cudaDeviceGetByPCIBusId(int* device, const char* pciBusId);
@@ -66,6 +71,22 @@ extern cudaError_t CUDARTAPI cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFl
     int* numBlocks, const void* func, int blockSize, size_t dynamicSMemSize, unsigned int flags);
 extern cudaError_t CUDARTAPI cudaOccupancyAvailableDynamicSMemPerBlock(
     size_t* dynamicSmemSize, const void* func, int numBlocks, int blockSize);
+/* CUDA's driver_types.h declares the launch configuration; here it is with the cluster occupancy queries, for C callers too. */
+#pragma push_macro("gridDim")
+#pragma push_macro("blockDim")
+#undef gridDim
+#undef blockDim
+typedef struct cudaLaunchConfig_st {
+  struct dim3 gridDim, blockDim;
+  size_t dynamicSmemBytes;
+  cudaStream_t stream;
+  cudaLaunchAttribute* attrs;
+  unsigned numAttrs;
+} cudaLaunchConfig_t;
+#pragma pop_macro("blockDim")
+#pragma pop_macro("gridDim")
+extern cudaError_t CUDARTAPI cudaOccupancyMaxPotentialClusterSize(int* clusterSize, const void* func, const cudaLaunchConfig_t* launchConfig);
+extern cudaError_t CUDARTAPI cudaOccupancyMaxActiveClusters(int* numClusters, const void* func, const cudaLaunchConfig_t* launchConfig);
 
 #ifdef CUDA_API_PER_THREAD_DEFAULT_STREAM
 #define cudaLaunchKernel cudaLaunchKernel_ptsz

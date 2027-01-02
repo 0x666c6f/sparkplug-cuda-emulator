@@ -159,7 +159,17 @@ cudaError_t invoke_basic(const void* address, dim3 grid, dim3 block, size_t shar
   }
   auto kernel = reinterpret_cast<void (*)(K...)>(const_cast<void*>(address));
   dim3 declared{};
-  if (declared_cluster_dims(address, declared)) return cudaErrorNotSupported;
+  if (declared_cluster_dims(address, declared)) {
+    /* The kernel's __cluster_dims__ give the cluster, as on a GB10 (tests/cluster_dims_basic_launch), which refuses a
+       grid of partial clusters and more than 8 blocks without cudaFuncAttributeNonPortableClusterSizeAllowed. */
+    const bool wide = non_portable_clusters(address);
+    if (grid.x % declared.x || grid.y % declared.y || grid.z % declared.z || (!wide && declared.x * declared.y * declared.z > 8))
+      return cudaErrorInvalidClusterSize;
+    [&](K... values) {
+      run_grid(grid, block, declared, shared, [=] { kernel(values...); }, wide, dim3(0, 0, 0));
+    }(*static_cast<const K*>(args[I])...);
+    return cudaSuccess;
+  }
   [&](K... values) {
     if (cooperative)
       run_cooperative_grid(grid, block, shared, [=] { kernel(values...); });

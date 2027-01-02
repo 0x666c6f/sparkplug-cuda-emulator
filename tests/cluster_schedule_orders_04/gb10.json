@@ -1,0 +1,58 @@
+{
+ "cluster_dsmem_scalar_atomic_bitwise_return": {
+  "gate": "2170",
+  "golden": "gb10-2170.txt",
+  "records": 8,
+  "sha256": "20b37de6c2dc4b76623324ecccf4c5044b4bddb92c5f2418a57c19d94b618700",
+  "summary": "cluster_dsmem_scalar_atomic_bitwise_return: 4 old values, 4 final words, 20 unchanged words"
+ },
+ "cluster_dsmem_rank_remap_write_vector_stride": {
+  "gate": "1990",
+  "golden": "gb10-1990.txt",
+  "records": 16,
+  "sha256": "a5941dad94ad344755eaeea8b58398019e6c34ceb5906efc6cbcc75e36d9ae63",
+  "summary": "cluster_dsmem_rank_remap_write_vector_stride: 48 vectors per stream, 3072 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_vector_store_start_boundary": {
+  "gate": "2099",
+  "golden": "gb10-2099.txt",
+  "records": 8,
+  "sha256": "4660ea8f61a8708ed4f7ca0d5e339a40a3c3fdc6c6f12194bbbb79281b88b102",
+  "summary": "cluster_dsmem_rank_remap_vector_store_start_boundary: 4 boundary vectors, 1984 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_vector_store_alignment": {
+  "gate": "2048",
+  "golden": "gb10-2048.txt",
+  "records": 8,
+  "sha256": "1034e3f7c9d9cdaaea059574fd8e81b67135ede3014d13d138dadbc3f71d4cb2",
+  "summary": "cluster_dsmem_rank_remap_vector_store_alignment: 4 boundary vectors, 1984 untouched bytes"
+ },
+ "cluster_dsmem_rank_remap_vector_load_start_boundary": {
+  "gate": "2068",
+  "golden": "gb10-2068.txt",
+  "records": 8,
+  "sha256": "a29a9e48fb8e4c05816b9989626352c02fa73e0a482c13947f6428e74aa261f9",
+  "summary": "cluster_dsmem_rank_remap_vector_load_start_boundary: 4 boundary vectors, 64 remote guard bytes, 2048 unchanged local bytes"
+ },
+ "cluster_dsmem_rank_remap_vector_load_end_boundary": {
+  "gate": "2032",
+  "golden": "gb10-2032.txt",
+  "records": 8,
+  "sha256": "0d00cd527fce86e09d4783302765ffdd76aa6b2ff6814a21de5d9a0dd4570d99",
+  "summary": "cluster_dsmem_rank_remap_vector_load_end_boundary: 4 boundary vectors, 64 remote guard bytes, 2048 unchanged local bytes"
+ },
+ "cluster_dsmem_rank_remap_u64_atomic_add": {
+  "gate": "2263",
+  "golden": "gb10-2263.txt",
+  "records": 8,
+  "sha256": "936c7fff03996b0dc3507218d4da930e45ba2a3712a21c15b3588fa76f149c90",
+  "summary": "cluster_dsmem_rank_remap_u64_atomic_add: 4 old values, 4 carried final words, 20 unchanged words; wrong-peer control rejected 4 old values and 4 final words"
+ },
+ "cluster_dsmem_rank_remap_scalar_atomic_return": {
+  "gate": "2149",
+  "golden": "gb10-2149.txt",
+  "records": 8,
+  "sha256": "2101c6d8395a2851b11dd837234e2640bd7df43e9613839154ebafec51c4adcf",
+  "summary": "cluster_dsmem_rank_remap_scalar_atomic_return: 4 old values, 4 final words, 20 unchanged words"
+ }
+}

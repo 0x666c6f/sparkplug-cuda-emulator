@@ -1,0 +1,9 @@
+# GB10, CUDA 13.5 (V13.5.79), sm_121a, driver 580.196.07, gpuq gate job 2465: spin FORM printed out, two runs each
+0 42
+1 42
+2 42
+3 42
+4 42
+5 42
+6 42
+7 42

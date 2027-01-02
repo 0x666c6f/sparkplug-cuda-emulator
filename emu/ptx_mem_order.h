@@ -25,12 +25,23 @@ inline Raw* resolve(uint64_t addr) {
   return static_cast<Raw*>(ptr);
 }
 
+/* What emu::polled needs of one load: the host address of the word and its bits. */
+template <class Raw>
+inline void polled_value(const Raw* ptr, const Raw& v) {
+  uint64_t sum = 0;
+  unsigned char b[sizeof(Raw)];
+  __builtin_memcpy(b, &v, sizeof b);
+  for (unsigned char x : b) sum = sum * 257 + x;
+  ::emu::polled(uint64_t(uintptr_t(ptr)), sum);
+}
+
 template <class Out, class Raw, bool Shared, Order Ord>
 inline Out load(uint64_t addr) {
   static_assert(sizeof(Out) == sizeof(Raw), "load carrier width mismatch");
   Raw* ptr = resolve<Raw, Shared>(addr);
   Raw bits_val = 0;
   __atomic_load(ptr, &bits_val, static_cast<int>(Ord));
+  polled_value(ptr, bits_val);   // a load in a loop that waits gives the other warps their turn
   return ::emu::bits<Out>(bits_val);
 }
 

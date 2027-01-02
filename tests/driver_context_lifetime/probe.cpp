@@ -62,12 +62,19 @@ int main() {
   int number = 9;
   void* p = nullptr;
   size_t v = 0;
-  printf("before cuInit %d %d %d %d %d\n", cuCtxPopCurrent(&x), cuCtxPushCurrent(nullptr), cuCtxSetCurrent(nullptr),
-         cuCtxGetCurrent(&x), cuDevicePrimaryCtxRelease(0));
+  {  // each call in its own statement, in this order: argument order is unspecified
+    const int pop = cuCtxPopCurrent(&x), push = cuCtxPushCurrent(nullptr), set = cuCtxSetCurrent(nullptr);
+    const int get = cuCtxGetCurrent(&x), release = cuDevicePrimaryCtxRelease(0);
+    printf("before cuInit %d %d %d %d %d\n", pop, push, set, get, release);
+  }
   OK(cuInit(0));
   printf("pop from nothing %d", cuCtxPopCurrent(&x));
-  printf(" output %s %d, push none %d, release %d reset %d active %d\n", x == reinterpret_cast<CUcontext>(8) ? "kept" : "written",
-         cuCtxPopCurrent(nullptr), cuCtxPushCurrent(nullptr), cuDevicePrimaryCtxRelease(0), cuDevicePrimaryCtxReset(0), active());
+  {
+    const char* output = x == reinterpret_cast<CUcontext>(8) ? "kept" : "written";
+    const int pop = cuCtxPopCurrent(nullptr), push = cuCtxPushCurrent(nullptr), release = cuDevicePrimaryCtxRelease(0);
+    const int reset = cuDevicePrimaryCtxReset(0), now = active();
+    printf(" output %s %d, push none %d, release %d reset %d active %d\n", output, pop, push, release, reset, now);
+  }
 
   OK(cuDevicePrimaryCtxSetFlags(0, CU_CTX_SCHED_YIELD));
   OK(cuDevicePrimaryCtxRetain(&P, 0));
@@ -255,8 +262,11 @@ int main() {
   }
   OK(cuDevicePrimaryCtxRetain(&x, 0));
   OK(cuDevicePrimaryCtxReset(0));
-  printf("others after a reset %d %d %s %s\n", cuStreamSynchronize(streams[0]), cuEventQuery(events[1]),
-         context_of(memory[0]).c_str(), context_of(memory[1]).c_str());
+  {
+    const int sync = cuStreamSynchronize(streams[0]), query = cuEventQuery(events[1]);
+    const std::string first = context_of(memory[0]), second = context_of(memory[1]);
+    printf("others after a reset %d %d %s %s\n", sync, query, first.c_str(), second.c_str());
+  }
   OK(cuDevicePrimaryCtxRetain(&x, 0));
   put("P");
   OK(cuStreamCreate(&streams[2], 0));

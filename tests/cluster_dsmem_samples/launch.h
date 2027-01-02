@@ -10,6 +10,7 @@
 #define CUDA_EMU_ATOMICS
 #include <cooperative_groups.h>
 #include "launch_ex.h"
+#include "device_names.h"
 #include "shared_races.h"
 #else
 #include <cooperative_groups.h>
@@ -68,7 +69,7 @@ std::vector<Out> launch(void (*region)(), void (*kernel)(Out*, const In*, P...),
 #else
   emu::blocks_together(cluster.x * cluster.y * cluster.z, region);
   region();
-  emu::non_portable_clusters(kernel, large);  // what cudaFuncSetAttribute(..., NonPortableClusterSizeAllowed, ...) sets
+  require(cudaFuncSetAttribute(kernel, cudaFuncAttributeNonPortableClusterSizeAllowed, large), "cluster size");
   if (cudaLaunchKernelEx(&cfg, kernel, out.data(), in.data(), args...) != cudaSuccess) {
     std::fputs("ERROR cluster launch failed\n", stderr);
     std::exit(2);

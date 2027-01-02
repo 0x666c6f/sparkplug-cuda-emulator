@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 
-// Group memcpy_async, wait and wait_prior over the emulator's pipeline
+// Group memcpy_async, wait and wait_prior (also the deprecated forms with a pipeline object) over the emulator's pipeline
 // primitives. The copy follows CUDA 13.5's partition of the bytes: an
 // inline (synchronous) part where the alignment or the memory spaces do not
 // allow cp.async, and 4-, 8- or 16-byte cp.async segments for the rest.
@@ -11,6 +11,7 @@
 // the device traps on a misaligned address.
 
 #include <cooperative_groups.h>
+#include <cuda_pipeline.h>
 #include <cuda_pipeline_primitives.h>
 
 #include <algorithm>
@@ -174,6 +175,25 @@ void wait_prior(const G& group) {
 template <class G>
 void wait(const G& group) {
   __pipeline_wait_prior(0);
+  group.sync();
+}
+
+// The forms with a pipeline object, deprecated in CUDA 13.5: the same copy of elements, committed through the pipeline.
+template <class G, class T>
+void memcpy_async(G& group, T* dst, size_t dst_count, const T* src, size_t src_count, nvcuda::experimental::pipeline& pipe) {
+  details::aligned_copy<alignof(T)>(group, dst, src, std::min(dst_count, src_count) * sizeof(T));
+  pipe.commit();
+}
+
+template <unsigned Stage, class G>
+void wait_prior(G& group, nvcuda::experimental::pipeline& pipe) {
+  pipe.wait_prior<Stage>();
+  group.sync();
+}
+
+template <class G>
+void wait(G& group, nvcuda::experimental::pipeline& pipe, size_t stage) {
+  pipe.wait(stage);
   group.sync();
 }
 }  // namespace cooperative_groups

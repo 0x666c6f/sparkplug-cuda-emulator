@@ -1,0 +1,65 @@
+{
+ "cluster_dsmem_rank_remap_reverse": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "757b0128782d7248cb6081e23016f886fffbae5340d3ba46a012e5bb378ae834",
+  "summary": "cluster_dsmem_rank_remap_reverse: 44 final payloads, 44 intermediate payloads, 176 remote guard words, 132 local words"
+ },
+ "cluster_dsmem_rank_remap_reverse_store": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "0c441b260674d481663f25f51b4566aafd0a5a6aa7d47bb13478861cc327aea0",
+  "summary": "cluster_dsmem_rank_remap_reverse_store: 44 blocks, 12 exact stores, 340 untouched words"
+ },
+ "cluster_dsmem_rank_remap_axis_store": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 32,
+  "sha256": "0b616fae31f083911fc9d41b49c08b9af45204437eeac98cad9b95ef456dd357",
+  "summary": "cluster_dsmem_rank_remap_axis_store: 32 blocks, 8 exact stores, 248 untouched words"
+ },
+ "cluster_dsmem_rank_remap_chain_three": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "eade58d7b770b39f7c59709adce58426b89255963609944aa9fbbb548e2115b9",
+  "summary": "cluster_dsmem_rank_remap_chain_three: 44 final payloads, 88 intermediate payloads, 264 remote guard words, 132 local words"
+ },
+ "cluster_dsmem_rank_remap_chain_three_store": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "d2544526f4bee09ee07c3bc8976da9950f8474a02d9e7f789f613bbcaa3390aa",
+  "summary": "cluster_dsmem_rank_remap_chain_three_store: 44 blocks, 12 exact stores, 340 untouched words"
+ },
+ "cluster_dsmem_rank_remap_interior_load": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "15de6c3f6860ec944eae9ca800902a6dbe2db2b16166509a7dda0c99183bc094",
+  "summary": "cluster_dsmem_rank_remap_interior_load: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_dsmem_rank_remap_interior_store": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 44,
+  "sha256": "947e0638434d4aba6f12ed70fcc1f213532dc50cfe4f109a82a8cb217cc2d278",
+  "summary": "cluster_dsmem_rank_remap_interior_store: 3 cases, 44 blocks, 0 mismatches"
+ },
+ "cluster_dsmem_rank_remap_xy_load": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 32,
+  "sha256": "38c43443a8e47c2e75d16b819ff2d6e91ddcacd3e9313456ab75d1ef9d2f58ba",
+  "summary": "cluster_dsmem_rank_remap_xy_load: 16 final payloads, 16 intermediate payloads, 64 remote guard words, 96 local words"
+ },
+ "cluster_dsmem_rank_remap_xy_store": {
+  "gate": "2639",
+  "golden": "gb10-2639.txt",
+  "records": 32,
+  "sha256": "c7ddf43e8090d779be24b92a2e5763ba718ceca4df7d84370ae5178bd590cf55",
+  "summary": "cluster_dsmem_rank_remap_xy_store: 32 blocks, 8 exact stores, 248 untouched words"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  3411,
+  3412,
+  3417,
+  3418
+ ],
+ "build": "gb10-probe (nvcc 13.5 -std=c++17 -O3 -arch=sm_121 --fmad=false) video_scalar_shift_secondary.cu",
+ "runs": "jobs 3417 and 3418 (58-form source, gb10-probe gate jobs): two fresh processes, byte-identical, equal to the digest; jobs 3411 and 3412 (96-form source, generate.py --all, same inputs): byte-identical, the same words for these 58 forms, the PTX ISA rule for none of the other 38",
+ "source": {
+  "video_scalar_shift_secondary.cu": "d169560692876e946c93dd80539e821497eeab13e6ee5af3034648ea07c00c32"
+ },
+ "sha256": {
+  "video_scalar_shift_secondary.out": "81f6cb847f5a78782262de573ca5566e8ab4262766aef2df0149b988baebe1f1"
+ },
+ "mutants": {
+  "vshr.u32.s32.u32.clamp.sat.add as vshr.u32.s32.u32.clamp.add": 8167,
+  "vshr.s32.u32.u32.wrap.sat.max as vshr.s32.u32.u32.wrap.max": 682,
+  "vshr.s32.s32.u32.clamp.add as vshr.s32.s32.u32.wrap.add": 8377,
+  "vshl.u32.u32.u32.wrap.add as vshl.u32.u32.u32.clamp.add": 9251,
+  "vshl.s32.s32.u32.clamp.min as vshl.s32.s32.u32.clamp.max": 16281,
+  "vshr.s32.s32.u32.wrap.max as vshr.s32.s32.u32.wrap.min": 16376,
+  "vshl.s32.s32.u32.wrap.add as vshl.s32.s32.u32.wrap.max": 15202,
+  "vshr.u32.u32.u32.clamp.add as vshr.u32.u32.u32.clamp.min": 16319,
+  "vshr.u32.u32.u32.wrap.min as vshl.u32.u32.u32.wrap.min": 13977,
+  "vshr.s32.u32.u32.clamp.min as vshr.s32.s32.u32.clamp.min": 4780
+ }
+}

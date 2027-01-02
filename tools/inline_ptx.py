@@ -1336,6 +1336,42 @@ MB_WAIT = {f'mbarrier.{name}{parity}{order}{space}.b64': (name == 'try_wait', bo
 MB_OPS = set(MB_ARRIVE) | set(MB_WAIT) | MB_INIT | MB_INVAL | MB_COPY | {'mbarrier.pending_count.b64'}
 
 
+# Scalar vshl and vshr with a secondary operation, as a GB10 gives them (tests/ptx_video_scalar_shift_secondary): 58 of
+# the 96 forms. The other 38 stay refused: a GB10 gives them other words than the PTX ISA rule (GB10 job 3411).
+VIDEO_SHIFT_SECONDARY_REFUSED = frozenset((
+    'vshl.u32.u32.u32.clamp.sat.add', 'vshl.u32.u32.u32.clamp.sat.min', 'vshl.u32.u32.u32.clamp.sat.max',
+    'vshl.u32.u32.u32.wrap.sat.add', 'vshl.u32.u32.u32.wrap.sat.min', 'vshl.u32.u32.u32.wrap.sat.max',
+    'vshl.u32.s32.u32.clamp.min', 'vshl.u32.s32.u32.clamp.max', 'vshl.u32.s32.u32.clamp.sat.add',
+    'vshl.u32.s32.u32.clamp.sat.min', 'vshl.u32.s32.u32.clamp.sat.max', 'vshl.u32.s32.u32.wrap.min',
+    'vshl.u32.s32.u32.wrap.max', 'vshl.u32.s32.u32.wrap.sat.add', 'vshl.u32.s32.u32.wrap.sat.min',
+    'vshl.u32.s32.u32.wrap.sat.max', 'vshl.s32.u32.u32.clamp.min', 'vshl.s32.u32.u32.clamp.max',
+    'vshl.s32.u32.u32.clamp.sat.add', 'vshl.s32.u32.u32.clamp.sat.min', 'vshl.s32.u32.u32.clamp.sat.max',
+    'vshl.s32.u32.u32.wrap.sat.add', 'vshl.s32.u32.u32.wrap.sat.min', 'vshl.s32.u32.u32.wrap.sat.max',
+    'vshl.s32.s32.u32.clamp.sat.add', 'vshl.s32.s32.u32.clamp.sat.min', 'vshl.s32.s32.u32.clamp.sat.max',
+    'vshl.s32.s32.u32.wrap.sat.add', 'vshl.s32.s32.u32.wrap.sat.min', 'vshl.s32.s32.u32.wrap.sat.max',
+    'vshr.u32.u32.u32.clamp.sat.min', 'vshr.u32.u32.u32.clamp.sat.max', 'vshr.u32.u32.u32.wrap.sat.min',
+    'vshr.u32.u32.u32.wrap.sat.max', 'vshr.u32.s32.u32.clamp.min', 'vshr.u32.s32.u32.clamp.max',
+    'vshr.u32.s32.u32.wrap.min', 'vshr.u32.s32.u32.wrap.max',
+))
+
+
+def video_shift_secondary_forms():
+    import itertools
+    ns = '::emu::ptx::video_shift_secondary::'
+    for op in ('vshl', 'vshr'):
+        for d, a in itertools.product(('u32', 's32'), repeat=2):
+            for mode in ('clamp', 'wrap'):
+                for sat in ('', '.sat'):
+                    for op2, kind2 in (('add', 'plus'), ('min', 'lower'), ('max', 'upper')):
+                        name = f'{op}.{d}.{a}.u32.{mode}{sat}.{op2}'
+                        if name not in VIDEO_SHIFT_SECONDARY_REFUSED:
+                            s = [str(v).lower() for v in (d == 's32', a == 's32', op == 'vshl', mode == 'clamp', bool(sat))]
+                            yield name, ('rrrr', f'{ns}word<{", ".join(s)}, {ns}{kind2}>')
+
+
+SCALAR.update(video_shift_secondary_forms())
+
+
 # The scale register has one UE8M0 byte per output byte.
 for _source, _args in (('f32', 'hffh'), ('bf16x2', 'hrh')):
     for _relu, _flag in (('', 'false'), ('.relu', 'true')):

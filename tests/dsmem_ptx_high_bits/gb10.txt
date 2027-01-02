@@ -1,0 +1,13 @@
+case 0: 716 misaligned address
+case 1: 716 misaligned address
+case 2: 716 misaligned address
+case 3: 0 no error d6cfc8c1 deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2a231c15
+case 4: 0 no error d6cfc8c1 deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2a231c15
+case 5: 0 no error d6cfc8c1 deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2a231c15
+case 6: 716 misaligned address
+case 7: 716 misaligned address
+case 8: 700 an illegal memory access was encountered
+case 9: 0 no error f2ebe4dd deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2a231c15
+case 10: 0 no error deadbeef deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 11223344 2a231c15
+case 11: 0 no error 2a231c15 deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2b241d16
+case 12: 0 no error d6cfc8c1 deadbeef deadbeef deadbeef deadbeef deadbeef 01000440 00000000 d6cfc8c1 f2ebe4dd 0e0700f9 2a231c15

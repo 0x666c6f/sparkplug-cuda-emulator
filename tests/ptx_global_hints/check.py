@@ -85,39 +85,67 @@ def build(work, flags, library, source, tool):
     return (work / 'hints.bin').read_bytes()
 
 
+def check_digest(data, expected):
+    observed = sha(data)
+    need(observed == expected, f'GB10 mismatch: expected={expected} observed={observed}')
+
+
 def main():
+    cc, library, opt, *selected = sys.argv[1:]
+    parts = ('spellings', 'normal', 'mutant', 'translator_fault')
+    if selected and (len(selected) != 1 or selected[0] not in parts):
+        sys.exit('invalid global hints partition')
+    parts = selected or parts
+    tool = ROOT / 'tools' / 'inline_ptx.py'
+    if 'spellings' in parts:
+        accepted, scope, taken = matrix(tool)
+        print(f'{accepted} of {sum(1 for _ in forms.candidates())} candidate spellings are ptxas 13.5\'s; '
+              f'the translator takes {taken}, none that ptxas refuses; all {scope} in scope taken; '
+              f'{len(REFUSED)} spellings refused by name.')
+    if parts == ['spellings']:
+        return
+
     gold = json.loads((HERE / 'gb10.json').read_text())
-    cc, library, opt = sys.argv[1:]
     flags = [cc, '-O' + opt, '-std=c++17', '-fno-strict-aliasing', '-U_FORTIFY_SOURCE', '-fno-extern-tls-init',
              '-ffp-contract=off', '-DCUDA_EMU_CORE_TYPES_ONLY', '-pthread', '-I', ROOT / 'emu', '-I', ROOT / 'emu/include']
-    tool = ROOT / 'tools' / 'inline_ptx.py'
-    accepted, scope, taken = matrix(tool)
     spellings = forms.scope()
+    reference = oracle.records(spellings)
+    for name in ('common.h', 'run.cu'):
+        need(sha((HERE / name).read_bytes()) == gold['sources'][name], f'{name} differs from the GB10 source')
+
+    def generated(work, name, *flags):
+        subprocess.run([sys.executable, '-IB', HERE / 'generate.py', work / name, *flags], check=True, timeout=120)
+        need(sha((work / name).read_bytes()) == gold['sources'][name], f'{name} differs from the GB10 source')
+        return work / name
+
+    def changed(data):
+        need(len(data) == len(reference), 'wrong number of record bytes')
+        return [i for i in range(len(spellings)) if reference[32 * i:32 * i + 32] != data[32 * i:32 * i + 32]]
+
     with tempfile.TemporaryDirectory(prefix='global-hints-') as path:
         work = Path(path)
-        for name, extra in (('hints.cu', []), ('mutant.cu', ['mutant'])):
-            subprocess.run([sys.executable, '-IB', HERE / 'generate.py', work / name, *extra], check=True, timeout=120)
-            need(sha((work / name).read_bytes()) == gold['sources'][name], f'{name} differs from the GB10 source')
-        for name in ('common.h', 'run.cu'):
-            need(sha((HERE / name).read_bytes()) == gold['sources'][name], f'{name} differs from the GB10 source')
-        normal = build(work, flags, library, work / 'hints.cu', tool)
-        need(normal == oracle.records(spellings), 'a record differs from the independent model')
-        need(sha(normal) == gold['normal'], 'records differ from the GB10')
-        mutant = build(work, flags, library, work / 'mutant.cu', tool)
-        need(sha(mutant) == gold['mutant'], 'mutant records differ from the GB10')
-        changed = [j for j in range(len(spellings)) if normal[32 * j:32 * j + 32] != mutant[32 * j:32 * j + 32]]
-        need(len(changed) == 1, changed)
-        faulty = work / 'inline_ptx_fault.py'
-        source = tool.read_text()
-        need(source.count(FAULT[0]) == 1, 'fault anchor')
-        faulty.write_text(source.replace(FAULT[0], FAULT[1]))
-        wrong = build(work, flags, library, work / 'hints.cu', faulty)
-        shown = sum(normal[32 * j:32 * j + 32] != wrong[32 * j:32 * j + 32] for j in range(len(spellings)))
-        need(shown and sha(wrong) != gold['normal'], 'the signed-as-unsigned fault was not detected')
-    print(f'{accepted} of {sum(1 for _ in forms.candidates())} candidate spellings are ptxas 13.5\'s; the translator takes '
-          f'{taken}, none that ptxas refuses. All {scope} in scope: {len(normal)} bytes equal to the GB10 and to the '
-          f'model. Mutant: record {changed[0]} only. {len(REFUSED)} spellings refused by name; a signed-as-unsigned '
-          f'fault changes {shown} records.')
+        if 'normal' in parts or 'translator_fault' in parts:
+            source = generated(work, 'hints.cu')
+        if 'normal' in parts:
+            normal = build(work, flags, library, source, tool)
+            need(normal == reference, 'a record differs from the independent model')
+            check_digest(normal, gold['normal'])
+            print(f'All {len(spellings)} in scope: {len(normal)} bytes equal to the GB10 and to the model.')
+        if 'mutant' in parts:
+            mutant = build(work, flags, library, generated(work, 'mutant.cu', 'mutant'), tool)
+            check_digest(mutant, gold['mutant'])
+            differences = changed(mutant)
+            need(len(differences) == 1, differences)
+            print(f'Mutant: record {differences[0]} only.')
+        if 'translator_fault' in parts:
+            faulty = work / 'inline_ptx_fault.py'
+            text = tool.read_text()
+            need(text.count(FAULT[0]) == 1, 'fault anchor')
+            faulty.write_text(text.replace(FAULT[0], FAULT[1]))
+            wrong = build(work, flags, library, source, faulty)
+            differences = changed(wrong)
+            need(differences and sha(wrong) != sha(reference), 'the signed-as-unsigned fault was not detected')
+            print(f'A signed-as-unsigned fault changes {len(differences)} records.')
 
 
 if __name__ == '__main__':

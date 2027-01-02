@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """CUB and Thrust of a CUDA toolkit on the emulator against a GB10. README.md says what each part holds.
 
-check.py replay|faults|stops CXX OPT LIBRARY CCCL
+check.py replay|faults|stops CXX OPT LIBRARY CCCL [PART_OR_FAULT]
 check.py digests FOLDER    gb10.txt from what the programs of part 0 to 12 printed there"""
 import os
 import resource
@@ -24,7 +24,7 @@ def run(*cmd, **more):
 
 def build(work, part, changes=(), source=HERE / 'algorithms.cu'):
     """A program of `source`, by the steps of docs/CCCL.md. `changes` are of the emulator, which is copied for them."""
-    cxx, opt, library, cccl = sys.argv[2:]
+    cxx, opt, library, cccl = sys.argv[2:6]
     root = ROOT
     work.mkdir()
     if changes:
@@ -55,17 +55,19 @@ def recorded():
     return parts
 
 
-def replay(work):
+def replay(work, selected=None):
     want = recorded()
+    assert set(want) == set(range(13)), 'the native replay must contain all 13 registered parts'
+    parts = list(want) if selected is None else [selected]
 
     def one(part):
         got = run(build(work / str(part), part), stdout=subprocess.PIPE, text=True, check=True).stdout.splitlines()
         assert len(got) == len(want[part]), (part, len(got))
         return [b for a, b in zip(want[part], got) if a != b]
     with ThreadPoolExecutor(3) as pool:
-        wrong = [line for lines in pool.map(one, want) for line in lines]
+        wrong = [line for lines in pool.map(one, parts) for line in lines]
     assert not wrong, wrong
-    print(f'{sum(map(len, want.values()))} cases with the bytes of a GB10')
+    print(f'{sum(len(want[part]) for part in parts)} cases with the bytes of a GB10')
 
 
 FAULTS = {  # changes of the emulator, the part that notices, and cases that must differ
@@ -78,9 +80,11 @@ FAULTS = {  # changes of the emulator, the part that notices, and cases that mus
 }
 
 
-def faults(work):
+def faults(work, selected=None):
     want = recorded()
     for i, (what, (changes, part, cases)) in enumerate(FAULTS.items()):
+        if selected is not None and i != selected:
+            continue
         done = run(build(work / str(i), part, changes), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
         got = set(done.stdout.splitlines())
         differ = {line.rsplit(' ', 1)[0] for line in want[part] if line not in got}
@@ -104,7 +108,15 @@ if __name__ == '__main__':
             for line in (Path(sys.argv[2]) / str(part)).read_text().splitlines():
                 print(part, line)
     else:
+        mode = sys.argv[1]
+        selected = int(sys.argv[6]) if len(sys.argv) == 7 else None
+        limits = {'replay': 13, 'faults': len(FAULTS), 'stops': 0}
+        if len(sys.argv) not in (6, 7) or mode not in limits or selected is not None and not 0 <= selected < limits[mode]:
+            sys.exit('invalid CCCL partition')
         # One byte, not 0, keeps the kernel from starting the host's crash reporter for each abort.
         resource.setrlimit(resource.RLIMIT_CORE, (1, 1) if resource.getrlimit(resource.RLIMIT_CORE)[1] else (0, 0))
         with tempfile.TemporaryDirectory(prefix='cccl-') as folder:
-            {'replay': replay, 'faults': faults, 'stops': stops}[sys.argv[1]](Path(folder))
+            if mode == 'stops':
+                stops(Path(folder))
+            else:
+                {'replay': replay, 'faults': faults}[mode](Path(folder), selected)

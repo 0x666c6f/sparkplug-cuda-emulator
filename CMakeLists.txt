@@ -1309,8 +1309,11 @@ if(BUILD_TESTING)
   set_tests_properties(race_variables_arrays PROPERTIES TIMEOUT 420 PROCESSORS 3)
   add_test(NAME fixed_array_copies COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixed_array_copies/check.py" "${CMAKE_CXX_COMPILER}" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
   set_tests_properties(fixed_array_copies PROPERTIES TIMEOUT 420 PROCESSORS 3)
-  add_test(NAME copy_neighbors COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/copy_neighbors/check.py" "${CMAKE_CXX_COMPILER}" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
-  set_tests_properties(copy_neighbors PROPERTIES TIMEOUT 420 PROCESSORS 3)
+  foreach(part race race_O0 plain plain_no_pie library fault_0 fault_1 fault_2 fault_3 fault_4)
+    add_test(NAME copy_neighbors_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/copy_neighbors/check.py"
+      "${CMAKE_CXX_COMPILER}" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${part}")
+    set_tests_properties(copy_neighbors_${part} PROPERTIES TIMEOUT 420)
+  endforeach()
   foreach(level 0 3)
     add_executable(atomics_fence_races_O${level} tests/atomics_fence/races.cpp)
     target_link_libraries(atomics_fence_races_O${level} PRIVATE cuda_emulator::races)
@@ -2138,14 +2141,26 @@ if(BUILD_TESTING)
     add_test(NAME cuda_ptx_header COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cuda_ptx/check.py" header
       "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}") # the functions of the header itself
     set_tests_properties(cuda_ptx_header PROPERTIES TIMEOUT 420)
-    foreach(part replay faults stops) # CUB and Thrust, their own kernels
-      if(EXISTS "${CUDA_EMULATOR_LIBCUDACXX}/cub/cub.cuh")
-        add_test(NAME cccl_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl/check.py" ${part}
-          "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
-        set_tests_properties(cccl_${part} PROPERTIES TIMEOUT 600)
-      else()
-        message(STATUS "cccl_${part} is left out: ${CUDA_EMULATOR_LIBCUDACXX} has no CUB")
-      endif()
+    if(EXISTS "${CUDA_EMULATOR_LIBCUDACXX}/cub/cub.cuh")
+      foreach(kind replay faults)
+        if(kind STREQUAL replay)
+          set(last 12)
+        else()
+          set(last 2)
+        endif()
+        foreach(part RANGE ${last})
+          add_test(NAME cccl_${kind}_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl/check.py" ${kind}
+            "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}" ${part})
+          set_tests_properties(cccl_${kind}_${part} PROPERTIES TIMEOUT 600)
+        endforeach()
+      endforeach()
+      add_test(NAME cccl_stops COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl/check.py" stops
+        "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")
+      set_tests_properties(cccl_stops PROPERTIES TIMEOUT 600)
+    else()
+      message(STATUS "cccl_replay, cccl_faults and cccl_stops are left out: ${CUDA_EMULATOR_LIBCUDACXX} has no CUB")
+    endif()
+    foreach(part replay faults stops)
       if(part STREQUAL "stops" OR EXISTS "${CUDA_EMULATOR_LIBCUDACXX}/cub/cub.cuh") # <cuda/buffer> of the two others takes a header of CUB
         add_test(NAME cuda_cxx_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cuda_cxx/check.py" ${part} # CUDA's C++ runtime
           "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>" "${CUDA_EMULATOR_LIBCUDACXX}")

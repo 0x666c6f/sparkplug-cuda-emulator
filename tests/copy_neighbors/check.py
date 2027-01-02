@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-"""python3 -IB check.py COMPILER BUILD CONFIG   BUILD: a build of the emulator, which is installed to a place of its own and moved
+"""python3 -IB check.py COMPILER BUILD CONFIG [PART]   BUILD: a build of the emulator, which is installed to a place of its own and moved
 python3 -IB check.py judge FILE              what a device gave for mode 0
 
 cp.async beside other data, up to the last byte and over it, against a rule and the digest of a GB10."""
-import array, concurrent.futures, hashlib, os, pathlib, re, resource, shutil, signal, struct, subprocess, sys, tempfile
+import array, hashlib, os, pathlib, re, resource, shutil, signal, struct, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[1]; TOOL = ROOT / "tools/inline_ptx.py"; THREADS, WORDS = 64, 266
 GB10 = "f1c0614e38811d5eff4108261c9fe896b828bbb2586472c6043577664ec5573d"  # CUDA 13.5, sm_121, in both memories
 ORDERS = ("legacy", "ascending", "descending", "interleaved:3"); UNTOUCHED = struct.pack("<2I", 0xC0DE0000 + 264, 0xC0DE0000 + 265)
@@ -33,13 +33,25 @@ def main():
     want = rule(); bad = []
     if sys.argv[1] == "judge": sys.exit(None if pathlib.Path(sys.argv[2]).read_bytes() == want else "other words")
     cxx, build, config = sys.argv[1:4]
+    variants = {
+        "race": ("with the race check", 0, {}),
+        "race_O0": ("at -O0", 1, {"level": "-O0"}),
+        "plain": ("without the race check", 2, {"races": False}),
+        "plain_no_pie": ("without it, -no-pie", 20, {"races": False, "link": ["-no-pie"]}),
+    }
+    faults = {f"fault_{i}": (name, 3 + i, change) for i, (name, change) in enumerate(FAULTS.items())}
+    parts = [*variants, "library", *faults]
+    if len(sys.argv) == 5 and sys.argv[4] in parts:
+        parts = [sys.argv[4]]
+    elif len(sys.argv) != 4:
+        sys.exit("invalid copy_neighbors partition")
     def say(name, ok, text): print(f"{name}: {text}{'' if ok else '   NOT AS EXPECTED'}", flush=True); bad.extend([] if ok else [name])
     def run(*c):
         p = subprocess.run([str(x) for x in c], capture_output=True, text=True)
         if p.returncode: raise SystemExit(f"{' '.join(map(str, c))}\n{p.stdout[-1500:]}{p.stderr[-1500:]}")
         return p.stdout
     say("the rule", hashlib.sha256(want).hexdigest() == GB10, f"{len(want):,} bytes of the GB10")
-    with tempfile.TemporaryDirectory(prefix="copy-neighbors-") as folder, concurrent.futures.ThreadPoolExecutor(4) as pool:
+    with tempfile.TemporaryDirectory(prefix="copy-neighbors-") as folder:
         work = pathlib.Path(folder); run("cmake", "--install", pathlib.Path(build).resolve(), "--config", config, "--prefix", work / "first"); moved = work / "moved"; (work / "first").rename(moved)
         lib = {k: next(moved.rglob(f"libcuda_emulator_{k}.a")) for k in ("sim", "races")}; common = [cxx, "-std=c++17", "-w", "-U_FORTIFY_SOURCE", "-fno-extern-tls-init", "-fno-strict-aliasing", "-ffp-contract=off", "-pthread"]
         def program(number, races=True, level="-O2", fault=None, source="main.cu", link=()):
@@ -71,14 +83,33 @@ def main():
                         text = rf"cuda_emu: {ends} \(block 0\.0\.0, thread 37, warp 1, lane 5\)\n" if over else rf"cuda_emu: a data race in {memory} at byte {at + (0 if launch else fixed)}: no barrier orders this (read|write) .* and the (read|write) .*({pair}).*\)\n"
                         if got[0] != -signal.SIGABRT or got[1] != (UNTOUCHED if over else b"") or not re.fullmatch(text, got[2]): wrong.append(f"{name} {place}, {order}: {got[0]} {got[2].strip()[:200]}")
             return wrong, seen
-        jobs = {"with the race check": pool.submit(program, 0), "at -O0": pool.submit(program, 1, level="-O0"), "without the race check": pool.submit(program, 2, races=False), "without it, -no-pie": pool.submit(program, 20, races=False, link=["-no-pie"])}
-        faults = {n: pool.submit(program, 3 + i, fault=f, level="-O0") for i, (n, f) in enumerate(FAULTS.items())}; jobs = {n: j.result() for n, j in jobs.items()}; faults = {n: j.result() for n, j in faults.items()}
-        for n, r in {n: pool.submit(judge, p, "without" not in n) for n, p in jobs.items()}.items(): wrong, seen = r.result(); say(n, not wrong, f"{seen - len(wrong)} of {seen} runs, each with its exact end{', first ' + wrong[0] if wrong else ''}")
-        bare = work / "bare"; run("strip", "-o", bare, jobs["without the race check"]); end, out, err = go(bare, 0, 0, "ascending"); say("stripped, in a variable", end == -signal.SIGABRT and not out and "Do not strip it" in err, err.strip()); say("stripped, in the launch", go(bare, 1, 0, "ascending") == (0, want, ""), "the bytes of the GB10")
-        library = program(21, races=False, source="library.cu"); user = program(22, races=False, source="with_library.cu", link=[library, "-rdynamic", f"-Wl,-rpath,{library.parent}"])
-        def ask(*a): p = subprocess.run([user, *a], capture_output=True, text=True, timeout=100, preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CORE, (0, resource.getrlimit(resource.RLIMIT_CORE)[1]))); return p.returncode, p.stdout, p.stderr.strip()
-        good, over = ask(), ask("over"); say("in a shared library", good == (0, "right\n", ""), good[2] or "right"); say("over the end there", over[0] == -signal.SIGABRT and "16 bytes from byte 512 on of the `__shared__` variable library_kernel::in_library, which has 520 (" in over[2], over[2])
-        for n, r in {n: pool.submit(judge, p) for n, p in faults.items()}.items(): wrong, seen = r.result(); say(f"fault, {n}", bool(wrong), f"{len(wrong)} of {seen} runs unlike, first {wrong[0]}" if wrong else "not noticed")
+        for part in parts:
+            if part in variants:
+                name, index, options = variants[part]
+                executable = program(index, **options)
+                wrong, seen = judge(executable, options.get("races", True))
+                say(name, not wrong, f"{seen - len(wrong)} of {seen} runs, each with its exact end{', first ' + wrong[0] if wrong else ''}")
+                if part == "plain":
+                    bare = work / "bare"
+                    run("strip", "-o", bare, executable)
+                    end, out, err = go(bare, 0, 0, "ascending")
+                    say("stripped, in a variable", end == -signal.SIGABRT and not out and "Do not strip it" in err, err.strip())
+                    say("stripped, in the launch", go(bare, 1, 0, "ascending") == (0, want, ""), "the bytes of the GB10")
+            elif part == "library":
+                library = program(21, races=False, source="library.cu")
+                user = program(22, races=False, source="with_library.cu", link=[library, "-rdynamic", f"-Wl,-rpath,{library.parent}"])
+
+                def ask(*args):
+                    p = subprocess.run([user, *args], capture_output=True, text=True, timeout=100, preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CORE, (0, resource.getrlimit(resource.RLIMIT_CORE)[1])))
+                    return p.returncode, p.stdout, p.stderr.strip()
+
+                good, over = ask(), ask("over")
+                say("in a shared library", good == (0, "right\n", ""), good[2] or "right")
+                say("over the end there", over[0] == -signal.SIGABRT and "16 bytes from byte 512 on of the `__shared__` variable library_kernel::in_library, which has 520 (" in over[2], over[2])
+            else:
+                name, index, change = faults[part]
+                wrong, seen = judge(program(index, fault=change, level="-O0"))
+                say(f"fault, {name}", bool(wrong), f"{len(wrong)} of {seen} runs unlike, first {wrong[0]}" if wrong else "not noticed")
     print(len(bad), "not as expected"); sys.exit(bool(bad))
 
 

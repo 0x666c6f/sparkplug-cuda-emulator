@@ -1,0 +1,22 @@
+lookup cuGraphUpload 11009 0 0 2 0
+lookup cuGraphUpload 11009 2 0 2 0
+lookup cuGraphUpload 11010 1 0 0 1
+lookup cuGraphUpload 11010 2 0 0 1
+lookup cuGraphUpload 13000 0 0 0 1
+lookup cuGraphUpload 13000 2 0 0 1
+lookup cuGraphUpload_ptsz 13000 0 0 1 0
+identity 1 1 1
+upload legacy-default 0
+upload ptsz-default 0
+upload explicit-per-thread 0
+upload explicit-legacy 0
+upload created-stream 0
+upload null-exec 1
+upload null-exec 1
+capture legacy-default 906 901 0
+capture ptsz-default 0 0 1
+capture same-stream 900 901 0
+capture explicit-legacy 906 901 0
+capture other-stream 0 0 1
+capture legacy-nonblocking 0 0 1
+capture null-exec-same-stream 900 901 0

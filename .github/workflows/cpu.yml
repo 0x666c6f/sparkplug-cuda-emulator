@@ -92,6 +92,10 @@ jobs:
       - name: Build
         run: |
           ccache --zero-stats >/dev/null || true
+          if [[ "$BUILD_TYPE" == Release && "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            mkdir -p build/.cmake/api/v1/query
+            touch build/.cmake/api/v1/query/{codemodel-v2,cmakeFiles-v1}
+          fi
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCUDA_EMULATOR_FIXTURES=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build --parallel "$(nproc)"
       - name: Test
@@ -112,10 +116,11 @@ jobs:
                [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
                   "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
                git diff --quiet "$PR_BASE" "$GITHUB_SHA" -- .github; then
-              if feedback="$(mktemp)"; then
-                trap 'rm -f -- "$feedback"' EXIT
-                if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback"; then
-                  if python3 -IB "$feedback" --pr-release build "$jobs"; then
+              if feedback="$(mktemp -d)"; then
+                trap 'rm -rf -- "$feedback"' EXIT
+                if git show "$PR_BASE:.github/ci/cpu-feedback.py" > "$feedback/cpu-feedback.py" &&
+                   git show "$PR_BASE:.github/ci/cpu-impact.py" > "$feedback/cpu-impact.py"; then
+                  if python3 -IB "$feedback/cpu-feedback.py" --pr-release build "$jobs"; then
                     exit 0
                   else
                     status=$?

@@ -1024,8 +1024,8 @@ groups	free function: labeled_partition (of a tile)	1/1	tests/cooperative_groups
 groups	free function: less (operator)	1/1	tests/cooperative_groups	-
 groups	free function: memcpy_async (bytes)	1/1	-	-
 groups	free function: memcpy_async (elements of both sides)	1/1	-	-
-groups	free function: memcpy_async (old form with a pipeline object)	0/1	-	-
-groups	free function: operator thread_block_tile (the same as a conversion)	0/1	-	-
+groups	free function: memcpy_async (old form with a pipeline object)	1/1	-	-
+groups	free function: operator thread_block_tile (the same as a conversion)	1/1	-	-
 groups	free function: plus (operator)	1/1	tests/cooperative_groups	-
 groups	free function: reduce	1/1	tests/cooperative_groups	-
 groups	free function: reduce_store_async (atomic)	1/1	tests/cooperative_groups/sparse_async_atomic_store	tests/cooperative_groups/sparse_async_atomic_store
@@ -1038,7 +1038,7 @@ groups	free function: this_cluster	1/1	tests/cooperative_groups	-
 groups	free function: this_grid	1/1	tests/cooperative_groups	tests/cooperative_groups
 groups	free function: this_thread	1/1	tests/cooperative_groups	-
 groups	free function: this_thread_block	1/1	tests/cooperative_groups	-
-groups	free function: this_thread_block (with scratch memory of the caller)	0/1	-	-
+groups	free function: this_thread_block (with scratch memory of the caller)	1/1	-	-
 groups	free function: thread_block_tile (forget the parent, 1 to 32)	1/1	tests/cooperative_groups	-
 groups	free function: thread_rank	1/1	tests/cooperative_groups	-
 groups	free function: tiled_partition (width at run time, of a block)	1/1	tests/cooperative_groups	-
@@ -1047,9 +1047,9 @@ groups	free function: tiled_partition (width at run time, of a thread_group)	1/1
 groups	free function: tiled_partition (width in the type, 1 to 32)	1/1	tests/cooperative_groups	-
 groups	free function: tiled_partition (width in the type, 64 and more)	1/1	tests/cooperative_groups	-
 groups	free function: wait	1/1	-	-
-groups	free function: wait (old form with a pipeline object)	0/1	-	-
+groups	free function: wait (old form with a pipeline object)	1/1	-	-
 groups	free function: wait_prior	1/1	-	-
-groups	free function: wait_prior (old form with a pipeline object)	0/1	-	-
+groups	free function: wait_prior (old form with a pipeline object)	1/1	-	-
 groups	grid_group: barrier_arrive	1/1	tests/cooperative_groups	tests/cooperative_groups
 groups	grid_group: barrier_wait	1/1	tests/cooperative_groups	tests/cooperative_groups
 groups	grid_group: block_index	1/1	tests/cooperative_groups	-
@@ -1324,9 +1324,9 @@ pipelines	pipeline::wait	1/1	tests/async_pipeline	tests/async_pipeline
 pipelines	pipeline::wait_prior	1/1	tests/async_pipeline	tests/async_pipeline
 pipelines	segment<N>(T*)	1/1	tests/async_pipeline	tests/async_pipeline
 runtime	cudaArrayGetInfo	1/1	tests/surface_array_flags	-
-runtime	cudaArrayGetMemoryRequirements	0/1	-	-
+runtime	cudaArrayGetMemoryRequirements	1/1	tests/texture_sparse_arrays	-
 runtime	cudaArrayGetPlane	0/1	-	-
-runtime	cudaArrayGetSparseProperties	0/1	-	-
+runtime	cudaArrayGetSparseProperties	1/1	tests/texture_sparse_arrays	-
 runtime	cudaChooseDevice	1/1	tests/probe_argument_order	-
 runtime	cudaCreateChannelDesc	1/1	tests/runtime_api	-
 runtime	cudaCreateSurfaceObject	0/1	-	-
@@ -1359,7 +1359,7 @@ runtime	cudaDeviceGetP2PAttribute	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaDeviceGetPCIBusId	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaDeviceGetSharedMemConfig	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaDeviceGetStreamPriorityRange	1/1	tests/runtime_api	tests/runtime_api
-runtime	cudaDeviceGetTexture1DLinearMaxWidth	0/1	-	-
+runtime	cudaDeviceGetTexture1DLinearMaxWidth	1/1	tests/texture_linear_max_width	-
 runtime	cudaDeviceGraphMemTrim	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaDeviceRegisterAsyncNotification	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaDeviceReset	1/1	tests/runtime_api	-
@@ -1401,7 +1401,7 @@ runtime	cudaFuncGetParamInfo	1/1	tests/runtime_func_get_param_info_installed	-
 runtime	cudaFuncSetAttribute	1/1	tests/block_occupancy	-
 runtime	cudaFuncSetCacheConfig	0/1	-	-
 runtime	cudaFuncSetSharedMemConfig	0/1	-	-
-runtime	cudaGetChannelDesc	0/1	-	-
+runtime	cudaGetChannelDesc	1/1	tests/surface_channel_format	-
 runtime	cudaGetDevice	1/1	tests/device_ordinal_job526	tests/runtime_api
 runtime	cudaGetDeviceCount	1/1	tests/approx_ftz	tests/runtime_api
 runtime	cudaGetDeviceFlags	1/1	tests/runtime_api	tests/runtime_api
@@ -1618,8 +1618,8 @@ runtime	cudaMemset2DAsync	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaMemset3D	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaMemset3DAsync	1/1	tests/runtime_api	tests/runtime_api
 runtime	cudaMemsetAsync	1/1	tests/runtime_api	tests/runtime_api
-runtime	cudaMipmappedArrayGetMemoryRequirements	0/1	-	-
-runtime	cudaMipmappedArrayGetSparseProperties	0/1	-	-
+runtime	cudaMipmappedArrayGetMemoryRequirements	1/1	tests/texture_sparse_arrays	-
+runtime	cudaMipmappedArrayGetSparseProperties	1/1	tests/texture_sparse_arrays	-
 runtime	cudaOccupancyAvailableDynamicSMemPerBlock	1/1	tests/device_names	-
 runtime	cudaOccupancyMaxActiveBlocksPerMultiprocessor	1/1	tests/block_occupancy	-
 runtime	cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags	1/1	tests/block_occupancy	-
@@ -1970,7 +1970,7 @@ scalar	dsub	1/1	tests/double_modes	-
 scalar	fdivide	1/1	tests/cycles	-
 scalar	fdividef	1/1	tests/cycles	-
 scalar	float2double	1/1	tests/double_modes	-
-scalar	fma	1/1	tests/double_modes	tests/tile_cxx
+scalar	fma	1/1	tests/double_modes	-
 scalar	int2double	1/1	tests/double_modes	-
 scalar	ll2double	1/1	tests/double_modes	-
 scalar	uint2double	1/1	tests/double_modes	-

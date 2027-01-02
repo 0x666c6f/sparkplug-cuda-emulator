@@ -1,7 +1,7 @@
 """python3 -IB check.py PROGRAM ORDER...              compares the program's answers with those of a GB10 in golden.txt, once for each order of the lanes (CUDA_EMU_WARP_ORDER)
 python3 -IB check.py --faults CXX LIBCUDACXX SIM_LIBRARY K     the emulator with fault K of FAULTS: the cases that it touches have to differ, and no others
 python3 -IB check.py --refused CXX LIBCUDACXX      what does not compile, as with nvcc, and what does
-python3 -IB check.py --installed BUILD_DIR LIBCUDACXX installs package to a clean prefix and runs standalone find_package consumer + wrong-mask control
+python3 -IB check.py --installed BUILD_DIR LIBCUDACXX [PART] installs package to a clean prefix and runs standalone find_package consumer + wrong-mask control
 python3 -IB check.py --freeze OUTPUT               prints golden.txt from the output of a run on the GPU
 
 golden.txt has for each case of cases.h the number of answers and their SHA-256."""
@@ -95,7 +95,20 @@ def refused(cxx, root):
     return refused_against(cxx, CORE, root, OVERLAY)
 
 
-def installed(build_dir, root):
+def installed(build_dir, root, part=None):
+    target_by_part = {
+        "orders_0": "warp_ok",
+        "orders_1": "warp_ok",
+        "wrong_mask": "warp_wrong_mask",
+        "wrong_sparse_source": "warp_wrong_sparse_source",
+        "wrong_full_source": "warp_wrong_full_source",
+        "refusals": None,
+    }
+    if part is not None and part not in target_by_part:
+        sys.exit(f"invalid installed warp partition: {part}")
+    parts = list(target_by_part) if part is None else [part]
+    targets = sorted({target_by_part[name] for name in parts if target_by_part[name]})
+
     build_dir = pathlib.Path(build_dir).resolve()
     repo_root = HERE.parents[1].resolve()
     cache = (build_dir / "CMakeCache.txt").read_text()
@@ -142,41 +155,44 @@ def installed(build_dir, root):
              f"-DCMAKE_CXX_COMPILER_LAUNCHER={launcher}", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"],
             check=True, stdout=subprocess.DEVNULL,
         )
-        subprocess.run(["cmake", "--build", str(bld), "--parallel", "2"], check=True, stdout=subprocess.DEVNULL)
+        if targets:
+            subprocess.run(["cmake", "--build", str(bld), "--parallel", "2", "--target", *targets], check=True, stdout=subprocess.DEVNULL)
         metadata = [bld / "CMakeCache.txt", bld / "compile_commands.json"]
-        for target in ("warp_ok", "warp_wrong_mask", "warp_wrong_sparse_source", "warp_wrong_full_source"):
+        for target in targets:
             target_dir = bld / "CMakeFiles" / f"{target}.dir"
             metadata.extend((target_dir / "link.txt", *target_dir.rglob("*.d")))
         for meta in metadata:
             if meta.is_file() and str(repo_root) in meta.read_text():
                 sys.exit(f"installed consumer referenced source tree in {meta.name}")
-        print(f"installed {build_type}: compiled and linked from the isolated prefix", flush=True)
-
-        # Replay all 49 cases (11,804,672 answers) against retained CUDA 13.5 GB10 golden.txt across 4 warp schedules
-        for idx, order in enumerate(("legacy", "ascending", "descending", "interleaved:3")):
-            bad = answers(str(bld / "warp_ok"), order, 1 + 991 * idx)
-            if bad:
-                sys.exit(f"installed {build_type} ({order}): differed from GB10 golden.txt in {bad}")
-        subprocess.run([str(bld / "warp_ok"), "cases"], check=True)
-
-        # Wrong-mask control must diverge only in ['lane_mask']
-        bad_mask = answers(str(bld / "warp_wrong_mask"), "legacy", 1)
-        if bad_mask != ["lane_mask"]:
-            sys.exit(f"installed wrong-mask control expected only ['lane_mask'], got {bad_mask}")
-
-        check_fault(str(bld / "warp_wrong_sparse_source"), 0)
-        check_fault(str(bld / "warp_wrong_full_source"), 1)
-
-        # Compile refusals against installed prefix
-        if refused_against(cxx, prefix / "include/cuda-emulator", root, src / "overlay"):
+        orders = ("legacy", "ascending", "descending", "interleaved:3")
+        indexed_orders = list(enumerate(orders))
+        for name, schedules in (("orders_0", indexed_orders[:2]), ("orders_1", indexed_orders[2:])):
+            if name not in parts:
+                continue
+            for idx, order in schedules:
+                bad = answers(str(bld / "warp_ok"), order, 1 + 991 * idx)
+                if bad:
+                    sys.exit(f"installed {build_type} ({order}): differed from GB10 golden.txt in {bad}")
+                print(f"installed {build_type} ({order}): {CASES} cases, {ANSWERS:,} answers bit-exact with GB10")
+        if "orders_0" in parts:
+            subprocess.run([str(bld / "warp_ok"), "cases"], check=True)
+        if "wrong_mask" in parts:
+            bad_mask = answers(str(bld / "warp_wrong_mask"), "legacy", 1)
+            if bad_mask != ["lane_mask"]:
+                sys.exit(f"installed wrong-mask control expected only ['lane_mask'], got {bad_mask}")
+            print(f"installed wrong-mask caught in {bad_mask}")
+        for i, name in enumerate(("wrong_sparse_source", "wrong_full_source")):
+            if name in parts:
+                check_fault(str(bld / target_by_part[name]), i)
+        if "refusals" in parts and refused_against(cxx, prefix / "include/cuda-emulator", root, src / "overlay"):
             sys.exit("installed refused probes failed")
-        print(f"installed {build_type} consumer: 49 cases (11,804,672 answers) bit-exact with GB10 across 4 schedules, cases ok, wrong-mask caught in {bad_mask}, no source-tree links")
+        print(f"installed {build_type} consumer: {', '.join(parts)} passed, no source-tree links")
 
 
 def main():
     if sys.argv[1] == "--faults": return fault(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]))
     if sys.argv[1] == "--refused": return refused(*sys.argv[2:])
-    if sys.argv[1] == "--installed": return installed(sys.argv[2], sys.argv[3])
+    if sys.argv[1] == "--installed": return installed(*sys.argv[2:])
     if sys.argv[1] == "--freeze":
         with open(sys.argv[2], "rb") as f: print(*(f"{v} {n}" for n, v in digests(f).items()), sep="\n")
         return 0

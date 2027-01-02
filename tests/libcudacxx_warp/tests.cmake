@@ -1,5 +1,5 @@
 # Needs libcu++ in CUDA_EMULATOR_LIBCUDACXX: a toolkit's include/cccl, such as that of CUDA 13.5, or, with CUDA_EMULATOR_FIXTURES, the archive in tests/cccl_headers, as in hosted CI. Moved here from CMakeLists.txt as it was in #389.
-fixture_tests(NAMES libcudacxx_warp_cases libcudacxx_warp_races_cases libcudacxx_warp_orders libcudacxx_warp_mixed libcudacxx_warp_refused libcudacxx_warp_fault_0 libcudacxx_warp_fault_1 libcudacxx_warp_fault_2 libcudacxx_warp_fault_3 libcudacxx_warp_fault_4 libcudacxx_warp_fault_5 libcudacxx_warp_installed NEEDS CUDA_EMULATOR_LIBCUDACXX)
+fixture_tests(NAMES libcudacxx_warp_cases libcudacxx_warp_races_cases libcudacxx_warp_orders libcudacxx_warp_mixed libcudacxx_warp_refused libcudacxx_warp_fault_0 libcudacxx_warp_fault_1 libcudacxx_warp_fault_2 libcudacxx_warp_fault_3 libcudacxx_warp_fault_4 libcudacxx_warp_fault_5 libcudacxx_warp_installed_orders_0 libcudacxx_warp_installed_orders_1 libcudacxx_warp_installed_wrong_mask libcudacxx_warp_installed_wrong_sparse_source libcudacxx_warp_installed_wrong_full_source libcudacxx_warp_installed_refusals NEEDS CUDA_EMULATOR_LIBCUDACXX)
 # cuda/warp over whole warps and some of their lanes, in several orders of the lanes, and with a wrong lane in the emulator.
 set(libcudacxx_warp_check python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcudacxx_warp/check.py")
 add_executable(libcudacxx_warp tests/libcudacxx_warp/check.cpp)
@@ -25,5 +25,9 @@ add_test(NAME libcudacxx_warp_fault_3 COMMAND ${libcudacxx_warp_check} --faults 
 add_test(NAME libcudacxx_warp_fault_4 COMMAND ${libcudacxx_warp_check} --faults "${CMAKE_CXX_COMPILER}" "${CUDA_EMULATOR_LIBCUDACXX}" "$<TARGET_FILE:cuda_emulator_sim>" 4)
 add_test(NAME libcudacxx_warp_fault_5 COMMAND ${libcudacxx_warp_check} --faults "${CMAKE_CXX_COMPILER}" "${CUDA_EMULATOR_LIBCUDACXX}" "$<TARGET_FILE:cuda_emulator_sim>" 5)
 set_tests_properties(libcudacxx_warp_fault_0 libcudacxx_warp_fault_1 libcudacxx_warp_fault_2 libcudacxx_warp_fault_3 libcudacxx_warp_fault_4 libcudacxx_warp_fault_5 PROPERTIES TIMEOUT 900)
-add_test(NAME libcudacxx_warp_installed COMMAND ${libcudacxx_warp_check} --installed "${CMAKE_BINARY_DIR}" "${CUDA_EMULATOR_LIBCUDACXX}")
-set_tests_properties(libcudacxx_warp_installed PROPERTIES TIMEOUT 900)
+foreach(part orders_0 orders_1 wrong_mask wrong_sparse_source wrong_full_source refusals)
+  add_test(NAME libcudacxx_warp_installed_${part} COMMAND ${libcudacxx_warp_check} --installed
+    "${CMAKE_BINARY_DIR}" "${CUDA_EMULATOR_LIBCUDACXX}" "${part}")
+  set_tests_properties(libcudacxx_warp_installed_${part} PROPERTIES TIMEOUT 900)
+endforeach()
+set_tests_properties(libcudacxx_warp_installed_refusals PROPERTIES PROCESSORS 4)

@@ -1,193 +1,193 @@
 + RRRRlr tex.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlr { .reg .pred p; tex.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlrr tex.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlf tex.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlf { .reg .pred p; tex.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlfr tex.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlfr tex.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlff tex.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlfrf { .reg .pred p; tex.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ RRRRRlfrf { .reg .pred p; tex.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + RRRRlr tex.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlr { .reg .pred p; tex.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlrr tex.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlf tex.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlf { .reg .pred p; tex.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlfr tex.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlfr tex.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlff tex.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlfrf { .reg .pred p; tex.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ RRRRRlfrf { .reg .pred p; tex.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + FFFFlr tex.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + FFFFRlr { .reg .pred p; tex.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ FFFFlrr tex.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + FFFFlf tex.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + FFFFRlf { .reg .pred p; tex.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- FFFFlfr tex.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ FFFFlfr tex.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + FFFFlff tex.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- FFFFRlfrf { .reg .pred p; tex.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ FFFFRlfrf { .reg .pred p; tex.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + HHHHlr tex.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + HHHHRlr { .reg .pred p; tex.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ HHHHlrr tex.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + HHHHlf tex.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + HHHHRlf { .reg .pred p; tex.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- HHHHlfr tex.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ HHHHlfr tex.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + HHHHlff tex.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- HHHHRlfrf { .reg .pred p; tex.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ HHHHRlfrf { .reg .pred p; tex.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + RRlr tex.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}];
 + RRRlr { .reg .pred p; tex.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}]; selp.b32 %2, 1, 0, p; }
-- RRlrr tex.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4};
++ RRlrr tex.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4};
 + RRlf tex.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}];
 + RRRlf { .reg .pred p; tex.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}]; selp.b32 %2, 1, 0, p; }
-- RRlfr tex.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4};
++ RRlfr tex.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4};
 + RRlff tex.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4;
-- RRRlfrf { .reg .pred p; tex.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, %6; selp.b32 %2, 1, 0, p; }
-- RRRRlrr tex.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRlfrf { .reg .pred p; tex.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, %6; selp.b32 %2, 1, 0, p; }
++ RRRRlrr tex.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlff tex.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tex.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tex.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tex.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tex.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlffrrf { .reg .pred p; tex.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRRlffrrf { .reg .pred p; tex.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrr tex.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlff tex.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tex.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tex.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tex.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tex.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlffrrf { .reg .pred p; tex.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- FFFFRlrr { .reg .pred p; tex.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrr tex.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRRlffrrf { .reg .pred p; tex.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ FFFFlrr tex.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ FFFFRlrr { .reg .pred p; tex.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrr tex.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlff tex.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tex.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tex.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tex.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tex.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlffrrf { .reg .pred p; tex.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- HHHHRlrr { .reg .pred p; tex.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrr tex.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFRlffrrf { .reg .pred p; tex.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ HHHHlrr tex.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ HHHHRlrr { .reg .pred p; tex.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrr tex.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + HHHHlff tex.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + HHHHRlff { .reg .pred p; tex.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlffrr tex.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ HHHHlffrr tex.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + HHHHlfff tex.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlffrrf { .reg .pred p; tex.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- RRlrr tex.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
-- RRRlrr { .reg .pred p; tex.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrr tex.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
++ HHHHRlffrrf { .reg .pred p; tex.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ RRlrr tex.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
++ RRRlrr { .reg .pred p; tex.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrr tex.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
 + RRlff tex.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}];
 + RRRlff { .reg .pred p; tex.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlffrr tex.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
++ RRlffrr tex.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
 + RRlfff tex.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlffrrf { .reg .pred p; tex.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, %8; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrr tex.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrr tex.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRlffrrf { .reg .pred p; tex.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, %8; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrr tex.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrr tex.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + RRRRlffff tex.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.3d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffffrrrr tex.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- RRRRlrrrr tex.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrr tex.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlffffrrrr tex.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlrrrr tex.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrr tex.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + RRRRlffff tex.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.3d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffffrrrr tex.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- FFFFlrrrr tex.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- FFFFRlrrrr { .reg .pred p; tex.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrrrr tex.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlffffrrrr tex.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ FFFFlrrrr tex.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ FFFFRlrrrr { .reg .pred p; tex.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrrrr tex.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + FFFFlffff tex.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + FFFFRlffff { .reg .pred p; tex.3d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffffrrrr tex.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- HHHHlrrrr tex.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- HHHHRlrrrr { .reg .pred p; tex.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrrrr tex.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ FFFFlffffrrrr tex.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ HHHHlrrrr tex.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ HHHHRlrrrr { .reg .pred p; tex.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrrrr tex.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + HHHHlffff tex.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + HHHHRlffff { .reg .pred p; tex.3d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlffffrrrr tex.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- RRlrrrr tex.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
-- RRRlrrrr { .reg .pred p; tex.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrrrr tex.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
++ HHHHlffffrrrr tex.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRlrrrr tex.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
++ RRRlrrrr { .reg .pred p; tex.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrrrr tex.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
 + RRlffff tex.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}];
 + RRRlffff { .reg .pred p; tex.3d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlffffrrrr tex.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
-- RRRRlrr tex.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRlffffrrrr tex.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
++ RRRRlrr tex.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrf tex.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlrf { .reg .pred p; tex.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfr tex.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRlrfr tex.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrff tex.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrfrf { .reg .pred p; tex.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRRlrfrf { .reg .pred p; tex.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRRRlrr tex.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrf tex.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlrf { .reg .pred p; tex.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfr tex.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRlrfr tex.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrff tex.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrfrf { .reg .pred p; tex.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- FFFFRlrr { .reg .pred p; tex.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrr tex.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRRlrfrf { .reg .pred p; tex.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ FFFFlrr tex.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ FFFFRlrr { .reg .pred p; tex.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrr tex.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + FFFFlrf tex.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlrf { .reg .pred p; tex.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrfr tex.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ FFFFlrfr tex.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + FFFFlrff tex.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlrfrf { .reg .pred p; tex.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- HHHHRlrr { .reg .pred p; tex.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrr tex.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ FFFFRlrfrf { .reg .pred p; tex.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ HHHHlrr tex.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ HHHHRlrr { .reg .pred p; tex.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrr tex.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + HHHHlrf tex.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + HHHHRlrf { .reg .pred p; tex.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrfr tex.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ HHHHlrfr tex.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + HHHHlrff tex.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlrfrf { .reg .pred p; tex.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRlrr tex.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
-- RRRlrr { .reg .pred p; tex.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrrr tex.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5};
++ HHHHRlrfrf { .reg .pred p; tex.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRlrr tex.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
++ RRRlrr { .reg .pred p; tex.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
++ RRlrrr tex.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5};
 + RRlrf tex.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}];
 + RRRlrf { .reg .pred p; tex.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrfr tex.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5};
++ RRlrfr tex.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5};
 + RRlrff tex.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlrfrf { .reg .pred p; tex.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, %7; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrr tex.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrr tex.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRlrfrf { .reg .pred p; tex.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, %7; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrr tex.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrr tex.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrfff tex.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlrfff { .reg .pred p; tex.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffrr tex.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRlrfffrr tex.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrffff tex.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrfffrrf { .reg .pred p; tex.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrr tex.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRRlrfffrrf { .reg .pred p; tex.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrr tex.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrfff tex.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlrfff { .reg .pred p; tex.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffrr tex.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRlrfffrr tex.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrffff tex.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrfffrrf { .reg .pred p; tex.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrr tex.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- FFFFRlrrrr { .reg .pred p; tex.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrr tex.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRRlrfffrrf { .reg .pred p; tex.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrr tex.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ FFFFRlrrrr { .reg .pred p; tex.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrr tex.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + FFFFlrfff tex.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + FFFFRlrfff { .reg .pred p; tex.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrfffrr tex.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ FFFFlrfffrr tex.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + FFFFlrffff tex.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- FFFFRlrfffrrf { .reg .pred p; tex.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrr tex.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- HHHHRlrrrr { .reg .pred p; tex.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrr tex.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ FFFFRlrfffrrf { .reg .pred p; tex.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrr tex.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ HHHHRlrrrr { .reg .pred p; tex.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrr tex.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + HHHHlrfff tex.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + HHHHRlrfff { .reg .pred p; tex.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrfffrr tex.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ HHHHlrfffrr tex.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + HHHHlrffff tex.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- HHHHRlrfffrrf { .reg .pred p; tex.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- RRlrrrr tex.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
-- RRRlrrrr { .reg .pred p; tex.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrr tex.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
++ HHHHRlrfffrrf { .reg .pred p; tex.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ RRlrrrr tex.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
++ RRRlrrrr { .reg .pred p; tex.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrr tex.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
 + RRlrfff tex.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}];
 + RRRlrfff { .reg .pred p; tex.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrfffrr tex.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
++ RRlrfffrr tex.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
 + RRlrffff tex.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
-- RRRlrfffrrf { .reg .pred p; tex.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, %10; selp.b32 %2, 1, 0, p; }
++ RRRlrfffrrf { .reg .pred p; tex.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, %10; selp.b32 %2, 1, 0, p; }
 + RRRRlffff tex.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.cube.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
 + RRRRlfffff tex.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
@@ -240,194 +240,194 @@
 - RRRlrrrr { .reg .pred p; tex.a2dms.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
 + RRRRlr tex.base.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlr { .reg .pred p; tex.base.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.base.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlrr tex.base.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlf tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlf { .reg .pred p; tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlfr tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlfr tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlff tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlfrf { .reg .pred p; tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ RRRRRlfrf { .reg .pred p; tex.base.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + RRRRlr tex.base.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlr { .reg .pred p; tex.base.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.base.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlrr tex.base.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlf tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + RRRRRlf { .reg .pred p; tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- RRRRlfr tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ RRRRlfr tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + RRRRlff tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlfrf { .reg .pred p; tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ RRRRRlfrf { .reg .pred p; tex.base.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + FFFFlr tex.base.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + FFFFRlr { .reg .pred p; tex.base.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.base.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ FFFFlrr tex.base.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + FFFFlf tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + FFFFRlf { .reg .pred p; tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- FFFFlfr tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ FFFFlfr tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + FFFFlff tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- FFFFRlfrf { .reg .pred p; tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ FFFFRlfrf { .reg .pred p; tex.base.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + HHHHlr tex.base.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}];
 + HHHHRlr { .reg .pred p; tex.base.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.base.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ HHHHlrr tex.base.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + HHHHlf tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}];
 + HHHHRlf { .reg .pred p; tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}]; selp.b32 %4, 1, 0, p; }
-- HHHHlfr tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
++ HHHHlfr tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6};
 + HHHHlff tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- HHHHRlfrf { .reg .pred p; tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
++ HHHHRlfrf { .reg .pred p; tex.base.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, %8; selp.b32 %4, 1, 0, p; }
 + RRlr tex.base.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}];
 + RRRlr { .reg .pred p; tex.base.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}]; selp.b32 %2, 1, 0, p; }
-- RRlrr tex.base.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4};
++ RRlrr tex.base.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4};
 + RRlf tex.base.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}];
 + RRRlf { .reg .pred p; tex.base.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}]; selp.b32 %2, 1, 0, p; }
-- RRlfr tex.base.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4};
++ RRlfr tex.base.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4};
 + RRlff tex.base.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4;
-- RRRlfrf { .reg .pred p; tex.base.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, %6; selp.b32 %2, 1, 0, p; }
-- RRRRlrr tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRlfrf { .reg .pred p; tex.base.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, %6; selp.b32 %2, 1, 0, p; }
++ RRRRlrr tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.base.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlff tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlffrrf { .reg .pred p; tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRRlffrrf { .reg .pred p; tex.base.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrr tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.base.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlff tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlffrrf { .reg .pred p; tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- FFFFRlrr { .reg .pred p; tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrr tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRRlffrrf { .reg .pred p; tex.base.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ FFFFlrr tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ FFFFRlrr { .reg .pred p; tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrr tex.base.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlff tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlffrrf { .reg .pred p; tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- HHHHRlrr { .reg .pred p; tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrr tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFRlffrrf { .reg .pred p; tex.base.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ HHHHlrr tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ HHHHRlrr { .reg .pred p; tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrr tex.base.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + HHHHlff tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + HHHHRlff { .reg .pred p; tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlffrr tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ HHHHlffrr tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + HHHHlfff tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlffrrf { .reg .pred p; tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
-- RRlrr tex.base.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
-- RRRlrr { .reg .pred p; tex.base.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrr tex.base.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
++ HHHHRlffrrf { .reg .pred p; tex.base.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, %10; selp.b32 %4, 1, 0, p; }
++ RRlrr tex.base.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
++ RRRlrr { .reg .pred p; tex.base.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrr tex.base.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
 + RRlff tex.base.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}];
 + RRRlff { .reg .pred p; tex.base.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlffrr tex.base.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
++ RRlffrr tex.base.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6};
 + RRlfff tex.base.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlffrrf { .reg .pred p; tex.base.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, %8; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrr tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrr tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRlffrrf { .reg .pred p; tex.base.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, %8; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrr tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrr tex.base.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + RRRRlffff tex.base.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.base.3d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffffrrrr tex.base.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- RRRRlrrrr tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrr tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlffffrrrr tex.base.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlrrrr tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrr tex.base.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + RRRRlffff tex.base.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.base.3d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffffrrrr tex.base.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- FFFFlrrrr tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- FFFFRlrrrr { .reg .pred p; tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrrrr tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRRRlffffrrrr tex.base.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ FFFFlrrrr tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ FFFFRlrrrr { .reg .pred p; tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrrrr tex.base.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + FFFFlffff tex.base.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + FFFFRlffff { .reg .pred p; tex.base.3d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffffrrrr tex.base.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- HHHHlrrrr tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- HHHHRlrrrr { .reg .pred p; tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrrrr tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ FFFFlffffrrrr tex.base.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ HHHHlrrrr tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ HHHHRlrrrr { .reg .pred p; tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrrrr tex.base.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
 + HHHHlffff tex.base.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + HHHHRlffff { .reg .pred p; tex.base.3d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlffffrrrr tex.base.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
-- RRlrrrr tex.base.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
-- RRRlrrrr { .reg .pred p; tex.base.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrrrr tex.base.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
++ HHHHlffffrrrr tex.base.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12};
++ RRlrrrr tex.base.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
++ RRRlrrrr { .reg .pred p; tex.base.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrrrr tex.base.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
 + RRlffff tex.base.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}];
 + RRRlffff { .reg .pred p; tex.base.3d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlffffrrrr tex.base.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
-- RRRRlrr tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRlffffrrrr tex.base.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10};
++ RRRRlrr tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.base.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrf tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlrf { .reg .pred p; tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfr tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRlrfr tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrff tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrfrf { .reg .pred p; tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- RRRRRlrr { .reg .pred p; tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRRlrfrf { .reg .pred p; tex.base.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRRRlrr tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ RRRRRlrr { .reg .pred p; tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.base.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrf tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlrf { .reg .pred p; tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfr tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRlrfr tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + RRRRlrff tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrfrf { .reg .pred p; tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- FFFFRlrr { .reg .pred p; tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrr tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ RRRRRlrfrf { .reg .pred p; tex.base.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ FFFFlrr tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ FFFFRlrr { .reg .pred p; tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrr tex.base.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + FFFFlrf tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlrf { .reg .pred p; tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrfr tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ FFFFlrfr tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + FFFFlrff tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlrfrf { .reg .pred p; tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
-- HHHHRlrr { .reg .pred p; tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrr tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ FFFFRlrfrf { .reg .pred p; tex.base.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ HHHHlrr tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}];
++ HHHHRlrr { .reg .pred p; tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrr tex.base.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + HHHHlrf tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + HHHHRlrf { .reg .pred p; tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrfr tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
++ HHHHlrfr tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7};
 + HHHHlrff tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlrfrf { .reg .pred p; tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRlrr tex.base.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
-- RRRlrr { .reg .pred p; tex.base.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrrr tex.base.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5};
++ HHHHRlrfrf { .reg .pred p; tex.base.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRlrr tex.base.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}];
++ RRRlrr { .reg .pred p; tex.base.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
++ RRlrrr tex.base.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5};
 + RRlrf tex.base.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}];
 + RRRlrf { .reg .pred p; tex.base.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}]; selp.b32 %2, 1, 0, p; }
-- RRlrfr tex.base.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5};
++ RRlrfr tex.base.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5};
 + RRlrff tex.base.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlrfrf { .reg .pred p; tex.base.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, %7; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrr tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrr tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRlrfrf { .reg .pred p; tex.base.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, %7; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrr tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrr tex.base.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrfff tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlrfff { .reg .pred p; tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffrr tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRlrfffrr tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrffff tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrfffrrf { .reg .pred p; tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- RRRRRlrrrr { .reg .pred p; tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrr tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRRlrfffrrf { .reg .pred p; tex.base.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ RRRRRlrrrr { .reg .pred p; tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrr tex.base.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrfff tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlrfff { .reg .pred p; tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffrr tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRlrfffrr tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + RRRRlrffff tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrfffrrf { .reg .pred p; tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrr tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- FFFFRlrrrr { .reg .pred p; tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrr tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ RRRRRlrfffrrf { .reg .pred p; tex.base.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrr tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ FFFFRlrrrr { .reg .pred p; tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrr tex.base.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + FFFFlrfff tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + FFFFRlrfff { .reg .pred p; tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- FFFFlrfffrr tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ FFFFlrfffrr tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + FFFFlrffff tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- FFFFRlrfffrrf { .reg .pred p; tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrr tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
-- HHHHRlrrrr { .reg .pred p; tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrr tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ FFFFRlrfffrrf { .reg .pred p; tex.base.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrr tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
++ HHHHRlrrrr { .reg .pred p; tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrr tex.base.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + HHHHlrfff tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + HHHHRlrfff { .reg .pred p; tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
-- HHHHlrfffrr tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
++ HHHHlrfffrr tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10};
 + HHHHlrffff tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- HHHHRlrfffrrf { .reg .pred p; tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
-- RRlrrrr tex.base.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
-- RRRlrrrr { .reg .pred p; tex.base.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrr tex.base.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
++ HHHHRlrfffrrf { .reg .pred p; tex.base.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, %12; selp.b32 %4, 1, 0, p; }
++ RRlrrrr tex.base.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
++ RRRlrrrr { .reg .pred p; tex.base.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrr tex.base.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
 + RRlrfff tex.base.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}];
 + RRRlrfff { .reg .pred p; tex.base.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRlrfffrr tex.base.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
++ RRlrfffrr tex.base.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8};
 + RRlrffff tex.base.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
-- RRRlrfffrrf { .reg .pred p; tex.base.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, %10; selp.b32 %2, 1, 0, p; }
++ RRRlrfffrrf { .reg .pred p; tex.base.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, %10; selp.b32 %2, 1, 0, p; }
 + RRRRlffff tex.base.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 + RRRRRlffff { .reg .pred p; tex.base.cube.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
 + RRRRlfffff tex.base.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
@@ -478,196 +478,196 @@
 - HHHHRlrrrr { .reg .pred p; tex.base.a2dms.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
 - RRlrrrr tex.base.a2dms.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}];
 - RRRlrrrr { .reg .pred p; tex.base.a2dms.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}]; selp.b32 %2, 1, 0, p; }
-- RRRRlrr tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlrr { .reg .pred p; tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ RRRRlrr tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
++ RRRRRlrr { .reg .pred p; tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.level.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + RRRRlff tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
 + RRRRRlff { .reg .pred p; tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- RRRRlffr tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ RRRRlffr tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + RRRRlfff tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, %7;
-- RRRRRlffrf { .reg .pred p; tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRRRlrr tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- RRRRRlrr { .reg .pred p; tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ RRRRRlffrf { .reg .pred p; tex.level.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRRRlrr tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
++ RRRRRlrr { .reg .pred p; tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.level.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + RRRRlff tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
 + RRRRRlff { .reg .pred p; tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- RRRRlffr tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ RRRRlffr tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + RRRRlfff tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, %7;
-- RRRRRlffrf { .reg .pred p; tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
-- FFFFlrr tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- FFFFRlrr { .reg .pred p; tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- FFFFlrrr tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ RRRRRlffrf { .reg .pred p; tex.level.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
++ FFFFlrr tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
++ FFFFRlrr { .reg .pred p; tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
++ FFFFlrrr tex.level.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + FFFFlff tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
 + FFFFRlff { .reg .pred p; tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- FFFFlffr tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ FFFFlffr tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + FFFFlfff tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, %7;
-- FFFFRlffrf { .reg .pred p; tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
-- HHHHlrr tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
-- HHHHRlrr { .reg .pred p; tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- HHHHlrrr tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ FFFFRlffrf { .reg .pred p; tex.level.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
++ HHHHlrr tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], %6;
++ HHHHRlrr { .reg .pred p; tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
++ HHHHlrrr tex.level.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + HHHHlff tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6;
 + HHHHRlff { .reg .pred p; tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7; selp.b32 %4, 1, 0, p; }
-- HHHHlffr tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
++ HHHHlffr tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, {%7};
 + HHHHlfff tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], %6, %7;
-- HHHHRlffrf { .reg .pred p; tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
-- RRlrr tex.level.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], %4;
-- RRRlrr { .reg .pred p; tex.level.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}], %5; selp.b32 %2, 1, 0, p; }
-- RRlrrr tex.level.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], %4, {%5};
++ HHHHRlffrf { .reg .pred p; tex.level.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], %7, {%8}, %9; selp.b32 %4, 1, 0, p; }
++ RRlrr tex.level.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], %4;
++ RRRlrr { .reg .pred p; tex.level.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}], %5; selp.b32 %2, 1, 0, p; }
++ RRlrrr tex.level.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], %4, {%5};
 + RRlff tex.level.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4;
 + RRRlff { .reg .pred p; tex.level.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], %5; selp.b32 %2, 1, 0, p; }
-- RRlffr tex.level.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4, {%5};
++ RRlffr tex.level.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4, {%5};
 + RRlfff tex.level.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], %4, %5;
-- RRRlffrf { .reg .pred p; tex.level.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], %5, {%6}, %7; selp.b32 %2, 1, 0, p; }
-- RRRRlrrr tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrrr { .reg .pred p; tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrr tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ RRRlffrf { .reg .pred p; tex.level.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], %5, {%6}, %7; selp.b32 %2, 1, 0, p; }
++ RRRRlrrr tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ RRRRRlrrr { .reg .pred p; tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrr tex.level.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + RRRRlfff tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRRlfff { .reg .pred p; tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlfffrr tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ RRRRlfffrr tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + RRRRlffff tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- RRRRRlfffrrf { .reg .pred p; tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrrr { .reg .pred p; tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrr tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ RRRRRlfffrrf { .reg .pred p; tex.level.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ RRRRRlrrr { .reg .pred p; tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrr tex.level.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + RRRRlfff tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRRlfff { .reg .pred p; tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlfffrr tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ RRRRlfffrr tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + RRRRlffff tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- RRRRRlfffrrf { .reg .pred p; tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
-- FFFFlrrr tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlrrr { .reg .pred p; tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrr tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ RRRRRlfffrrf { .reg .pred p; tex.level.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
++ FFFFlrrr tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ FFFFRlrrr { .reg .pred p; tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrr tex.level.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + FFFFlfff tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFRlfff { .reg .pred p; tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- FFFFlfffrr tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ FFFFlfffrr tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + FFFFlffff tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- FFFFRlfffrrf { .reg .pred p; tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
-- HHHHlrrr tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlrrr { .reg .pred p; tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrr tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ FFFFRlfffrrf { .reg .pred p; tex.level.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
++ HHHHlrrr tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ HHHHRlrrr { .reg .pred p; tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrr tex.level.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + HHHHlfff tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + HHHHRlfff { .reg .pred p; tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- HHHHlfffrr tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
++ HHHHlfffrr tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8, %9};
 + HHHHlffff tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- HHHHRlfffrrf { .reg .pred p; tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
-- RRlrrr tex.level.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlrrr { .reg .pred p; tex.level.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
-- RRlrrrrr tex.level.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5, {%6, %7};
++ HHHHRlfffrrf { .reg .pred p; tex.level.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9, %10}, %11; selp.b32 %4, 1, 0, p; }
++ RRlrrr tex.level.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5;
++ RRRlrrr { .reg .pred p; tex.level.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
++ RRlrrrrr tex.level.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5, {%6, %7};
 + RRlfff tex.level.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
 + RRRlfff { .reg .pred p; tex.level.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
-- RRlfffrr tex.level.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, {%6, %7};
++ RRlfffrr tex.level.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, {%6, %7};
 + RRlffff tex.level.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, %6;
-- RRRlfffrrf { .reg .pred p; tex.level.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6, {%7, %8}, %9; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrrr tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrrrrr { .reg .pred p; tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrrr tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ RRRlfffrrf { .reg .pred p; tex.level.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6, {%7, %8}, %9; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrrr tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ RRRRRlrrrrr { .reg .pred p; tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrrr tex.level.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
 + RRRRlfffff tex.level.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRRlfffff { .reg .pred p; tex.level.3d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlfffffrrrr tex.level.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
-- RRRRlrrrrr tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrrrrr { .reg .pred p; tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrrrr tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ RRRRlfffffrrrr tex.level.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ RRRRlrrrrr tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ RRRRRlrrrrr { .reg .pred p; tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrrrr tex.level.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
 + RRRRlfffff tex.level.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRRlfffff { .reg .pred p; tex.level.3d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlfffffrrrr tex.level.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
-- FFFFlrrrrr tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- FFFFRlrrrrr { .reg .pred p; tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrrrrr tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ RRRRlfffffrrrr tex.level.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ FFFFlrrrrr tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ FFFFRlrrrrr { .reg .pred p; tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrrrrr tex.level.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
 + FFFFlfffff tex.level.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + FFFFRlfffff { .reg .pred p; tex.level.3d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- FFFFlfffffrrrr tex.level.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
-- HHHHlrrrrr tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- HHHHRlrrrrr { .reg .pred p; tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrrrrr tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ FFFFlfffffrrrr tex.level.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ HHHHlrrrrr tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ HHHHRlrrrrr { .reg .pred p; tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrrrrr tex.level.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
 + HHHHlfffff tex.level.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + HHHHRlfffff { .reg .pred p; tex.level.3d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- HHHHlfffffrrrr tex.level.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
-- RRlrrrrr tex.level.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
-- RRRlrrrrr { .reg .pred p; tex.level.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrrrrr tex.level.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9, %10, %11};
++ HHHHlfffffrrrr tex.level.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11, %12, %13};
++ RRlrrrrr tex.level.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
++ RRRlrrrrr { .reg .pred p; tex.level.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrrrrr tex.level.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9, %10, %11};
 + RRlfffff tex.level.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
 + RRRlfffff { .reg .pred p; tex.level.3d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
-- RRlfffffrrrr tex.level.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9, %10, %11};
-- RRRRlrrr tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrrr { .reg .pred p; tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ RRlfffffrrrr tex.level.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9, %10, %11};
++ RRRRlrrr tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ RRRRRlrrr { .reg .pred p; tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.level.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + RRRRlrff tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRRlrff { .reg .pred p; tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrffr tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ RRRRlrffr tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + RRRRlrfff tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- RRRRRlrffrf { .reg .pred p; tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrrr tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- RRRRRlrrr { .reg .pred p; tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrr tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ RRRRRlrffrf { .reg .pred p; tex.level.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrrr tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ RRRRRlrrr { .reg .pred p; tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrr tex.level.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + RRRRlrff tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRRlrff { .reg .pred p; tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- RRRRlrffr tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ RRRRlrffr tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + RRRRlrfff tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- RRRRRlrffrf { .reg .pred p; tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrrr tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- FFFFRlrrr { .reg .pred p; tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrr tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ RRRRRlrffrf { .reg .pred p; tex.level.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
++ FFFFlrrr tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ FFFFRlrrr { .reg .pred p; tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrr tex.level.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + FFFFlrff tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFRlrff { .reg .pred p; tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- FFFFlrffr tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ FFFFlrffr tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + FFFFlrfff tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- FFFFRlrffrf { .reg .pred p; tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrrr tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
-- HHHHRlrrr { .reg .pred p; tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrr tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ FFFFRlrffrf { .reg .pred p; tex.level.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
++ HHHHlrrr tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
++ HHHHRlrrr { .reg .pred p; tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrr tex.level.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + HHHHlrff tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + HHHHRlrff { .reg .pred p; tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8; selp.b32 %4, 1, 0, p; }
-- HHHHlrffr tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
++ HHHHlrffr tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, {%8};
 + HHHHlrfff tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7, %8;
-- HHHHRlrffrf { .reg .pred p; tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- RRlrrr tex.level.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5;
-- RRRlrrr { .reg .pred p; tex.level.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
-- RRlrrrr tex.level.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5, {%6};
++ HHHHRlrffrf { .reg .pred p; tex.level.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], %8, {%9}, %10; selp.b32 %4, 1, 0, p; }
++ RRlrrr tex.level.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5;
++ RRRlrrr { .reg .pred p; tex.level.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
++ RRlrrrr tex.level.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], %5, {%6};
 + RRlrff tex.level.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5;
 + RRRlrff { .reg .pred p; tex.level.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6; selp.b32 %2, 1, 0, p; }
-- RRlrffr tex.level.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, {%6};
++ RRlrffr tex.level.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, {%6};
 + RRlrfff tex.level.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], %5, %6;
-- RRRlrffrf { .reg .pred p; tex.level.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6, {%7}, %8; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrrr tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrrrrr { .reg .pred p; tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrr tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ RRRlrffrf { .reg .pred p; tex.level.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], %6, {%7}, %8; selp.b32 %2, 1, 0, p; }
++ RRRRlrrrrr tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ RRRRRlrrrrr { .reg .pred p; tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrr tex.level.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + RRRRlrffff tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRRlrffff { .reg .pred p; tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrffffrr tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ RRRRlrffffrr tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + RRRRlrfffff tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, %10;
-- RRRRRlrffffrrf { .reg .pred p; tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrr tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- RRRRRlrrrrr { .reg .pred p; tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrrrr tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ RRRRRlrffffrrf { .reg .pred p; tex.level.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrr tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ RRRRRlrrrrr { .reg .pred p; tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrrrr tex.level.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + RRRRlrffff tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRRlrffff { .reg .pred p; tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrffffrr tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ RRRRlrffffrr tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + RRRRlrfffff tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, %10;
-- RRRRRlrffffrrf { .reg .pred p; tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrr tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- FFFFRlrrrrr { .reg .pred p; tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrrrr tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ RRRRRlrffffrrf { .reg .pred p; tex.level.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrr tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ FFFFRlrrrrr { .reg .pred p; tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrrrr tex.level.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + FFFFlrffff tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + FFFFRlrffff { .reg .pred p; tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrffffrr tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ FFFFlrffffrr tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + FFFFlrfffff tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, %10;
-- FFFFRlrffffrrf { .reg .pred p; tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrr tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
-- HHHHRlrrrrr { .reg .pred p; tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrrrr tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ FFFFRlrffffrrf { .reg .pred p; tex.level.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrr tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
++ HHHHRlrrrrr { .reg .pred p; tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrrrr tex.level.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + HHHHlrffff tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + HHHHRlrffff { .reg .pred p; tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrffffrr tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
++ HHHHlrffffrr tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, {%10, %11};
 + HHHHlrfffff tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, %10;
-- HHHHRlrffffrrf { .reg .pred p; tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
-- RRlrrrrr tex.level.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
-- RRRlrrrrr { .reg .pred p; tex.level.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
-- RRlrrrrrrr tex.level.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9};
++ HHHHRlrffffrrf { .reg .pred p; tex.level.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10, {%11, %12}, %13; selp.b32 %4, 1, 0, p; }
++ RRlrrrrr tex.level.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
++ RRRlrrrrr { .reg .pred p; tex.level.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
++ RRlrrrrrrr tex.level.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9};
 + RRlrffff tex.level.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
 + RRRlrffff { .reg .pred p; tex.level.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
-- RRlrffffrr tex.level.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9};
++ RRlrffffrr tex.level.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, {%8, %9};
 + RRlrfffff tex.level.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, %8;
-- RRRlrffffrrf { .reg .pred p; tex.level.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8, {%9, %10}, %11; selp.b32 %2, 1, 0, p; }
++ RRRlrffffrrf { .reg .pred p; tex.level.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8, {%9, %10}, %11; selp.b32 %2, 1, 0, p; }
 + RRRRlfffff tex.level.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRRlfffff { .reg .pred p; tex.level.cube.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], %10; selp.b32 %4, 1, 0, p; }
 + RRRRlffffff tex.level.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9, %10;
@@ -698,194 +698,194 @@
 + RRlrffff tex.level.acube.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7;
 + RRRlrffff { .reg .pred p; tex.level.acube.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], %8; selp.b32 %2, 1, 0, p; }
 + RRlrfffff tex.level.acube.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], %7, %8;
-- RRRRlrff tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
-- RRRRRlrff { .reg .pred p; tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- RRRRlrffr tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ RRRRlrff tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
++ RRRRRlrff { .reg .pred p; tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
++ RRRRlrffr tex.grad.1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 + RRRRlfff tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
 + RRRRRlfff { .reg .pred p; tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- RRRRlfffr tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ RRRRlfffr tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 - RRRRlffff tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, %8;
 - RRRRRlfffrf { .reg .pred p; tex.grad.1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- RRRRlrff tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
-- RRRRRlrff { .reg .pred p; tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- RRRRlrffr tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ RRRRlrff tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
++ RRRRRlrff { .reg .pred p; tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
++ RRRRlrffr tex.grad.1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 + RRRRlfff tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
 + RRRRRlfff { .reg .pred p; tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- RRRRlfffr tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ RRRRlfffr tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 - RRRRlffff tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, %8;
 - RRRRRlfffrf { .reg .pred p; tex.grad.1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- FFFFlrff tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
-- FFFFRlrff { .reg .pred p; tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- FFFFlrffr tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ FFFFlrff tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
++ FFFFRlrff { .reg .pred p; tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
++ FFFFlrffr tex.grad.1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 + FFFFlfff tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
 + FFFFRlfff { .reg .pred p; tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- FFFFlfffr tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ FFFFlfffr tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 - FFFFlffff tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, %8;
 - FFFFRlfffrf { .reg .pred p; tex.grad.1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- HHHHlrff tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
-- HHHHRlrff { .reg .pred p; tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- HHHHlrffr tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ HHHHlrff tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
++ HHHHRlrff { .reg .pred p; tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
++ HHHHlrffr tex.grad.1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 + HHHHlfff tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7};
 + HHHHRlfff { .reg .pred p; tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}; selp.b32 %4, 1, 0, p; }
-- HHHHlfffr tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
++ HHHHlfffr tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, {%8};
 - HHHHlffff tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5}], {%6}, {%7}, %8;
 - HHHHRlfffrf { .reg .pred p; tex.grad.1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6}], {%7}, {%8}, {%9}, %10; selp.b32 %4, 1, 0, p; }
-- RRlrff tex.grad.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4}, {%5};
-- RRRlrff { .reg .pred p; tex.grad.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}], {%5}, {%6}; selp.b32 %2, 1, 0, p; }
-- RRlrffr tex.grad.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4}, {%5}, {%6};
++ RRlrff tex.grad.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4}, {%5};
++ RRRlrff { .reg .pred p; tex.grad.1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4}], {%5}, {%6}; selp.b32 %2, 1, 0, p; }
++ RRlrffr tex.grad.1d.v2.f16x2.s32 {%0, %1}, [%2, {%3}], {%4}, {%5}, {%6};
 + RRlfff tex.grad.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4}, {%5};
 + RRRlfff { .reg .pred p; tex.grad.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, {%6}; selp.b32 %2, 1, 0, p; }
-- RRlfffr tex.grad.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4}, {%5}, {%6};
++ RRlfffr tex.grad.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4}, {%5}, {%6};
 - RRlffff tex.grad.1d.v2.f16x2.f32 {%0, %1}, [%2, {%3}], {%4}, {%5}, %6;
 - RRRlfffrf { .reg .pred p; tex.grad.1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4}], {%5}, {%6}, {%7}, %8; selp.b32 %2, 1, 0, p; }
-- RRRRlrrffff tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
-- RRRRRlrrffff { .reg .pred p; tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrffffrr tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRRRlrrffff tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
++ RRRRRlrrffff { .reg .pred p; tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrffffrr tex.grad.2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 + RRRRlffffff tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
 + RRRRRlffffff { .reg .pred p; tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- RRRRlffffffrr tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRRRlffffffrr tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 - RRRRlfffffff tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, %11;
 - RRRRRlffffffrrf { .reg .pred p; tex.grad.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}, {%12, %13}, %14; selp.b32 %4, 1, 0, p; }
-- RRRRlrrffff tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
-- RRRRRlrrffff { .reg .pred p; tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrffffrr tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRRRlrrffff tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
++ RRRRRlrrffff { .reg .pred p; tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrffffrr tex.grad.2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 + RRRRlffffff tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
 + RRRRRlffffff { .reg .pred p; tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- RRRRlffffffrr tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRRRlffffffrr tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 - RRRRlfffffff tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, %11;
 - RRRRRlffffffrrf { .reg .pred p; tex.grad.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}, {%12, %13}, %14; selp.b32 %4, 1, 0, p; }
-- FFFFlrrffff tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
-- FFFFRlrrffff { .reg .pred p; tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- FFFFlrrffffrr tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ FFFFlrrffff tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
++ FFFFRlrrffff { .reg .pred p; tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
++ FFFFlrrffffrr tex.grad.2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 + FFFFlffffff tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
 + FFFFRlffffff { .reg .pred p; tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- FFFFlffffffrr tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ FFFFlffffffrr tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 - FFFFlfffffff tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, %11;
 - FFFFRlffffffrrf { .reg .pred p; tex.grad.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}, {%12, %13}, %14; selp.b32 %4, 1, 0, p; }
-- HHHHlrrffff tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
-- HHHHRlrrffff { .reg .pred p; tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- HHHHlrrffffrr tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ HHHHlrrffff tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
++ HHHHRlrrffff { .reg .pred p; tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
++ HHHHlrrffffrr tex.grad.2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 + HHHHlffffff tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10};
 + HHHHRlffffff { .reg .pred p; tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}; selp.b32 %4, 1, 0, p; }
-- HHHHlffffffrr tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ HHHHlffffffrr tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 - HHHHlfffffff tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8}, {%9, %10}, %11;
 - HHHHRlffffffrrf { .reg .pred p; tex.grad.2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8, %9}, {%10, %11}, {%12, %13}, %14; selp.b32 %4, 1, 0, p; }
-- RRlrrffff tex.grad.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8};
-- RRRlrrffff { .reg .pred p; tex.grad.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, {%8, %9}; selp.b32 %2, 1, 0, p; }
-- RRlrrffffrr tex.grad.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8}, {%9, %10};
++ RRlrrffff tex.grad.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8};
++ RRRlrrffff { .reg .pred p; tex.grad.2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, {%8, %9}; selp.b32 %2, 1, 0, p; }
++ RRlrrffffrr tex.grad.2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8}, {%9, %10};
 + RRlffffff tex.grad.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8};
 + RRRlffffff { .reg .pred p; tex.grad.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, {%8, %9}; selp.b32 %2, 1, 0, p; }
-- RRlffffffrr tex.grad.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8}, {%9, %10};
++ RRlffffffrr tex.grad.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8}, {%9, %10};
 - RRlfffffff tex.grad.2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5, %6}, {%7, %8}, %9;
 - RRRlffffffrrf { .reg .pred p; tex.grad.2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6, %7}, {%8, %9}, {%10, %11}, %12; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrrffffffff tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
-- RRRRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrffffffffrrrr tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ RRRRlrrrrffffffff tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
++ RRRRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrffffffffrrrr tex.grad.3d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
 + RRRRlffffffffffff tex.grad.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
 + RRRRRlffffffffffff { .reg .pred p; tex.grad.3d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- RRRRlffffffffffffrrrr tex.grad.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
-- RRRRlrrrrffffffff tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
-- RRRRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrffffffffrrrr tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ RRRRlffffffffffffrrrr tex.grad.3d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ RRRRlrrrrffffffff tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
++ RRRRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrffffffffrrrr tex.grad.3d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
 + RRRRlffffffffffff tex.grad.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
 + RRRRRlffffffffffff { .reg .pred p; tex.grad.3d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- RRRRlffffffffffffrrrr tex.grad.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
-- FFFFlrrrrffffffff tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
-- FFFFRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrffffffffrrrr tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ RRRRlffffffffffffrrrr tex.grad.3d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ FFFFlrrrrffffffff tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
++ FFFFRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrffffffffrrrr tex.grad.3d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
 + FFFFlffffffffffff tex.grad.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
 + FFFFRlffffffffffff { .reg .pred p; tex.grad.3d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- FFFFlffffffffffffrrrr tex.grad.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
-- HHHHlrrrrffffffff tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
-- HHHHRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrffffffffrrrr tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ FFFFlffffffffffffrrrr tex.grad.3d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ HHHHlrrrrffffffff tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
++ HHHHRlrrrrffffffff { .reg .pred p; tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrffffffffrrrr tex.grad.3d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
 + HHHHlffffffffffff tex.grad.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
 + HHHHRlffffffffffff { .reg .pred p; tex.grad.3d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11, %12, %13}, {%14, %15, %16, %17}; selp.b32 %4, 1, 0, p; }
-- HHHHlffffffffffffrrrr tex.grad.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
-- RRlrrrrffffffff tex.grad.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14};
-- RRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9, %10, %11}, {%12, %13, %14, %15}; selp.b32 %2, 1, 0, p; }
-- RRlrrrrffffffffrrrr tex.grad.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14}, {%15, %16, %17, %18};
++ HHHHlffffffffffffrrrr tex.grad.3d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16}, {%17, %18, %19, %20};
++ RRlrrrrffffffff tex.grad.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14};
++ RRRlrrrrffffffff { .reg .pred p; tex.grad.3d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9, %10, %11}, {%12, %13, %14, %15}; selp.b32 %2, 1, 0, p; }
++ RRlrrrrffffffffrrrr tex.grad.3d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14}, {%15, %16, %17, %18};
 + RRlffffffffffff tex.grad.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14};
 + RRRlffffffffffff { .reg .pred p; tex.grad.3d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9, %10, %11}, {%12, %13, %14, %15}; selp.b32 %2, 1, 0, p; }
-- RRlffffffffffffrrrr tex.grad.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14}, {%15, %16, %17, %18};
-- RRRRlrrff tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
-- RRRRRlrrff { .reg .pred p; tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrffr tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ RRlffffffffffffrrrr tex.grad.3d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14}, {%15, %16, %17, %18};
++ RRRRlrrff tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
++ RRRRRlrrff { .reg .pred p; tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrffr tex.grad.a1d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 + RRRRlrfff tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
 + RRRRRlrfff { .reg .pred p; tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffr tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ RRRRlrfffr tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 - RRRRlrffff tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, %9;
 - RRRRRlrfffrf { .reg .pred p; tex.grad.a1d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}, {%10}, %11; selp.b32 %4, 1, 0, p; }
-- RRRRlrrff tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
-- RRRRRlrrff { .reg .pred p; tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrffr tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ RRRRlrrff tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
++ RRRRRlrrff { .reg .pred p; tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrffr tex.grad.a1d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 + RRRRlrfff tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
 + RRRRRlrfff { .reg .pred p; tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffr tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ RRRRlrfffr tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 - RRRRlrffff tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, %9;
 - RRRRRlrfffrf { .reg .pred p; tex.grad.a1d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}, {%10}, %11; selp.b32 %4, 1, 0, p; }
-- FFFFlrrff tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
-- FFFFRlrrff { .reg .pred p; tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- FFFFlrrffr tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ FFFFlrrff tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
++ FFFFRlrrff { .reg .pred p; tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
++ FFFFlrrffr tex.grad.a1d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 + FFFFlrfff tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
 + FFFFRlrfff { .reg .pred p; tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- FFFFlrfffr tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ FFFFlrfffr tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 - FFFFlrffff tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, %9;
 - FFFFRlrfffrf { .reg .pred p; tex.grad.a1d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}, {%10}, %11; selp.b32 %4, 1, 0, p; }
-- HHHHlrrff tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
-- HHHHRlrrff { .reg .pred p; tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- HHHHlrrffr tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ HHHHlrrff tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
++ HHHHRlrrff { .reg .pred p; tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
++ HHHHlrrffr tex.grad.a1d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 + HHHHlrfff tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8};
 + HHHHRlrfff { .reg .pred p; tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}; selp.b32 %4, 1, 0, p; }
-- HHHHlrfffr tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
++ HHHHlrfffr tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, {%9};
 - HHHHlrffff tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7}, {%8}, %9;
 - HHHHRlrfffrf { .reg .pred p; tex.grad.a1d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}], {%8}, {%9}, {%10}, %11; selp.b32 %4, 1, 0, p; }
-- RRlrrff tex.grad.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6};
-- RRRlrrff { .reg .pred p; tex.grad.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], {%6}, {%7}; selp.b32 %2, 1, 0, p; }
-- RRlrrffr tex.grad.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6}, {%7};
++ RRlrrff tex.grad.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6};
++ RRRlrrff { .reg .pred p; tex.grad.a1d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5}], {%6}, {%7}; selp.b32 %2, 1, 0, p; }
++ RRlrrffr tex.grad.a1d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6}, {%7};
 + RRlrfff tex.grad.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6};
 + RRRlrfff { .reg .pred p; tex.grad.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, {%7}; selp.b32 %2, 1, 0, p; }
-- RRlrfffr tex.grad.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6}, {%7};
++ RRlrfffr tex.grad.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6}, {%7};
 - RRlrffff tex.grad.a1d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4}], {%5}, {%6}, %7;
 - RRRlrfffrf { .reg .pred p; tex.grad.a1d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5}], {%6}, {%7}, {%8}, %9; selp.b32 %2, 1, 0, p; }
-- RRRRlrrrrffff tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
-- RRRRRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrffffrr tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ RRRRlrrrrffff tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
++ RRRRRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrffffrr tex.grad.a2d.v4.u32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 + RRRRlrfffffff tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
 + RRRRRlrfffffff { .reg .pred p; tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffffffrr tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ RRRRlrfffffffrr tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 - RRRRlrffffffff tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, %13;
 - RRRRRlrfffffffrrf { .reg .pred p; tex.grad.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}, {%14, %15}, %16; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrffff tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
-- RRRRRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- RRRRlrrrrffffrr tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ RRRRlrrrrffff tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
++ RRRRRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
++ RRRRlrrrrffffrr tex.grad.a2d.v4.s32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 + RRRRlrfffffff tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
 + RRRRRlrfffffff { .reg .pred p; tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- RRRRlrfffffffrr tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ RRRRlrfffffffrr tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 - RRRRlrffffffff tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, %13;
 - RRRRRlrfffffffrrf { .reg .pred p; tex.grad.a2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}, {%14, %15}, %16; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrffff tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
-- FFFFRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- FFFFlrrrrffffrr tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ FFFFlrrrrffff tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
++ FFFFRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
++ FFFFlrrrrffffrr tex.grad.a2d.v4.f32.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 + FFFFlrfffffff tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
 + FFFFRlrfffffff { .reg .pred p; tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- FFFFlrfffffffrr tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ FFFFlrfffffffrr tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 - FFFFlrffffffff tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, %13;
 - FFFFRlrfffffffrrf { .reg .pred p; tex.grad.a2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}, {%14, %15}, %16; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrffff tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
-- HHHHRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- HHHHlrrrrffffrr tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ HHHHlrrrrffff tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
++ HHHHRlrrrrffff { .reg .pred p; tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
++ HHHHlrrrrffffrr tex.grad.a2d.v4.f16.s32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 + HHHHlrfffffff tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12};
 + HHHHRlrfffffff { .reg .pred p; tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}; selp.b32 %4, 1, 0, p; }
-- HHHHlrfffffffrr tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
++ HHHHlrfffffffrr tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, {%13, %14};
 - HHHHlrffffffff tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10}, {%11, %12}, %13;
 - HHHHRlrfffffffrrf { .reg .pred p; tex.grad.a2d.v4.f16.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}], {%10, %11}, {%12, %13}, {%14, %15}, %16; selp.b32 %4, 1, 0, p; }
-- RRlrrrrffff tex.grad.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10};
-- RRRlrrrrffff { .reg .pred p; tex.grad.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, {%10, %11}; selp.b32 %2, 1, 0, p; }
-- RRlrrrrffffrr tex.grad.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRlrrrrffff tex.grad.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10};
++ RRRlrrrrffff { .reg .pred p; tex.grad.a2d.v2.f16x2.s32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, {%10, %11}; selp.b32 %2, 1, 0, p; }
++ RRlrrrrffffrr tex.grad.a2d.v2.f16x2.s32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 + RRlrfffffff tex.grad.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10};
 + RRRlrfffffff { .reg .pred p; tex.grad.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, {%10, %11}; selp.b32 %2, 1, 0, p; }
-- RRlrfffffffrr tex.grad.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
++ RRlrfffffffrr tex.grad.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10}, {%11, %12};
 - RRlrffffffff tex.grad.a2d.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8}, {%9, %10}, %11;
 - RRRlrfffffffrrf { .reg .pred p; tex.grad.a2d.v2.f16x2.f32 {%0, %1}|p, [%3, {%4, %5, %6, %7}], {%8, %9}, {%10, %11}, {%12, %13}, %14; selp.b32 %2, 1, 0, p; }
 + RRRRlffffffffffff tex.grad.cube.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], {%9, %10, %11, %12}, {%13, %14, %15, %16};
@@ -920,15 +920,15 @@
 - RRlrffffffffffff tex.grad.acube.v2.f16x2.f32 {%0, %1}, [%2, {%3, %4, %5, %6}], {%7, %8, %9, %10}, {%11, %12, %13, %14}, %15;
 + RRRRlff tld4.r.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.r.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.r.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.r.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.r.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRlff tld4.r.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.r.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.r.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.r.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.r.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFlff tld4.r.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tld4.r.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tld4.r.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tld4.r.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tld4.r.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 - RRRRlrfff tld4.r.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 - RRRRRlrfff { .reg .pred p; tld4.r.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
@@ -962,15 +962,15 @@
 - FFFFlrffff tld4.r.acube.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRlff tld4.g.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.g.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.g.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.g.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.g.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRlff tld4.g.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.g.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.g.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.g.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.g.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFlff tld4.g.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tld4.g.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tld4.g.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tld4.g.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tld4.g.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 - RRRRlrfff tld4.g.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 - RRRRRlrfff { .reg .pred p; tld4.g.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
@@ -1004,15 +1004,15 @@
 - FFFFlrffff tld4.g.acube.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRlff tld4.b.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.b.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.b.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.b.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.b.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRlff tld4.b.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.b.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.b.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.b.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.b.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFlff tld4.b.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tld4.b.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tld4.b.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tld4.b.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tld4.b.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 - RRRRlrfff tld4.b.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 - RRRRRlrfff { .reg .pred p; tld4.b.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }
@@ -1046,15 +1046,15 @@
 - FFFFlrffff tld4.b.acube.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}], %9;
 + RRRRlff tld4.a.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.a.2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.a.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.a.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.a.2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + RRRRlff tld4.a.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + RRRRRlff { .reg .pred p; tld4.a.2d.v4.s32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- RRRRlffrr tld4.a.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ RRRRlffrr tld4.a.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + RRRRlfff tld4.a.2d.v4.s32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 + FFFFlff tld4.a.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}];
 + FFFFRlff { .reg .pred p; tld4.a.2d.v4.f32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7}]; selp.b32 %4, 1, 0, p; }
-- FFFFlffrr tld4.a.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
++ FFFFlffrr tld4.a.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], {%7, %8};
 + FFFFlfff tld4.a.2d.v4.f32.f32 {%0, %1, %2, %3}, [%4, {%5, %6}], %7;
 - RRRRlrfff tld4.a.a2d.v4.u32.f32 {%0, %1, %2, %3}, [%4, {%5, %6, %7, %8}];
 - RRRRRlrfff { .reg .pred p; tld4.a.a2d.v4.u32.f32 {%0, %1, %2, %3}|p, [%5, {%6, %7, %8, %9}]; selp.b32 %4, 1, 0, p; }

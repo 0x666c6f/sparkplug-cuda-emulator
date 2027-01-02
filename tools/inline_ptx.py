@@ -3164,35 +3164,55 @@ class Program:
             return False
         detail, component, geometry, result, coordinates = m[1] or '.base', m[2], m[3], m[4], m[5]
         shape, size, layered, used, slope = self.TEXTURES[geometry]
-        fetch = coordinates == 's32'
-        require(not fetch or geometry == '1d' and detail == '.base' and not component, 'whole-number coordinates are there for tex.1d of linear memory alone')
-        require(not component or geometry == '2d' and 'f16' not in result, 'tld4 is there for .2d without .f16 alone')
+        whole = coordinates == 's32'  # one texel by whole numbers: tests/ptx_texture_forms
+        require(not component or geometry == '2d' and 'f16' not in result and not whole, 'tld4 is there for .2d with .f32 coordinates without .f16 alone')
+        require(not whole or geometry not in ('cube', 'acube'), 'whole-number coordinates of a cubemap are not there')
         require(len(args) >= 2 + {'.base': 0, '.level': 1, '.grad': 2}[detail], 'wrong operand count')
         dest, _, resident = (x.strip() for x in args[0].partition('|'))
         items = self.group(dest)
         require(len(items) == (2 if result == 'v2.f16x2' else 4), 'wrong number of registers')
         found = re.fullmatch(r'\[\s*(%?\w+)\s*,\s*(\{[^{}]*\}|%?\w+)\s*\]', args[1])
-        require(found and (found[2][0] == '{' or not fetch), 'expected [texture object, {coordinates}]: a sampler of its own is not there')
+        require(found and (found[2][0] == '{' or geometry == '1d'), 'expected [texture object, {coordinates}]: a sampler of its own is not there')
         at = self.group(found[2]) if found[2][0] == '{' else [found[2]]
         require(len(at) == size, 'wrong number of coordinates')
         real = lambda x: f'::emu::bits<float>({self.raw(x, "rf")})'
         three = lambda xs: '{' + ', '.join([real(x) for x in xs[:used]] + ['0.0f'] * (3 - used)) + '}'
-        rest, more = args[2:], ''
+        rest, level, dx, dy = args[2:], '0.0f', '{}', '{}'
         if detail == '.level':
-            more = f', {real(rest.pop(0))}'
+            # with whole coordinates the level is a whole number too (ptxas takes no .f32 register there)
+            level = rest.pop(0)
+            level = f'float(::int32_t({self.word(level)}))' if whole else real(level)
         elif detail == '.grad':
             slopes = [self.group(x) for x in rest[:2]]
             require(all(len(x) == slope for x in slopes), 'wrong number of derivatives')
-            more, rest = f', 0.0f, {three(slopes[0])}, {three(slopes[1])}', rest[2:]
-        require(not any(x.startswith('{') for x in rest), 'an offset of a texture read is not there')
-        require(len(rest) <= (not fetch and geometry != '3d' and detail != '.grad'), 'a depth compare is there without .grad and .3d alone')
+            dx, dy, rest = three(slopes[0]), three(slopes[1]), rest[2:]
+        # What ptxas 13.5 makes of the operands after these (tests/ptx_texture_forms/usage.tsv): a vector of 2 or 4 is the offset, of which a
+        # geometry uses its own number of components and drops the others. A number in that place is the value to compare with, or is dropped
+        # for whole coordinates. After a vector, one number more is the value to compare with.
+        offset = '{0, 0, 0}'
+        if rest and rest[0].startswith('{'):
+            parts = self.group(rest.pop(0))
+            require(len(parts) in {'1d': (1, 2, 4), 'a1d': (1, 2, 4), '2d': (2, 4), 'a2d': (2, 4), '3d': (4,)}.get(geometry, ()), 'an offset of another number of components than ptxas takes')
+            words = [f'::int32_t({self.word(x)})' for x in parts]
+            offset = '{' + ', '.join(words[:used] + ['0'] * (3 - used)) + '}'
+            require(len(rest) <= (not whole and geometry != '3d'), 'a depth compare after an offset is there without .3d and whole coordinates alone')
+        else:
+            require(len(rest) <= (1 if whole else 2) and (not rest or geometry != '3d'), 'more operands than ptxas takes')
+        require(not rest or detail != '.grad', 'a depth compare with .grad is not there')
+        require(not any(x.startswith('{') for x in rest), 'an operand after the offset that ptxas does not take')
         for x in rest:
-            self.raw(x, 'rf')  # a texture of colors does not look at the value to compare with
-        layer = f'::int32_t({self.word(at[0])})' if fetch or layered else f'{"rgba".index(component)}' if component else '0'
-        shape = 'Fetch' if fetch else 'Gather' if component else shape
+            self.raw(x, 'r' if whole else 'rf')  # a texture of colors does not look at the value to compare with; ptxas drops it after whole numbers
+        if whole:
+            texel = [f'::int32_t({self.word(x)})' for x in at]
+            layer = texel[0] if layered else '0'
+            texel = texel[layered:][:used]
+            where, tail = '{0.0f, 0.0f, 0.0f}', f', {offset}, true, {{{", ".join(texel + ["0"] * (3 - len(texel)))}}}'
+        else:
+            layer = f'::int32_t({self.word(at[0])})' if layered else f'{"rgba".index(component)}' if component else '0'
+            where, tail = three(at[layered:]), f', {offset}'
+        shape = 'Gather' if component else shape
         ns = '::emu::ptx::texture::'
-        where = '{0.0f, 0.0f, 0.0f}' if fetch else three(at[layered:])
-        self.code.append(f'{{ const auto texel = {ns}read({self.read(found[1], "l")}, {ns}Shape::{shape}, {ns}Detail::{"Gradient" if detail == ".grad" else detail[1:].capitalize()}, {layer}, {where}{more});')
+        self.code.append(f'{{ const auto texel = {ns}read({self.read(found[1], "l")}, {ns}Shape::{shape}, {ns}Detail::{"Gradient" if detail == ".grad" else detail[1:].capitalize()}, {layer}, {where}, {level}, {dx}, {dy}{tail});')
         for i, item in enumerate(items):
             if item != '_':
                 if result == 'v2.f16x2':

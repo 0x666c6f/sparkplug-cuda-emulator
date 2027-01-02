@@ -16,4 +16,4 @@ python3 -IB make.py > reads.inc
 nvcc -O3 -std=c++17 -gencode arch=compute_121a,code=sm_121a reads.cu -o reads -lcuda && ./reads reads.out && sha256sum reads.out
 ```
 
-What else was seen on it, and is not there yet: an offset moves the texels in each level, before the address mode. Coordinates of `.s32` read one texel without a filter, and 0 outside. `txq` with a texture object answers 0 to each question, as it takes the address of a `.texref`.
+Offsets and `.s32` coordinates are in [tests/ptx_texture_forms](../ptx_texture_forms/README.md). What else was seen on it, and is not there yet: `txq` with a texture object answers 0 to each question, as it takes the address of a `.texref`.

@@ -166,13 +166,14 @@ And with `CUDA_EMU_ENABLE_TEXTURES` for the whole build, reads of texture object
 
 | | What is there |
 |---|---|
-| `tex`, `tex.base`, `tex.level`, `tex.grad` | `.1d`, `.2d`, `.3d`, `.a1d`, `.a2d`, `.cube` and `.acube` with `.f32` coordinates, and `.1d` with `.s32` for linear memory |
+| `tex`, `tex.base`, `tex.level`, `tex.grad` | `.1d`, `.2d`, `.3d`, `.a1d`, `.a2d`, `.cube` and `.acube` with `.f32` coordinates. `.1d`, `.2d`, `.3d`, `.a1d` and `.a2d` with `.s32` coordinates, which read one texel (`tex.level` then takes a whole-number level, and `tex.grad` the bits as FP32) |
+| Offsets | `{dx}` for `.1d` and `.a1d`, `{dx, dy}` for `.2d` and `.a2d`, `{dx, dy, dz, _}` for `.3d`. A vector of 2 or 4 takes the components of its geometry, and drops the others as ptxas does. From -8 to 7, not on linear memory or cubemaps |
 | `tld4` | Each component of `.2d` |
 | Types | `.v4.u32`, `.v4.s32` and `.v4.f32` give the same words. `.v4.f16` and `.v2.f16x2` round each word, taken as FP32, to nearest even |
 | The predicate <code>&#124;p</code> | Always true: no array here is sparse |
-| A value to compare with | Read and without effect, as on a GB10 for arrays of colors. Not with `.grad` |
+| A value to compare with | Read and without effect, as on a GB10 for arrays of colors. A number in the place of the offset is such a value, and one more after it is dropped. After `.s32` coordinates, ptxas drops a number. Not with `.grad` |
 
-The words are [those of a GB10](../tests/ptx_texture/README.md), as in [C++](CUDA_SCOPE.md#opt-in-texture-objects). Refused by name: offsets, `.s32` coordinates of arrays, samplers of their own, `tld4` of layers and cubes, `txq`, and `.2dms`.
+The words are [those of a GB10](../tests/ptx_texture/README.md), as in [C++](CUDA_SCOPE.md#opt-in-texture-objects). [tests/ptx_texture_forms](../tests/ptx_texture_forms/README.md) has each layout that ptxas takes, and what its SASS makes of it. `tex.level.1d` with `.s32` coordinates on linear memory stops: a GB10 reads texels there that the texture engine does not have yet. Refused by name: samplers of their own, `tld4` of layers and cubes, `txq`, `.2dms`, anything after the derivatives of `.grad` but an offset, and derivatives of two components for cubemaps.
 
 ### Surface reads and writes
 

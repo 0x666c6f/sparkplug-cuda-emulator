@@ -1,0 +1,47 @@
+{
+ "gate": "2453",
+ "source": "tests/cluster_dims_basic_launch/check.cpp",
+ "source_sha256": "7d30e3d9caf084a65ab6573240f53ed5ddb29954ac4d08e8acb43c2d6bf1815f",
+ "cases": {
+  "2x1x1": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-2x1x1.txt",
+   "sha256": "be4e3ff4877c23583c77593c5288e11944638de695fc6ed6b932dea9b8f53d8e",
+   "lines": 10
+  },
+  "2x2x1": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-2x2x1.txt",
+   "sha256": "a6741b8c7d1c8a36dab5ab9814c88999dd761b80185afa42440cee3739517392",
+   "lines": 26
+  },
+  "2x2x2": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-2x2x2.txt",
+   "sha256": "66e8e99f8730ad658896fda4bda3fd8c133414eef33f0e2997f28d66771787e9",
+   "lines": 34
+  },
+  "8x1x1": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-8x1x1.txt",
+   "sha256": "4f68db2718dc9c63e1d23c274198a5d67add97009c6f3a46ab34020c19522987",
+   "lines": 34
+  },
+  "3x4x1": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-3x4x1.txt",
+   "sha256": "0198842c8108aef4ce1639e08043cd934f169ef8bf8831e06c4ed4aff5ad3c69",
+   "lines": 26
+  },
+  "3x4x1-portable": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-3x4x1-portable.txt",
+   "sha256": "042cd5ea34e0c69b32a50948be29d3b27348b3db52d595a0036015a48621a7e6",
+   "lines": 1
+  },
+  "2x1x1-grid-3": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-2x1x1-grid-3.txt",
+   "sha256": "8d331923dde38b6e2ff25529eb119c8796ba0635bba6bf9c3171902a48385974",
+   "lines": 1
+  },
+  "2x2x1-grid-4x3": {
+   "golden": "tests/cluster_dims_basic_launch/gb10-2453-2x2x1-grid-4x3.txt",
+   "sha256": "a056c7841c9cc4364dc9671c71e8e4a7c30f371dffce6ca9d8b880896a61c473",
+   "lines": 1
+  }
+ }
+}

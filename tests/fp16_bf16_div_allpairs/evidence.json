@@ -1,0 +1,93 @@
+{
+ "gb10": {
+  "job": 2810,
+  "class": "gate",
+  "compiler": "nvcc 13.5 -arch=sm_121 -O2",
+  "runs": 2,
+  "identical": true,
+  "seconds_per_run": [
+   63,
+   68
+  ],
+  "row_digest_file_sha256": "94e61340d149c541551162967e423e8640673f9404d6be6f45c9c6f3fde5798b",
+  "row_digest_file_bytes": 12582912,
+  "kept": "row digests only (one SHA-256 per result and first word, hashed as each block of 256 rows is computed); no result matrix written"
+ },
+ "results": {
+  "hdiv_half": {
+   "capture_sha256_of_65536_row_digests": "a334d8aa4f6d5ec41e6710aeae5a9a87c59f8acebd2ea81d86dcc4ce42823617",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "not applicable (no lanes)"
+   }
+  },
+  "h2div_half_lo": {
+   "capture_sha256_of_65536_row_digests": "a334d8aa4f6d5ec41e6710aeae5a9a87c59f8acebd2ea81d86dcc4ce42823617",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "refused"
+   }
+  },
+  "h2div_half_hi": {
+   "capture_sha256_of_65536_row_digests": "357eb81594cbfbf12c5e4cd1e424638f8093ec330679e1b9037dd20f3a9a005d",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "refused"
+   }
+  },
+  "hdiv_bf16": {
+   "capture_sha256_of_65536_row_digests": "e3caa651e874da3814956707bb0fdfc5f4bd3b4056c66b6eadcd042ec52ac594",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "not applicable (no lanes)"
+   }
+  },
+  "h2div_bf16_lo": {
+   "capture_sha256_of_65536_row_digests": "e3caa651e874da3814956707bb0fdfc5f4bd3b4056c66b6eadcd042ec52ac594",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "refused"
+   }
+  },
+  "h2div_bf16_hi": {
+   "capture_sha256_of_65536_row_digests": "7691b75257ac7808b39ab430350b62ec37687b965b6da07a498d2efcebc23dc2",
+   "emulator_full_sweep": "equal, 4,294,967,296 pairs",
+   "controls_against_this_capture": {
+    "FAULT_FLIP": "refused",
+    "FAULT_SWAP": "refused"
+   }
+  }
+ },
+ "full_sweep": {
+  "command": "python3 -IB tests/fp16_bf16_div_allpairs/check.py full g++",
+  "exit_code": 0,
+  "seconds": 616,
+  "host": "20 cores, aarch64, g++ 13, -O2"
+ },
+ "ctest_subset": {
+  "test": "fp16_bf16_div_allpairs",
+  "rows": 210,
+  "seconds_on_4_cores": 22,
+  "timeout": 70,
+  "controls": "FAULT_FLIP refused in all 6 results, FAULT_SWAP refused in the 4 __h2div lanes, on the 4 control rows"
+ },
+ "opt_in_subset": {
+  "command": "python3 -IB tests/fp16_bf16_div_allpairs/check.py subset g++",
+  "rows": 4333,
+  "results_equal": 6,
+  "exit_code": 0,
+  "seconds": 52
+ },
+ "ctest_installed": {
+  "test": "fp16_bf16_div_allpairs_installed",
+  "rows": "the 4 control rows",
+  "seconds_on_4_cores": 21,
+  "timeout": 65,
+  "controls": "both, as above"
+ }
+}

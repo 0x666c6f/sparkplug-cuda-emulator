@@ -1,0 +1,3159 @@
+0 array_u8_64x0x0_flags0 create 0
+1 array_u8_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2 array_u8_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+3 array_u8_64x0x0_flags40 create 1
+4 array_u8_64x0x0_flags80 create 0
+5 array_u8_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+6 array_u8_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+7 array_u8_64x0x0_flagsc0 create 1
+8 array_u8_64x0x0_flags41 create 1
+9 array_u8_64x64x6_flags44 create 1
+10 array_u8_64x0x0_flags42 create 1
+11 array_u8_64x0x0_flags48 create 1
+12 array_u8_64x0x0_flags81 create 1
+13 array_u8_64x0x0_flags82 create 0
+14 array_u8_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+15 array_u8_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+16 array_u8_64x64x6_flags84 create 0
+17 array_u8_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+18 array_u8_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+19 array_u8_64x0x0_flags88 create 1
+20 array_u8_1000x0x0_flags0 create 0
+21 array_u8_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+22 array_u8_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+23 array_u8_1000x0x0_flags40 create 1
+24 array_u8_1000x0x0_flags80 create 0
+25 array_u8_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+26 array_u8_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+27 array_u8_1000x0x0_flagsc0 create 1
+28 array_u8_1000x0x0_flags41 create 1
+29 array_u8_1000x1000x6_flags44 create 1
+30 array_u8_1000x0x0_flags42 create 1
+31 array_u8_1000x0x0_flags48 create 1
+32 array_u8_1000x0x0_flags81 create 1
+33 array_u8_1000x0x0_flags82 create 0
+34 array_u8_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+35 array_u8_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+36 array_u8_1000x1000x6_flags84 create 0
+37 array_u8_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+38 array_u8_1000x1000x6_flags84 requirements_device0 0 size 6291456 alignment 65536
+39 array_u8_1000x0x0_flags88 create 1
+40 array_u8_64x64x0_flags0 create 0
+41 array_u8_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+42 array_u8_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+43 array_u8_64x64x0_flags40 create 0
+44 array_u8_64x64x0_flags40 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+45 array_u8_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+46 array_u8_64x64x0_flags80 create 0
+47 array_u8_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+48 array_u8_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+49 array_u8_64x64x0_flagsc0 create 1
+50 array_u8_64x64x0_flags41 create 1
+51 array_u8_64x64x6_flags44 create 1
+52 array_u8_64x64x0_flags42 create 1
+53 array_u8_64x64x0_flags48 create 0
+54 array_u8_64x64x0_flags48 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+55 array_u8_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+56 array_u8_64x64x0_flags81 create 1
+57 array_u8_64x64x0_flags82 create 0
+58 array_u8_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+59 array_u8_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+60 array_u8_64x64x6_flags84 create 0
+61 array_u8_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+62 array_u8_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+63 array_u8_64x64x0_flags88 create 0
+64 array_u8_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+65 array_u8_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+66 array_u8_100x37x0_flags0 create 0
+67 array_u8_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+68 array_u8_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+69 array_u8_100x37x0_flags40 create 0
+70 array_u8_100x37x0_flags40 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+71 array_u8_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+72 array_u8_100x37x0_flags80 create 0
+73 array_u8_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+74 array_u8_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+75 array_u8_100x37x0_flagsc0 create 1
+76 array_u8_100x37x0_flags41 create 1
+77 array_u8_100x100x6_flags44 create 1
+78 array_u8_100x37x0_flags42 create 1
+79 array_u8_100x37x0_flags48 create 0
+80 array_u8_100x37x0_flags48 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+81 array_u8_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+82 array_u8_100x37x0_flags81 create 1
+83 array_u8_100x37x0_flags82 create 0
+84 array_u8_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+85 array_u8_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+86 array_u8_100x100x6_flags84 create 0
+87 array_u8_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+88 array_u8_100x100x6_flags84 requirements_device0 0 size 131072 alignment 65536
+89 array_u8_100x37x0_flags88 create 0
+90 array_u8_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+91 array_u8_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+92 array_u8_1024x1024x0_flags0 create 0
+93 array_u8_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+94 array_u8_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+95 array_u8_1024x1024x0_flags40 create 0
+96 array_u8_1024x1024x0_flags40 sparse 0 tile 256 256 1 miptail 0 0 flags 0
+97 array_u8_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+98 array_u8_1024x1024x0_flags80 create 0
+99 array_u8_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+100 array_u8_1024x1024x0_flags80 requirements_device0 0 size 1048576 alignment 65536
+101 array_u8_1024x1024x0_flagsc0 create 1
+102 array_u8_1024x1024x0_flags41 create 1
+103 array_u8_1024x1024x6_flags44 create 1
+104 array_u8_1024x1024x0_flags42 create 1
+105 array_u8_1024x1024x0_flags48 create 0
+106 array_u8_1024x1024x0_flags48 sparse 0 tile 256 256 1 miptail 0 0 flags 0
+107 array_u8_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+108 array_u8_1024x1024x0_flags81 create 1
+109 array_u8_1024x1024x0_flags82 create 0
+110 array_u8_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+111 array_u8_1024x1024x0_flags82 requirements_device0 0 size 1048576 alignment 65536
+112 array_u8_1024x1024x6_flags84 create 0
+113 array_u8_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+114 array_u8_1024x1024x6_flags84 requirements_device0 0 size 6291456 alignment 65536
+115 array_u8_1024x1024x0_flags88 create 0
+116 array_u8_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+117 array_u8_1024x1024x0_flags88 requirements_device0 0 size 1048576 alignment 65536
+118 array_u8_64x64x64_flags0 create 0
+119 array_u8_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+120 array_u8_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+121 array_u8_64x64x64_flags40 create 0
+122 array_u8_64x64x64_flags40 sparse 0 tile 64 32 32 miptail 0 0 flags 0
+123 array_u8_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+124 array_u8_64x64x64_flags80 create 0
+125 array_u8_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+126 array_u8_64x64x64_flags80 requirements_device0 0 size 262144 alignment 65536
+127 array_u8_64x64x64_flagsc0 create 1
+128 array_u8_64x64x64_flags41 create 0
+129 array_u8_64x64x64_flags41 sparse 0 tile 256 256 1 miptail 0 262144 flags 1
+130 array_u8_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+131 array_u8_64x64x6_flags44 create 1
+132 array_u8_64x64x64_flags42 create 1
+133 array_u8_64x64x64_flags48 create 1
+134 array_u8_64x64x64_flags81 create 0
+135 array_u8_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+136 array_u8_64x64x64_flags81 requirements_device0 0 size 262144 alignment 65536
+137 array_u8_64x64x64_flags82 create 0
+138 array_u8_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+139 array_u8_64x64x64_flags82 requirements_device0 0 size 262144 alignment 65536
+140 array_u8_64x64x6_flags84 create 0
+141 array_u8_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+142 array_u8_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+143 array_u8_64x64x64_flags88 create 1
+144 array_u8_33x17x9_flags0 create 0
+145 array_u8_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+146 array_u8_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+147 array_u8_33x17x9_flags40 create 0
+148 array_u8_33x17x9_flags40 sparse 0 tile 64 32 32 miptail 0 65536 flags 1
+149 array_u8_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+150 array_u8_33x17x9_flags80 create 0
+151 array_u8_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+152 array_u8_33x17x9_flags80 requirements_device0 0 size 65536 alignment 65536
+153 array_u8_33x17x9_flagsc0 create 1
+154 array_u8_33x17x9_flags41 create 0
+155 array_u8_33x17x9_flags41 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+156 array_u8_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+157 array_u8_33x33x6_flags44 create 1
+158 array_u8_33x17x9_flags42 create 1
+159 array_u8_33x17x9_flags48 create 1
+160 array_u8_33x17x9_flags81 create 0
+161 array_u8_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+162 array_u8_33x17x9_flags81 requirements_device0 0 size 65536 alignment 65536
+163 array_u8_33x17x9_flags82 create 0
+164 array_u8_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+165 array_u8_33x17x9_flags82 requirements_device0 0 size 65536 alignment 65536
+166 array_u8_33x33x6_flags84 create 0
+167 array_u8_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+168 array_u8_33x33x6_flags84 requirements_device0 0 size 65536 alignment 65536
+169 array_u8_33x17x9_flags88 create 1
+170 array_u8_256x256x32_flags0 create 0
+171 array_u8_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+172 array_u8_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+173 array_u8_256x256x32_flags40 create 0
+174 array_u8_256x256x32_flags40 sparse 0 tile 64 32 32 miptail 0 0 flags 0
+175 array_u8_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+176 array_u8_256x256x32_flags80 create 0
+177 array_u8_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+178 array_u8_256x256x32_flags80 requirements_device0 0 size 2097152 alignment 65536
+179 array_u8_256x256x32_flagsc0 create 1
+180 array_u8_256x256x32_flags41 create 0
+181 array_u8_256x256x32_flags41 sparse 0 tile 256 256 1 miptail 0 0 flags 0
+182 array_u8_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+183 array_u8_256x256x6_flags44 create 1
+184 array_u8_256x256x32_flags42 create 1
+185 array_u8_256x256x32_flags48 create 1
+186 array_u8_256x256x32_flags81 create 0
+187 array_u8_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+188 array_u8_256x256x32_flags81 requirements_device0 0 size 2097152 alignment 65536
+189 array_u8_256x256x32_flags82 create 0
+190 array_u8_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+191 array_u8_256x256x32_flags82 requirements_device0 0 size 2097152 alignment 65536
+192 array_u8_256x256x6_flags84 create 0
+193 array_u8_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+194 array_u8_256x256x6_flags84 requirements_device0 0 size 393216 alignment 65536
+195 array_u8_256x256x32_flags88 create 1
+196 array_u16x2_64x0x0_flags0 create 0
+197 array_u16x2_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+198 array_u16x2_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+199 array_u16x2_64x0x0_flags40 create 1
+200 array_u16x2_64x0x0_flags80 create 0
+201 array_u16x2_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+202 array_u16x2_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+203 array_u16x2_64x0x0_flagsc0 create 1
+204 array_u16x2_64x0x0_flags41 create 1
+205 array_u16x2_64x64x6_flags44 create 1
+206 array_u16x2_64x0x0_flags42 create 1
+207 array_u16x2_64x0x0_flags48 create 1
+208 array_u16x2_64x0x0_flags81 create 1
+209 array_u16x2_64x0x0_flags82 create 0
+210 array_u16x2_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+211 array_u16x2_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+212 array_u16x2_64x64x6_flags84 create 0
+213 array_u16x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+214 array_u16x2_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+215 array_u16x2_64x0x0_flags88 create 1
+216 array_u16x2_1000x0x0_flags0 create 0
+217 array_u16x2_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+218 array_u16x2_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+219 array_u16x2_1000x0x0_flags40 create 1
+220 array_u16x2_1000x0x0_flags80 create 0
+221 array_u16x2_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+222 array_u16x2_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+223 array_u16x2_1000x0x0_flagsc0 create 1
+224 array_u16x2_1000x0x0_flags41 create 1
+225 array_u16x2_1000x1000x6_flags44 create 1
+226 array_u16x2_1000x0x0_flags42 create 1
+227 array_u16x2_1000x0x0_flags48 create 1
+228 array_u16x2_1000x0x0_flags81 create 1
+229 array_u16x2_1000x0x0_flags82 create 0
+230 array_u16x2_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+231 array_u16x2_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+232 array_u16x2_1000x1000x6_flags84 create 0
+233 array_u16x2_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+234 array_u16x2_1000x1000x6_flags84 requirements_device0 0 size 24772608 alignment 65536
+235 array_u16x2_1000x0x0_flags88 create 1
+236 array_u16x2_64x64x0_flags0 create 0
+237 array_u16x2_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+238 array_u16x2_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+239 array_u16x2_64x64x0_flags40 create 0
+240 array_u16x2_64x64x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+241 array_u16x2_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+242 array_u16x2_64x64x0_flags80 create 0
+243 array_u16x2_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+244 array_u16x2_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+245 array_u16x2_64x64x0_flagsc0 create 1
+246 array_u16x2_64x64x0_flags41 create 1
+247 array_u16x2_64x64x6_flags44 create 1
+248 array_u16x2_64x64x0_flags42 create 1
+249 array_u16x2_64x64x0_flags48 create 0
+250 array_u16x2_64x64x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+251 array_u16x2_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+252 array_u16x2_64x64x0_flags81 create 1
+253 array_u16x2_64x64x0_flags82 create 0
+254 array_u16x2_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+255 array_u16x2_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+256 array_u16x2_64x64x6_flags84 create 0
+257 array_u16x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+258 array_u16x2_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+259 array_u16x2_64x64x0_flags88 create 0
+260 array_u16x2_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+261 array_u16x2_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+262 array_u16x2_100x37x0_flags0 create 0
+263 array_u16x2_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+264 array_u16x2_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+265 array_u16x2_100x37x0_flags40 create 0
+266 array_u16x2_100x37x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+267 array_u16x2_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+268 array_u16x2_100x37x0_flags80 create 0
+269 array_u16x2_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+270 array_u16x2_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+271 array_u16x2_100x37x0_flagsc0 create 1
+272 array_u16x2_100x37x0_flags41 create 1
+273 array_u16x2_100x100x6_flags44 create 1
+274 array_u16x2_100x37x0_flags42 create 1
+275 array_u16x2_100x37x0_flags48 create 0
+276 array_u16x2_100x37x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+277 array_u16x2_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+278 array_u16x2_100x37x0_flags81 create 1
+279 array_u16x2_100x37x0_flags82 create 0
+280 array_u16x2_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+281 array_u16x2_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+282 array_u16x2_100x100x6_flags84 create 0
+283 array_u16x2_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+284 array_u16x2_100x100x6_flags84 requirements_device0 0 size 393216 alignment 65536
+285 array_u16x2_100x37x0_flags88 create 0
+286 array_u16x2_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+287 array_u16x2_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+288 array_u16x2_1024x1024x0_flags0 create 0
+289 array_u16x2_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+290 array_u16x2_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+291 array_u16x2_1024x1024x0_flags40 create 0
+292 array_u16x2_1024x1024x0_flags40 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+293 array_u16x2_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+294 array_u16x2_1024x1024x0_flags80 create 0
+295 array_u16x2_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+296 array_u16x2_1024x1024x0_flags80 requirements_device0 0 size 4194304 alignment 65536
+297 array_u16x2_1024x1024x0_flagsc0 create 1
+298 array_u16x2_1024x1024x0_flags41 create 1
+299 array_u16x2_1024x1024x6_flags44 create 1
+300 array_u16x2_1024x1024x0_flags42 create 1
+301 array_u16x2_1024x1024x0_flags48 create 0
+302 array_u16x2_1024x1024x0_flags48 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+303 array_u16x2_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+304 array_u16x2_1024x1024x0_flags81 create 1
+305 array_u16x2_1024x1024x0_flags82 create 0
+306 array_u16x2_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+307 array_u16x2_1024x1024x0_flags82 requirements_device0 0 size 4194304 alignment 65536
+308 array_u16x2_1024x1024x6_flags84 create 0
+309 array_u16x2_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+310 array_u16x2_1024x1024x6_flags84 requirements_device0 0 size 25165824 alignment 65536
+311 array_u16x2_1024x1024x0_flags88 create 0
+312 array_u16x2_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+313 array_u16x2_1024x1024x0_flags88 requirements_device0 0 size 4194304 alignment 65536
+314 array_u16x2_64x64x64_flags0 create 0
+315 array_u16x2_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+316 array_u16x2_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+317 array_u16x2_64x64x64_flags40 create 0
+318 array_u16x2_64x64x64_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+319 array_u16x2_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+320 array_u16x2_64x64x64_flags80 create 0
+321 array_u16x2_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+322 array_u16x2_64x64x64_flags80 requirements_device0 0 size 1048576 alignment 65536
+323 array_u16x2_64x64x64_flagsc0 create 1
+324 array_u16x2_64x64x64_flags41 create 0
+325 array_u16x2_64x64x64_flags41 sparse 0 tile 128 128 1 miptail 0 1048576 flags 1
+326 array_u16x2_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+327 array_u16x2_64x64x6_flags44 create 1
+328 array_u16x2_64x64x64_flags42 create 1
+329 array_u16x2_64x64x64_flags48 create 1
+330 array_u16x2_64x64x64_flags81 create 0
+331 array_u16x2_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+332 array_u16x2_64x64x64_flags81 requirements_device0 0 size 1048576 alignment 65536
+333 array_u16x2_64x64x64_flags82 create 0
+334 array_u16x2_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+335 array_u16x2_64x64x64_flags82 requirements_device0 0 size 1048576 alignment 65536
+336 array_u16x2_64x64x6_flags84 create 0
+337 array_u16x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+338 array_u16x2_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+339 array_u16x2_64x64x64_flags88 create 1
+340 array_u16x2_33x17x9_flags0 create 0
+341 array_u16x2_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+342 array_u16x2_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+343 array_u16x2_33x17x9_flags40 create 0
+344 array_u16x2_33x17x9_flags40 sparse 0 tile 32 32 16 miptail 0 131072 flags 1
+345 array_u16x2_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+346 array_u16x2_33x17x9_flags80 create 0
+347 array_u16x2_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+348 array_u16x2_33x17x9_flags80 requirements_device0 0 size 131072 alignment 65536
+349 array_u16x2_33x17x9_flagsc0 create 1
+350 array_u16x2_33x17x9_flags41 create 0
+351 array_u16x2_33x17x9_flags41 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+352 array_u16x2_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+353 array_u16x2_33x33x6_flags44 create 1
+354 array_u16x2_33x17x9_flags42 create 1
+355 array_u16x2_33x17x9_flags48 create 1
+356 array_u16x2_33x17x9_flags81 create 0
+357 array_u16x2_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+358 array_u16x2_33x17x9_flags81 requirements_device0 0 size 65536 alignment 65536
+359 array_u16x2_33x17x9_flags82 create 0
+360 array_u16x2_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+361 array_u16x2_33x17x9_flags82 requirements_device0 0 size 131072 alignment 65536
+362 array_u16x2_33x33x6_flags84 create 0
+363 array_u16x2_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+364 array_u16x2_33x33x6_flags84 requirements_device0 0 size 131072 alignment 65536
+365 array_u16x2_33x17x9_flags88 create 1
+366 array_u16x2_256x256x32_flags0 create 0
+367 array_u16x2_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+368 array_u16x2_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+369 array_u16x2_256x256x32_flags40 create 0
+370 array_u16x2_256x256x32_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+371 array_u16x2_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+372 array_u16x2_256x256x32_flags80 create 0
+373 array_u16x2_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+374 array_u16x2_256x256x32_flags80 requirements_device0 0 size 8388608 alignment 65536
+375 array_u16x2_256x256x32_flagsc0 create 1
+376 array_u16x2_256x256x32_flags41 create 0
+377 array_u16x2_256x256x32_flags41 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+378 array_u16x2_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+379 array_u16x2_256x256x6_flags44 create 1
+380 array_u16x2_256x256x32_flags42 create 1
+381 array_u16x2_256x256x32_flags48 create 1
+382 array_u16x2_256x256x32_flags81 create 0
+383 array_u16x2_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+384 array_u16x2_256x256x32_flags81 requirements_device0 0 size 8388608 alignment 65536
+385 array_u16x2_256x256x32_flags82 create 0
+386 array_u16x2_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+387 array_u16x2_256x256x32_flags82 requirements_device0 0 size 8388608 alignment 65536
+388 array_u16x2_256x256x6_flags84 create 0
+389 array_u16x2_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+390 array_u16x2_256x256x6_flags84 requirements_device0 0 size 1572864 alignment 65536
+391 array_u16x2_256x256x32_flags88 create 1
+392 array_f32_64x0x0_flags0 create 0
+393 array_f32_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+394 array_f32_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+395 array_f32_64x0x0_flags40 create 1
+396 array_f32_64x0x0_flags80 create 0
+397 array_f32_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+398 array_f32_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+399 array_f32_64x0x0_flagsc0 create 1
+400 array_f32_64x0x0_flags41 create 1
+401 array_f32_64x64x6_flags44 create 1
+402 array_f32_64x0x0_flags42 create 1
+403 array_f32_64x0x0_flags48 create 1
+404 array_f32_64x0x0_flags81 create 1
+405 array_f32_64x0x0_flags82 create 0
+406 array_f32_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+407 array_f32_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+408 array_f32_64x64x6_flags84 create 0
+409 array_f32_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+410 array_f32_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+411 array_f32_64x0x0_flags88 create 1
+412 array_f32_1000x0x0_flags0 create 0
+413 array_f32_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+414 array_f32_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+415 array_f32_1000x0x0_flags40 create 1
+416 array_f32_1000x0x0_flags80 create 0
+417 array_f32_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+418 array_f32_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+419 array_f32_1000x0x0_flagsc0 create 1
+420 array_f32_1000x0x0_flags41 create 1
+421 array_f32_1000x1000x6_flags44 create 1
+422 array_f32_1000x0x0_flags42 create 1
+423 array_f32_1000x0x0_flags48 create 1
+424 array_f32_1000x0x0_flags81 create 1
+425 array_f32_1000x0x0_flags82 create 0
+426 array_f32_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+427 array_f32_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+428 array_f32_1000x1000x6_flags84 create 0
+429 array_f32_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+430 array_f32_1000x1000x6_flags84 requirements_device0 0 size 24772608 alignment 65536
+431 array_f32_1000x0x0_flags88 create 1
+432 array_f32_64x64x0_flags0 create 0
+433 array_f32_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+434 array_f32_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+435 array_f32_64x64x0_flags40 create 0
+436 array_f32_64x64x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+437 array_f32_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+438 array_f32_64x64x0_flags80 create 0
+439 array_f32_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+440 array_f32_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+441 array_f32_64x64x0_flagsc0 create 1
+442 array_f32_64x64x0_flags41 create 1
+443 array_f32_64x64x6_flags44 create 1
+444 array_f32_64x64x0_flags42 create 1
+445 array_f32_64x64x0_flags48 create 0
+446 array_f32_64x64x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+447 array_f32_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+448 array_f32_64x64x0_flags81 create 1
+449 array_f32_64x64x0_flags82 create 0
+450 array_f32_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+451 array_f32_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+452 array_f32_64x64x6_flags84 create 0
+453 array_f32_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+454 array_f32_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+455 array_f32_64x64x0_flags88 create 0
+456 array_f32_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+457 array_f32_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+458 array_f32_100x37x0_flags0 create 0
+459 array_f32_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+460 array_f32_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+461 array_f32_100x37x0_flags40 create 0
+462 array_f32_100x37x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+463 array_f32_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+464 array_f32_100x37x0_flags80 create 0
+465 array_f32_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+466 array_f32_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+467 array_f32_100x37x0_flagsc0 create 1
+468 array_f32_100x37x0_flags41 create 1
+469 array_f32_100x100x6_flags44 create 1
+470 array_f32_100x37x0_flags42 create 1
+471 array_f32_100x37x0_flags48 create 0
+472 array_f32_100x37x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+473 array_f32_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+474 array_f32_100x37x0_flags81 create 1
+475 array_f32_100x37x0_flags82 create 0
+476 array_f32_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+477 array_f32_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+478 array_f32_100x100x6_flags84 create 0
+479 array_f32_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+480 array_f32_100x100x6_flags84 requirements_device0 0 size 393216 alignment 65536
+481 array_f32_100x37x0_flags88 create 0
+482 array_f32_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+483 array_f32_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+484 array_f32_1024x1024x0_flags0 create 0
+485 array_f32_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+486 array_f32_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+487 array_f32_1024x1024x0_flags40 create 0
+488 array_f32_1024x1024x0_flags40 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+489 array_f32_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+490 array_f32_1024x1024x0_flags80 create 0
+491 array_f32_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+492 array_f32_1024x1024x0_flags80 requirements_device0 0 size 4194304 alignment 65536
+493 array_f32_1024x1024x0_flagsc0 create 1
+494 array_f32_1024x1024x0_flags41 create 1
+495 array_f32_1024x1024x6_flags44 create 1
+496 array_f32_1024x1024x0_flags42 create 1
+497 array_f32_1024x1024x0_flags48 create 0
+498 array_f32_1024x1024x0_flags48 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+499 array_f32_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+500 array_f32_1024x1024x0_flags81 create 1
+501 array_f32_1024x1024x0_flags82 create 0
+502 array_f32_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+503 array_f32_1024x1024x0_flags82 requirements_device0 0 size 4194304 alignment 65536
+504 array_f32_1024x1024x6_flags84 create 0
+505 array_f32_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+506 array_f32_1024x1024x6_flags84 requirements_device0 0 size 25165824 alignment 65536
+507 array_f32_1024x1024x0_flags88 create 0
+508 array_f32_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+509 array_f32_1024x1024x0_flags88 requirements_device0 0 size 4194304 alignment 65536
+510 array_f32_64x64x64_flags0 create 0
+511 array_f32_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+512 array_f32_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+513 array_f32_64x64x64_flags40 create 0
+514 array_f32_64x64x64_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+515 array_f32_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+516 array_f32_64x64x64_flags80 create 0
+517 array_f32_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+518 array_f32_64x64x64_flags80 requirements_device0 0 size 1048576 alignment 65536
+519 array_f32_64x64x64_flagsc0 create 1
+520 array_f32_64x64x64_flags41 create 0
+521 array_f32_64x64x64_flags41 sparse 0 tile 128 128 1 miptail 0 1048576 flags 1
+522 array_f32_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+523 array_f32_64x64x6_flags44 create 1
+524 array_f32_64x64x64_flags42 create 1
+525 array_f32_64x64x64_flags48 create 1
+526 array_f32_64x64x64_flags81 create 0
+527 array_f32_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+528 array_f32_64x64x64_flags81 requirements_device0 0 size 1048576 alignment 65536
+529 array_f32_64x64x64_flags82 create 0
+530 array_f32_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+531 array_f32_64x64x64_flags82 requirements_device0 0 size 1048576 alignment 65536
+532 array_f32_64x64x6_flags84 create 0
+533 array_f32_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+534 array_f32_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+535 array_f32_64x64x64_flags88 create 1
+536 array_f32_33x17x9_flags0 create 0
+537 array_f32_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+538 array_f32_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+539 array_f32_33x17x9_flags40 create 0
+540 array_f32_33x17x9_flags40 sparse 0 tile 32 32 16 miptail 0 131072 flags 1
+541 array_f32_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+542 array_f32_33x17x9_flags80 create 0
+543 array_f32_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+544 array_f32_33x17x9_flags80 requirements_device0 0 size 131072 alignment 65536
+545 array_f32_33x17x9_flagsc0 create 1
+546 array_f32_33x17x9_flags41 create 0
+547 array_f32_33x17x9_flags41 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+548 array_f32_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+549 array_f32_33x33x6_flags44 create 1
+550 array_f32_33x17x9_flags42 create 1
+551 array_f32_33x17x9_flags48 create 1
+552 array_f32_33x17x9_flags81 create 0
+553 array_f32_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+554 array_f32_33x17x9_flags81 requirements_device0 0 size 65536 alignment 65536
+555 array_f32_33x17x9_flags82 create 0
+556 array_f32_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+557 array_f32_33x17x9_flags82 requirements_device0 0 size 131072 alignment 65536
+558 array_f32_33x33x6_flags84 create 0
+559 array_f32_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+560 array_f32_33x33x6_flags84 requirements_device0 0 size 131072 alignment 65536
+561 array_f32_33x17x9_flags88 create 1
+562 array_f32_256x256x32_flags0 create 0
+563 array_f32_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+564 array_f32_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+565 array_f32_256x256x32_flags40 create 0
+566 array_f32_256x256x32_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+567 array_f32_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+568 array_f32_256x256x32_flags80 create 0
+569 array_f32_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+570 array_f32_256x256x32_flags80 requirements_device0 0 size 8388608 alignment 65536
+571 array_f32_256x256x32_flagsc0 create 1
+572 array_f32_256x256x32_flags41 create 0
+573 array_f32_256x256x32_flags41 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+574 array_f32_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+575 array_f32_256x256x6_flags44 create 1
+576 array_f32_256x256x32_flags42 create 1
+577 array_f32_256x256x32_flags48 create 1
+578 array_f32_256x256x32_flags81 create 0
+579 array_f32_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+580 array_f32_256x256x32_flags81 requirements_device0 0 size 8388608 alignment 65536
+581 array_f32_256x256x32_flags82 create 0
+582 array_f32_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+583 array_f32_256x256x32_flags82 requirements_device0 0 size 8388608 alignment 65536
+584 array_f32_256x256x6_flags84 create 0
+585 array_f32_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+586 array_f32_256x256x6_flags84 requirements_device0 0 size 1572864 alignment 65536
+587 array_f32_256x256x32_flags88 create 1
+588 array_f32x2_64x0x0_flags0 create 0
+589 array_f32x2_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+590 array_f32x2_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+591 array_f32x2_64x0x0_flags40 create 1
+592 array_f32x2_64x0x0_flags80 create 0
+593 array_f32x2_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+594 array_f32x2_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+595 array_f32x2_64x0x0_flagsc0 create 1
+596 array_f32x2_64x0x0_flags41 create 1
+597 array_f32x2_64x64x6_flags44 create 1
+598 array_f32x2_64x0x0_flags42 create 1
+599 array_f32x2_64x0x0_flags48 create 1
+600 array_f32x2_64x0x0_flags81 create 1
+601 array_f32x2_64x0x0_flags82 create 0
+602 array_f32x2_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+603 array_f32x2_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+604 array_f32x2_64x64x6_flags84 create 0
+605 array_f32x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+606 array_f32x2_64x64x6_flags84 requirements_device0 0 size 196608 alignment 65536
+607 array_f32x2_64x0x0_flags88 create 1
+608 array_f32x2_1000x0x0_flags0 create 0
+609 array_f32x2_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+610 array_f32x2_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+611 array_f32x2_1000x0x0_flags40 create 1
+612 array_f32x2_1000x0x0_flags80 create 0
+613 array_f32x2_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+614 array_f32x2_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+615 array_f32x2_1000x0x0_flagsc0 create 1
+616 array_f32x2_1000x0x0_flags41 create 1
+617 array_f32x2_1000x1000x6_flags44 create 1
+618 array_f32x2_1000x0x0_flags42 create 1
+619 array_f32x2_1000x0x0_flags48 create 1
+620 array_f32x2_1000x0x0_flags81 create 1
+621 array_f32x2_1000x0x0_flags82 create 0
+622 array_f32x2_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+623 array_f32x2_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+624 array_f32x2_1000x1000x6_flags84 create 0
+625 array_f32x2_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+626 array_f32x2_1000x1000x6_flags84 requirements_device0 0 size 49152000 alignment 65536
+627 array_f32x2_1000x0x0_flags88 create 1
+628 array_f32x2_64x64x0_flags0 create 0
+629 array_f32x2_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+630 array_f32x2_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+631 array_f32x2_64x64x0_flags40 create 0
+632 array_f32x2_64x64x0_flags40 sparse 0 tile 128 64 1 miptail 0 65536 flags 1
+633 array_f32x2_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+634 array_f32x2_64x64x0_flags80 create 0
+635 array_f32x2_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+636 array_f32x2_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+637 array_f32x2_64x64x0_flagsc0 create 1
+638 array_f32x2_64x64x0_flags41 create 1
+639 array_f32x2_64x64x6_flags44 create 1
+640 array_f32x2_64x64x0_flags42 create 1
+641 array_f32x2_64x64x0_flags48 create 0
+642 array_f32x2_64x64x0_flags48 sparse 0 tile 128 64 1 miptail 0 65536 flags 1
+643 array_f32x2_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+644 array_f32x2_64x64x0_flags81 create 1
+645 array_f32x2_64x64x0_flags82 create 0
+646 array_f32x2_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+647 array_f32x2_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+648 array_f32x2_64x64x6_flags84 create 0
+649 array_f32x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+650 array_f32x2_64x64x6_flags84 requirements_device0 0 size 196608 alignment 65536
+651 array_f32x2_64x64x0_flags88 create 0
+652 array_f32x2_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+653 array_f32x2_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+654 array_f32x2_100x37x0_flags0 create 0
+655 array_f32x2_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+656 array_f32x2_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+657 array_f32x2_100x37x0_flags40 create 0
+658 array_f32x2_100x37x0_flags40 sparse 0 tile 128 64 1 miptail 0 65536 flags 1
+659 array_f32x2_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+660 array_f32x2_100x37x0_flags80 create 0
+661 array_f32x2_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+662 array_f32x2_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+663 array_f32x2_100x37x0_flagsc0 create 1
+664 array_f32x2_100x37x0_flags41 create 1
+665 array_f32x2_100x100x6_flags44 create 1
+666 array_f32x2_100x37x0_flags42 create 1
+667 array_f32x2_100x37x0_flags48 create 0
+668 array_f32x2_100x37x0_flags48 sparse 0 tile 128 64 1 miptail 0 65536 flags 1
+669 array_f32x2_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+670 array_f32x2_100x37x0_flags81 create 1
+671 array_f32x2_100x37x0_flags82 create 0
+672 array_f32x2_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+673 array_f32x2_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+674 array_f32x2_100x100x6_flags84 create 0
+675 array_f32x2_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+676 array_f32x2_100x100x6_flags84 requirements_device0 0 size 655360 alignment 65536
+677 array_f32x2_100x37x0_flags88 create 0
+678 array_f32x2_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+679 array_f32x2_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+680 array_f32x2_1024x1024x0_flags0 create 0
+681 array_f32x2_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+682 array_f32x2_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+683 array_f32x2_1024x1024x0_flags40 create 0
+684 array_f32x2_1024x1024x0_flags40 sparse 0 tile 128 64 1 miptail 0 0 flags 0
+685 array_f32x2_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+686 array_f32x2_1024x1024x0_flags80 create 0
+687 array_f32x2_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+688 array_f32x2_1024x1024x0_flags80 requirements_device0 0 size 8388608 alignment 65536
+689 array_f32x2_1024x1024x0_flagsc0 create 1
+690 array_f32x2_1024x1024x0_flags41 create 1
+691 array_f32x2_1024x1024x6_flags44 create 1
+692 array_f32x2_1024x1024x0_flags42 create 1
+693 array_f32x2_1024x1024x0_flags48 create 0
+694 array_f32x2_1024x1024x0_flags48 sparse 0 tile 128 64 1 miptail 0 0 flags 0
+695 array_f32x2_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+696 array_f32x2_1024x1024x0_flags81 create 1
+697 array_f32x2_1024x1024x0_flags82 create 0
+698 array_f32x2_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+699 array_f32x2_1024x1024x0_flags82 requirements_device0 0 size 8388608 alignment 65536
+700 array_f32x2_1024x1024x6_flags84 create 0
+701 array_f32x2_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+702 array_f32x2_1024x1024x6_flags84 requirements_device0 0 size 50331648 alignment 65536
+703 array_f32x2_1024x1024x0_flags88 create 0
+704 array_f32x2_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+705 array_f32x2_1024x1024x0_flags88 requirements_device0 0 size 8388608 alignment 65536
+706 array_f32x2_64x64x64_flags0 create 0
+707 array_f32x2_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+708 array_f32x2_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+709 array_f32x2_64x64x64_flags40 create 0
+710 array_f32x2_64x64x64_flags40 sparse 0 tile 32 16 16 miptail 0 0 flags 0
+711 array_f32x2_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+712 array_f32x2_64x64x64_flags80 create 0
+713 array_f32x2_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+714 array_f32x2_64x64x64_flags80 requirements_device0 0 size 2097152 alignment 65536
+715 array_f32x2_64x64x64_flagsc0 create 1
+716 array_f32x2_64x64x64_flags41 create 0
+717 array_f32x2_64x64x64_flags41 sparse 0 tile 128 64 1 miptail 0 2097152 flags 1
+718 array_f32x2_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+719 array_f32x2_64x64x6_flags44 create 1
+720 array_f32x2_64x64x64_flags42 create 1
+721 array_f32x2_64x64x64_flags48 create 1
+722 array_f32x2_64x64x64_flags81 create 0
+723 array_f32x2_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+724 array_f32x2_64x64x64_flags81 requirements_device0 0 size 2097152 alignment 65536
+725 array_f32x2_64x64x64_flags82 create 0
+726 array_f32x2_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+727 array_f32x2_64x64x64_flags82 requirements_device0 0 size 2097152 alignment 65536
+728 array_f32x2_64x64x6_flags84 create 0
+729 array_f32x2_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+730 array_f32x2_64x64x6_flags84 requirements_device0 0 size 196608 alignment 65536
+731 array_f32x2_64x64x64_flags88 create 1
+732 array_f32x2_33x17x9_flags0 create 0
+733 array_f32x2_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+734 array_f32x2_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+735 array_f32x2_33x17x9_flags40 create 0
+736 array_f32x2_33x17x9_flags40 sparse 0 tile 32 16 16 miptail 0 131072 flags 1
+737 array_f32x2_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+738 array_f32x2_33x17x9_flags80 create 0
+739 array_f32x2_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+740 array_f32x2_33x17x9_flags80 requirements_device0 0 size 131072 alignment 65536
+741 array_f32x2_33x17x9_flagsc0 create 1
+742 array_f32x2_33x17x9_flags41 create 0
+743 array_f32x2_33x17x9_flags41 sparse 0 tile 128 64 1 miptail 0 131072 flags 1
+744 array_f32x2_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+745 array_f32x2_33x33x6_flags44 create 1
+746 array_f32x2_33x17x9_flags42 create 1
+747 array_f32x2_33x17x9_flags48 create 1
+748 array_f32x2_33x17x9_flags81 create 0
+749 array_f32x2_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+750 array_f32x2_33x17x9_flags81 requirements_device0 0 size 131072 alignment 65536
+751 array_f32x2_33x17x9_flags82 create 0
+752 array_f32x2_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+753 array_f32x2_33x17x9_flags82 requirements_device0 0 size 131072 alignment 65536
+754 array_f32x2_33x33x6_flags84 create 0
+755 array_f32x2_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+756 array_f32x2_33x33x6_flags84 requirements_device0 0 size 131072 alignment 65536
+757 array_f32x2_33x17x9_flags88 create 1
+758 array_f32x2_256x256x32_flags0 create 0
+759 array_f32x2_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+760 array_f32x2_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+761 array_f32x2_256x256x32_flags40 create 0
+762 array_f32x2_256x256x32_flags40 sparse 0 tile 32 16 16 miptail 0 0 flags 0
+763 array_f32x2_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+764 array_f32x2_256x256x32_flags80 create 0
+765 array_f32x2_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+766 array_f32x2_256x256x32_flags80 requirements_device0 0 size 16777216 alignment 65536
+767 array_f32x2_256x256x32_flagsc0 create 1
+768 array_f32x2_256x256x32_flags41 create 0
+769 array_f32x2_256x256x32_flags41 sparse 0 tile 128 64 1 miptail 0 0 flags 0
+770 array_f32x2_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+771 array_f32x2_256x256x6_flags44 create 1
+772 array_f32x2_256x256x32_flags42 create 1
+773 array_f32x2_256x256x32_flags48 create 1
+774 array_f32x2_256x256x32_flags81 create 0
+775 array_f32x2_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+776 array_f32x2_256x256x32_flags81 requirements_device0 0 size 16777216 alignment 65536
+777 array_f32x2_256x256x32_flags82 create 0
+778 array_f32x2_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+779 array_f32x2_256x256x32_flags82 requirements_device0 0 size 16777216 alignment 65536
+780 array_f32x2_256x256x6_flags84 create 0
+781 array_f32x2_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+782 array_f32x2_256x256x6_flags84 requirements_device0 0 size 3145728 alignment 65536
+783 array_f32x2_256x256x32_flags88 create 1
+784 array_f32x4_64x0x0_flags0 create 0
+785 array_f32x4_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+786 array_f32x4_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+787 array_f32x4_64x0x0_flags40 create 1
+788 array_f32x4_64x0x0_flags80 create 0
+789 array_f32x4_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+790 array_f32x4_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+791 array_f32x4_64x0x0_flagsc0 create 1
+792 array_f32x4_64x0x0_flags41 create 1
+793 array_f32x4_64x64x6_flags44 create 1
+794 array_f32x4_64x0x0_flags42 create 1
+795 array_f32x4_64x0x0_flags48 create 1
+796 array_f32x4_64x0x0_flags81 create 1
+797 array_f32x4_64x0x0_flags82 create 0
+798 array_f32x4_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+799 array_f32x4_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+800 array_f32x4_64x64x6_flags84 create 0
+801 array_f32x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+802 array_f32x4_64x64x6_flags84 requirements_device0 0 size 393216 alignment 65536
+803 array_f32x4_64x0x0_flags88 create 1
+804 array_f32x4_1000x0x0_flags0 create 0
+805 array_f32x4_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+806 array_f32x4_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+807 array_f32x4_1000x0x0_flags40 create 1
+808 array_f32x4_1000x0x0_flags80 create 0
+809 array_f32x4_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+810 array_f32x4_1000x0x0_flags80 requirements_device0 0 size 131072 alignment 65536
+811 array_f32x4_1000x0x0_flagsc0 create 1
+812 array_f32x4_1000x0x0_flags41 create 1
+813 array_f32x4_1000x1000x6_flags44 create 1
+814 array_f32x4_1000x0x0_flags42 create 1
+815 array_f32x4_1000x0x0_flags48 create 1
+816 array_f32x4_1000x0x0_flags81 create 1
+817 array_f32x4_1000x0x0_flags82 create 0
+818 array_f32x4_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+819 array_f32x4_1000x0x0_flags82 requirements_device0 0 size 131072 alignment 65536
+820 array_f32x4_1000x1000x6_flags84 create 0
+821 array_f32x4_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+822 array_f32x4_1000x1000x6_flags84 requirements_device0 0 size 98304000 alignment 65536
+823 array_f32x4_1000x0x0_flags88 create 1
+824 array_f32x4_64x64x0_flags0 create 0
+825 array_f32x4_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+826 array_f32x4_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+827 array_f32x4_64x64x0_flags40 create 0
+828 array_f32x4_64x64x0_flags40 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+829 array_f32x4_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+830 array_f32x4_64x64x0_flags80 create 0
+831 array_f32x4_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+832 array_f32x4_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+833 array_f32x4_64x64x0_flagsc0 create 1
+834 array_f32x4_64x64x0_flags41 create 1
+835 array_f32x4_64x64x6_flags44 create 1
+836 array_f32x4_64x64x0_flags42 create 1
+837 array_f32x4_64x64x0_flags48 create 0
+838 array_f32x4_64x64x0_flags48 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+839 array_f32x4_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+840 array_f32x4_64x64x0_flags81 create 1
+841 array_f32x4_64x64x0_flags82 create 0
+842 array_f32x4_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+843 array_f32x4_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+844 array_f32x4_64x64x6_flags84 create 0
+845 array_f32x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+846 array_f32x4_64x64x6_flags84 requirements_device0 0 size 393216 alignment 65536
+847 array_f32x4_64x64x0_flags88 create 0
+848 array_f32x4_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+849 array_f32x4_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+850 array_f32x4_100x37x0_flags0 create 0
+851 array_f32x4_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+852 array_f32x4_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+853 array_f32x4_100x37x0_flags40 create 0
+854 array_f32x4_100x37x0_flags40 sparse 0 tile 64 64 1 miptail 0 131072 flags 1
+855 array_f32x4_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+856 array_f32x4_100x37x0_flags80 create 0
+857 array_f32x4_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+858 array_f32x4_100x37x0_flags80 requirements_device0 0 size 131072 alignment 65536
+859 array_f32x4_100x37x0_flagsc0 create 1
+860 array_f32x4_100x37x0_flags41 create 1
+861 array_f32x4_100x100x6_flags44 create 1
+862 array_f32x4_100x37x0_flags42 create 1
+863 array_f32x4_100x37x0_flags48 create 0
+864 array_f32x4_100x37x0_flags48 sparse 0 tile 64 64 1 miptail 0 131072 flags 1
+865 array_f32x4_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+866 array_f32x4_100x37x0_flags81 create 1
+867 array_f32x4_100x37x0_flags82 create 0
+868 array_f32x4_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+869 array_f32x4_100x37x0_flags82 requirements_device0 0 size 131072 alignment 65536
+870 array_f32x4_100x100x6_flags84 create 0
+871 array_f32x4_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+872 array_f32x4_100x100x6_flags84 requirements_device0 0 size 1245184 alignment 65536
+873 array_f32x4_100x37x0_flags88 create 0
+874 array_f32x4_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+875 array_f32x4_100x37x0_flags88 requirements_device0 0 size 131072 alignment 65536
+876 array_f32x4_1024x1024x0_flags0 create 0
+877 array_f32x4_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+878 array_f32x4_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+879 array_f32x4_1024x1024x0_flags40 create 0
+880 array_f32x4_1024x1024x0_flags40 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+881 array_f32x4_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+882 array_f32x4_1024x1024x0_flags80 create 0
+883 array_f32x4_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+884 array_f32x4_1024x1024x0_flags80 requirements_device0 0 size 16777216 alignment 65536
+885 array_f32x4_1024x1024x0_flagsc0 create 1
+886 array_f32x4_1024x1024x0_flags41 create 1
+887 array_f32x4_1024x1024x6_flags44 create 1
+888 array_f32x4_1024x1024x0_flags42 create 1
+889 array_f32x4_1024x1024x0_flags48 create 0
+890 array_f32x4_1024x1024x0_flags48 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+891 array_f32x4_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+892 array_f32x4_1024x1024x0_flags81 create 1
+893 array_f32x4_1024x1024x0_flags82 create 0
+894 array_f32x4_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+895 array_f32x4_1024x1024x0_flags82 requirements_device0 0 size 16777216 alignment 65536
+896 array_f32x4_1024x1024x6_flags84 create 0
+897 array_f32x4_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+898 array_f32x4_1024x1024x6_flags84 requirements_device0 0 size 100663296 alignment 65536
+899 array_f32x4_1024x1024x0_flags88 create 0
+900 array_f32x4_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+901 array_f32x4_1024x1024x0_flags88 requirements_device0 0 size 16777216 alignment 65536
+902 array_f32x4_64x64x64_flags0 create 0
+903 array_f32x4_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+904 array_f32x4_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+905 array_f32x4_64x64x64_flags40 create 0
+906 array_f32x4_64x64x64_flags40 sparse 0 tile 16 16 16 miptail 0 0 flags 0
+907 array_f32x4_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+908 array_f32x4_64x64x64_flags80 create 0
+909 array_f32x4_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+910 array_f32x4_64x64x64_flags80 requirements_device0 0 size 4194304 alignment 65536
+911 array_f32x4_64x64x64_flagsc0 create 1
+912 array_f32x4_64x64x64_flags41 create 0
+913 array_f32x4_64x64x64_flags41 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+914 array_f32x4_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+915 array_f32x4_64x64x6_flags44 create 1
+916 array_f32x4_64x64x64_flags42 create 1
+917 array_f32x4_64x64x64_flags48 create 1
+918 array_f32x4_64x64x64_flags81 create 0
+919 array_f32x4_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+920 array_f32x4_64x64x64_flags81 requirements_device0 0 size 4194304 alignment 65536
+921 array_f32x4_64x64x64_flags82 create 0
+922 array_f32x4_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+923 array_f32x4_64x64x64_flags82 requirements_device0 0 size 4194304 alignment 65536
+924 array_f32x4_64x64x6_flags84 create 0
+925 array_f32x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+926 array_f32x4_64x64x6_flags84 requirements_device0 0 size 393216 alignment 65536
+927 array_f32x4_64x64x64_flags88 create 1
+928 array_f32x4_33x17x9_flags0 create 0
+929 array_f32x4_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+930 array_f32x4_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+931 array_f32x4_33x17x9_flags40 create 0
+932 array_f32x4_33x17x9_flags40 sparse 0 tile 16 16 16 miptail 0 262144 flags 1
+933 array_f32x4_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+934 array_f32x4_33x17x9_flags80 create 0
+935 array_f32x4_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+936 array_f32x4_33x17x9_flags80 requirements_device0 0 size 262144 alignment 65536
+937 array_f32x4_33x17x9_flagsc0 create 1
+938 array_f32x4_33x17x9_flags41 create 0
+939 array_f32x4_33x17x9_flags41 sparse 0 tile 64 64 1 miptail 0 196608 flags 1
+940 array_f32x4_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+941 array_f32x4_33x33x6_flags44 create 1
+942 array_f32x4_33x17x9_flags42 create 1
+943 array_f32x4_33x17x9_flags48 create 1
+944 array_f32x4_33x17x9_flags81 create 0
+945 array_f32x4_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+946 array_f32x4_33x17x9_flags81 requirements_device0 0 size 196608 alignment 65536
+947 array_f32x4_33x17x9_flags82 create 0
+948 array_f32x4_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+949 array_f32x4_33x17x9_flags82 requirements_device0 0 size 262144 alignment 65536
+950 array_f32x4_33x33x6_flags84 create 0
+951 array_f32x4_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+952 array_f32x4_33x33x6_flags84 requirements_device0 0 size 262144 alignment 65536
+953 array_f32x4_33x17x9_flags88 create 1
+954 array_f32x4_256x256x32_flags0 create 0
+955 array_f32x4_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+956 array_f32x4_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+957 array_f32x4_256x256x32_flags40 create 0
+958 array_f32x4_256x256x32_flags40 sparse 0 tile 16 16 16 miptail 0 0 flags 0
+959 array_f32x4_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+960 array_f32x4_256x256x32_flags80 create 0
+961 array_f32x4_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+962 array_f32x4_256x256x32_flags80 requirements_device0 0 size 33554432 alignment 65536
+963 array_f32x4_256x256x32_flagsc0 create 1
+964 array_f32x4_256x256x32_flags41 create 0
+965 array_f32x4_256x256x32_flags41 sparse 0 tile 64 64 1 miptail 0 0 flags 0
+966 array_f32x4_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+967 array_f32x4_256x256x6_flags44 create 1
+968 array_f32x4_256x256x32_flags42 create 1
+969 array_f32x4_256x256x32_flags48 create 1
+970 array_f32x4_256x256x32_flags81 create 0
+971 array_f32x4_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+972 array_f32x4_256x256x32_flags81 requirements_device0 0 size 33554432 alignment 65536
+973 array_f32x4_256x256x32_flags82 create 0
+974 array_f32x4_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+975 array_f32x4_256x256x32_flags82 requirements_device0 0 size 33554432 alignment 65536
+976 array_f32x4_256x256x6_flags84 create 0
+977 array_f32x4_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+978 array_f32x4_256x256x6_flags84 requirements_device0 0 size 6291456 alignment 65536
+979 array_f32x4_256x256x32_flags88 create 1
+980 array_u8x4_64x0x0_flags0 create 0
+981 array_u8x4_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+982 array_u8x4_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+983 array_u8x4_64x0x0_flags40 create 1
+984 array_u8x4_64x0x0_flags80 create 0
+985 array_u8x4_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+986 array_u8x4_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+987 array_u8x4_64x0x0_flagsc0 create 1
+988 array_u8x4_64x0x0_flags41 create 1
+989 array_u8x4_64x64x6_flags44 create 1
+990 array_u8x4_64x0x0_flags42 create 1
+991 array_u8x4_64x0x0_flags48 create 1
+992 array_u8x4_64x0x0_flags81 create 1
+993 array_u8x4_64x0x0_flags82 create 0
+994 array_u8x4_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+995 array_u8x4_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+996 array_u8x4_64x64x6_flags84 create 0
+997 array_u8x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+998 array_u8x4_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+999 array_u8x4_64x0x0_flags88 create 1
+1000 array_u8x4_1000x0x0_flags0 create 0
+1001 array_u8x4_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1002 array_u8x4_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+1003 array_u8x4_1000x0x0_flags40 create 1
+1004 array_u8x4_1000x0x0_flags80 create 0
+1005 array_u8x4_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1006 array_u8x4_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1007 array_u8x4_1000x0x0_flagsc0 create 1
+1008 array_u8x4_1000x0x0_flags41 create 1
+1009 array_u8x4_1000x1000x6_flags44 create 1
+1010 array_u8x4_1000x0x0_flags42 create 1
+1011 array_u8x4_1000x0x0_flags48 create 1
+1012 array_u8x4_1000x0x0_flags81 create 1
+1013 array_u8x4_1000x0x0_flags82 create 0
+1014 array_u8x4_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1015 array_u8x4_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1016 array_u8x4_1000x1000x6_flags84 create 0
+1017 array_u8x4_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1018 array_u8x4_1000x1000x6_flags84 requirements_device0 0 size 24772608 alignment 65536
+1019 array_u8x4_1000x0x0_flags88 create 1
+1020 array_u8x4_64x64x0_flags0 create 0
+1021 array_u8x4_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1022 array_u8x4_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+1023 array_u8x4_64x64x0_flags40 create 0
+1024 array_u8x4_64x64x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1025 array_u8x4_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+1026 array_u8x4_64x64x0_flags80 create 0
+1027 array_u8x4_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1028 array_u8x4_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1029 array_u8x4_64x64x0_flagsc0 create 1
+1030 array_u8x4_64x64x0_flags41 create 1
+1031 array_u8x4_64x64x6_flags44 create 1
+1032 array_u8x4_64x64x0_flags42 create 1
+1033 array_u8x4_64x64x0_flags48 create 0
+1034 array_u8x4_64x64x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1035 array_u8x4_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+1036 array_u8x4_64x64x0_flags81 create 1
+1037 array_u8x4_64x64x0_flags82 create 0
+1038 array_u8x4_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1039 array_u8x4_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1040 array_u8x4_64x64x6_flags84 create 0
+1041 array_u8x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1042 array_u8x4_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+1043 array_u8x4_64x64x0_flags88 create 0
+1044 array_u8x4_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1045 array_u8x4_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+1046 array_u8x4_100x37x0_flags0 create 0
+1047 array_u8x4_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1048 array_u8x4_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+1049 array_u8x4_100x37x0_flags40 create 0
+1050 array_u8x4_100x37x0_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1051 array_u8x4_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+1052 array_u8x4_100x37x0_flags80 create 0
+1053 array_u8x4_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1054 array_u8x4_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1055 array_u8x4_100x37x0_flagsc0 create 1
+1056 array_u8x4_100x37x0_flags41 create 1
+1057 array_u8x4_100x100x6_flags44 create 1
+1058 array_u8x4_100x37x0_flags42 create 1
+1059 array_u8x4_100x37x0_flags48 create 0
+1060 array_u8x4_100x37x0_flags48 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1061 array_u8x4_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+1062 array_u8x4_100x37x0_flags81 create 1
+1063 array_u8x4_100x37x0_flags82 create 0
+1064 array_u8x4_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1065 array_u8x4_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1066 array_u8x4_100x100x6_flags84 create 0
+1067 array_u8x4_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1068 array_u8x4_100x100x6_flags84 requirements_device0 0 size 393216 alignment 65536
+1069 array_u8x4_100x37x0_flags88 create 0
+1070 array_u8x4_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1071 array_u8x4_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+1072 array_u8x4_1024x1024x0_flags0 create 0
+1073 array_u8x4_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1074 array_u8x4_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+1075 array_u8x4_1024x1024x0_flags40 create 0
+1076 array_u8x4_1024x1024x0_flags40 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+1077 array_u8x4_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+1078 array_u8x4_1024x1024x0_flags80 create 0
+1079 array_u8x4_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1080 array_u8x4_1024x1024x0_flags80 requirements_device0 0 size 4194304 alignment 65536
+1081 array_u8x4_1024x1024x0_flagsc0 create 1
+1082 array_u8x4_1024x1024x0_flags41 create 1
+1083 array_u8x4_1024x1024x6_flags44 create 1
+1084 array_u8x4_1024x1024x0_flags42 create 1
+1085 array_u8x4_1024x1024x0_flags48 create 0
+1086 array_u8x4_1024x1024x0_flags48 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+1087 array_u8x4_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+1088 array_u8x4_1024x1024x0_flags81 create 1
+1089 array_u8x4_1024x1024x0_flags82 create 0
+1090 array_u8x4_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1091 array_u8x4_1024x1024x0_flags82 requirements_device0 0 size 4194304 alignment 65536
+1092 array_u8x4_1024x1024x6_flags84 create 0
+1093 array_u8x4_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1094 array_u8x4_1024x1024x6_flags84 requirements_device0 0 size 25165824 alignment 65536
+1095 array_u8x4_1024x1024x0_flags88 create 0
+1096 array_u8x4_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1097 array_u8x4_1024x1024x0_flags88 requirements_device0 0 size 4194304 alignment 65536
+1098 array_u8x4_64x64x64_flags0 create 0
+1099 array_u8x4_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1100 array_u8x4_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+1101 array_u8x4_64x64x64_flags40 create 0
+1102 array_u8x4_64x64x64_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+1103 array_u8x4_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+1104 array_u8x4_64x64x64_flags80 create 0
+1105 array_u8x4_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1106 array_u8x4_64x64x64_flags80 requirements_device0 0 size 1048576 alignment 65536
+1107 array_u8x4_64x64x64_flagsc0 create 1
+1108 array_u8x4_64x64x64_flags41 create 0
+1109 array_u8x4_64x64x64_flags41 sparse 0 tile 128 128 1 miptail 0 1048576 flags 1
+1110 array_u8x4_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+1111 array_u8x4_64x64x6_flags44 create 1
+1112 array_u8x4_64x64x64_flags42 create 1
+1113 array_u8x4_64x64x64_flags48 create 1
+1114 array_u8x4_64x64x64_flags81 create 0
+1115 array_u8x4_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1116 array_u8x4_64x64x64_flags81 requirements_device0 0 size 1048576 alignment 65536
+1117 array_u8x4_64x64x64_flags82 create 0
+1118 array_u8x4_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1119 array_u8x4_64x64x64_flags82 requirements_device0 0 size 1048576 alignment 65536
+1120 array_u8x4_64x64x6_flags84 create 0
+1121 array_u8x4_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1122 array_u8x4_64x64x6_flags84 requirements_device0 0 size 131072 alignment 65536
+1123 array_u8x4_64x64x64_flags88 create 1
+1124 array_u8x4_33x17x9_flags0 create 0
+1125 array_u8x4_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1126 array_u8x4_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+1127 array_u8x4_33x17x9_flags40 create 0
+1128 array_u8x4_33x17x9_flags40 sparse 0 tile 32 32 16 miptail 0 131072 flags 1
+1129 array_u8x4_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+1130 array_u8x4_33x17x9_flags80 create 0
+1131 array_u8x4_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1132 array_u8x4_33x17x9_flags80 requirements_device0 0 size 131072 alignment 65536
+1133 array_u8x4_33x17x9_flagsc0 create 1
+1134 array_u8x4_33x17x9_flags41 create 0
+1135 array_u8x4_33x17x9_flags41 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1136 array_u8x4_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+1137 array_u8x4_33x33x6_flags44 create 1
+1138 array_u8x4_33x17x9_flags42 create 1
+1139 array_u8x4_33x17x9_flags48 create 1
+1140 array_u8x4_33x17x9_flags81 create 0
+1141 array_u8x4_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1142 array_u8x4_33x17x9_flags81 requirements_device0 0 size 65536 alignment 65536
+1143 array_u8x4_33x17x9_flags82 create 0
+1144 array_u8x4_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1145 array_u8x4_33x17x9_flags82 requirements_device0 0 size 131072 alignment 65536
+1146 array_u8x4_33x33x6_flags84 create 0
+1147 array_u8x4_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1148 array_u8x4_33x33x6_flags84 requirements_device0 0 size 131072 alignment 65536
+1149 array_u8x4_33x17x9_flags88 create 1
+1150 array_u8x4_256x256x32_flags0 create 0
+1151 array_u8x4_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1152 array_u8x4_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+1153 array_u8x4_256x256x32_flags40 create 0
+1154 array_u8x4_256x256x32_flags40 sparse 0 tile 32 32 16 miptail 0 0 flags 0
+1155 array_u8x4_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+1156 array_u8x4_256x256x32_flags80 create 0
+1157 array_u8x4_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1158 array_u8x4_256x256x32_flags80 requirements_device0 0 size 8388608 alignment 65536
+1159 array_u8x4_256x256x32_flagsc0 create 1
+1160 array_u8x4_256x256x32_flags41 create 0
+1161 array_u8x4_256x256x32_flags41 sparse 0 tile 128 128 1 miptail 0 0 flags 0
+1162 array_u8x4_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+1163 array_u8x4_256x256x6_flags44 create 1
+1164 array_u8x4_256x256x32_flags42 create 1
+1165 array_u8x4_256x256x32_flags48 create 1
+1166 array_u8x4_256x256x32_flags81 create 0
+1167 array_u8x4_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1168 array_u8x4_256x256x32_flags81 requirements_device0 0 size 8388608 alignment 65536
+1169 array_u8x4_256x256x32_flags82 create 0
+1170 array_u8x4_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1171 array_u8x4_256x256x32_flags82 requirements_device0 0 size 8388608 alignment 65536
+1172 array_u8x4_256x256x6_flags84 create 0
+1173 array_u8x4_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1174 array_u8x4_256x256x6_flags84 requirements_device0 0 size 1572864 alignment 65536
+1175 array_u8x4_256x256x32_flags88 create 1
+1176 array_u16_64x0x0_flags0 create 0
+1177 array_u16_64x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1178 array_u16_64x0x0_flags0 requirements_device0 1 size 0 alignment 0
+1179 array_u16_64x0x0_flags40 create 1
+1180 array_u16_64x0x0_flags80 create 0
+1181 array_u16_64x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1182 array_u16_64x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1183 array_u16_64x0x0_flagsc0 create 1
+1184 array_u16_64x0x0_flags41 create 1
+1185 array_u16_64x64x6_flags44 create 1
+1186 array_u16_64x0x0_flags42 create 1
+1187 array_u16_64x0x0_flags48 create 1
+1188 array_u16_64x0x0_flags81 create 1
+1189 array_u16_64x0x0_flags82 create 0
+1190 array_u16_64x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1191 array_u16_64x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1192 array_u16_64x64x6_flags84 create 0
+1193 array_u16_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1194 array_u16_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+1195 array_u16_64x0x0_flags88 create 1
+1196 array_u16_1000x0x0_flags0 create 0
+1197 array_u16_1000x0x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1198 array_u16_1000x0x0_flags0 requirements_device0 1 size 0 alignment 0
+1199 array_u16_1000x0x0_flags40 create 1
+1200 array_u16_1000x0x0_flags80 create 0
+1201 array_u16_1000x0x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1202 array_u16_1000x0x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1203 array_u16_1000x0x0_flagsc0 create 1
+1204 array_u16_1000x0x0_flags41 create 1
+1205 array_u16_1000x1000x6_flags44 create 1
+1206 array_u16_1000x0x0_flags42 create 1
+1207 array_u16_1000x0x0_flags48 create 1
+1208 array_u16_1000x0x0_flags81 create 1
+1209 array_u16_1000x0x0_flags82 create 0
+1210 array_u16_1000x0x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1211 array_u16_1000x0x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1212 array_u16_1000x1000x6_flags84 create 0
+1213 array_u16_1000x1000x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1214 array_u16_1000x1000x6_flags84 requirements_device0 0 size 12582912 alignment 65536
+1215 array_u16_1000x0x0_flags88 create 1
+1216 array_u16_64x64x0_flags0 create 0
+1217 array_u16_64x64x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1218 array_u16_64x64x0_flags0 requirements_device0 1 size 0 alignment 0
+1219 array_u16_64x64x0_flags40 create 0
+1220 array_u16_64x64x0_flags40 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+1221 array_u16_64x64x0_flags40 requirements_device0 1 size 0 alignment 0
+1222 array_u16_64x64x0_flags80 create 0
+1223 array_u16_64x64x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1224 array_u16_64x64x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1225 array_u16_64x64x0_flagsc0 create 1
+1226 array_u16_64x64x0_flags41 create 1
+1227 array_u16_64x64x6_flags44 create 1
+1228 array_u16_64x64x0_flags42 create 1
+1229 array_u16_64x64x0_flags48 create 0
+1230 array_u16_64x64x0_flags48 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+1231 array_u16_64x64x0_flags48 requirements_device0 1 size 0 alignment 0
+1232 array_u16_64x64x0_flags81 create 1
+1233 array_u16_64x64x0_flags82 create 0
+1234 array_u16_64x64x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1235 array_u16_64x64x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1236 array_u16_64x64x6_flags84 create 0
+1237 array_u16_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1238 array_u16_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+1239 array_u16_64x64x0_flags88 create 0
+1240 array_u16_64x64x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1241 array_u16_64x64x0_flags88 requirements_device0 0 size 65536 alignment 65536
+1242 array_u16_100x37x0_flags0 create 0
+1243 array_u16_100x37x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1244 array_u16_100x37x0_flags0 requirements_device0 1 size 0 alignment 0
+1245 array_u16_100x37x0_flags40 create 0
+1246 array_u16_100x37x0_flags40 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+1247 array_u16_100x37x0_flags40 requirements_device0 1 size 0 alignment 0
+1248 array_u16_100x37x0_flags80 create 0
+1249 array_u16_100x37x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1250 array_u16_100x37x0_flags80 requirements_device0 0 size 65536 alignment 65536
+1251 array_u16_100x37x0_flagsc0 create 1
+1252 array_u16_100x37x0_flags41 create 1
+1253 array_u16_100x100x6_flags44 create 1
+1254 array_u16_100x37x0_flags42 create 1
+1255 array_u16_100x37x0_flags48 create 0
+1256 array_u16_100x37x0_flags48 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+1257 array_u16_100x37x0_flags48 requirements_device0 1 size 0 alignment 0
+1258 array_u16_100x37x0_flags81 create 1
+1259 array_u16_100x37x0_flags82 create 0
+1260 array_u16_100x37x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1261 array_u16_100x37x0_flags82 requirements_device0 0 size 65536 alignment 65536
+1262 array_u16_100x100x6_flags84 create 0
+1263 array_u16_100x100x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1264 array_u16_100x100x6_flags84 requirements_device0 0 size 196608 alignment 65536
+1265 array_u16_100x37x0_flags88 create 0
+1266 array_u16_100x37x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1267 array_u16_100x37x0_flags88 requirements_device0 0 size 65536 alignment 65536
+1268 array_u16_1024x1024x0_flags0 create 0
+1269 array_u16_1024x1024x0_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1270 array_u16_1024x1024x0_flags0 requirements_device0 1 size 0 alignment 0
+1271 array_u16_1024x1024x0_flags40 create 0
+1272 array_u16_1024x1024x0_flags40 sparse 0 tile 256 128 1 miptail 0 0 flags 0
+1273 array_u16_1024x1024x0_flags40 requirements_device0 1 size 0 alignment 0
+1274 array_u16_1024x1024x0_flags80 create 0
+1275 array_u16_1024x1024x0_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1276 array_u16_1024x1024x0_flags80 requirements_device0 0 size 2097152 alignment 65536
+1277 array_u16_1024x1024x0_flagsc0 create 1
+1278 array_u16_1024x1024x0_flags41 create 1
+1279 array_u16_1024x1024x6_flags44 create 1
+1280 array_u16_1024x1024x0_flags42 create 1
+1281 array_u16_1024x1024x0_flags48 create 0
+1282 array_u16_1024x1024x0_flags48 sparse 0 tile 256 128 1 miptail 0 0 flags 0
+1283 array_u16_1024x1024x0_flags48 requirements_device0 1 size 0 alignment 0
+1284 array_u16_1024x1024x0_flags81 create 1
+1285 array_u16_1024x1024x0_flags82 create 0
+1286 array_u16_1024x1024x0_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1287 array_u16_1024x1024x0_flags82 requirements_device0 0 size 2097152 alignment 65536
+1288 array_u16_1024x1024x6_flags84 create 0
+1289 array_u16_1024x1024x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1290 array_u16_1024x1024x6_flags84 requirements_device0 0 size 12582912 alignment 65536
+1291 array_u16_1024x1024x0_flags88 create 0
+1292 array_u16_1024x1024x0_flags88 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1293 array_u16_1024x1024x0_flags88 requirements_device0 0 size 2097152 alignment 65536
+1294 array_u16_64x64x64_flags0 create 0
+1295 array_u16_64x64x64_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1296 array_u16_64x64x64_flags0 requirements_device0 1 size 0 alignment 0
+1297 array_u16_64x64x64_flags40 create 0
+1298 array_u16_64x64x64_flags40 sparse 0 tile 32 32 32 miptail 0 0 flags 0
+1299 array_u16_64x64x64_flags40 requirements_device0 1 size 0 alignment 0
+1300 array_u16_64x64x64_flags80 create 0
+1301 array_u16_64x64x64_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1302 array_u16_64x64x64_flags80 requirements_device0 0 size 524288 alignment 65536
+1303 array_u16_64x64x64_flagsc0 create 1
+1304 array_u16_64x64x64_flags41 create 0
+1305 array_u16_64x64x64_flags41 sparse 0 tile 256 128 1 miptail 0 524288 flags 1
+1306 array_u16_64x64x64_flags41 requirements_device0 1 size 0 alignment 0
+1307 array_u16_64x64x6_flags44 create 1
+1308 array_u16_64x64x64_flags42 create 1
+1309 array_u16_64x64x64_flags48 create 1
+1310 array_u16_64x64x64_flags81 create 0
+1311 array_u16_64x64x64_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1312 array_u16_64x64x64_flags81 requirements_device0 0 size 524288 alignment 65536
+1313 array_u16_64x64x64_flags82 create 0
+1314 array_u16_64x64x64_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1315 array_u16_64x64x64_flags82 requirements_device0 0 size 524288 alignment 65536
+1316 array_u16_64x64x6_flags84 create 0
+1317 array_u16_64x64x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1318 array_u16_64x64x6_flags84 requirements_device0 0 size 65536 alignment 65536
+1319 array_u16_64x64x64_flags88 create 1
+1320 array_u16_33x17x9_flags0 create 0
+1321 array_u16_33x17x9_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1322 array_u16_33x17x9_flags0 requirements_device0 1 size 0 alignment 0
+1323 array_u16_33x17x9_flags40 create 0
+1324 array_u16_33x17x9_flags40 sparse 0 tile 32 32 32 miptail 0 65536 flags 1
+1325 array_u16_33x17x9_flags40 requirements_device0 1 size 0 alignment 0
+1326 array_u16_33x17x9_flags80 create 0
+1327 array_u16_33x17x9_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1328 array_u16_33x17x9_flags80 requirements_device0 0 size 65536 alignment 65536
+1329 array_u16_33x17x9_flagsc0 create 1
+1330 array_u16_33x17x9_flags41 create 0
+1331 array_u16_33x17x9_flags41 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+1332 array_u16_33x17x9_flags41 requirements_device0 1 size 0 alignment 0
+1333 array_u16_33x33x6_flags44 create 1
+1334 array_u16_33x17x9_flags42 create 1
+1335 array_u16_33x17x9_flags48 create 1
+1336 array_u16_33x17x9_flags81 create 0
+1337 array_u16_33x17x9_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1338 array_u16_33x17x9_flags81 requirements_device0 0 size 65536 alignment 65536
+1339 array_u16_33x17x9_flags82 create 0
+1340 array_u16_33x17x9_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1341 array_u16_33x17x9_flags82 requirements_device0 0 size 65536 alignment 65536
+1342 array_u16_33x33x6_flags84 create 0
+1343 array_u16_33x33x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1344 array_u16_33x33x6_flags84 requirements_device0 0 size 65536 alignment 65536
+1345 array_u16_33x17x9_flags88 create 1
+1346 array_u16_256x256x32_flags0 create 0
+1347 array_u16_256x256x32_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1348 array_u16_256x256x32_flags0 requirements_device0 1 size 0 alignment 0
+1349 array_u16_256x256x32_flags40 create 0
+1350 array_u16_256x256x32_flags40 sparse 0 tile 32 32 32 miptail 0 0 flags 0
+1351 array_u16_256x256x32_flags40 requirements_device0 1 size 0 alignment 0
+1352 array_u16_256x256x32_flags80 create 0
+1353 array_u16_256x256x32_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1354 array_u16_256x256x32_flags80 requirements_device0 0 size 4194304 alignment 65536
+1355 array_u16_256x256x32_flagsc0 create 1
+1356 array_u16_256x256x32_flags41 create 0
+1357 array_u16_256x256x32_flags41 sparse 0 tile 256 128 1 miptail 0 0 flags 0
+1358 array_u16_256x256x32_flags41 requirements_device0 1 size 0 alignment 0
+1359 array_u16_256x256x6_flags44 create 1
+1360 array_u16_256x256x32_flags42 create 1
+1361 array_u16_256x256x32_flags48 create 1
+1362 array_u16_256x256x32_flags81 create 0
+1363 array_u16_256x256x32_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1364 array_u16_256x256x32_flags81 requirements_device0 0 size 4194304 alignment 65536
+1365 array_u16_256x256x32_flags82 create 0
+1366 array_u16_256x256x32_flags82 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1367 array_u16_256x256x32_flags82 requirements_device0 0 size 4194304 alignment 65536
+1368 array_u16_256x256x6_flags84 create 0
+1369 array_u16_256x256x6_flags84 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1370 array_u16_256x256x6_flags84 requirements_device0 0 size 786432 alignment 65536
+1371 array_u16_256x256x32_flags88 create 1
+1372 mipmap_u8_256x256x0_l1_flags0 create 0
+1373 mipmap_u8_256x256x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1374 mipmap_u8_256x256x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1375 mipmap_u8_256x256x0_l1_flags0 level0 0
+1376   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1377   level0 requirements_device0 1 size 0 alignment 0
+1378 mipmap_u8_256x256x0_l3_flags0 create 0
+1379 mipmap_u8_256x256x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1380 mipmap_u8_256x256x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1381 mipmap_u8_256x256x0_l3_flags0 level0 0
+1382   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1383   level0 requirements_device0 1 size 0 alignment 0
+1384 mipmap_u8_256x256x0_l20_flags0 create 0
+1385 mipmap_u8_256x256x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1386 mipmap_u8_256x256x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1387 mipmap_u8_256x256x0_l20_flags0 level0 0
+1388   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1389   level0 requirements_device0 1 size 0 alignment 0
+1390 mipmap_u8_256x256x0_l1_flags40 create 0
+1391 mipmap_u8_256x256x0_l1_flags40 sparse 0 tile 256 256 1 miptail 1 0 flags 0
+1392 mipmap_u8_256x256x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1393 mipmap_u8_256x256x0_l1_flags40 level0 0
+1394   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1395   level0 requirements_device0 1 size 0 alignment 0
+1396 mipmap_u8_256x256x0_l3_flags40 create 0
+1397 mipmap_u8_256x256x0_l3_flags40 sparse 0 tile 256 256 1 miptail 1 65536 flags 0
+1398 mipmap_u8_256x256x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1399 mipmap_u8_256x256x0_l3_flags40 level0 0
+1400   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1401   level0 requirements_device0 1 size 0 alignment 0
+1402 mipmap_u8_256x256x0_l20_flags40 create 0
+1403 mipmap_u8_256x256x0_l20_flags40 sparse 0 tile 256 256 1 miptail 1 65536 flags 0
+1404 mipmap_u8_256x256x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1405 mipmap_u8_256x256x0_l20_flags40 level0 0
+1406   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1407   level0 requirements_device0 1 size 0 alignment 0
+1408 mipmap_u8_256x256x0_l1_flags80 create 0
+1409 mipmap_u8_256x256x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1410 mipmap_u8_256x256x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+1411 mipmap_u8_256x256x0_l1_flags80 level0 0
+1412   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1413   level0 requirements_device0 1 size 0 alignment 0
+1414 mipmap_u8_256x256x0_l3_flags80 create 0
+1415 mipmap_u8_256x256x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1416 mipmap_u8_256x256x0_l3_flags80 requirements_device0 0 size 131072 alignment 65536
+1417 mipmap_u8_256x256x0_l3_flags80 level0 0
+1418   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1419   level0 requirements_device0 1 size 0 alignment 0
+1420 mipmap_u8_256x256x0_l20_flags80 create 0
+1421 mipmap_u8_256x256x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1422 mipmap_u8_256x256x0_l20_flags80 requirements_device0 0 size 131072 alignment 65536
+1423 mipmap_u8_256x256x0_l20_flags80 level0 0
+1424   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1425   level0 requirements_device0 1 size 0 alignment 0
+1426 mipmap_u8_256x256x0_l1_flags41 create 1
+1427 mipmap_u8_256x256x0_l3_flags41 create 1
+1428 mipmap_u8_256x256x0_l20_flags41 create 1
+1429 mipmap_u8_256x256x0_l1_flags81 create 1
+1430 mipmap_u8_256x256x0_l3_flags81 create 1
+1431 mipmap_u8_256x256x0_l20_flags81 create 1
+1432 mipmap_u8_256x256x0_l1_flags42 create 1
+1433 mipmap_u8_256x256x0_l3_flags42 create 1
+1434 mipmap_u8_256x256x0_l20_flags42 create 1
+1435 mipmap_u8_256x256x0_l1_flagsc0 create 1
+1436 mipmap_u8_256x256x0_l3_flagsc0 create 1
+1437 mipmap_u8_256x256x0_l20_flagsc0 create 1
+1438 mipmap_u8_1024x1024x0_l1_flags0 create 0
+1439 mipmap_u8_1024x1024x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1440 mipmap_u8_1024x1024x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1441 mipmap_u8_1024x1024x0_l1_flags0 level0 0
+1442   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1443   level0 requirements_device0 1 size 0 alignment 0
+1444 mipmap_u8_1024x1024x0_l3_flags0 create 0
+1445 mipmap_u8_1024x1024x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1446 mipmap_u8_1024x1024x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1447 mipmap_u8_1024x1024x0_l3_flags0 level0 0
+1448   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1449   level0 requirements_device0 1 size 0 alignment 0
+1450 mipmap_u8_1024x1024x0_l20_flags0 create 0
+1451 mipmap_u8_1024x1024x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1452 mipmap_u8_1024x1024x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1453 mipmap_u8_1024x1024x0_l20_flags0 level0 0
+1454   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1455   level0 requirements_device0 1 size 0 alignment 0
+1456 mipmap_u8_1024x1024x0_l1_flags40 create 0
+1457 mipmap_u8_1024x1024x0_l1_flags40 sparse 0 tile 256 256 1 miptail 1 0 flags 0
+1458 mipmap_u8_1024x1024x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1459 mipmap_u8_1024x1024x0_l1_flags40 level0 0
+1460   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1461   level0 requirements_device0 1 size 0 alignment 0
+1462 mipmap_u8_1024x1024x0_l3_flags40 create 0
+1463 mipmap_u8_1024x1024x0_l3_flags40 sparse 0 tile 256 256 1 miptail 3 0 flags 0
+1464 mipmap_u8_1024x1024x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1465 mipmap_u8_1024x1024x0_l3_flags40 level0 0
+1466   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1467   level0 requirements_device0 1 size 0 alignment 0
+1468 mipmap_u8_1024x1024x0_l20_flags40 create 0
+1469 mipmap_u8_1024x1024x0_l20_flags40 sparse 0 tile 256 256 1 miptail 3 65536 flags 0
+1470 mipmap_u8_1024x1024x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1471 mipmap_u8_1024x1024x0_l20_flags40 level0 0
+1472   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1473   level0 requirements_device0 1 size 0 alignment 0
+1474 mipmap_u8_1024x1024x0_l1_flags80 create 0
+1475 mipmap_u8_1024x1024x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1476 mipmap_u8_1024x1024x0_l1_flags80 requirements_device0 0 size 1048576 alignment 65536
+1477 mipmap_u8_1024x1024x0_l1_flags80 level0 0
+1478   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1479   level0 requirements_device0 1 size 0 alignment 0
+1480 mipmap_u8_1024x1024x0_l3_flags80 create 0
+1481 mipmap_u8_1024x1024x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1482 mipmap_u8_1024x1024x0_l3_flags80 requirements_device0 0 size 1376256 alignment 65536
+1483 mipmap_u8_1024x1024x0_l3_flags80 level0 0
+1484   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1485   level0 requirements_device0 1 size 0 alignment 0
+1486 mipmap_u8_1024x1024x0_l20_flags80 create 0
+1487 mipmap_u8_1024x1024x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1488 mipmap_u8_1024x1024x0_l20_flags80 requirements_device0 0 size 1441792 alignment 65536
+1489 mipmap_u8_1024x1024x0_l20_flags80 level0 0
+1490   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1491   level0 requirements_device0 1 size 0 alignment 0
+1492 mipmap_u8_1024x1024x0_l1_flags41 create 1
+1493 mipmap_u8_1024x1024x0_l3_flags41 create 1
+1494 mipmap_u8_1024x1024x0_l20_flags41 create 1
+1495 mipmap_u8_1024x1024x0_l1_flags81 create 1
+1496 mipmap_u8_1024x1024x0_l3_flags81 create 1
+1497 mipmap_u8_1024x1024x0_l20_flags81 create 1
+1498 mipmap_u8_1024x1024x0_l1_flags42 create 1
+1499 mipmap_u8_1024x1024x0_l3_flags42 create 1
+1500 mipmap_u8_1024x1024x0_l20_flags42 create 1
+1501 mipmap_u8_1024x1024x0_l1_flagsc0 create 1
+1502 mipmap_u8_1024x1024x0_l3_flagsc0 create 1
+1503 mipmap_u8_1024x1024x0_l20_flagsc0 create 1
+1504 mipmap_u8_100x100x0_l1_flags0 create 0
+1505 mipmap_u8_100x100x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1506 mipmap_u8_100x100x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1507 mipmap_u8_100x100x0_l1_flags0 level0 0
+1508   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1509   level0 requirements_device0 1 size 0 alignment 0
+1510 mipmap_u8_100x100x0_l3_flags0 create 0
+1511 mipmap_u8_100x100x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1512 mipmap_u8_100x100x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1513 mipmap_u8_100x100x0_l3_flags0 level0 0
+1514   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1515   level0 requirements_device0 1 size 0 alignment 0
+1516 mipmap_u8_100x100x0_l20_flags0 create 0
+1517 mipmap_u8_100x100x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1518 mipmap_u8_100x100x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1519 mipmap_u8_100x100x0_l20_flags0 level0 0
+1520   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1521   level0 requirements_device0 1 size 0 alignment 0
+1522 mipmap_u8_100x100x0_l1_flags40 create 0
+1523 mipmap_u8_100x100x0_l1_flags40 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+1524 mipmap_u8_100x100x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1525 mipmap_u8_100x100x0_l1_flags40 level0 0
+1526   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1527   level0 requirements_device0 1 size 0 alignment 0
+1528 mipmap_u8_100x100x0_l3_flags40 create 0
+1529 mipmap_u8_100x100x0_l3_flags40 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+1530 mipmap_u8_100x100x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1531 mipmap_u8_100x100x0_l3_flags40 level0 0
+1532   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1533   level0 requirements_device0 1 size 0 alignment 0
+1534 mipmap_u8_100x100x0_l20_flags40 create 0
+1535 mipmap_u8_100x100x0_l20_flags40 sparse 0 tile 256 256 1 miptail 0 65536 flags 1
+1536 mipmap_u8_100x100x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1537 mipmap_u8_100x100x0_l20_flags40 level0 0
+1538   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1539   level0 requirements_device0 1 size 0 alignment 0
+1540 mipmap_u8_100x100x0_l1_flags80 create 0
+1541 mipmap_u8_100x100x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1542 mipmap_u8_100x100x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+1543 mipmap_u8_100x100x0_l1_flags80 level0 0
+1544   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1545   level0 requirements_device0 1 size 0 alignment 0
+1546 mipmap_u8_100x100x0_l3_flags80 create 0
+1547 mipmap_u8_100x100x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1548 mipmap_u8_100x100x0_l3_flags80 requirements_device0 0 size 65536 alignment 65536
+1549 mipmap_u8_100x100x0_l3_flags80 level0 0
+1550   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1551   level0 requirements_device0 1 size 0 alignment 0
+1552 mipmap_u8_100x100x0_l20_flags80 create 0
+1553 mipmap_u8_100x100x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1554 mipmap_u8_100x100x0_l20_flags80 requirements_device0 0 size 65536 alignment 65536
+1555 mipmap_u8_100x100x0_l20_flags80 level0 0
+1556   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1557   level0 requirements_device0 1 size 0 alignment 0
+1558 mipmap_u8_100x100x0_l1_flags41 create 1
+1559 mipmap_u8_100x100x0_l3_flags41 create 1
+1560 mipmap_u8_100x100x0_l20_flags41 create 1
+1561 mipmap_u8_100x100x0_l1_flags81 create 1
+1562 mipmap_u8_100x100x0_l3_flags81 create 1
+1563 mipmap_u8_100x100x0_l20_flags81 create 1
+1564 mipmap_u8_100x100x0_l1_flags42 create 1
+1565 mipmap_u8_100x100x0_l3_flags42 create 1
+1566 mipmap_u8_100x100x0_l20_flags42 create 1
+1567 mipmap_u8_100x100x0_l1_flagsc0 create 1
+1568 mipmap_u8_100x100x0_l3_flagsc0 create 1
+1569 mipmap_u8_100x100x0_l20_flagsc0 create 1
+1570 mipmap_u8_64x64x64_l1_flags0 create 0
+1571 mipmap_u8_64x64x64_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1572 mipmap_u8_64x64x64_l1_flags0 requirements_device0 1 size 0 alignment 0
+1573 mipmap_u8_64x64x64_l1_flags0 level0 0
+1574   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1575   level0 requirements_device0 1 size 0 alignment 0
+1576 mipmap_u8_64x64x64_l3_flags0 create 0
+1577 mipmap_u8_64x64x64_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1578 mipmap_u8_64x64x64_l3_flags0 requirements_device0 1 size 0 alignment 0
+1579 mipmap_u8_64x64x64_l3_flags0 level0 0
+1580   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1581   level0 requirements_device0 1 size 0 alignment 0
+1582 mipmap_u8_64x64x64_l20_flags0 create 0
+1583 mipmap_u8_64x64x64_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1584 mipmap_u8_64x64x64_l20_flags0 requirements_device0 1 size 0 alignment 0
+1585 mipmap_u8_64x64x64_l20_flags0 level0 0
+1586   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1587   level0 requirements_device0 1 size 0 alignment 0
+1588 mipmap_u8_64x64x64_l1_flags40 create 0
+1589 mipmap_u8_64x64x64_l1_flags40 sparse 0 tile 64 32 32 miptail 1 0 flags 0
+1590 mipmap_u8_64x64x64_l1_flags40 requirements_device0 1 size 0 alignment 0
+1591 mipmap_u8_64x64x64_l1_flags40 level0 0
+1592   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1593   level0 requirements_device0 1 size 0 alignment 0
+1594 mipmap_u8_64x64x64_l3_flags40 create 0
+1595 mipmap_u8_64x64x64_l3_flags40 sparse 0 tile 64 32 32 miptail 1 131072 flags 0
+1596 mipmap_u8_64x64x64_l3_flags40 requirements_device0 1 size 0 alignment 0
+1597 mipmap_u8_64x64x64_l3_flags40 level0 0
+1598   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1599   level0 requirements_device0 1 size 0 alignment 0
+1600 mipmap_u8_64x64x64_l20_flags40 create 0
+1601 mipmap_u8_64x64x64_l20_flags40 sparse 0 tile 64 32 32 miptail 1 131072 flags 0
+1602 mipmap_u8_64x64x64_l20_flags40 requirements_device0 1 size 0 alignment 0
+1603 mipmap_u8_64x64x64_l20_flags40 level0 0
+1604   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1605   level0 requirements_device0 1 size 0 alignment 0
+1606 mipmap_u8_64x64x64_l1_flags80 create 0
+1607 mipmap_u8_64x64x64_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1608 mipmap_u8_64x64x64_l1_flags80 requirements_device0 0 size 262144 alignment 65536
+1609 mipmap_u8_64x64x64_l1_flags80 level0 0
+1610   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1611   level0 requirements_device0 1 size 0 alignment 0
+1612 mipmap_u8_64x64x64_l3_flags80 create 0
+1613 mipmap_u8_64x64x64_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1614 mipmap_u8_64x64x64_l3_flags80 requirements_device0 0 size 393216 alignment 65536
+1615 mipmap_u8_64x64x64_l3_flags80 level0 0
+1616   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1617   level0 requirements_device0 1 size 0 alignment 0
+1618 mipmap_u8_64x64x64_l20_flags80 create 0
+1619 mipmap_u8_64x64x64_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1620 mipmap_u8_64x64x64_l20_flags80 requirements_device0 0 size 393216 alignment 65536
+1621 mipmap_u8_64x64x64_l20_flags80 level0 0
+1622   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1623   level0 requirements_device0 1 size 0 alignment 0
+1624 mipmap_u8_64x64x64_l1_flags41 create 0
+1625 mipmap_u8_64x64x64_l1_flags41 sparse 0 tile 256 256 1 miptail 0 262144 flags 1
+1626 mipmap_u8_64x64x64_l1_flags41 requirements_device0 1 size 0 alignment 0
+1627 mipmap_u8_64x64x64_l1_flags41 level0 0
+1628   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1629   level0 requirements_device0 1 size 0 alignment 0
+1630 mipmap_u8_64x64x64_l3_flags41 create 0
+1631 mipmap_u8_64x64x64_l3_flags41 sparse 0 tile 256 256 1 miptail 0 524288 flags 1
+1632 mipmap_u8_64x64x64_l3_flags41 requirements_device0 1 size 0 alignment 0
+1633 mipmap_u8_64x64x64_l3_flags41 level0 0
+1634   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1635   level0 requirements_device0 1 size 0 alignment 0
+1636 mipmap_u8_64x64x64_l20_flags41 create 0
+1637 mipmap_u8_64x64x64_l20_flags41 sparse 0 tile 256 256 1 miptail 0 786432 flags 1
+1638 mipmap_u8_64x64x64_l20_flags41 requirements_device0 1 size 0 alignment 0
+1639 mipmap_u8_64x64x64_l20_flags41 level0 0
+1640   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1641   level0 requirements_device0 1 size 0 alignment 0
+1642 mipmap_u8_64x64x64_l1_flags81 create 0
+1643 mipmap_u8_64x64x64_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1644 mipmap_u8_64x64x64_l1_flags81 requirements_device0 0 size 262144 alignment 65536
+1645 mipmap_u8_64x64x64_l1_flags81 level0 0
+1646   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1647   level0 requirements_device0 1 size 0 alignment 0
+1648 mipmap_u8_64x64x64_l3_flags81 create 0
+1649 mipmap_u8_64x64x64_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1650 mipmap_u8_64x64x64_l3_flags81 requirements_device0 0 size 524288 alignment 65536
+1651 mipmap_u8_64x64x64_l3_flags81 level0 0
+1652   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1653   level0 requirements_device0 1 size 0 alignment 0
+1654 mipmap_u8_64x64x64_l20_flags81 create 0
+1655 mipmap_u8_64x64x64_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1656 mipmap_u8_64x64x64_l20_flags81 requirements_device0 0 size 786432 alignment 65536
+1657 mipmap_u8_64x64x64_l20_flags81 level0 0
+1658   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1659   level0 requirements_device0 1 size 0 alignment 0
+1660 mipmap_u8_64x64x64_l1_flags42 create 1
+1661 mipmap_u8_64x64x64_l3_flags42 create 1
+1662 mipmap_u8_64x64x64_l20_flags42 create 1
+1663 mipmap_u8_64x64x64_l1_flagsc0 create 1
+1664 mipmap_u8_64x64x64_l3_flagsc0 create 1
+1665 mipmap_u8_64x64x64_l20_flagsc0 create 1
+1666 mipmap_u8_4096x0x0_l1_flags0 create 0
+1667 mipmap_u8_4096x0x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1668 mipmap_u8_4096x0x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1669 mipmap_u8_4096x0x0_l1_flags0 level0 0
+1670   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1671   level0 requirements_device0 1 size 0 alignment 0
+1672 mipmap_u8_4096x0x0_l3_flags0 create 0
+1673 mipmap_u8_4096x0x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1674 mipmap_u8_4096x0x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1675 mipmap_u8_4096x0x0_l3_flags0 level0 0
+1676   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1677   level0 requirements_device0 1 size 0 alignment 0
+1678 mipmap_u8_4096x0x0_l20_flags0 create 0
+1679 mipmap_u8_4096x0x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1680 mipmap_u8_4096x0x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1681 mipmap_u8_4096x0x0_l20_flags0 level0 0
+1682   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1683   level0 requirements_device0 1 size 0 alignment 0
+1684 mipmap_u8_4096x0x0_l1_flags40 create 1
+1685 mipmap_u8_4096x0x0_l3_flags40 create 1
+1686 mipmap_u8_4096x0x0_l20_flags40 create 1
+1687 mipmap_u8_4096x0x0_l1_flags80 create 0
+1688 mipmap_u8_4096x0x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1689 mipmap_u8_4096x0x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+1690 mipmap_u8_4096x0x0_l1_flags80 level0 0
+1691   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1692   level0 requirements_device0 1 size 0 alignment 0
+1693 mipmap_u8_4096x0x0_l3_flags80 create 0
+1694 mipmap_u8_4096x0x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1695 mipmap_u8_4096x0x0_l3_flags80 requirements_device0 0 size 65536 alignment 65536
+1696 mipmap_u8_4096x0x0_l3_flags80 level0 0
+1697   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1698   level0 requirements_device0 1 size 0 alignment 0
+1699 mipmap_u8_4096x0x0_l20_flags80 create 0
+1700 mipmap_u8_4096x0x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1701 mipmap_u8_4096x0x0_l20_flags80 requirements_device0 0 size 131072 alignment 65536
+1702 mipmap_u8_4096x0x0_l20_flags80 level0 0
+1703   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1704   level0 requirements_device0 1 size 0 alignment 0
+1705 mipmap_u8_4096x0x0_l1_flags41 create 1
+1706 mipmap_u8_4096x0x0_l3_flags41 create 1
+1707 mipmap_u8_4096x0x0_l20_flags41 create 1
+1708 mipmap_u8_4096x0x0_l1_flags81 create 1
+1709 mipmap_u8_4096x0x0_l3_flags81 create 1
+1710 mipmap_u8_4096x0x0_l20_flags81 create 1
+1711 mipmap_u8_4096x0x0_l1_flags42 create 1
+1712 mipmap_u8_4096x0x0_l3_flags42 create 1
+1713 mipmap_u8_4096x0x0_l20_flags42 create 1
+1714 mipmap_u8_4096x0x0_l1_flagsc0 create 1
+1715 mipmap_u8_4096x0x0_l3_flagsc0 create 1
+1716 mipmap_u8_4096x0x0_l20_flagsc0 create 1
+1717 mipmap_u8_256x256x4_l1_flags0 create 0
+1718 mipmap_u8_256x256x4_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1719 mipmap_u8_256x256x4_l1_flags0 requirements_device0 1 size 0 alignment 0
+1720 mipmap_u8_256x256x4_l1_flags0 level0 0
+1721   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1722   level0 requirements_device0 1 size 0 alignment 0
+1723 mipmap_u8_256x256x4_l3_flags0 create 0
+1724 mipmap_u8_256x256x4_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1725 mipmap_u8_256x256x4_l3_flags0 requirements_device0 1 size 0 alignment 0
+1726 mipmap_u8_256x256x4_l3_flags0 level0 0
+1727   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1728   level0 requirements_device0 1 size 0 alignment 0
+1729 mipmap_u8_256x256x4_l20_flags0 create 0
+1730 mipmap_u8_256x256x4_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1731 mipmap_u8_256x256x4_l20_flags0 requirements_device0 1 size 0 alignment 0
+1732 mipmap_u8_256x256x4_l20_flags0 level0 0
+1733   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1734   level0 requirements_device0 1 size 0 alignment 0
+1735 mipmap_u8_256x256x4_l1_flags40 create 0
+1736 mipmap_u8_256x256x4_l1_flags40 sparse 0 tile 64 32 32 miptail 0 262144 flags 1
+1737 mipmap_u8_256x256x4_l1_flags40 requirements_device0 1 size 0 alignment 0
+1738 mipmap_u8_256x256x4_l1_flags40 level0 0
+1739   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1740   level0 requirements_device0 1 size 0 alignment 0
+1741 mipmap_u8_256x256x4_l3_flags40 create 0
+1742 mipmap_u8_256x256x4_l3_flags40 sparse 0 tile 64 32 32 miptail 0 327680 flags 1
+1743 mipmap_u8_256x256x4_l3_flags40 requirements_device0 1 size 0 alignment 0
+1744 mipmap_u8_256x256x4_l3_flags40 level0 0
+1745   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1746   level0 requirements_device0 1 size 0 alignment 0
+1747 mipmap_u8_256x256x4_l20_flags40 create 0
+1748 mipmap_u8_256x256x4_l20_flags40 sparse 0 tile 64 32 32 miptail 0 327680 flags 1
+1749 mipmap_u8_256x256x4_l20_flags40 requirements_device0 1 size 0 alignment 0
+1750 mipmap_u8_256x256x4_l20_flags40 level0 0
+1751   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1752   level0 requirements_device0 1 size 0 alignment 0
+1753 mipmap_u8_256x256x4_l1_flags80 create 0
+1754 mipmap_u8_256x256x4_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1755 mipmap_u8_256x256x4_l1_flags80 requirements_device0 0 size 262144 alignment 65536
+1756 mipmap_u8_256x256x4_l1_flags80 level0 0
+1757   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1758   level0 requirements_device0 1 size 0 alignment 0
+1759 mipmap_u8_256x256x4_l3_flags80 create 0
+1760 mipmap_u8_256x256x4_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1761 mipmap_u8_256x256x4_l3_flags80 requirements_device0 0 size 327680 alignment 65536
+1762 mipmap_u8_256x256x4_l3_flags80 level0 0
+1763   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1764   level0 requirements_device0 1 size 0 alignment 0
+1765 mipmap_u8_256x256x4_l20_flags80 create 0
+1766 mipmap_u8_256x256x4_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1767 mipmap_u8_256x256x4_l20_flags80 requirements_device0 0 size 327680 alignment 65536
+1768 mipmap_u8_256x256x4_l20_flags80 level0 0
+1769   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1770   level0 requirements_device0 1 size 0 alignment 0
+1771 mipmap_u8_256x256x4_l1_flags41 create 0
+1772 mipmap_u8_256x256x4_l1_flags41 sparse 0 tile 256 256 1 miptail 1 0 flags 0
+1773 mipmap_u8_256x256x4_l1_flags41 requirements_device0 1 size 0 alignment 0
+1774 mipmap_u8_256x256x4_l1_flags41 level0 0
+1775   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1776   level0 requirements_device0 1 size 0 alignment 0
+1777 mipmap_u8_256x256x4_l3_flags41 create 0
+1778 mipmap_u8_256x256x4_l3_flags41 sparse 0 tile 256 256 1 miptail 1 65536 flags 0
+1779 mipmap_u8_256x256x4_l3_flags41 requirements_device0 1 size 0 alignment 0
+1780 mipmap_u8_256x256x4_l3_flags41 level0 0
+1781   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1782   level0 requirements_device0 1 size 0 alignment 0
+1783 mipmap_u8_256x256x4_l20_flags41 create 0
+1784 mipmap_u8_256x256x4_l20_flags41 sparse 0 tile 256 256 1 miptail 1 65536 flags 0
+1785 mipmap_u8_256x256x4_l20_flags41 requirements_device0 1 size 0 alignment 0
+1786 mipmap_u8_256x256x4_l20_flags41 level0 0
+1787   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1788   level0 requirements_device0 1 size 0 alignment 0
+1789 mipmap_u8_256x256x4_l1_flags81 create 0
+1790 mipmap_u8_256x256x4_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1791 mipmap_u8_256x256x4_l1_flags81 requirements_device0 0 size 262144 alignment 65536
+1792 mipmap_u8_256x256x4_l1_flags81 level0 0
+1793   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1794   level0 requirements_device0 1 size 0 alignment 0
+1795 mipmap_u8_256x256x4_l3_flags81 create 0
+1796 mipmap_u8_256x256x4_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1797 mipmap_u8_256x256x4_l3_flags81 requirements_device0 0 size 393216 alignment 65536
+1798 mipmap_u8_256x256x4_l3_flags81 level0 0
+1799   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1800   level0 requirements_device0 1 size 0 alignment 0
+1801 mipmap_u8_256x256x4_l20_flags81 create 0
+1802 mipmap_u8_256x256x4_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1803 mipmap_u8_256x256x4_l20_flags81 requirements_device0 0 size 393216 alignment 65536
+1804 mipmap_u8_256x256x4_l20_flags81 level0 0
+1805   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1806   level0 requirements_device0 1 size 0 alignment 0
+1807 mipmap_u8_256x256x4_l1_flags42 create 1
+1808 mipmap_u8_256x256x4_l3_flags42 create 1
+1809 mipmap_u8_256x256x4_l20_flags42 create 1
+1810 mipmap_u8_256x256x4_l1_flagsc0 create 1
+1811 mipmap_u8_256x256x4_l3_flagsc0 create 1
+1812 mipmap_u8_256x256x4_l20_flagsc0 create 1
+1813 mipmap_f32_256x256x0_l1_flags0 create 0
+1814 mipmap_f32_256x256x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1815 mipmap_f32_256x256x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1816 mipmap_f32_256x256x0_l1_flags0 level0 0
+1817   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1818   level0 requirements_device0 1 size 0 alignment 0
+1819 mipmap_f32_256x256x0_l3_flags0 create 0
+1820 mipmap_f32_256x256x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1821 mipmap_f32_256x256x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1822 mipmap_f32_256x256x0_l3_flags0 level0 0
+1823   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1824   level0 requirements_device0 1 size 0 alignment 0
+1825 mipmap_f32_256x256x0_l20_flags0 create 0
+1826 mipmap_f32_256x256x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1827 mipmap_f32_256x256x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1828 mipmap_f32_256x256x0_l20_flags0 level0 0
+1829   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1830   level0 requirements_device0 1 size 0 alignment 0
+1831 mipmap_f32_256x256x0_l1_flags40 create 0
+1832 mipmap_f32_256x256x0_l1_flags40 sparse 0 tile 128 128 1 miptail 1 0 flags 0
+1833 mipmap_f32_256x256x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1834 mipmap_f32_256x256x0_l1_flags40 level0 0
+1835   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1836   level0 requirements_device0 1 size 0 alignment 0
+1837 mipmap_f32_256x256x0_l3_flags40 create 0
+1838 mipmap_f32_256x256x0_l3_flags40 sparse 0 tile 128 128 1 miptail 2 65536 flags 0
+1839 mipmap_f32_256x256x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1840 mipmap_f32_256x256x0_l3_flags40 level0 0
+1841   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1842   level0 requirements_device0 1 size 0 alignment 0
+1843 mipmap_f32_256x256x0_l20_flags40 create 0
+1844 mipmap_f32_256x256x0_l20_flags40 sparse 0 tile 128 128 1 miptail 2 65536 flags 0
+1845 mipmap_f32_256x256x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1846 mipmap_f32_256x256x0_l20_flags40 level0 0
+1847   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1848   level0 requirements_device0 1 size 0 alignment 0
+1849 mipmap_f32_256x256x0_l1_flags80 create 0
+1850 mipmap_f32_256x256x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1851 mipmap_f32_256x256x0_l1_flags80 requirements_device0 0 size 262144 alignment 65536
+1852 mipmap_f32_256x256x0_l1_flags80 level0 0
+1853   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1854   level0 requirements_device0 1 size 0 alignment 0
+1855 mipmap_f32_256x256x0_l3_flags80 create 0
+1856 mipmap_f32_256x256x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1857 mipmap_f32_256x256x0_l3_flags80 requirements_device0 0 size 393216 alignment 65536
+1858 mipmap_f32_256x256x0_l3_flags80 level0 0
+1859   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1860   level0 requirements_device0 1 size 0 alignment 0
+1861 mipmap_f32_256x256x0_l20_flags80 create 0
+1862 mipmap_f32_256x256x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1863 mipmap_f32_256x256x0_l20_flags80 requirements_device0 0 size 393216 alignment 65536
+1864 mipmap_f32_256x256x0_l20_flags80 level0 0
+1865   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1866   level0 requirements_device0 1 size 0 alignment 0
+1867 mipmap_f32_256x256x0_l1_flags41 create 1
+1868 mipmap_f32_256x256x0_l3_flags41 create 1
+1869 mipmap_f32_256x256x0_l20_flags41 create 1
+1870 mipmap_f32_256x256x0_l1_flags81 create 1
+1871 mipmap_f32_256x256x0_l3_flags81 create 1
+1872 mipmap_f32_256x256x0_l20_flags81 create 1
+1873 mipmap_f32_256x256x0_l1_flags42 create 1
+1874 mipmap_f32_256x256x0_l3_flags42 create 1
+1875 mipmap_f32_256x256x0_l20_flags42 create 1
+1876 mipmap_f32_256x256x0_l1_flagsc0 create 1
+1877 mipmap_f32_256x256x0_l3_flagsc0 create 1
+1878 mipmap_f32_256x256x0_l20_flagsc0 create 1
+1879 mipmap_f32_1024x1024x0_l1_flags0 create 0
+1880 mipmap_f32_1024x1024x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1881 mipmap_f32_1024x1024x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1882 mipmap_f32_1024x1024x0_l1_flags0 level0 0
+1883   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1884   level0 requirements_device0 1 size 0 alignment 0
+1885 mipmap_f32_1024x1024x0_l3_flags0 create 0
+1886 mipmap_f32_1024x1024x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1887 mipmap_f32_1024x1024x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1888 mipmap_f32_1024x1024x0_l3_flags0 level0 0
+1889   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1890   level0 requirements_device0 1 size 0 alignment 0
+1891 mipmap_f32_1024x1024x0_l20_flags0 create 0
+1892 mipmap_f32_1024x1024x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1893 mipmap_f32_1024x1024x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1894 mipmap_f32_1024x1024x0_l20_flags0 level0 0
+1895   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1896   level0 requirements_device0 1 size 0 alignment 0
+1897 mipmap_f32_1024x1024x0_l1_flags40 create 0
+1898 mipmap_f32_1024x1024x0_l1_flags40 sparse 0 tile 128 128 1 miptail 1 0 flags 0
+1899 mipmap_f32_1024x1024x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1900 mipmap_f32_1024x1024x0_l1_flags40 level0 0
+1901   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1902   level0 requirements_device0 1 size 0 alignment 0
+1903 mipmap_f32_1024x1024x0_l3_flags40 create 0
+1904 mipmap_f32_1024x1024x0_l3_flags40 sparse 0 tile 128 128 1 miptail 3 0 flags 0
+1905 mipmap_f32_1024x1024x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1906 mipmap_f32_1024x1024x0_l3_flags40 level0 0
+1907   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1908   level0 requirements_device0 1 size 0 alignment 0
+1909 mipmap_f32_1024x1024x0_l20_flags40 create 0
+1910 mipmap_f32_1024x1024x0_l20_flags40 sparse 0 tile 128 128 1 miptail 4 65536 flags 0
+1911 mipmap_f32_1024x1024x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1912 mipmap_f32_1024x1024x0_l20_flags40 level0 0
+1913   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1914   level0 requirements_device0 1 size 0 alignment 0
+1915 mipmap_f32_1024x1024x0_l1_flags80 create 0
+1916 mipmap_f32_1024x1024x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1917 mipmap_f32_1024x1024x0_l1_flags80 requirements_device0 0 size 4194304 alignment 65536
+1918 mipmap_f32_1024x1024x0_l1_flags80 level0 0
+1919   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1920   level0 requirements_device0 1 size 0 alignment 0
+1921 mipmap_f32_1024x1024x0_l3_flags80 create 0
+1922 mipmap_f32_1024x1024x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1923 mipmap_f32_1024x1024x0_l3_flags80 requirements_device0 0 size 5505024 alignment 65536
+1924 mipmap_f32_1024x1024x0_l3_flags80 level0 0
+1925   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1926   level0 requirements_device0 1 size 0 alignment 0
+1927 mipmap_f32_1024x1024x0_l20_flags80 create 0
+1928 mipmap_f32_1024x1024x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1929 mipmap_f32_1024x1024x0_l20_flags80 requirements_device0 0 size 5636096 alignment 65536
+1930 mipmap_f32_1024x1024x0_l20_flags80 level0 0
+1931   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1932   level0 requirements_device0 1 size 0 alignment 0
+1933 mipmap_f32_1024x1024x0_l1_flags41 create 1
+1934 mipmap_f32_1024x1024x0_l3_flags41 create 1
+1935 mipmap_f32_1024x1024x0_l20_flags41 create 1
+1936 mipmap_f32_1024x1024x0_l1_flags81 create 1
+1937 mipmap_f32_1024x1024x0_l3_flags81 create 1
+1938 mipmap_f32_1024x1024x0_l20_flags81 create 1
+1939 mipmap_f32_1024x1024x0_l1_flags42 create 1
+1940 mipmap_f32_1024x1024x0_l3_flags42 create 1
+1941 mipmap_f32_1024x1024x0_l20_flags42 create 1
+1942 mipmap_f32_1024x1024x0_l1_flagsc0 create 1
+1943 mipmap_f32_1024x1024x0_l3_flagsc0 create 1
+1944 mipmap_f32_1024x1024x0_l20_flagsc0 create 1
+1945 mipmap_f32_100x100x0_l1_flags0 create 0
+1946 mipmap_f32_100x100x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1947 mipmap_f32_100x100x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+1948 mipmap_f32_100x100x0_l1_flags0 level0 0
+1949   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1950   level0 requirements_device0 1 size 0 alignment 0
+1951 mipmap_f32_100x100x0_l3_flags0 create 0
+1952 mipmap_f32_100x100x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1953 mipmap_f32_100x100x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+1954 mipmap_f32_100x100x0_l3_flags0 level0 0
+1955   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1956   level0 requirements_device0 1 size 0 alignment 0
+1957 mipmap_f32_100x100x0_l20_flags0 create 0
+1958 mipmap_f32_100x100x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1959 mipmap_f32_100x100x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+1960 mipmap_f32_100x100x0_l20_flags0 level0 0
+1961   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1962   level0 requirements_device0 1 size 0 alignment 0
+1963 mipmap_f32_100x100x0_l1_flags40 create 0
+1964 mipmap_f32_100x100x0_l1_flags40 sparse 0 tile 128 128 1 miptail 0 65536 flags 1
+1965 mipmap_f32_100x100x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+1966 mipmap_f32_100x100x0_l1_flags40 level0 0
+1967   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1968   level0 requirements_device0 1 size 0 alignment 0
+1969 mipmap_f32_100x100x0_l3_flags40 create 0
+1970 mipmap_f32_100x100x0_l3_flags40 sparse 0 tile 128 128 1 miptail 0 131072 flags 1
+1971 mipmap_f32_100x100x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+1972 mipmap_f32_100x100x0_l3_flags40 level0 0
+1973   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1974   level0 requirements_device0 1 size 0 alignment 0
+1975 mipmap_f32_100x100x0_l20_flags40 create 0
+1976 mipmap_f32_100x100x0_l20_flags40 sparse 0 tile 128 128 1 miptail 0 131072 flags 1
+1977 mipmap_f32_100x100x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+1978 mipmap_f32_100x100x0_l20_flags40 level0 0
+1979   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1980   level0 requirements_device0 1 size 0 alignment 0
+1981 mipmap_f32_100x100x0_l1_flags80 create 0
+1982 mipmap_f32_100x100x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1983 mipmap_f32_100x100x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+1984 mipmap_f32_100x100x0_l1_flags80 level0 0
+1985   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1986   level0 requirements_device0 1 size 0 alignment 0
+1987 mipmap_f32_100x100x0_l3_flags80 create 0
+1988 mipmap_f32_100x100x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1989 mipmap_f32_100x100x0_l3_flags80 requirements_device0 0 size 131072 alignment 65536
+1990 mipmap_f32_100x100x0_l3_flags80 level0 0
+1991   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1992   level0 requirements_device0 1 size 0 alignment 0
+1993 mipmap_f32_100x100x0_l20_flags80 create 0
+1994 mipmap_f32_100x100x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1995 mipmap_f32_100x100x0_l20_flags80 requirements_device0 0 size 131072 alignment 65536
+1996 mipmap_f32_100x100x0_l20_flags80 level0 0
+1997   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+1998   level0 requirements_device0 1 size 0 alignment 0
+1999 mipmap_f32_100x100x0_l1_flags41 create 1
+2000 mipmap_f32_100x100x0_l3_flags41 create 1
+2001 mipmap_f32_100x100x0_l20_flags41 create 1
+2002 mipmap_f32_100x100x0_l1_flags81 create 1
+2003 mipmap_f32_100x100x0_l3_flags81 create 1
+2004 mipmap_f32_100x100x0_l20_flags81 create 1
+2005 mipmap_f32_100x100x0_l1_flags42 create 1
+2006 mipmap_f32_100x100x0_l3_flags42 create 1
+2007 mipmap_f32_100x100x0_l20_flags42 create 1
+2008 mipmap_f32_100x100x0_l1_flagsc0 create 1
+2009 mipmap_f32_100x100x0_l3_flagsc0 create 1
+2010 mipmap_f32_100x100x0_l20_flagsc0 create 1
+2011 mipmap_f32_64x64x64_l1_flags0 create 0
+2012 mipmap_f32_64x64x64_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2013 mipmap_f32_64x64x64_l1_flags0 requirements_device0 1 size 0 alignment 0
+2014 mipmap_f32_64x64x64_l1_flags0 level0 0
+2015   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2016   level0 requirements_device0 1 size 0 alignment 0
+2017 mipmap_f32_64x64x64_l3_flags0 create 0
+2018 mipmap_f32_64x64x64_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2019 mipmap_f32_64x64x64_l3_flags0 requirements_device0 1 size 0 alignment 0
+2020 mipmap_f32_64x64x64_l3_flags0 level0 0
+2021   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2022   level0 requirements_device0 1 size 0 alignment 0
+2023 mipmap_f32_64x64x64_l20_flags0 create 0
+2024 mipmap_f32_64x64x64_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2025 mipmap_f32_64x64x64_l20_flags0 requirements_device0 1 size 0 alignment 0
+2026 mipmap_f32_64x64x64_l20_flags0 level0 0
+2027   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2028   level0 requirements_device0 1 size 0 alignment 0
+2029 mipmap_f32_64x64x64_l1_flags40 create 0
+2030 mipmap_f32_64x64x64_l1_flags40 sparse 0 tile 32 32 16 miptail 1 0 flags 0
+2031 mipmap_f32_64x64x64_l1_flags40 requirements_device0 1 size 0 alignment 0
+2032 mipmap_f32_64x64x64_l1_flags40 level0 0
+2033   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2034   level0 requirements_device0 1 size 0 alignment 0
+2035 mipmap_f32_64x64x64_l3_flags40 create 0
+2036 mipmap_f32_64x64x64_l3_flags40 sparse 0 tile 32 32 16 miptail 2 65536 flags 0
+2037 mipmap_f32_64x64x64_l3_flags40 requirements_device0 1 size 0 alignment 0
+2038 mipmap_f32_64x64x64_l3_flags40 level0 0
+2039   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2040   level0 requirements_device0 1 size 0 alignment 0
+2041 mipmap_f32_64x64x64_l20_flags40 create 0
+2042 mipmap_f32_64x64x64_l20_flags40 sparse 0 tile 32 32 16 miptail 2 65536 flags 0
+2043 mipmap_f32_64x64x64_l20_flags40 requirements_device0 1 size 0 alignment 0
+2044 mipmap_f32_64x64x64_l20_flags40 level0 0
+2045   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2046   level0 requirements_device0 1 size 0 alignment 0
+2047 mipmap_f32_64x64x64_l1_flags80 create 0
+2048 mipmap_f32_64x64x64_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2049 mipmap_f32_64x64x64_l1_flags80 requirements_device0 0 size 1048576 alignment 65536
+2050 mipmap_f32_64x64x64_l1_flags80 level0 0
+2051   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2052   level0 requirements_device0 1 size 0 alignment 0
+2053 mipmap_f32_64x64x64_l3_flags80 create 0
+2054 mipmap_f32_64x64x64_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2055 mipmap_f32_64x64x64_l3_flags80 requirements_device0 0 size 1245184 alignment 65536
+2056 mipmap_f32_64x64x64_l3_flags80 level0 0
+2057   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2058   level0 requirements_device0 1 size 0 alignment 0
+2059 mipmap_f32_64x64x64_l20_flags80 create 0
+2060 mipmap_f32_64x64x64_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2061 mipmap_f32_64x64x64_l20_flags80 requirements_device0 0 size 1245184 alignment 65536
+2062 mipmap_f32_64x64x64_l20_flags80 level0 0
+2063   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2064   level0 requirements_device0 1 size 0 alignment 0
+2065 mipmap_f32_64x64x64_l1_flags41 create 0
+2066 mipmap_f32_64x64x64_l1_flags41 sparse 0 tile 128 128 1 miptail 0 1048576 flags 1
+2067 mipmap_f32_64x64x64_l1_flags41 requirements_device0 1 size 0 alignment 0
+2068 mipmap_f32_64x64x64_l1_flags41 level0 0
+2069   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2070   level0 requirements_device0 1 size 0 alignment 0
+2071 mipmap_f32_64x64x64_l3_flags41 create 0
+2072 mipmap_f32_64x64x64_l3_flags41 sparse 0 tile 128 128 1 miptail 0 1572864 flags 1
+2073 mipmap_f32_64x64x64_l3_flags41 requirements_device0 1 size 0 alignment 0
+2074 mipmap_f32_64x64x64_l3_flags41 level0 0
+2075   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2076   level0 requirements_device0 1 size 0 alignment 0
+2077 mipmap_f32_64x64x64_l20_flags41 create 0
+2078 mipmap_f32_64x64x64_l20_flags41 sparse 0 tile 128 128 1 miptail 0 1572864 flags 1
+2079 mipmap_f32_64x64x64_l20_flags41 requirements_device0 1 size 0 alignment 0
+2080 mipmap_f32_64x64x64_l20_flags41 level0 0
+2081   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2082   level0 requirements_device0 1 size 0 alignment 0
+2083 mipmap_f32_64x64x64_l1_flags81 create 0
+2084 mipmap_f32_64x64x64_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2085 mipmap_f32_64x64x64_l1_flags81 requirements_device0 0 size 1048576 alignment 65536
+2086 mipmap_f32_64x64x64_l1_flags81 level0 0
+2087   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2088   level0 requirements_device0 1 size 0 alignment 0
+2089 mipmap_f32_64x64x64_l3_flags81 create 0
+2090 mipmap_f32_64x64x64_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2091 mipmap_f32_64x64x64_l3_flags81 requirements_device0 0 size 1572864 alignment 65536
+2092 mipmap_f32_64x64x64_l3_flags81 level0 0
+2093   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2094   level0 requirements_device0 1 size 0 alignment 0
+2095 mipmap_f32_64x64x64_l20_flags81 create 0
+2096 mipmap_f32_64x64x64_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2097 mipmap_f32_64x64x64_l20_flags81 requirements_device0 0 size 1572864 alignment 65536
+2098 mipmap_f32_64x64x64_l20_flags81 level0 0
+2099   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2100   level0 requirements_device0 1 size 0 alignment 0
+2101 mipmap_f32_64x64x64_l1_flags42 create 1
+2102 mipmap_f32_64x64x64_l3_flags42 create 1
+2103 mipmap_f32_64x64x64_l20_flags42 create 1
+2104 mipmap_f32_64x64x64_l1_flagsc0 create 1
+2105 mipmap_f32_64x64x64_l3_flagsc0 create 1
+2106 mipmap_f32_64x64x64_l20_flagsc0 create 1
+2107 mipmap_f32_4096x0x0_l1_flags0 create 0
+2108 mipmap_f32_4096x0x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2109 mipmap_f32_4096x0x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2110 mipmap_f32_4096x0x0_l1_flags0 level0 0
+2111   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2112   level0 requirements_device0 1 size 0 alignment 0
+2113 mipmap_f32_4096x0x0_l3_flags0 create 0
+2114 mipmap_f32_4096x0x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2115 mipmap_f32_4096x0x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2116 mipmap_f32_4096x0x0_l3_flags0 level0 0
+2117   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2118   level0 requirements_device0 1 size 0 alignment 0
+2119 mipmap_f32_4096x0x0_l20_flags0 create 0
+2120 mipmap_f32_4096x0x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2121 mipmap_f32_4096x0x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2122 mipmap_f32_4096x0x0_l20_flags0 level0 0
+2123   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2124   level0 requirements_device0 1 size 0 alignment 0
+2125 mipmap_f32_4096x0x0_l1_flags40 create 1
+2126 mipmap_f32_4096x0x0_l3_flags40 create 1
+2127 mipmap_f32_4096x0x0_l20_flags40 create 1
+2128 mipmap_f32_4096x0x0_l1_flags80 create 0
+2129 mipmap_f32_4096x0x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2130 mipmap_f32_4096x0x0_l1_flags80 requirements_device0 0 size 131072 alignment 65536
+2131 mipmap_f32_4096x0x0_l1_flags80 level0 0
+2132   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2133   level0 requirements_device0 1 size 0 alignment 0
+2134 mipmap_f32_4096x0x0_l3_flags80 create 0
+2135 mipmap_f32_4096x0x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2136 mipmap_f32_4096x0x0_l3_flags80 requirements_device0 0 size 262144 alignment 65536
+2137 mipmap_f32_4096x0x0_l3_flags80 level0 0
+2138   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2139   level0 requirements_device0 1 size 0 alignment 0
+2140 mipmap_f32_4096x0x0_l20_flags80 create 0
+2141 mipmap_f32_4096x0x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2142 mipmap_f32_4096x0x0_l20_flags80 requirements_device0 0 size 327680 alignment 65536
+2143 mipmap_f32_4096x0x0_l20_flags80 level0 0
+2144   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2145   level0 requirements_device0 1 size 0 alignment 0
+2146 mipmap_f32_4096x0x0_l1_flags41 create 1
+2147 mipmap_f32_4096x0x0_l3_flags41 create 1
+2148 mipmap_f32_4096x0x0_l20_flags41 create 1
+2149 mipmap_f32_4096x0x0_l1_flags81 create 1
+2150 mipmap_f32_4096x0x0_l3_flags81 create 1
+2151 mipmap_f32_4096x0x0_l20_flags81 create 1
+2152 mipmap_f32_4096x0x0_l1_flags42 create 1
+2153 mipmap_f32_4096x0x0_l3_flags42 create 1
+2154 mipmap_f32_4096x0x0_l20_flags42 create 1
+2155 mipmap_f32_4096x0x0_l1_flagsc0 create 1
+2156 mipmap_f32_4096x0x0_l3_flagsc0 create 1
+2157 mipmap_f32_4096x0x0_l20_flagsc0 create 1
+2158 mipmap_f32_256x256x4_l1_flags0 create 0
+2159 mipmap_f32_256x256x4_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2160 mipmap_f32_256x256x4_l1_flags0 requirements_device0 1 size 0 alignment 0
+2161 mipmap_f32_256x256x4_l1_flags0 level0 0
+2162   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2163   level0 requirements_device0 1 size 0 alignment 0
+2164 mipmap_f32_256x256x4_l3_flags0 create 0
+2165 mipmap_f32_256x256x4_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2166 mipmap_f32_256x256x4_l3_flags0 requirements_device0 1 size 0 alignment 0
+2167 mipmap_f32_256x256x4_l3_flags0 level0 0
+2168   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2169   level0 requirements_device0 1 size 0 alignment 0
+2170 mipmap_f32_256x256x4_l20_flags0 create 0
+2171 mipmap_f32_256x256x4_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2172 mipmap_f32_256x256x4_l20_flags0 requirements_device0 1 size 0 alignment 0
+2173 mipmap_f32_256x256x4_l20_flags0 level0 0
+2174   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2175   level0 requirements_device0 1 size 0 alignment 0
+2176 mipmap_f32_256x256x4_l1_flags40 create 0
+2177 mipmap_f32_256x256x4_l1_flags40 sparse 0 tile 32 32 16 miptail 0 1048576 flags 1
+2178 mipmap_f32_256x256x4_l1_flags40 requirements_device0 1 size 0 alignment 0
+2179 mipmap_f32_256x256x4_l1_flags40 level0 0
+2180   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2181   level0 requirements_device0 1 size 0 alignment 0
+2182 mipmap_f32_256x256x4_l3_flags40 create 0
+2183 mipmap_f32_256x256x4_l3_flags40 sparse 0 tile 32 32 16 miptail 0 1245184 flags 1
+2184 mipmap_f32_256x256x4_l3_flags40 requirements_device0 1 size 0 alignment 0
+2185 mipmap_f32_256x256x4_l3_flags40 level0 0
+2186   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2187   level0 requirements_device0 1 size 0 alignment 0
+2188 mipmap_f32_256x256x4_l20_flags40 create 0
+2189 mipmap_f32_256x256x4_l20_flags40 sparse 0 tile 32 32 16 miptail 0 1245184 flags 1
+2190 mipmap_f32_256x256x4_l20_flags40 requirements_device0 1 size 0 alignment 0
+2191 mipmap_f32_256x256x4_l20_flags40 level0 0
+2192   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2193   level0 requirements_device0 1 size 0 alignment 0
+2194 mipmap_f32_256x256x4_l1_flags80 create 0
+2195 mipmap_f32_256x256x4_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2196 mipmap_f32_256x256x4_l1_flags80 requirements_device0 0 size 1048576 alignment 65536
+2197 mipmap_f32_256x256x4_l1_flags80 level0 0
+2198   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2199   level0 requirements_device0 1 size 0 alignment 0
+2200 mipmap_f32_256x256x4_l3_flags80 create 0
+2201 mipmap_f32_256x256x4_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2202 mipmap_f32_256x256x4_l3_flags80 requirements_device0 0 size 1245184 alignment 65536
+2203 mipmap_f32_256x256x4_l3_flags80 level0 0
+2204   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2205   level0 requirements_device0 1 size 0 alignment 0
+2206 mipmap_f32_256x256x4_l20_flags80 create 0
+2207 mipmap_f32_256x256x4_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2208 mipmap_f32_256x256x4_l20_flags80 requirements_device0 0 size 1245184 alignment 65536
+2209 mipmap_f32_256x256x4_l20_flags80 level0 0
+2210   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2211   level0 requirements_device0 1 size 0 alignment 0
+2212 mipmap_f32_256x256x4_l1_flags41 create 0
+2213 mipmap_f32_256x256x4_l1_flags41 sparse 0 tile 128 128 1 miptail 1 0 flags 0
+2214 mipmap_f32_256x256x4_l1_flags41 requirements_device0 1 size 0 alignment 0
+2215 mipmap_f32_256x256x4_l1_flags41 level0 0
+2216   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2217   level0 requirements_device0 1 size 0 alignment 0
+2218 mipmap_f32_256x256x4_l3_flags41 create 0
+2219 mipmap_f32_256x256x4_l3_flags41 sparse 0 tile 128 128 1 miptail 2 65536 flags 0
+2220 mipmap_f32_256x256x4_l3_flags41 requirements_device0 1 size 0 alignment 0
+2221 mipmap_f32_256x256x4_l3_flags41 level0 0
+2222   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2223   level0 requirements_device0 1 size 0 alignment 0
+2224 mipmap_f32_256x256x4_l20_flags41 create 0
+2225 mipmap_f32_256x256x4_l20_flags41 sparse 0 tile 128 128 1 miptail 2 65536 flags 0
+2226 mipmap_f32_256x256x4_l20_flags41 requirements_device0 1 size 0 alignment 0
+2227 mipmap_f32_256x256x4_l20_flags41 level0 0
+2228   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2229   level0 requirements_device0 1 size 0 alignment 0
+2230 mipmap_f32_256x256x4_l1_flags81 create 0
+2231 mipmap_f32_256x256x4_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2232 mipmap_f32_256x256x4_l1_flags81 requirements_device0 0 size 1048576 alignment 65536
+2233 mipmap_f32_256x256x4_l1_flags81 level0 0
+2234   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2235   level0 requirements_device0 1 size 0 alignment 0
+2236 mipmap_f32_256x256x4_l3_flags81 create 0
+2237 mipmap_f32_256x256x4_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2238 mipmap_f32_256x256x4_l3_flags81 requirements_device0 0 size 1376256 alignment 65536
+2239 mipmap_f32_256x256x4_l3_flags81 level0 0
+2240   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2241   level0 requirements_device0 1 size 0 alignment 0
+2242 mipmap_f32_256x256x4_l20_flags81 create 0
+2243 mipmap_f32_256x256x4_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2244 mipmap_f32_256x256x4_l20_flags81 requirements_device0 0 size 1441792 alignment 65536
+2245 mipmap_f32_256x256x4_l20_flags81 level0 0
+2246   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2247   level0 requirements_device0 1 size 0 alignment 0
+2248 mipmap_f32_256x256x4_l1_flags42 create 1
+2249 mipmap_f32_256x256x4_l3_flags42 create 1
+2250 mipmap_f32_256x256x4_l20_flags42 create 1
+2251 mipmap_f32_256x256x4_l1_flagsc0 create 1
+2252 mipmap_f32_256x256x4_l3_flagsc0 create 1
+2253 mipmap_f32_256x256x4_l20_flagsc0 create 1
+2254 mipmap_f32x4_256x256x0_l1_flags0 create 0
+2255 mipmap_f32x4_256x256x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2256 mipmap_f32x4_256x256x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2257 mipmap_f32x4_256x256x0_l1_flags0 level0 0
+2258   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2259   level0 requirements_device0 1 size 0 alignment 0
+2260 mipmap_f32x4_256x256x0_l3_flags0 create 0
+2261 mipmap_f32x4_256x256x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2262 mipmap_f32x4_256x256x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2263 mipmap_f32x4_256x256x0_l3_flags0 level0 0
+2264   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2265   level0 requirements_device0 1 size 0 alignment 0
+2266 mipmap_f32x4_256x256x0_l20_flags0 create 0
+2267 mipmap_f32x4_256x256x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2268 mipmap_f32x4_256x256x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2269 mipmap_f32x4_256x256x0_l20_flags0 level0 0
+2270   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2271   level0 requirements_device0 1 size 0 alignment 0
+2272 mipmap_f32x4_256x256x0_l1_flags40 create 0
+2273 mipmap_f32x4_256x256x0_l1_flags40 sparse 0 tile 64 64 1 miptail 1 0 flags 0
+2274 mipmap_f32x4_256x256x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2275 mipmap_f32x4_256x256x0_l1_flags40 level0 0
+2276   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2277   level0 requirements_device0 1 size 0 alignment 0
+2278 mipmap_f32x4_256x256x0_l3_flags40 create 0
+2279 mipmap_f32x4_256x256x0_l3_flags40 sparse 0 tile 64 64 1 miptail 3 0 flags 0
+2280 mipmap_f32x4_256x256x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2281 mipmap_f32x4_256x256x0_l3_flags40 level0 0
+2282   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2283   level0 requirements_device0 1 size 0 alignment 0
+2284 mipmap_f32x4_256x256x0_l20_flags40 create 0
+2285 mipmap_f32x4_256x256x0_l20_flags40 sparse 0 tile 64 64 1 miptail 3 65536 flags 0
+2286 mipmap_f32x4_256x256x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2287 mipmap_f32x4_256x256x0_l20_flags40 level0 0
+2288   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2289   level0 requirements_device0 1 size 0 alignment 0
+2290 mipmap_f32x4_256x256x0_l1_flags80 create 0
+2291 mipmap_f32x4_256x256x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2292 mipmap_f32x4_256x256x0_l1_flags80 requirements_device0 0 size 1048576 alignment 65536
+2293 mipmap_f32x4_256x256x0_l1_flags80 level0 0
+2294   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2295   level0 requirements_device0 1 size 0 alignment 0
+2296 mipmap_f32x4_256x256x0_l3_flags80 create 0
+2297 mipmap_f32x4_256x256x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2298 mipmap_f32x4_256x256x0_l3_flags80 requirements_device0 0 size 1376256 alignment 65536
+2299 mipmap_f32x4_256x256x0_l3_flags80 level0 0
+2300   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2301   level0 requirements_device0 1 size 0 alignment 0
+2302 mipmap_f32x4_256x256x0_l20_flags80 create 0
+2303 mipmap_f32x4_256x256x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2304 mipmap_f32x4_256x256x0_l20_flags80 requirements_device0 0 size 1441792 alignment 65536
+2305 mipmap_f32x4_256x256x0_l20_flags80 level0 0
+2306   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2307   level0 requirements_device0 1 size 0 alignment 0
+2308 mipmap_f32x4_256x256x0_l1_flags41 create 1
+2309 mipmap_f32x4_256x256x0_l3_flags41 create 1
+2310 mipmap_f32x4_256x256x0_l20_flags41 create 1
+2311 mipmap_f32x4_256x256x0_l1_flags81 create 1
+2312 mipmap_f32x4_256x256x0_l3_flags81 create 1
+2313 mipmap_f32x4_256x256x0_l20_flags81 create 1
+2314 mipmap_f32x4_256x256x0_l1_flags42 create 1
+2315 mipmap_f32x4_256x256x0_l3_flags42 create 1
+2316 mipmap_f32x4_256x256x0_l20_flags42 create 1
+2317 mipmap_f32x4_256x256x0_l1_flagsc0 create 1
+2318 mipmap_f32x4_256x256x0_l3_flagsc0 create 1
+2319 mipmap_f32x4_256x256x0_l20_flagsc0 create 1
+2320 mipmap_f32x4_1024x1024x0_l1_flags0 create 0
+2321 mipmap_f32x4_1024x1024x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2322 mipmap_f32x4_1024x1024x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2323 mipmap_f32x4_1024x1024x0_l1_flags0 level0 0
+2324   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2325   level0 requirements_device0 1 size 0 alignment 0
+2326 mipmap_f32x4_1024x1024x0_l3_flags0 create 0
+2327 mipmap_f32x4_1024x1024x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2328 mipmap_f32x4_1024x1024x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2329 mipmap_f32x4_1024x1024x0_l3_flags0 level0 0
+2330   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2331   level0 requirements_device0 1 size 0 alignment 0
+2332 mipmap_f32x4_1024x1024x0_l20_flags0 create 0
+2333 mipmap_f32x4_1024x1024x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2334 mipmap_f32x4_1024x1024x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2335 mipmap_f32x4_1024x1024x0_l20_flags0 level0 0
+2336   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2337   level0 requirements_device0 1 size 0 alignment 0
+2338 mipmap_f32x4_1024x1024x0_l1_flags40 create 0
+2339 mipmap_f32x4_1024x1024x0_l1_flags40 sparse 0 tile 64 64 1 miptail 1 0 flags 0
+2340 mipmap_f32x4_1024x1024x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2341 mipmap_f32x4_1024x1024x0_l1_flags40 level0 0
+2342   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2343   level0 requirements_device0 1 size 0 alignment 0
+2344 mipmap_f32x4_1024x1024x0_l3_flags40 create 0
+2345 mipmap_f32x4_1024x1024x0_l3_flags40 sparse 0 tile 64 64 1 miptail 3 0 flags 0
+2346 mipmap_f32x4_1024x1024x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2347 mipmap_f32x4_1024x1024x0_l3_flags40 level0 0
+2348   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2349   level0 requirements_device0 1 size 0 alignment 0
+2350 mipmap_f32x4_1024x1024x0_l20_flags40 create 0
+2351 mipmap_f32x4_1024x1024x0_l20_flags40 sparse 0 tile 64 64 1 miptail 5 65536 flags 0
+2352 mipmap_f32x4_1024x1024x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2353 mipmap_f32x4_1024x1024x0_l20_flags40 level0 0
+2354   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2355   level0 requirements_device0 1 size 0 alignment 0
+2356 mipmap_f32x4_1024x1024x0_l1_flags80 create 0
+2357 mipmap_f32x4_1024x1024x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2358 mipmap_f32x4_1024x1024x0_l1_flags80 requirements_device0 0 size 16777216 alignment 65536
+2359 mipmap_f32x4_1024x1024x0_l1_flags80 level0 0
+2360   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2361   level0 requirements_device0 1 size 0 alignment 0
+2362 mipmap_f32x4_1024x1024x0_l3_flags80 create 0
+2363 mipmap_f32x4_1024x1024x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2364 mipmap_f32x4_1024x1024x0_l3_flags80 requirements_device0 0 size 22020096 alignment 65536
+2365 mipmap_f32x4_1024x1024x0_l3_flags80 level0 0
+2366   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2367   level0 requirements_device0 1 size 0 alignment 0
+2368 mipmap_f32x4_1024x1024x0_l20_flags80 create 0
+2369 mipmap_f32x4_1024x1024x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2370 mipmap_f32x4_1024x1024x0_l20_flags80 requirements_device0 0 size 22413312 alignment 65536
+2371 mipmap_f32x4_1024x1024x0_l20_flags80 level0 0
+2372   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2373   level0 requirements_device0 1 size 0 alignment 0
+2374 mipmap_f32x4_1024x1024x0_l1_flags41 create 1
+2375 mipmap_f32x4_1024x1024x0_l3_flags41 create 1
+2376 mipmap_f32x4_1024x1024x0_l20_flags41 create 1
+2377 mipmap_f32x4_1024x1024x0_l1_flags81 create 1
+2378 mipmap_f32x4_1024x1024x0_l3_flags81 create 1
+2379 mipmap_f32x4_1024x1024x0_l20_flags81 create 1
+2380 mipmap_f32x4_1024x1024x0_l1_flags42 create 1
+2381 mipmap_f32x4_1024x1024x0_l3_flags42 create 1
+2382 mipmap_f32x4_1024x1024x0_l20_flags42 create 1
+2383 mipmap_f32x4_1024x1024x0_l1_flagsc0 create 1
+2384 mipmap_f32x4_1024x1024x0_l3_flagsc0 create 1
+2385 mipmap_f32x4_1024x1024x0_l20_flagsc0 create 1
+2386 mipmap_f32x4_100x100x0_l1_flags0 create 0
+2387 mipmap_f32x4_100x100x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2388 mipmap_f32x4_100x100x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2389 mipmap_f32x4_100x100x0_l1_flags0 level0 0
+2390   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2391   level0 requirements_device0 1 size 0 alignment 0
+2392 mipmap_f32x4_100x100x0_l3_flags0 create 0
+2393 mipmap_f32x4_100x100x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2394 mipmap_f32x4_100x100x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2395 mipmap_f32x4_100x100x0_l3_flags0 level0 0
+2396   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2397   level0 requirements_device0 1 size 0 alignment 0
+2398 mipmap_f32x4_100x100x0_l20_flags0 create 0
+2399 mipmap_f32x4_100x100x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2400 mipmap_f32x4_100x100x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2401 mipmap_f32x4_100x100x0_l20_flags0 level0 0
+2402   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2403   level0 requirements_device0 1 size 0 alignment 0
+2404 mipmap_f32x4_100x100x0_l1_flags40 create 0
+2405 mipmap_f32x4_100x100x0_l1_flags40 sparse 0 tile 64 64 1 miptail 1 0 flags 0
+2406 mipmap_f32x4_100x100x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2407 mipmap_f32x4_100x100x0_l1_flags40 level0 0
+2408   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2409   level0 requirements_device0 1 size 0 alignment 0
+2410 mipmap_f32x4_100x100x0_l3_flags40 create 0
+2411 mipmap_f32x4_100x100x0_l3_flags40 sparse 0 tile 64 64 1 miptail 1 131072 flags 0
+2412 mipmap_f32x4_100x100x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2413 mipmap_f32x4_100x100x0_l3_flags40 level0 0
+2414   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2415   level0 requirements_device0 1 size 0 alignment 0
+2416 mipmap_f32x4_100x100x0_l20_flags40 create 0
+2417 mipmap_f32x4_100x100x0_l20_flags40 sparse 0 tile 64 64 1 miptail 1 131072 flags 0
+2418 mipmap_f32x4_100x100x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2419 mipmap_f32x4_100x100x0_l20_flags40 level0 0
+2420   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2421   level0 requirements_device0 1 size 0 alignment 0
+2422 mipmap_f32x4_100x100x0_l1_flags80 create 0
+2423 mipmap_f32x4_100x100x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2424 mipmap_f32x4_100x100x0_l1_flags80 requirements_device0 0 size 262144 alignment 65536
+2425 mipmap_f32x4_100x100x0_l1_flags80 level0 0
+2426   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2427   level0 requirements_device0 1 size 0 alignment 0
+2428 mipmap_f32x4_100x100x0_l3_flags80 create 0
+2429 mipmap_f32x4_100x100x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2430 mipmap_f32x4_100x100x0_l3_flags80 requirements_device0 0 size 327680 alignment 65536
+2431 mipmap_f32x4_100x100x0_l3_flags80 level0 0
+2432   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2433   level0 requirements_device0 1 size 0 alignment 0
+2434 mipmap_f32x4_100x100x0_l20_flags80 create 0
+2435 mipmap_f32x4_100x100x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2436 mipmap_f32x4_100x100x0_l20_flags80 requirements_device0 0 size 327680 alignment 65536
+2437 mipmap_f32x4_100x100x0_l20_flags80 level0 0
+2438   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2439   level0 requirements_device0 1 size 0 alignment 0
+2440 mipmap_f32x4_100x100x0_l1_flags41 create 1
+2441 mipmap_f32x4_100x100x0_l3_flags41 create 1
+2442 mipmap_f32x4_100x100x0_l20_flags41 create 1
+2443 mipmap_f32x4_100x100x0_l1_flags81 create 1
+2444 mipmap_f32x4_100x100x0_l3_flags81 create 1
+2445 mipmap_f32x4_100x100x0_l20_flags81 create 1
+2446 mipmap_f32x4_100x100x0_l1_flags42 create 1
+2447 mipmap_f32x4_100x100x0_l3_flags42 create 1
+2448 mipmap_f32x4_100x100x0_l20_flags42 create 1
+2449 mipmap_f32x4_100x100x0_l1_flagsc0 create 1
+2450 mipmap_f32x4_100x100x0_l3_flagsc0 create 1
+2451 mipmap_f32x4_100x100x0_l20_flagsc0 create 1
+2452 mipmap_f32x4_64x64x64_l1_flags0 create 0
+2453 mipmap_f32x4_64x64x64_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2454 mipmap_f32x4_64x64x64_l1_flags0 requirements_device0 1 size 0 alignment 0
+2455 mipmap_f32x4_64x64x64_l1_flags0 level0 0
+2456   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2457   level0 requirements_device0 1 size 0 alignment 0
+2458 mipmap_f32x4_64x64x64_l3_flags0 create 0
+2459 mipmap_f32x4_64x64x64_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2460 mipmap_f32x4_64x64x64_l3_flags0 requirements_device0 1 size 0 alignment 0
+2461 mipmap_f32x4_64x64x64_l3_flags0 level0 0
+2462   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2463   level0 requirements_device0 1 size 0 alignment 0
+2464 mipmap_f32x4_64x64x64_l20_flags0 create 0
+2465 mipmap_f32x4_64x64x64_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2466 mipmap_f32x4_64x64x64_l20_flags0 requirements_device0 1 size 0 alignment 0
+2467 mipmap_f32x4_64x64x64_l20_flags0 level0 0
+2468   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2469   level0 requirements_device0 1 size 0 alignment 0
+2470 mipmap_f32x4_64x64x64_l1_flags40 create 0
+2471 mipmap_f32x4_64x64x64_l1_flags40 sparse 0 tile 16 16 16 miptail 1 0 flags 0
+2472 mipmap_f32x4_64x64x64_l1_flags40 requirements_device0 1 size 0 alignment 0
+2473 mipmap_f32x4_64x64x64_l1_flags40 level0 0
+2474   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2475   level0 requirements_device0 1 size 0 alignment 0
+2476 mipmap_f32x4_64x64x64_l3_flags40 create 0
+2477 mipmap_f32x4_64x64x64_l3_flags40 sparse 0 tile 16 16 16 miptail 3 0 flags 0
+2478 mipmap_f32x4_64x64x64_l3_flags40 requirements_device0 1 size 0 alignment 0
+2479 mipmap_f32x4_64x64x64_l3_flags40 level0 0
+2480   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2481   level0 requirements_device0 1 size 0 alignment 0
+2482 mipmap_f32x4_64x64x64_l20_flags40 create 0
+2483 mipmap_f32x4_64x64x64_l20_flags40 sparse 0 tile 16 16 16 miptail 3 65536 flags 0
+2484 mipmap_f32x4_64x64x64_l20_flags40 requirements_device0 1 size 0 alignment 0
+2485 mipmap_f32x4_64x64x64_l20_flags40 level0 0
+2486   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2487   level0 requirements_device0 1 size 0 alignment 0
+2488 mipmap_f32x4_64x64x64_l1_flags80 create 0
+2489 mipmap_f32x4_64x64x64_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2490 mipmap_f32x4_64x64x64_l1_flags80 requirements_device0 0 size 4194304 alignment 65536
+2491 mipmap_f32x4_64x64x64_l1_flags80 level0 0
+2492   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2493   level0 requirements_device0 1 size 0 alignment 0
+2494 mipmap_f32x4_64x64x64_l3_flags80 create 0
+2495 mipmap_f32x4_64x64x64_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2496 mipmap_f32x4_64x64x64_l3_flags80 requirements_device0 0 size 4784128 alignment 65536
+2497 mipmap_f32x4_64x64x64_l3_flags80 level0 0
+2498   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2499   level0 requirements_device0 1 size 0 alignment 0
+2500 mipmap_f32x4_64x64x64_l20_flags80 create 0
+2501 mipmap_f32x4_64x64x64_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2502 mipmap_f32x4_64x64x64_l20_flags80 requirements_device0 0 size 4849664 alignment 65536
+2503 mipmap_f32x4_64x64x64_l20_flags80 level0 0
+2504   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2505   level0 requirements_device0 1 size 0 alignment 0
+2506 mipmap_f32x4_64x64x64_l1_flags41 create 0
+2507 mipmap_f32x4_64x64x64_l1_flags41 sparse 0 tile 64 64 1 miptail 1 0 flags 0
+2508 mipmap_f32x4_64x64x64_l1_flags41 requirements_device0 1 size 0 alignment 0
+2509 mipmap_f32x4_64x64x64_l1_flags41 level0 0
+2510   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2511   level0 requirements_device0 1 size 0 alignment 0
+2512 mipmap_f32x4_64x64x64_l3_flags41 create 0
+2513 mipmap_f32x4_64x64x64_l3_flags41 sparse 0 tile 64 64 1 miptail 1 65536 flags 0
+2514 mipmap_f32x4_64x64x64_l3_flags41 requirements_device0 1 size 0 alignment 0
+2515 mipmap_f32x4_64x64x64_l3_flags41 level0 0
+2516   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2517   level0 requirements_device0 1 size 0 alignment 0
+2518 mipmap_f32x4_64x64x64_l20_flags41 create 0
+2519 mipmap_f32x4_64x64x64_l20_flags41 sparse 0 tile 64 64 1 miptail 1 65536 flags 0
+2520 mipmap_f32x4_64x64x64_l20_flags41 requirements_device0 1 size 0 alignment 0
+2521 mipmap_f32x4_64x64x64_l20_flags41 level0 0
+2522   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2523   level0 requirements_device0 1 size 0 alignment 0
+2524 mipmap_f32x4_64x64x64_l1_flags81 create 0
+2525 mipmap_f32x4_64x64x64_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2526 mipmap_f32x4_64x64x64_l1_flags81 requirements_device0 0 size 4194304 alignment 65536
+2527 mipmap_f32x4_64x64x64_l1_flags81 level0 0
+2528   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2529   level0 requirements_device0 1 size 0 alignment 0
+2530 mipmap_f32x4_64x64x64_l3_flags81 create 0
+2531 mipmap_f32x4_64x64x64_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2532 mipmap_f32x4_64x64x64_l3_flags81 requirements_device0 0 size 5505024 alignment 65536
+2533 mipmap_f32x4_64x64x64_l3_flags81 level0 0
+2534   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2535   level0 requirements_device0 1 size 0 alignment 0
+2536 mipmap_f32x4_64x64x64_l20_flags81 create 0
+2537 mipmap_f32x4_64x64x64_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2538 mipmap_f32x4_64x64x64_l20_flags81 requirements_device0 0 size 5767168 alignment 65536
+2539 mipmap_f32x4_64x64x64_l20_flags81 level0 0
+2540   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2541   level0 requirements_device0 1 size 0 alignment 0
+2542 mipmap_f32x4_64x64x64_l1_flags42 create 1
+2543 mipmap_f32x4_64x64x64_l3_flags42 create 1
+2544 mipmap_f32x4_64x64x64_l20_flags42 create 1
+2545 mipmap_f32x4_64x64x64_l1_flagsc0 create 1
+2546 mipmap_f32x4_64x64x64_l3_flagsc0 create 1
+2547 mipmap_f32x4_64x64x64_l20_flagsc0 create 1
+2548 mipmap_f32x4_4096x0x0_l1_flags0 create 0
+2549 mipmap_f32x4_4096x0x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2550 mipmap_f32x4_4096x0x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2551 mipmap_f32x4_4096x0x0_l1_flags0 level0 0
+2552   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2553   level0 requirements_device0 1 size 0 alignment 0
+2554 mipmap_f32x4_4096x0x0_l3_flags0 create 0
+2555 mipmap_f32x4_4096x0x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2556 mipmap_f32x4_4096x0x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2557 mipmap_f32x4_4096x0x0_l3_flags0 level0 0
+2558   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2559   level0 requirements_device0 1 size 0 alignment 0
+2560 mipmap_f32x4_4096x0x0_l20_flags0 create 0
+2561 mipmap_f32x4_4096x0x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2562 mipmap_f32x4_4096x0x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2563 mipmap_f32x4_4096x0x0_l20_flags0 level0 0
+2564   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2565   level0 requirements_device0 1 size 0 alignment 0
+2566 mipmap_f32x4_4096x0x0_l1_flags40 create 1
+2567 mipmap_f32x4_4096x0x0_l3_flags40 create 1
+2568 mipmap_f32x4_4096x0x0_l20_flags40 create 1
+2569 mipmap_f32x4_4096x0x0_l1_flags80 create 0
+2570 mipmap_f32x4_4096x0x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2571 mipmap_f32x4_4096x0x0_l1_flags80 requirements_device0 0 size 524288 alignment 65536
+2572 mipmap_f32x4_4096x0x0_l1_flags80 level0 0
+2573   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2574   level0 requirements_device0 1 size 0 alignment 0
+2575 mipmap_f32x4_4096x0x0_l3_flags80 create 0
+2576 mipmap_f32x4_4096x0x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2577 mipmap_f32x4_4096x0x0_l3_flags80 requirements_device0 0 size 917504 alignment 65536
+2578 mipmap_f32x4_4096x0x0_l3_flags80 level0 0
+2579   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2580   level0 requirements_device0 1 size 0 alignment 0
+2581 mipmap_f32x4_4096x0x0_l20_flags80 create 0
+2582 mipmap_f32x4_4096x0x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2583 mipmap_f32x4_4096x0x0_l20_flags80 requirements_device0 0 size 1114112 alignment 65536
+2584 mipmap_f32x4_4096x0x0_l20_flags80 level0 0
+2585   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2586   level0 requirements_device0 1 size 0 alignment 0
+2587 mipmap_f32x4_4096x0x0_l1_flags41 create 1
+2588 mipmap_f32x4_4096x0x0_l3_flags41 create 1
+2589 mipmap_f32x4_4096x0x0_l20_flags41 create 1
+2590 mipmap_f32x4_4096x0x0_l1_flags81 create 1
+2591 mipmap_f32x4_4096x0x0_l3_flags81 create 1
+2592 mipmap_f32x4_4096x0x0_l20_flags81 create 1
+2593 mipmap_f32x4_4096x0x0_l1_flags42 create 1
+2594 mipmap_f32x4_4096x0x0_l3_flags42 create 1
+2595 mipmap_f32x4_4096x0x0_l20_flags42 create 1
+2596 mipmap_f32x4_4096x0x0_l1_flagsc0 create 1
+2597 mipmap_f32x4_4096x0x0_l3_flagsc0 create 1
+2598 mipmap_f32x4_4096x0x0_l20_flagsc0 create 1
+2599 mipmap_f32x4_256x256x4_l1_flags0 create 0
+2600 mipmap_f32x4_256x256x4_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2601 mipmap_f32x4_256x256x4_l1_flags0 requirements_device0 1 size 0 alignment 0
+2602 mipmap_f32x4_256x256x4_l1_flags0 level0 0
+2603   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2604   level0 requirements_device0 1 size 0 alignment 0
+2605 mipmap_f32x4_256x256x4_l3_flags0 create 0
+2606 mipmap_f32x4_256x256x4_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2607 mipmap_f32x4_256x256x4_l3_flags0 requirements_device0 1 size 0 alignment 0
+2608 mipmap_f32x4_256x256x4_l3_flags0 level0 0
+2609   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2610   level0 requirements_device0 1 size 0 alignment 0
+2611 mipmap_f32x4_256x256x4_l20_flags0 create 0
+2612 mipmap_f32x4_256x256x4_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2613 mipmap_f32x4_256x256x4_l20_flags0 requirements_device0 1 size 0 alignment 0
+2614 mipmap_f32x4_256x256x4_l20_flags0 level0 0
+2615   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2616   level0 requirements_device0 1 size 0 alignment 0
+2617 mipmap_f32x4_256x256x4_l1_flags40 create 0
+2618 mipmap_f32x4_256x256x4_l1_flags40 sparse 0 tile 16 16 16 miptail 0 4194304 flags 1
+2619 mipmap_f32x4_256x256x4_l1_flags40 requirements_device0 1 size 0 alignment 0
+2620 mipmap_f32x4_256x256x4_l1_flags40 level0 0
+2621   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2622   level0 requirements_device0 1 size 0 alignment 0
+2623 mipmap_f32x4_256x256x4_l3_flags40 create 0
+2624 mipmap_f32x4_256x256x4_l3_flags40 sparse 0 tile 16 16 16 miptail 0 4784128 flags 1
+2625 mipmap_f32x4_256x256x4_l3_flags40 requirements_device0 1 size 0 alignment 0
+2626 mipmap_f32x4_256x256x4_l3_flags40 level0 0
+2627   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2628   level0 requirements_device0 1 size 0 alignment 0
+2629 mipmap_f32x4_256x256x4_l20_flags40 create 0
+2630 mipmap_f32x4_256x256x4_l20_flags40 sparse 0 tile 16 16 16 miptail 0 4849664 flags 1
+2631 mipmap_f32x4_256x256x4_l20_flags40 requirements_device0 1 size 0 alignment 0
+2632 mipmap_f32x4_256x256x4_l20_flags40 level0 0
+2633   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2634   level0 requirements_device0 1 size 0 alignment 0
+2635 mipmap_f32x4_256x256x4_l1_flags80 create 0
+2636 mipmap_f32x4_256x256x4_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2637 mipmap_f32x4_256x256x4_l1_flags80 requirements_device0 0 size 4194304 alignment 65536
+2638 mipmap_f32x4_256x256x4_l1_flags80 level0 0
+2639   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2640   level0 requirements_device0 1 size 0 alignment 0
+2641 mipmap_f32x4_256x256x4_l3_flags80 create 0
+2642 mipmap_f32x4_256x256x4_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2643 mipmap_f32x4_256x256x4_l3_flags80 requirements_device0 0 size 4784128 alignment 65536
+2644 mipmap_f32x4_256x256x4_l3_flags80 level0 0
+2645   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2646   level0 requirements_device0 1 size 0 alignment 0
+2647 mipmap_f32x4_256x256x4_l20_flags80 create 0
+2648 mipmap_f32x4_256x256x4_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2649 mipmap_f32x4_256x256x4_l20_flags80 requirements_device0 0 size 4849664 alignment 65536
+2650 mipmap_f32x4_256x256x4_l20_flags80 level0 0
+2651   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2652   level0 requirements_device0 1 size 0 alignment 0
+2653 mipmap_f32x4_256x256x4_l1_flags41 create 0
+2654 mipmap_f32x4_256x256x4_l1_flags41 sparse 0 tile 64 64 1 miptail 1 0 flags 0
+2655 mipmap_f32x4_256x256x4_l1_flags41 requirements_device0 1 size 0 alignment 0
+2656 mipmap_f32x4_256x256x4_l1_flags41 level0 0
+2657   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2658   level0 requirements_device0 1 size 0 alignment 0
+2659 mipmap_f32x4_256x256x4_l3_flags41 create 0
+2660 mipmap_f32x4_256x256x4_l3_flags41 sparse 0 tile 64 64 1 miptail 3 0 flags 0
+2661 mipmap_f32x4_256x256x4_l3_flags41 requirements_device0 1 size 0 alignment 0
+2662 mipmap_f32x4_256x256x4_l3_flags41 level0 0
+2663   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2664   level0 requirements_device0 1 size 0 alignment 0
+2665 mipmap_f32x4_256x256x4_l20_flags41 create 0
+2666 mipmap_f32x4_256x256x4_l20_flags41 sparse 0 tile 64 64 1 miptail 3 65536 flags 0
+2667 mipmap_f32x4_256x256x4_l20_flags41 requirements_device0 1 size 0 alignment 0
+2668 mipmap_f32x4_256x256x4_l20_flags41 level0 0
+2669   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2670   level0 requirements_device0 1 size 0 alignment 0
+2671 mipmap_f32x4_256x256x4_l1_flags81 create 0
+2672 mipmap_f32x4_256x256x4_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2673 mipmap_f32x4_256x256x4_l1_flags81 requirements_device0 0 size 4194304 alignment 65536
+2674 mipmap_f32x4_256x256x4_l1_flags81 level0 0
+2675   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2676   level0 requirements_device0 1 size 0 alignment 0
+2677 mipmap_f32x4_256x256x4_l3_flags81 create 0
+2678 mipmap_f32x4_256x256x4_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2679 mipmap_f32x4_256x256x4_l3_flags81 requirements_device0 0 size 5505024 alignment 65536
+2680 mipmap_f32x4_256x256x4_l3_flags81 level0 0
+2681   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2682   level0 requirements_device0 1 size 0 alignment 0
+2683 mipmap_f32x4_256x256x4_l20_flags81 create 0
+2684 mipmap_f32x4_256x256x4_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2685 mipmap_f32x4_256x256x4_l20_flags81 requirements_device0 0 size 5636096 alignment 65536
+2686 mipmap_f32x4_256x256x4_l20_flags81 level0 0
+2687   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2688   level0 requirements_device0 1 size 0 alignment 0
+2689 mipmap_f32x4_256x256x4_l1_flags42 create 1
+2690 mipmap_f32x4_256x256x4_l3_flags42 create 1
+2691 mipmap_f32x4_256x256x4_l20_flags42 create 1
+2692 mipmap_f32x4_256x256x4_l1_flagsc0 create 1
+2693 mipmap_f32x4_256x256x4_l3_flagsc0 create 1
+2694 mipmap_f32x4_256x256x4_l20_flagsc0 create 1
+2695 mipmap_u16_256x256x0_l1_flags0 create 0
+2696 mipmap_u16_256x256x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2697 mipmap_u16_256x256x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2698 mipmap_u16_256x256x0_l1_flags0 level0 0
+2699   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2700   level0 requirements_device0 1 size 0 alignment 0
+2701 mipmap_u16_256x256x0_l3_flags0 create 0
+2702 mipmap_u16_256x256x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2703 mipmap_u16_256x256x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2704 mipmap_u16_256x256x0_l3_flags0 level0 0
+2705   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2706   level0 requirements_device0 1 size 0 alignment 0
+2707 mipmap_u16_256x256x0_l20_flags0 create 0
+2708 mipmap_u16_256x256x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2709 mipmap_u16_256x256x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2710 mipmap_u16_256x256x0_l20_flags0 level0 0
+2711   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2712   level0 requirements_device0 1 size 0 alignment 0
+2713 mipmap_u16_256x256x0_l1_flags40 create 0
+2714 mipmap_u16_256x256x0_l1_flags40 sparse 0 tile 256 128 1 miptail 1 0 flags 0
+2715 mipmap_u16_256x256x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2716 mipmap_u16_256x256x0_l1_flags40 level0 0
+2717   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2718   level0 requirements_device0 1 size 0 alignment 0
+2719 mipmap_u16_256x256x0_l3_flags40 create 0
+2720 mipmap_u16_256x256x0_l3_flags40 sparse 0 tile 256 128 1 miptail 1 65536 flags 0
+2721 mipmap_u16_256x256x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2722 mipmap_u16_256x256x0_l3_flags40 level0 0
+2723   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2724   level0 requirements_device0 1 size 0 alignment 0
+2725 mipmap_u16_256x256x0_l20_flags40 create 0
+2726 mipmap_u16_256x256x0_l20_flags40 sparse 0 tile 256 128 1 miptail 1 65536 flags 0
+2727 mipmap_u16_256x256x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2728 mipmap_u16_256x256x0_l20_flags40 level0 0
+2729   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2730   level0 requirements_device0 1 size 0 alignment 0
+2731 mipmap_u16_256x256x0_l1_flags80 create 0
+2732 mipmap_u16_256x256x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2733 mipmap_u16_256x256x0_l1_flags80 requirements_device0 0 size 131072 alignment 65536
+2734 mipmap_u16_256x256x0_l1_flags80 level0 0
+2735   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2736   level0 requirements_device0 1 size 0 alignment 0
+2737 mipmap_u16_256x256x0_l3_flags80 create 0
+2738 mipmap_u16_256x256x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2739 mipmap_u16_256x256x0_l3_flags80 requirements_device0 0 size 196608 alignment 65536
+2740 mipmap_u16_256x256x0_l3_flags80 level0 0
+2741   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2742   level0 requirements_device0 1 size 0 alignment 0
+2743 mipmap_u16_256x256x0_l20_flags80 create 0
+2744 mipmap_u16_256x256x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2745 mipmap_u16_256x256x0_l20_flags80 requirements_device0 0 size 196608 alignment 65536
+2746 mipmap_u16_256x256x0_l20_flags80 level0 0
+2747   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2748   level0 requirements_device0 1 size 0 alignment 0
+2749 mipmap_u16_256x256x0_l1_flags41 create 1
+2750 mipmap_u16_256x256x0_l3_flags41 create 1
+2751 mipmap_u16_256x256x0_l20_flags41 create 1
+2752 mipmap_u16_256x256x0_l1_flags81 create 1
+2753 mipmap_u16_256x256x0_l3_flags81 create 1
+2754 mipmap_u16_256x256x0_l20_flags81 create 1
+2755 mipmap_u16_256x256x0_l1_flags42 create 1
+2756 mipmap_u16_256x256x0_l3_flags42 create 1
+2757 mipmap_u16_256x256x0_l20_flags42 create 1
+2758 mipmap_u16_256x256x0_l1_flagsc0 create 1
+2759 mipmap_u16_256x256x0_l3_flagsc0 create 1
+2760 mipmap_u16_256x256x0_l20_flagsc0 create 1
+2761 mipmap_u16_1024x1024x0_l1_flags0 create 0
+2762 mipmap_u16_1024x1024x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2763 mipmap_u16_1024x1024x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2764 mipmap_u16_1024x1024x0_l1_flags0 level0 0
+2765   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2766   level0 requirements_device0 1 size 0 alignment 0
+2767 mipmap_u16_1024x1024x0_l3_flags0 create 0
+2768 mipmap_u16_1024x1024x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2769 mipmap_u16_1024x1024x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2770 mipmap_u16_1024x1024x0_l3_flags0 level0 0
+2771   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2772   level0 requirements_device0 1 size 0 alignment 0
+2773 mipmap_u16_1024x1024x0_l20_flags0 create 0
+2774 mipmap_u16_1024x1024x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2775 mipmap_u16_1024x1024x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2776 mipmap_u16_1024x1024x0_l20_flags0 level0 0
+2777   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2778   level0 requirements_device0 1 size 0 alignment 0
+2779 mipmap_u16_1024x1024x0_l1_flags40 create 0
+2780 mipmap_u16_1024x1024x0_l1_flags40 sparse 0 tile 256 128 1 miptail 1 0 flags 0
+2781 mipmap_u16_1024x1024x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2782 mipmap_u16_1024x1024x0_l1_flags40 level0 0
+2783   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2784   level0 requirements_device0 1 size 0 alignment 0
+2785 mipmap_u16_1024x1024x0_l3_flags40 create 0
+2786 mipmap_u16_1024x1024x0_l3_flags40 sparse 0 tile 256 128 1 miptail 3 0 flags 0
+2787 mipmap_u16_1024x1024x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2788 mipmap_u16_1024x1024x0_l3_flags40 level0 0
+2789   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2790   level0 requirements_device0 1 size 0 alignment 0
+2791 mipmap_u16_1024x1024x0_l20_flags40 create 0
+2792 mipmap_u16_1024x1024x0_l20_flags40 sparse 0 tile 256 128 1 miptail 3 65536 flags 0
+2793 mipmap_u16_1024x1024x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2794 mipmap_u16_1024x1024x0_l20_flags40 level0 0
+2795   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2796   level0 requirements_device0 1 size 0 alignment 0
+2797 mipmap_u16_1024x1024x0_l1_flags80 create 0
+2798 mipmap_u16_1024x1024x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2799 mipmap_u16_1024x1024x0_l1_flags80 requirements_device0 0 size 2097152 alignment 65536
+2800 mipmap_u16_1024x1024x0_l1_flags80 level0 0
+2801   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2802   level0 requirements_device0 1 size 0 alignment 0
+2803 mipmap_u16_1024x1024x0_l3_flags80 create 0
+2804 mipmap_u16_1024x1024x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2805 mipmap_u16_1024x1024x0_l3_flags80 requirements_device0 0 size 2752512 alignment 65536
+2806 mipmap_u16_1024x1024x0_l3_flags80 level0 0
+2807   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2808   level0 requirements_device0 1 size 0 alignment 0
+2809 mipmap_u16_1024x1024x0_l20_flags80 create 0
+2810 mipmap_u16_1024x1024x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2811 mipmap_u16_1024x1024x0_l20_flags80 requirements_device0 0 size 2818048 alignment 65536
+2812 mipmap_u16_1024x1024x0_l20_flags80 level0 0
+2813   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2814   level0 requirements_device0 1 size 0 alignment 0
+2815 mipmap_u16_1024x1024x0_l1_flags41 create 1
+2816 mipmap_u16_1024x1024x0_l3_flags41 create 1
+2817 mipmap_u16_1024x1024x0_l20_flags41 create 1
+2818 mipmap_u16_1024x1024x0_l1_flags81 create 1
+2819 mipmap_u16_1024x1024x0_l3_flags81 create 1
+2820 mipmap_u16_1024x1024x0_l20_flags81 create 1
+2821 mipmap_u16_1024x1024x0_l1_flags42 create 1
+2822 mipmap_u16_1024x1024x0_l3_flags42 create 1
+2823 mipmap_u16_1024x1024x0_l20_flags42 create 1
+2824 mipmap_u16_1024x1024x0_l1_flagsc0 create 1
+2825 mipmap_u16_1024x1024x0_l3_flagsc0 create 1
+2826 mipmap_u16_1024x1024x0_l20_flagsc0 create 1
+2827 mipmap_u16_100x100x0_l1_flags0 create 0
+2828 mipmap_u16_100x100x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2829 mipmap_u16_100x100x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2830 mipmap_u16_100x100x0_l1_flags0 level0 0
+2831   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2832   level0 requirements_device0 1 size 0 alignment 0
+2833 mipmap_u16_100x100x0_l3_flags0 create 0
+2834 mipmap_u16_100x100x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2835 mipmap_u16_100x100x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2836 mipmap_u16_100x100x0_l3_flags0 level0 0
+2837   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2838   level0 requirements_device0 1 size 0 alignment 0
+2839 mipmap_u16_100x100x0_l20_flags0 create 0
+2840 mipmap_u16_100x100x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2841 mipmap_u16_100x100x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+2842 mipmap_u16_100x100x0_l20_flags0 level0 0
+2843   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2844   level0 requirements_device0 1 size 0 alignment 0
+2845 mipmap_u16_100x100x0_l1_flags40 create 0
+2846 mipmap_u16_100x100x0_l1_flags40 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+2847 mipmap_u16_100x100x0_l1_flags40 requirements_device0 1 size 0 alignment 0
+2848 mipmap_u16_100x100x0_l1_flags40 level0 0
+2849   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2850   level0 requirements_device0 1 size 0 alignment 0
+2851 mipmap_u16_100x100x0_l3_flags40 create 0
+2852 mipmap_u16_100x100x0_l3_flags40 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+2853 mipmap_u16_100x100x0_l3_flags40 requirements_device0 1 size 0 alignment 0
+2854 mipmap_u16_100x100x0_l3_flags40 level0 0
+2855   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2856   level0 requirements_device0 1 size 0 alignment 0
+2857 mipmap_u16_100x100x0_l20_flags40 create 0
+2858 mipmap_u16_100x100x0_l20_flags40 sparse 0 tile 256 128 1 miptail 0 65536 flags 1
+2859 mipmap_u16_100x100x0_l20_flags40 requirements_device0 1 size 0 alignment 0
+2860 mipmap_u16_100x100x0_l20_flags40 level0 0
+2861   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2862   level0 requirements_device0 1 size 0 alignment 0
+2863 mipmap_u16_100x100x0_l1_flags80 create 0
+2864 mipmap_u16_100x100x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2865 mipmap_u16_100x100x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+2866 mipmap_u16_100x100x0_l1_flags80 level0 0
+2867   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2868   level0 requirements_device0 1 size 0 alignment 0
+2869 mipmap_u16_100x100x0_l3_flags80 create 0
+2870 mipmap_u16_100x100x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2871 mipmap_u16_100x100x0_l3_flags80 requirements_device0 0 size 65536 alignment 65536
+2872 mipmap_u16_100x100x0_l3_flags80 level0 0
+2873   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2874   level0 requirements_device0 1 size 0 alignment 0
+2875 mipmap_u16_100x100x0_l20_flags80 create 0
+2876 mipmap_u16_100x100x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2877 mipmap_u16_100x100x0_l20_flags80 requirements_device0 0 size 65536 alignment 65536
+2878 mipmap_u16_100x100x0_l20_flags80 level0 0
+2879   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2880   level0 requirements_device0 1 size 0 alignment 0
+2881 mipmap_u16_100x100x0_l1_flags41 create 1
+2882 mipmap_u16_100x100x0_l3_flags41 create 1
+2883 mipmap_u16_100x100x0_l20_flags41 create 1
+2884 mipmap_u16_100x100x0_l1_flags81 create 1
+2885 mipmap_u16_100x100x0_l3_flags81 create 1
+2886 mipmap_u16_100x100x0_l20_flags81 create 1
+2887 mipmap_u16_100x100x0_l1_flags42 create 1
+2888 mipmap_u16_100x100x0_l3_flags42 create 1
+2889 mipmap_u16_100x100x0_l20_flags42 create 1
+2890 mipmap_u16_100x100x0_l1_flagsc0 create 1
+2891 mipmap_u16_100x100x0_l3_flagsc0 create 1
+2892 mipmap_u16_100x100x0_l20_flagsc0 create 1
+2893 mipmap_u16_64x64x64_l1_flags0 create 0
+2894 mipmap_u16_64x64x64_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2895 mipmap_u16_64x64x64_l1_flags0 requirements_device0 1 size 0 alignment 0
+2896 mipmap_u16_64x64x64_l1_flags0 level0 0
+2897   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2898   level0 requirements_device0 1 size 0 alignment 0
+2899 mipmap_u16_64x64x64_l3_flags0 create 0
+2900 mipmap_u16_64x64x64_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2901 mipmap_u16_64x64x64_l3_flags0 requirements_device0 1 size 0 alignment 0
+2902 mipmap_u16_64x64x64_l3_flags0 level0 0
+2903   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2904   level0 requirements_device0 1 size 0 alignment 0
+2905 mipmap_u16_64x64x64_l20_flags0 create 0
+2906 mipmap_u16_64x64x64_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2907 mipmap_u16_64x64x64_l20_flags0 requirements_device0 1 size 0 alignment 0
+2908 mipmap_u16_64x64x64_l20_flags0 level0 0
+2909   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2910   level0 requirements_device0 1 size 0 alignment 0
+2911 mipmap_u16_64x64x64_l1_flags40 create 0
+2912 mipmap_u16_64x64x64_l1_flags40 sparse 0 tile 32 32 32 miptail 1 0 flags 0
+2913 mipmap_u16_64x64x64_l1_flags40 requirements_device0 1 size 0 alignment 0
+2914 mipmap_u16_64x64x64_l1_flags40 level0 0
+2915   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2916   level0 requirements_device0 1 size 0 alignment 0
+2917 mipmap_u16_64x64x64_l3_flags40 create 0
+2918 mipmap_u16_64x64x64_l3_flags40 sparse 0 tile 32 32 32 miptail 2 65536 flags 0
+2919 mipmap_u16_64x64x64_l3_flags40 requirements_device0 1 size 0 alignment 0
+2920 mipmap_u16_64x64x64_l3_flags40 level0 0
+2921   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2922   level0 requirements_device0 1 size 0 alignment 0
+2923 mipmap_u16_64x64x64_l20_flags40 create 0
+2924 mipmap_u16_64x64x64_l20_flags40 sparse 0 tile 32 32 32 miptail 2 65536 flags 0
+2925 mipmap_u16_64x64x64_l20_flags40 requirements_device0 1 size 0 alignment 0
+2926 mipmap_u16_64x64x64_l20_flags40 level0 0
+2927   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2928   level0 requirements_device0 1 size 0 alignment 0
+2929 mipmap_u16_64x64x64_l1_flags80 create 0
+2930 mipmap_u16_64x64x64_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2931 mipmap_u16_64x64x64_l1_flags80 requirements_device0 0 size 524288 alignment 65536
+2932 mipmap_u16_64x64x64_l1_flags80 level0 0
+2933   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2934   level0 requirements_device0 1 size 0 alignment 0
+2935 mipmap_u16_64x64x64_l3_flags80 create 0
+2936 mipmap_u16_64x64x64_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2937 mipmap_u16_64x64x64_l3_flags80 requirements_device0 0 size 655360 alignment 65536
+2938 mipmap_u16_64x64x64_l3_flags80 level0 0
+2939   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2940   level0 requirements_device0 1 size 0 alignment 0
+2941 mipmap_u16_64x64x64_l20_flags80 create 0
+2942 mipmap_u16_64x64x64_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2943 mipmap_u16_64x64x64_l20_flags80 requirements_device0 0 size 655360 alignment 65536
+2944 mipmap_u16_64x64x64_l20_flags80 level0 0
+2945   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2946   level0 requirements_device0 1 size 0 alignment 0
+2947 mipmap_u16_64x64x64_l1_flags41 create 0
+2948 mipmap_u16_64x64x64_l1_flags41 sparse 0 tile 256 128 1 miptail 0 524288 flags 1
+2949 mipmap_u16_64x64x64_l1_flags41 requirements_device0 1 size 0 alignment 0
+2950 mipmap_u16_64x64x64_l1_flags41 level0 0
+2951   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2952   level0 requirements_device0 1 size 0 alignment 0
+2953 mipmap_u16_64x64x64_l3_flags41 create 0
+2954 mipmap_u16_64x64x64_l3_flags41 sparse 0 tile 256 128 1 miptail 0 786432 flags 1
+2955 mipmap_u16_64x64x64_l3_flags41 requirements_device0 1 size 0 alignment 0
+2956 mipmap_u16_64x64x64_l3_flags41 level0 0
+2957   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2958   level0 requirements_device0 1 size 0 alignment 0
+2959 mipmap_u16_64x64x64_l20_flags41 create 0
+2960 mipmap_u16_64x64x64_l20_flags41 sparse 0 tile 256 128 1 miptail 0 1048576 flags 1
+2961 mipmap_u16_64x64x64_l20_flags41 requirements_device0 1 size 0 alignment 0
+2962 mipmap_u16_64x64x64_l20_flags41 level0 0
+2963   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2964   level0 requirements_device0 1 size 0 alignment 0
+2965 mipmap_u16_64x64x64_l1_flags81 create 0
+2966 mipmap_u16_64x64x64_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2967 mipmap_u16_64x64x64_l1_flags81 requirements_device0 0 size 524288 alignment 65536
+2968 mipmap_u16_64x64x64_l1_flags81 level0 0
+2969   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2970   level0 requirements_device0 1 size 0 alignment 0
+2971 mipmap_u16_64x64x64_l3_flags81 create 0
+2972 mipmap_u16_64x64x64_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2973 mipmap_u16_64x64x64_l3_flags81 requirements_device0 0 size 786432 alignment 65536
+2974 mipmap_u16_64x64x64_l3_flags81 level0 0
+2975   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2976   level0 requirements_device0 1 size 0 alignment 0
+2977 mipmap_u16_64x64x64_l20_flags81 create 0
+2978 mipmap_u16_64x64x64_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2979 mipmap_u16_64x64x64_l20_flags81 requirements_device0 0 size 1048576 alignment 65536
+2980 mipmap_u16_64x64x64_l20_flags81 level0 0
+2981   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2982   level0 requirements_device0 1 size 0 alignment 0
+2983 mipmap_u16_64x64x64_l1_flags42 create 1
+2984 mipmap_u16_64x64x64_l3_flags42 create 1
+2985 mipmap_u16_64x64x64_l20_flags42 create 1
+2986 mipmap_u16_64x64x64_l1_flagsc0 create 1
+2987 mipmap_u16_64x64x64_l3_flagsc0 create 1
+2988 mipmap_u16_64x64x64_l20_flagsc0 create 1
+2989 mipmap_u16_4096x0x0_l1_flags0 create 0
+2990 mipmap_u16_4096x0x0_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2991 mipmap_u16_4096x0x0_l1_flags0 requirements_device0 1 size 0 alignment 0
+2992 mipmap_u16_4096x0x0_l1_flags0 level0 0
+2993   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2994   level0 requirements_device0 1 size 0 alignment 0
+2995 mipmap_u16_4096x0x0_l3_flags0 create 0
+2996 mipmap_u16_4096x0x0_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+2997 mipmap_u16_4096x0x0_l3_flags0 requirements_device0 1 size 0 alignment 0
+2998 mipmap_u16_4096x0x0_l3_flags0 level0 0
+2999   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3000   level0 requirements_device0 1 size 0 alignment 0
+3001 mipmap_u16_4096x0x0_l20_flags0 create 0
+3002 mipmap_u16_4096x0x0_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3003 mipmap_u16_4096x0x0_l20_flags0 requirements_device0 1 size 0 alignment 0
+3004 mipmap_u16_4096x0x0_l20_flags0 level0 0
+3005   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3006   level0 requirements_device0 1 size 0 alignment 0
+3007 mipmap_u16_4096x0x0_l1_flags40 create 1
+3008 mipmap_u16_4096x0x0_l3_flags40 create 1
+3009 mipmap_u16_4096x0x0_l20_flags40 create 1
+3010 mipmap_u16_4096x0x0_l1_flags80 create 0
+3011 mipmap_u16_4096x0x0_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3012 mipmap_u16_4096x0x0_l1_flags80 requirements_device0 0 size 65536 alignment 65536
+3013 mipmap_u16_4096x0x0_l1_flags80 level0 0
+3014   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3015   level0 requirements_device0 1 size 0 alignment 0
+3016 mipmap_u16_4096x0x0_l3_flags80 create 0
+3017 mipmap_u16_4096x0x0_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3018 mipmap_u16_4096x0x0_l3_flags80 requirements_device0 0 size 131072 alignment 65536
+3019 mipmap_u16_4096x0x0_l3_flags80 level0 0
+3020   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3021   level0 requirements_device0 1 size 0 alignment 0
+3022 mipmap_u16_4096x0x0_l20_flags80 create 0
+3023 mipmap_u16_4096x0x0_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3024 mipmap_u16_4096x0x0_l20_flags80 requirements_device0 0 size 196608 alignment 65536
+3025 mipmap_u16_4096x0x0_l20_flags80 level0 0
+3026   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3027   level0 requirements_device0 1 size 0 alignment 0
+3028 mipmap_u16_4096x0x0_l1_flags41 create 1
+3029 mipmap_u16_4096x0x0_l3_flags41 create 1
+3030 mipmap_u16_4096x0x0_l20_flags41 create 1
+3031 mipmap_u16_4096x0x0_l1_flags81 create 1
+3032 mipmap_u16_4096x0x0_l3_flags81 create 1
+3033 mipmap_u16_4096x0x0_l20_flags81 create 1
+3034 mipmap_u16_4096x0x0_l1_flags42 create 1
+3035 mipmap_u16_4096x0x0_l3_flags42 create 1
+3036 mipmap_u16_4096x0x0_l20_flags42 create 1
+3037 mipmap_u16_4096x0x0_l1_flagsc0 create 1
+3038 mipmap_u16_4096x0x0_l3_flagsc0 create 1
+3039 mipmap_u16_4096x0x0_l20_flagsc0 create 1
+3040 mipmap_u16_256x256x4_l1_flags0 create 0
+3041 mipmap_u16_256x256x4_l1_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3042 mipmap_u16_256x256x4_l1_flags0 requirements_device0 1 size 0 alignment 0
+3043 mipmap_u16_256x256x4_l1_flags0 level0 0
+3044   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3045   level0 requirements_device0 1 size 0 alignment 0
+3046 mipmap_u16_256x256x4_l3_flags0 create 0
+3047 mipmap_u16_256x256x4_l3_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3048 mipmap_u16_256x256x4_l3_flags0 requirements_device0 1 size 0 alignment 0
+3049 mipmap_u16_256x256x4_l3_flags0 level0 0
+3050   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3051   level0 requirements_device0 1 size 0 alignment 0
+3052 mipmap_u16_256x256x4_l20_flags0 create 0
+3053 mipmap_u16_256x256x4_l20_flags0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3054 mipmap_u16_256x256x4_l20_flags0 requirements_device0 1 size 0 alignment 0
+3055 mipmap_u16_256x256x4_l20_flags0 level0 0
+3056   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3057   level0 requirements_device0 1 size 0 alignment 0
+3058 mipmap_u16_256x256x4_l1_flags40 create 0
+3059 mipmap_u16_256x256x4_l1_flags40 sparse 0 tile 32 32 32 miptail 0 524288 flags 1
+3060 mipmap_u16_256x256x4_l1_flags40 requirements_device0 1 size 0 alignment 0
+3061 mipmap_u16_256x256x4_l1_flags40 level0 0
+3062   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3063   level0 requirements_device0 1 size 0 alignment 0
+3064 mipmap_u16_256x256x4_l3_flags40 create 0
+3065 mipmap_u16_256x256x4_l3_flags40 sparse 0 tile 32 32 32 miptail 0 655360 flags 1
+3066 mipmap_u16_256x256x4_l3_flags40 requirements_device0 1 size 0 alignment 0
+3067 mipmap_u16_256x256x4_l3_flags40 level0 0
+3068   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3069   level0 requirements_device0 1 size 0 alignment 0
+3070 mipmap_u16_256x256x4_l20_flags40 create 0
+3071 mipmap_u16_256x256x4_l20_flags40 sparse 0 tile 32 32 32 miptail 0 655360 flags 1
+3072 mipmap_u16_256x256x4_l20_flags40 requirements_device0 1 size 0 alignment 0
+3073 mipmap_u16_256x256x4_l20_flags40 level0 0
+3074   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3075   level0 requirements_device0 1 size 0 alignment 0
+3076 mipmap_u16_256x256x4_l1_flags80 create 0
+3077 mipmap_u16_256x256x4_l1_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3078 mipmap_u16_256x256x4_l1_flags80 requirements_device0 0 size 524288 alignment 65536
+3079 mipmap_u16_256x256x4_l1_flags80 level0 0
+3080   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3081   level0 requirements_device0 1 size 0 alignment 0
+3082 mipmap_u16_256x256x4_l3_flags80 create 0
+3083 mipmap_u16_256x256x4_l3_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3084 mipmap_u16_256x256x4_l3_flags80 requirements_device0 0 size 655360 alignment 65536
+3085 mipmap_u16_256x256x4_l3_flags80 level0 0
+3086   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3087   level0 requirements_device0 1 size 0 alignment 0
+3088 mipmap_u16_256x256x4_l20_flags80 create 0
+3089 mipmap_u16_256x256x4_l20_flags80 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3090 mipmap_u16_256x256x4_l20_flags80 requirements_device0 0 size 655360 alignment 65536
+3091 mipmap_u16_256x256x4_l20_flags80 level0 0
+3092   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3093   level0 requirements_device0 1 size 0 alignment 0
+3094 mipmap_u16_256x256x4_l1_flags41 create 0
+3095 mipmap_u16_256x256x4_l1_flags41 sparse 0 tile 256 128 1 miptail 1 0 flags 0
+3096 mipmap_u16_256x256x4_l1_flags41 requirements_device0 1 size 0 alignment 0
+3097 mipmap_u16_256x256x4_l1_flags41 level0 0
+3098   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3099   level0 requirements_device0 1 size 0 alignment 0
+3100 mipmap_u16_256x256x4_l3_flags41 create 0
+3101 mipmap_u16_256x256x4_l3_flags41 sparse 0 tile 256 128 1 miptail 1 65536 flags 0
+3102 mipmap_u16_256x256x4_l3_flags41 requirements_device0 1 size 0 alignment 0
+3103 mipmap_u16_256x256x4_l3_flags41 level0 0
+3104   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3105   level0 requirements_device0 1 size 0 alignment 0
+3106 mipmap_u16_256x256x4_l20_flags41 create 0
+3107 mipmap_u16_256x256x4_l20_flags41 sparse 0 tile 256 128 1 miptail 1 65536 flags 0
+3108 mipmap_u16_256x256x4_l20_flags41 requirements_device0 1 size 0 alignment 0
+3109 mipmap_u16_256x256x4_l20_flags41 level0 0
+3110   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3111   level0 requirements_device0 1 size 0 alignment 0
+3112 mipmap_u16_256x256x4_l1_flags81 create 0
+3113 mipmap_u16_256x256x4_l1_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3114 mipmap_u16_256x256x4_l1_flags81 requirements_device0 0 size 524288 alignment 65536
+3115 mipmap_u16_256x256x4_l1_flags81 level0 0
+3116   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3117   level0 requirements_device0 1 size 0 alignment 0
+3118 mipmap_u16_256x256x4_l3_flags81 create 0
+3119 mipmap_u16_256x256x4_l3_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3120 mipmap_u16_256x256x4_l3_flags81 requirements_device0 0 size 720896 alignment 65536
+3121 mipmap_u16_256x256x4_l3_flags81 level0 0
+3122   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3123   level0 requirements_device0 1 size 0 alignment 0
+3124 mipmap_u16_256x256x4_l20_flags81 create 0
+3125 mipmap_u16_256x256x4_l20_flags81 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3126 mipmap_u16_256x256x4_l20_flags81 requirements_device0 0 size 720896 alignment 65536
+3127 mipmap_u16_256x256x4_l20_flags81 level0 0
+3128   level0 sparse 1 tile 0 0 0 miptail 0 0 flags 0
+3129   level0 requirements_device0 1 size 0 alignment 0
+3130 mipmap_u16_256x256x4_l1_flags42 create 1
+3131 mipmap_u16_256x256x4_l3_flags42 create 1
+3132 mipmap_u16_256x256x4_l20_flags42 create 1
+3133 mipmap_u16_256x256x4_l1_flagsc0 create 1
+3134 mipmap_u16_256x256x4_l3_flagsc0 create 1
+3135 mipmap_u16_256x256x4_l20_flagsc0 create 1
+3136 made 0 0
+3137 sparse_null_out 1
+3138 sparse_null_array 1
+3139 requirements_null_out 1
+3140 requirements_null_array 1
+3141 bad_device requirements_device1 0 size 262144 alignment 65536
+3142 bad_device requirements_device-1 0 size 262144 alignment 65536
+3143 bad_device requirements_device7 0 size 262144 alignment 65536
+3144 mip_sparse_null_mipmap 1
+3145 mip_requirements_null_mipmap 1
+3146 mip_sparse_null_out 1
+3147 mip_requirements_null_out 1
+3148 mip_bad_device requirements_device1 0 size 65536 alignment 65536
+3149 mip_bad_device requirements_device-1 0 size 65536 alignment 65536
+3150 sparse_copy_to 0
+3151 sparse_copy_from 0 first 00000000
+3152 sparse_texture 0
+3153 sparse_reads 0 00000000 00000000 00000000 00000000
+3154 sparse_info 0 flags 64
+3155 sparse_free 0
+3156 deferred_info 0 flags 128
+3157 deferred_free 0
+3158 end

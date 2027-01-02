@@ -1076,7 +1076,10 @@ cudaError_t make_array(std::unique_ptr<cudaArray>* out, const cudaChannelFormatD
   if (family == Family::Video) return cudaErrorInvalidValue;                                 // as a GB10
   if (family == Family::Compressed) stop("a CUDA array of compressed blocks (BC1 to BC7) is not there"); // a GB10 has them
   const bool layered = flags & cudaArrayLayered, cube = flags & cudaArrayCubemap;
-  if (flags & ~unsigned(cudaArrayLayered | cudaArrayCubemap | cudaArraySurfaceLoadStore | cudaArrayTextureGather)) return cudaErrorInvalidValue;
+  const unsigned known = cudaArrayLayered | cudaArrayCubemap | cudaArraySurfaceLoadStore | cudaArrayTextureGather | cudaArraySparse | cudaArrayDeferredMapping;
+  if (flags & ~known) return cudaErrorInvalidValue;
+  // A GB10 makes no sparse array of one line, of a cubemap or for surfaces, nor one that is sparse and mapped later too.
+  if (flags & cudaArraySparse && (!e.height || flags & (cudaArrayCubemap | cudaArraySurfaceLoadStore | cudaArrayDeferredMapping))) return cudaErrorInvalidValue;
   if (!e.width || (layered && !e.depth) || (!layered && !cube && e.depth && !e.height)) return cudaErrorInvalidValue;
   if (cube && (e.width != e.height || (layered ? e.depth % 6 || !e.depth : e.depth != 6))) return cudaErrorInvalidValue;
   if ((flags & cudaArrayTextureGather) && (!e.height || e.depth)) return cudaErrorInvalidValue;
@@ -1113,12 +1116,91 @@ cudaError_t narrow(Texture* t, const cudaResourceViewDesc& v, bool* number, bool
   memset(t->view.reserved, 0, sizeof t->view.reserved); // as CUDA gives it back
   return cudaSuccess;
 }
+
+/* ---- sparse arrays and the memory to map ------------------------------------------------------------------------------------ *
+ * The sizes of a GB10 (tests/texture_sparse_arrays has 3,159 of its answers). A level is laid out in blocks of 64 bytes by 8 rows, a block of blocks
+ * by up to 16 of them in y, or in a volume by up to 16 slices in z, as many as the level needs. A level starts at a whole block of blocks, a layer at
+ * one of the first level, and the whole is 64 KB pages. A tile is 64 KB of texels, and the mip tail the levels from the first one that is smaller
+ * than a tile: one tail of the whole array when that is the first level. */
+struct Chain {
+  size_t bytes, first_block;
+};
+unsigned lg(size_t n) {
+  unsigned s = 0;
+  while ((size_t(1) << s) < n) s++;
+  return s;
+}
+size_t up(size_t n, size_t to) { return (n + to - 1) / to * to; }
+struct Layout {
+  size_t texel, width, height, depth; // of level 0; the depth is the layers of a layered array, or 0
+  unsigned levels;
+  bool volume, layered;
+  size_t side(size_t n, unsigned l) const { return std::max<size_t>(n >> l, 1); }
+  /* The bytes of the levels from `first` on of one layer, and the block of blocks of the first of them. */
+  Chain chain(unsigned first) const {
+    Chain c{0, 0};
+    for (unsigned l = first; l < levels; l++) {
+      const size_t w = up(side(width, l) * texel, 64), h = height ? side(height, l) : 1;
+      size_t bytes, block;
+      if (volume) {
+        const size_t d = side(depth, l), z = size_t(1) << std::min(lg(d), 4u);
+        bytes = w * up(h, 8) * up(d, z), block = 512 * z;
+      } else {
+        const size_t y = size_t(8) << std::min(lg((h + 7) / 8), 4u);
+        bytes = w * up(h, y), block = 64 * y;
+      }
+      if (l == first) c.first_block = block;
+      c.bytes = up(c.bytes, block) + bytes;
+    }
+    return c;
+  }
+  size_t size() const {
+    const Chain c = chain(0);
+    return up(layered ? up(c.bytes, c.first_block) * depth : c.bytes, 65536);
+  }
+};
+Layout layout_of(const cudaArray& a, unsigned levels) {
+  const bool layered = a.flags & (cudaArrayLayered | cudaArrayCubemap);
+  return {a.texel(), a.extent.width, a.extent.height, a.extent.depth, levels, a.extent.depth && !layered, layered};
+}
+cudaError_t sparse_properties(cudaArraySparseProperties* out, const cudaArray& a, unsigned levels, bool mipmap) {
+  if (!(a.flags & cudaArraySparse)) return cudaErrorInvalidValue;
+  const Layout o = layout_of(a, levels);
+  // A tile by the bytes of a texel, 1 2 4 8 16: in a plane, and in a volume.
+  static const uint32_t plane[5][3] = {{256, 256, 1}, {256, 128, 1}, {128, 128, 1}, {128, 64, 1}, {64, 64, 1}};
+  static const uint32_t volume[5][3] = {{64, 32, 32}, {32, 32, 32}, {32, 32, 16}, {32, 16, 16}, {16, 16, 16}};
+  const uint32_t* t = (o.volume ? volume : plane)[lg(o.texel)];
+  unsigned first = levels;
+  for (unsigned l = 0; l < levels; l++)
+    if (o.side(o.width, l) < t[0] || o.side(std::max<size_t>(o.height, 1), l) < t[1] || (o.volume && o.side(o.depth, l) < t[2])) {
+      first = l;
+      break;
+    }
+  memset(out, 0, sizeof *out);
+  out->tileExtent = {t[0], t[1], t[2]};
+  if (first == 0) {
+    out->miptailSize = o.size(), out->flags = cudaArraySparsePropertiesSingleMipTail;
+  } else if (first == levels) {
+    out->miptailFirstLevel = mipmap ? first : 0;
+  } else {
+    out->miptailFirstLevel = first, out->miptailSize = up(o.chain(first).bytes, 65536);
+  }
+  return cudaSuccess;
+}
+cudaError_t memory_requirements(cudaArrayMemoryRequirements* out, const cudaArray& a, unsigned levels) {
+  if (!(a.flags & cudaArrayDeferredMapping)) return cudaErrorInvalidValue;
+  memset(out, 0, sizeof *out);
+  out->size = layout_of(a, levels).size(), out->alignment = 65536;
+  return cudaSuccess;
+}
 } // namespace
 
 /* One side of a copy: an array, or memory with a pitch. With an array on one side, the places of both are in texels, also that in x of the
  * memory: so a GB10 has it, where the text of cuda_runtime_api.h has bytes. */
 cudaError_t emu::copy_with_arrays(const cudaMemcpy3DParms* p) {
   if (!p->srcArray == !p->srcPtr.ptr || !p->dstArray == !p->dstPtr.ptr) return cudaErrorInvalidValue;
+  for (const cudaArray* a : {p->srcArray, p->dstArray})
+    if (a && a->flags & cudaArrayDeferredMapping) stop("a copy with an array of cudaArrayDeferredMapping: it has no memory before cudaMemMapArrayAsync, which is not there");
   if (p->srcArray && p->dstArray && p->srcArray->texel() != p->dstArray->texel()) return cudaErrorInvalidValue;
   const cudaArray& array = p->srcArray ? *p->srcArray : *p->dstArray;
   const size_t unit = array.texel(), row = p->extent.width * unit;
@@ -1150,6 +1232,8 @@ cudaError_t emu::copy_with_arrays(const cudaMemcpy3DParms* p) {
   Side from, to;
   if (const cudaError_t e = side(p->srcArray, p->srcPtr, p->srcPos, &from)) return e;
   if (const cudaError_t e = side(p->dstArray, p->dstPtr, p->dstPos, &to)) return e;
+  // No tile of a sparse array has memory, as cudaMemMapArrayAsync is not there: a GB10 reads 0 from it and forgets what is written.
+  if (p->dstArray && p->dstArray->flags & cudaArraySparse) return cudaSuccess;
   for (size_t z = 0; z < p->extent.depth; z++)
     for (size_t y = 0; y < p->extent.height; y++) memmove(to.at + z * to.slice + y * to.pitch, from.at + z * from.slice + y * from.pitch, row);
   return cudaSuccess;
@@ -1202,6 +1286,33 @@ cudaError_t cudaFreeMipmappedArray(cudaMipmappedArray_t m) {
   delete m;
   return cudaSuccess;
 }
+/* A GB10 sets what it gives to 0 when it answers with an error. It asks nothing of the device: what a call gives does not depend on it. A level of a
+ * mipmapped array has neither answer; the mipmapped array has them. */
+cudaError_t cudaArrayGetSparseProperties(cudaArraySparseProperties* out, cudaArray_t a) {
+  if (!out) return fail(cudaErrorInvalidValue);
+  const cudaError_t e = a && !a->of_mipmap ? sparse_properties(out, *a, 1, false) : cudaErrorInvalidValue;
+  if (e) memset(out, 0, sizeof *out);
+  return fail(e);
+}
+cudaError_t cudaMipmappedArrayGetSparseProperties(cudaArraySparseProperties* out, cudaMipmappedArray_t m) {
+  if (!out) return fail(cudaErrorInvalidValue);
+  const cudaError_t e = m ? sparse_properties(out, *m->levels[0], unsigned(m->levels.size()), true) : cudaErrorInvalidValue;
+  if (e) memset(out, 0, sizeof *out);
+  return fail(e);
+}
+cudaError_t cudaArrayGetMemoryRequirements(cudaArrayMemoryRequirements* out, cudaArray_t a, int) {
+  if (!out) return fail(cudaErrorInvalidValue);
+  const cudaError_t e = a && !a->of_mipmap ? memory_requirements(out, *a, 1) : cudaErrorInvalidValue;
+  if (e) memset(out, 0, sizeof *out);
+  return fail(e);
+}
+cudaError_t cudaMipmappedArrayGetMemoryRequirements(cudaArrayMemoryRequirements* out, cudaMipmappedArray_t m, int) {
+  if (!out) return fail(cudaErrorInvalidValue);
+  const cudaError_t e = m ? memory_requirements(out, *m->levels[0], unsigned(m->levels.size())) : cudaErrorInvalidValue;
+  if (e) memset(out, 0, sizeof *out);
+  return fail(e);
+}
+
 cudaError_t cudaArrayGetInfo(cudaChannelFormatDesc* desc, cudaExtent* extent, unsigned int* flags, cudaArray_t a) {
   if (!a) return fail(cudaErrorInvalidValue);
   if (desc) *desc = a->desc;
@@ -1282,6 +1393,9 @@ cudaError_t cudaCreateTextureObject(cudaTextureObject_t* object, const cudaResou
     t->levels.push_back({a.bytes.data(), a.width(), a.height(), a.depth(), row, row * a.height()});
   };
   const auto whole = [&](const cudaArray& a) {
+    if (a.flags & cudaArrayDeferredMapping)
+      stop(resource->resType == cudaResourceTypeArray ? "a texture of an array of cudaArrayDeferredMapping: it has no memory before cudaMemMapArrayAsync, which is not there"
+                                                      : "a texture of a mipmapped array of cudaArrayDeferredMapping: it has no memory before cudaMemMapArrayAsync, which is not there");
     f = a.desc, t->flags = a.flags, t->line = !a.extent.height;
     t->volume = a.extent.depth && !(a.flags & (cudaArrayLayered | cudaArrayCubemap));
   };

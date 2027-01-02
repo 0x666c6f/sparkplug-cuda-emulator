@@ -1,0 +1,11 @@
+# Each of the six is called by its own value of f in kernel.cu, and its returned word, the stored word and the guards are in the 442,370 words of gb10.txt
+fixture: tests/atomics_128
+family: simt
+state: gb10
+answers: gb10.txt
+__u128AtomicCAS
+__u128AtomicCAS_block
+__u128AtomicCAS_system
+__u128AtomicExch
+__u128AtomicExch_block
+__u128AtomicExch_system

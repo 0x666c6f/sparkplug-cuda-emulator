@@ -1,0 +1,21 @@
+# Each call writes words of its own into the bytes of a GB10 that cg_cluster_gb10 replays; a one-bit peer write fault is rejected
+fixture: tests/cooperative_groups
+family: groups
+state: gb10
+answers: cluster/cg-cluster-gb10.bin
+cluster_group: barrier_arrive
+cluster_group: barrier_wait
+cluster_group: barrier_wait (without a token)
+cluster_group: block_index
+cluster_group: block_rank
+cluster_group: dim_blocks
+cluster_group: dim_threads
+cluster_group: map_shared_rank
+cluster_group: num_blocks
+cluster_group: num_threads
+cluster_group: query_shared_rank
+cluster_group: size
+cluster_group: sync
+cluster_group: thread_index
+cluster_group: thread_rank
+free function: this_cluster

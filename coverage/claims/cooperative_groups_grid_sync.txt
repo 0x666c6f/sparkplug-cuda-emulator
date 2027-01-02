@@ -1,0 +1,9 @@
+# grid_sync replays the bytes of a GB10 written across grid barriers, with a wrong-barrier control
+fixture: tests/cooperative_groups
+family: groups
+state: gb10
+answers: grid_sync/gb10.bin
+free function: this_grid
+grid_group: barrier_arrive
+grid_group: barrier_wait
+grid_group: sync

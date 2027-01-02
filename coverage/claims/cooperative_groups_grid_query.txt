@@ -1,0 +1,16 @@
+# grid_query records every query of every thread in the bytes of a GB10
+fixture: tests/cooperative_groups
+family: groups
+state: gb10
+answers: grid_query/grid-query-gb10.bin
+grid_group: block_index
+grid_group: block_rank
+grid_group: dim_blocks
+grid_group: dim_threads
+grid_group: group_dim
+grid_group: is_valid
+grid_group: num_blocks
+grid_group: num_threads
+grid_group: size
+grid_group: thread_index
+grid_group: thread_rank

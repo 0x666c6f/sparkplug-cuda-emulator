@@ -1,0 +1,10 @@
+# main.cu: each lane's flags, its number in constant memory or in a __grid_constant__ parameter, and the way back to a generic address are in the 8,064 words of gb10.txt
+fixture: tests/constant_address
+family: simt
+state: gb10
+answers: gb10.txt
+__cvta_constant_to_generic
+__cvta_generic_to_constant
+__cvta_generic_to_grid_constant
+__cvta_grid_constant_to_generic
+__isGridConstant

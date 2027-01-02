@@ -34,7 +34,11 @@ def main(executable, capture, control_capture):
     ):
         mismatch = differences(raw, expected)
         if mismatch:
-            raise ValueError(f"{name}: {mismatch}")
+            _, _, observed, wanted = mismatch[0]
+            raise ValueError(
+                f"cg_sparse_async_update_gb10: {name}: {mismatch}\n"
+                f"GB10 mismatch: expected={wanted:#010x} observed={observed:#010x}"
+            )
     print(f"GB10: both {len(hardware)}-byte captures match the frozen results")
 
     for order in ORDERS:
@@ -42,7 +46,12 @@ def main(executable, capture, control_capture):
         normal = subprocess.check_output([executable], env=env, timeout=30)
         mismatch = differences(normal, EXPECTED)
         if mismatch or normal != hardware:
-            raise ValueError(f"{order}: {mismatch}")
+            detail = f"{order}: {mismatch}"
+            if mismatch:
+                _, _, observed, wanted = mismatch[0]
+                detail = (f"cg_sparse_async_update_gb10: {detail}\n"
+                          f"GB10 mismatch: expected={wanted:#010x} observed={observed:#010x}")
+            raise ValueError(detail)
         control = subprocess.check_output([executable, "wrong-destination"], env=env, timeout=30)
         if control != hardware_control or differences(control, EXPECTED) != [
             (0, "destination", 40, 92), (1, "destination", 72, 20)

@@ -1,0 +1,8 @@
+# Retained #1414 named replay: cg_async_reduce_gb10
+fixture: tests/cooperative_groups/async_reduce
+answers: gb10.bin
+family: groups
+state: gb10
+
+free function: reduce_store_async (atomic_ref)
+free function: reduce_update_async (atomic_ref)

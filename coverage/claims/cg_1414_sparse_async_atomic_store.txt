@@ -1,0 +1,7 @@
+# Retained #1414 named replay: cg_sparse_async_atomic_store_gb10
+fixture: tests/cooperative_groups/sparse_async_atomic_store
+answers: gb10.bin
+family: groups
+state: gb10
+
+free function: reduce_store_async (atomic)

@@ -1,0 +1,8 @@
+fixture: tests/cache_hints
+family: simt
+state: tested
+__ldca
+__ldcg
+__ldcs
+__ldcv
+__ldlu

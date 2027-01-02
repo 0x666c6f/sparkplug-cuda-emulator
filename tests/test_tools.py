@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
-import check_core, proof_manifest as pm, removed_tests  # noqa: E402
+import check_core, coverage, coverage_bindings, proof_manifest as pm, removed_tests  # noqa: E402
 
 
 class Core(unittest.TestCase):
@@ -83,6 +83,379 @@ class Core(unittest.TestCase):
 
 TRACE, CPU, DEVICE, CPU_ROUTE, CUDA_ROUTE, COVERAGE = pm.LABELS
 ID, OTHER = 'a::one', 'b::two'
+
+
+class Coverage(unittest.TestCase):
+    """The table of README.md is what the tree gives. The emulator is compiled once, for all of these tests."""
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = coverage.rows_of(ROOT / 'coverage/inventory.tsv', 5)
+        cls.has = coverage.declared(ROOT, cls.inventory)
+
+    def tree(self, *own):
+        """This tree with files that can be changed; what is only read is linked (CMake configures it, so all of it is there).
+        own: more folders of tests/ to copy, to be changed."""
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        root = Path(d.name)
+        shutil.copytree(ROOT / 'coverage', root / 'coverage')
+        for f in ('README.md', 'CMakeLists.txt'):
+            shutil.copy(ROOT / f, root / f)
+        (root / 'tests').mkdir()
+        for f in (ROOT / 'tests').iterdir():
+            if f.name in ('wmma', *own): shutil.copytree(f, root / 'tests' / f.name)   # changed by the tests below
+            elif f.name in ('fixtures.cmake',) or f.suffix == '.cmake' or f.is_file(): shutil.copy(f, root / 'tests' / f.name)
+            else: (root / 'tests' / f.name).symlink_to(f)
+        for f in ROOT.iterdir():
+            if not (root / f.name).exists() and f.name not in ('.git', 'build'):
+                (root / f.name).symlink_to(f)
+        return root
+
+    def gb10_rows(self, root, fixture):
+        ledger, _ = coverage.measure(root, self.has)
+        return [l for l in ledger if l.split('\t')[4] == fixture]
+
+    def says(self, root, *words, has=None):
+        wrong = '\n'.join(coverage.check(root, self.has if has is None else has))
+        for w in words:
+            self.assertIn(w, wrong)
+        self.assertTrue(wrong)
+
+    def edit(self, f, old, new):
+        t = f.read_text()
+        self.assertIn(old, t)
+        f.write_text(t.replace(old, new, 1))
+
+    def picked(self):
+        """A function of the Runtime API and one of the Driver API that count as equal to a GB10."""
+        rows = [l.split('\t') for l in (ROOT / 'coverage/evidence.tsv').read_text().splitlines()]
+        return [next(r[1] for r in rows if r[0] == f and r[2] == '1/1' and r[4].startswith('tests/')) for f in ('runtime', 'driver')]
+
+    def without(self, *names):
+        return {r for r in self.has if r[1] not in names}
+
+    def test_this_tree(self):
+        self.assertEqual(coverage.check(ROOT, self.has), [], 'run python3 tools/coverage.py --write')
+
+    def test_written_again(self):
+        root = self.tree()
+        files = [root / 'README.md', root / 'coverage/evidence.tsv']
+        before = [f.read_bytes() for f in files]
+        coverage.write(root, self.has)
+        self.assertEqual([f.read_bytes() for f in files], before)
+        files[1].unlink()  # from nothing: the same counts, perhaps by another test that holds the same
+        coverage.write(root, self.has)
+        self.assertEqual(files[0].read_bytes(), before[0])
+        self.assertEqual(coverage.check(root, self.has), [])
+
+    def test_stale(self):
+        a, _ = self.picked()
+        root = self.tree()
+        coverage.write(root, self.without(a))
+        self.assertEqual(coverage.check(root, self.without(a)), [])
+        self.says(root, 'evidence.tsv is not', f'runtime\t{a}\t1/1', 'table of README.md is not')  # the emulator now has it
+        coverage.write(root, self.has)
+        self.assertEqual(coverage.check(root, self.has), [])
+        self.says(root, f'runtime\t{a}\t0/1', has=self.without(a))                                  # and lost it again
+        (root / 'tests/runtime_api').unlink()                                                        # the evidence is gone
+        self.says(root, 'evidence.tsv is not', 'table of README.md is not')
+
+    def test_edited_by_hand(self):
+        row = next(l for l in (ROOT / 'README.md').read_text().splitlines() if l.startswith('| Cooperative Groups |'))
+        root = self.tree()
+        self.edit(root / 'README.md', row, row.replace(row.split(' | ')[2], '144 / 144 (100.0%)'))
+        self.says(root, 'table of README.md is not', row)
+        root = self.tree()
+        self.edit(root / 'README.md', coverage.END, '')
+        self.says(root, 'marks of the coverage table')
+        ledger = (ROOT / 'coverage/evidence.tsv').read_text().splitlines()
+        gap = next(l for l in ledger if l.endswith('\t-\t-'))
+        for new in (gap[:-1] + 'tests/api', gap[:-3] + 'tests/wmma\ttests/wmma'):
+            root = self.tree()
+            self.edit(root / 'coverage/evidence.tsv', gap + '\n', new + '\n')
+            self.says(root, 'evidence.tsv is not', gap)
+        root = self.tree()
+        self.edit(root / 'coverage/evidence.tsv', ledger[0] + '\n', '')
+        self.says(root, 'evidence.tsv is not', ledger[0])
+
+    def test_claims(self):
+        for old, new, why in (('fixture: tests/wmma', 'fixture: tests/wmma_of_nobody', 'CTest does not run'), ('gb10.txt', 'gb10-lost.txt', 'has no file'),
+                              ('\n*', '\nno_such_overload', 'not in the inventory'), ('state: gb10', 'state: certain', 'needs fixture')):
+            root = self.tree()
+            self.edit(root / 'coverage/claims/wmma.txt', old, new)
+            self.says(root, why)
+        root = self.tree()
+        self.edit(root / 'coverage/claims/device_math.txt', 'fabsf', 'normcdfinvf')
+        self.says(root, 'no code of tests/device_math has normcdfinvf')
+
+    def test_a_removed_registration_loses_its_credits(self):
+        """Review 5108263963: without the test wmma_device, which compares with gb10.txt, the 185 declarations are not equal to a
+        GB10, although check.py, gb10.txt and the executable stay, and the folder is still named in CMakeLists.txt."""
+        root = self.tree()
+        before = self.gb10_rows(root, 'tests/wmma')
+        self.assertEqual(len(before), 185)
+        self.edit(root / 'CMakeLists.txt', 'foreach(part device stops)', 'foreach(part stops)')
+        self.assertNotIn('wmma_device', coverage.registered(root)[0])
+        self.says(root, 'evidence.tsv is not', 'table of README.md is not')
+        self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
+        coverage.write(root, self.has)
+        self.assertEqual(coverage.check(root, self.has), [])
+
+    def test_a_word_in_cmake_is_not_a_test(self):
+        """A folder whose name is only written in CMakeLists.txt, or which builds an executable that no test runs, counts nothing;
+        the same folder with a registered test counts."""
+        root = self.tree()
+        new = root / 'tests/aaa_new_test'; new.mkdir()
+        (new / 'check.cpp').write_text('int main() { return cudaFuncGetName(nullptr, nullptr) == cudaSuccess ? 0 : 1; }\n')
+        self.edit(root / 'CMakeLists.txt', 'project(', '# tests/aaa_new_test\nproject(')
+        with (root / 'CMakeLists.txt').open('a') as f:
+            f.write('add_executable(aaa_new_test tests/aaa_new_test/check.cpp)\n')
+        self.assertNotIn('tests/aaa_new_test', {x for v in coverage.registered(root)[0].values() for x in v})
+        self.assertEqual([l for l in coverage.measure(root, self.has)[0] if 'tests/aaa_new_test' in l], [])
+        with (root / 'CMakeLists.txt').open('a') as f:
+            f.write('add_test(NAME aaa_new_test COMMAND aaa_new_test)\n')
+        self.assertEqual(coverage.registered(root)[0]['aaa_new_test'], frozenset({'tests/aaa_new_test'}))
+
+    def test_answers_count_only_through_a_bound_registered_test(self):
+        """A file of GB10 answers without a measured binding, or bound to a test that is not registered, gives no GB10 credit."""
+        rows = (ROOT / 'coverage/bindings.tsv').read_text().splitlines()
+        line = next(l for l in rows if l.startswith('tests/wmma/gb10.txt\t'))
+        for new in ('', 'tests/wmma/gb10.txt\twmma_of_nobody', 'tests/wmma/gb10.txt\t-', 'tests/wmma/gb10.txt\twmma_device,wmma_of_nobody'):
+            root = self.tree()
+            self.edit(root / 'coverage/bindings.tsv', line + '\n', new + '\n' if new else '')
+            self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [], new)
+            self.says(root, 'evidence.tsv is not')
+
+    def gb10_of(self, root, family, name):
+        return next(l.split('\t')[4] for l in coverage.measure(root, self.has)[0] if l.split('\t')[:2] == [family, name])
+
+    def test_bindings_of_another_tree(self):
+        """SIMT, 31 Dec: on a pull request whose bindings.tsv was measured on the merge with a newer main, 84 rows differ. The
+        cause is named: a line of bindings.tsv for a file that this tree lacks fails --check, which says so, until it is gone."""
+        root = self.tree()
+        with (root / 'coverage/bindings.tsv').open('a') as f:
+            f.write('tests/runtime_api/gb10_golden_of_a_newer_main.txt\truntime_driver_gb10_parity\n')
+        self.says(root, 'bindings.tsv names 1 files that this tree does not have, first tests/runtime_api/gb10_golden_of_a_newer_main.txt')
+        self.assertEqual(len(coverage.check(root, self.has)), 1)   # the counts themselves are those of this tree
+        self.edit(root / 'coverage/bindings.tsv', 'tests/runtime_api/gb10_golden_of_a_newer_main.txt\truntime_driver_gb10_parity\n', '')
+        self.assertEqual(coverage.check(root, self.has), [])
+        root = self.tree()
+        self.edit(root / 'coverage/bindings.tsv', 'tests/wmma/gb10.txt\t', 'tests/wmma/gb10\t')
+        self.says(root, 'first tests/wmma/gb10:')
+
+    def test_the_same_on_any_machine(self):
+        """What --write gives does not hang on the order of a hash, the language, the folder it is started from or the place of
+        the temporary files."""
+        root = self.tree()
+        tool = ROOT / 'tools/coverage.py'
+        outs = []
+        for seed, lang, cwd in (('0', 'C', root), ('1', 'C.UTF-8', '/'), ('random', 'POSIX', ROOT / 'tests')):
+            with tempfile.TemporaryDirectory() as tmp:
+                env = {**os.environ, 'PYTHONHASHSEED': seed, 'LC_ALL': lang, 'LANG': lang, 'TMPDIR': tmp}
+                subprocess.run([sys.executable, '-IB', str(tool), '--write', '--root', str(root)], cwd=cwd, env=env, check=True, capture_output=True)
+            outs.append([(root / f).read_bytes() for f in ('README.md', 'coverage/evidence.tsv')])
+        self.assertEqual(outs[0], outs[1])
+        self.assertEqual(outs[0], outs[2])
+        self.assertEqual(outs[0], [(ROOT / f).read_bytes() for f in ('README.md', 'coverage/evidence.tsv')])
+
+    def test_answers_read_from_another_folder(self):
+        """tests/ended_lanes/check.py reads tests/partial_votes/golden.txt, which has the GB10's digest of __uni_sync: through the
+        measured binding it counts. Not if the test no longer names that folder, nor if the line of bindings.tsv is '-'."""
+        line = next(l for l in (ROOT / 'coverage/bindings.tsv').read_text().splitlines() if l.startswith('tests/partial_votes/golden.txt\t'))
+        self.assertIn('ended_lanes_installed', line)
+        root = self.tree('ended_lanes')
+        self.assertEqual(self.gb10_of(root, 'simt', '__uni_sync'), 'tests/partial_votes')
+        self.edit(root / 'tests/ended_lanes/check.py', '"votes": "partial_votes"', '"votes": "partial_" + "votes"')
+        self.assertEqual(self.gb10_of(root, 'simt', '__uni_sync'), '-')
+        root = self.tree()
+        self.edit(root / 'coverage/bindings.tsv', line + '\n', 'tests/partial_votes/golden.txt\t-\n')
+        self.assertEqual(self.gb10_of(root, 'simt', '__uni_sync'), '-')
+
+    def test_the_bytes_of_a_gb10_in_xz(self):
+        """The four stores with a cache hint count through the GB10's bytes of tests/cache_hints/guards, an .xz: bound, and only so.
+        coverage_bindings changes every byte that an .xz holds and keeps it an .xz; it changes nothing that is not one."""
+        self.assertEqual(self.gb10_of(self.tree(), 'simt', '__stcg'), 'tests/cache_hints')
+        root = self.tree()
+        rows = (root / 'coverage/bindings.tsv').read_text()
+        line = next(l for l in rows.splitlines() if l.startswith('tests/cache_hints/guards/gb10-words.xz\t'))
+        self.edit(root / 'coverage/bindings.tsv', line + '\n', 'tests/cache_hints/guards/gb10-words.xz\t-\n')
+        self.assertEqual(self.gb10_of(root, 'simt', '__stcg'), '-')
+        data = (ROOT / 'tests/cache_hints/guards/gb10-words.xz').read_bytes()
+        import lzma
+        inner, other = lzma.decompress(data), lzma.decompress(coverage_bindings.changed(data, 'gb10-words.xz'))
+        self.assertEqual(len(inner), len(other))
+        self.assertTrue(all(a != b for a, b in zip(inner, other)))
+        self.assertIsNone(coverage_bindings.changed(b'not an xz', 'gb10.xz'))
+        self.assertIsNone(coverage_bindings.changed(lzma.compress(b''), 'gb10.xz'))
+        raw = (ROOT / 'tests/cooperative_groups/grid_sync/gb10.bin').read_bytes()   # raw bytes of a GB10: each one other, as many
+        other = coverage_bindings.changed(raw, 'tests/cooperative_groups/grid_sync/gb10.bin')
+        self.assertEqual(len(raw), len(other))
+        self.assertTrue(all(a != b for a, b in zip(raw, other)))
+        self.assertIsNone(coverage_bindings.changed(b'', 'gb10.bin'))
+
+    def test_code_is_not_answers(self):
+        """A claim with state gb10 whose answers are the code of its test is refused: changing a digit of code breaks any test, so
+        its binding proves no comparison. The loads with a cache hint are tested, not equal to a GB10, until a file of answers has them."""
+        root = self.tree()
+        self.edit(root / 'coverage/claims/cache_hints.txt', 'state: tested\n', 'state: gb10\nanswers: check.cpp\n')
+        with (root / 'coverage/bindings.tsv').open('a') as f:
+            f.write('tests/cache_hints/check.cpp\tcache_hints_permissive\n')
+        self.says(root, 'check.cpp is code, not answers of a GB10')
+        self.assertEqual(self.gb10_of(self.tree(), 'simt', '__ldcg'), '-')
+        self.assertNotEqual(next(l for l in coverage.measure(self.tree(), self.has)[0] if l.split('\t')[1] == '__ldcg').split('\t')[3], '-')
+
+    def test_cooperative_groups_from_bytes_of_a_gb10(self):
+        """The members of cluster_group and grid_group count through the .bin of their GB10 tests, bound; without the line they do not."""
+        root = self.tree()
+        self.assertEqual(self.gb10_of(root, 'groups', 'grid_group: sync'), 'tests/cooperative_groups')
+        line = next(l for l in (root / 'coverage/bindings.tsv').read_text().splitlines() if l.startswith('tests/cooperative_groups/grid_sync/gb10.bin\t'))
+        self.edit(root / 'coverage/bindings.tsv', line + '\n', '')
+        self.assertEqual(self.gb10_of(root, 'groups', 'grid_group: sync'), '-')
+
+    def test_a_removed_comparator_gives_no_credit(self):
+        """Supervisor control (a), 1 Jan: the CTest name and gb10.txt stay, the comparison is taken out of check.py. The measured
+        binding no longer matches what the comparison depends on, so the 185 declarations lose their GB10 credit, with no stale
+        credit inherited; the same tree measured again would bind nothing. A change in another fixture's folder keeps it."""
+        root = self.tree('wmma', 'atomics_128')
+        self.assertEqual(len(self.gb10_rows(root, 'tests/wmma')), 185)
+        (root / 'tests/atomics_128/README.md').write_text('another text\n')
+        self.assertEqual(len(self.gb10_rows(root, 'tests/wmma')), 185)
+        check = root / 'tests/wmma/check.py'
+        self.assertIn('gb10', check.read_text())
+        self.edit(check, '    program, part = sys.argv[1:3]',
+                  '    sys.exit(0)  # bypass the actual comparison dispatch\n    program, part = sys.argv[1:3]')
+        self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
+        self.says(root, 'evidence.tsv is not')
+        stale = []
+        coverage.bindings(root, coverage.registered(root)[0], coverage.reads(root, coverage.registered(root)[0]), stale)
+        self.assertIn('tests/wmma/gb10.txt', stale)
+
+    def test_a_line_without_digest_gives_no_credit(self):
+        root = self.tree()
+        rows = (root / 'coverage/bindings.tsv').read_text().splitlines()
+        line = next(l for l in rows if l.startswith('tests/wmma/gb10.txt\t'))
+        self.edit(root / 'coverage/bindings.tsv', line + '\n', '\t'.join(line.split('\t')[:2]) + '\n')
+        self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
+        root = self.tree()
+        self.edit(root / 'coverage/bindings.tsv', line + '\n', line[:-1] + ('0' if line[-1] != '0' else '1') + '\n')
+        self.assertEqual(self.gb10_rows(root, 'tests/wmma'), [])
+
+    def test_only_a_mismatch_binds(self):
+        """Supervisor control (b), 1 Jan: a measured binding needs a test that runs to its end and fails when the answers change.
+        A toy tree, configured and measured by coverage_bindings.py for real: the same comparison ends with a mismatch (binds),
+        a timeout, a skip, a crash by a signal, a missing program, or no result (exit 0 without comparing). Only the first binds."""
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d, 'toy'); (root / 'coverage/claims').mkdir(parents=True); (root / 'tests').mkdir()
+            modes = {'mismatch': 'printf "GB10 mismatch: expected=%s observed=%s\\n" "$expected" "$observed"; exit 1',
+                     'unrelated': 'echo setup failed; exit 1',
+                     'equal': 'echo "GB10 mismatch: expected=42 observed=42"; exit 1', 'timeout': 'sleep 30', 'skip': 'exit 77', 'crash': 'kill -SEGV $$', 'missing': 'exec /nonexistent/program', 'noresult': 'exit 0'}
+            cm = ['cmake_minimum_required(VERSION 3.20)', 'project(toy NONE)', 'option(CUDA_EMULATOR_FIXTURES "" OFF)', 'enable_testing()']
+            for m, act in modes.items():
+                f = root / 'tests' / m; f.mkdir()
+                (f / 'gb10.txt').write_text('answer 0123456789abcdef\n')
+                (f / 'check.sh').write_text(f'#!/bin/sh\nexpected="$(cat "$1")"\nexpected="${{expected#answer }}"\n'
+                                            f'observed=0123456789abcdef\n[ "$expected" = "$observed" ] && exit 0\n{act}\n')
+                cm.append(f'add_test(NAME toy_{m} COMMAND sh "${{CMAKE_CURRENT_SOURCE_DIR}}/tests/{m}/check.sh" "${{CMAKE_CURRENT_SOURCE_DIR}}/tests/{m}/gb10.txt")')
+            cm.append('set_tests_properties(toy_timeout PROPERTIES TIMEOUT 2)')
+            cm.append('set_tests_properties(toy_skip PROPERTIES SKIP_RETURN_CODE 77)')
+            (root / 'CMakeLists.txt').write_text('\n'.join(cm) + '\n')
+            build = Path(d, 'build')
+            subprocess.run(['cmake', '-S', str(root), '-B', str(build), '-DCUDA_EMULATOR_FIXTURES=ON'], check=True, capture_output=True)
+            subprocess.run([sys.executable, '-B', str(ROOT / 'tools/coverage_bindings.py'), str(build), '--root', str(root), '--jobs', '2'], check=True, capture_output=True)
+            rows = {r: (n, dg) for r, n, dg in coverage.binding_rows(root)}
+            self.assertEqual({r: n for r, (n, _) in rows.items()}, {'tests/mismatch/gb10.txt': 'toy_mismatch', **{f'tests/{m}/gb10.txt': '-' for m in modes if m != 'mismatch'}})
+            self.assertEqual(rows['tests/mismatch/gb10.txt'][1], coverage.binding_digest(root, 'tests/mismatch/gb10.txt', ['toy_mismatch']))
+            self.assertEqual(coverage.bindings(root, coverage.registered(root)[0]), {'tests/mismatch/gb10.txt': ['toy_mismatch']})
+            chk = root / 'tests/mismatch/check.sh'   # (a) on the toy too: the comparator changed, the credit is gone
+            chk.write_text(chk.read_text().replace('observed=0123456789abcdef', 'observed="$expected"'))
+            self.assertEqual(coverage.bindings(root, coverage.registered(root)[0]), {})
+
+    def test_a_change_without_coverage(self):
+        root = self.tree()
+        self.edit(root / 'README.md', '## License', 'Another sentence.\n\n## License')
+        self.edit(root / 'CMakeLists.txt', 'project(', '# aaa_new_test\nproject(')
+        new = root / 'tests/aaa_new_test'  # it uses what other tests already hold, and stands before them
+        new.mkdir()
+        (new / 'check.cpp').write_text('int main() { return __popc(3) + cudaFree(0); }\n')
+        with (root / 'CMakeLists.txt').open('a') as f:
+            f.write('add_executable(aaa_new_test tests/aaa_new_test/check.cpp)\n')
+        self.assertEqual(coverage.check(root, self.has), [])
+
+    def test_two_changes_at_once(self):
+        """Two branches bring one function each and both write the table. Neither side is right after the merge."""
+        a, b = self.picked()
+        root = self.tree()
+        git = lambda *c, ok=True: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', *c], cwd=root, check=ok, capture_output=True, text=True)
+        rest = self.without(a, b)
+        coverage.write(root, rest)
+        git('init', '-q', '-b', 'main')
+        git('add', 'README.md', 'CMakeLists.txt', 'coverage')
+        git('commit', '-q', '-m', 'base')
+        for branch, name in (('one', a), ('two', b)):
+            git('checkout', '-q', '-b', branch, 'main')
+            coverage.write(root, self.without({a: b, b: a}[name]))
+            git('commit', '-q', '-a', '-m', branch)
+        git('checkout', '-q', 'main')
+        git('merge', '-q', '--squash', 'one')
+        git('commit', '-q', '-m', 'one is in main')
+        git('checkout', '-q', 'two')
+        self.assertNotEqual(git('merge', '--no-edit', 'main', ok=False).returncode, 0)
+        self.assertIn('README.md', git('diff', '--name-only', '--diff-filter=U').stdout)
+        self.says(root, 'README.md')
+        for side in ('--ours', '--theirs'):
+            git('checkout', side, '--', 'README.md')
+            self.says(root, 'table of README.md is not')
+        git('checkout', '-m', '--', 'README.md')  # the conflict again
+        self.assertIn('<<<<<<<', (root / 'README.md').read_text())
+        coverage.write(root, self.has)
+        self.assertEqual(coverage.check(root, self.has), [])
+        self.assertEqual((root / 'README.md').read_bytes(), (ROOT / 'README.md').read_bytes())
+
+
+class InventoryNvcc(unittest.TestCase):
+    """coverage_inventory.py --nvcc: a failed run of nvcc must never write the inventory (review 5108263970)."""
+    def setUp(self):
+        import coverage_inventory as ci
+        self.ci, d = ci, tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.root, self.cuda = Path(d.name, 'root'), Path(d.name, 'cuda')
+        shutil.copytree(ROOT / 'coverage', self.root / 'coverage')
+        (self.cuda / 'bin').mkdir(parents=True); (self.cuda / 'include').mkdir()
+        (self.cuda / 'version.json').write_text(json.dumps({'cuda': {'version': '13.5.1'}, 'cuda_nvcc': {'version': '13.5.1'}}))
+        self.files = [self.root / 'coverage' / f for f in ('inventory.tsv', 'libcudacxx.tsv', 'toolkit.json')]
+        self.before = [f.read_bytes() for f in self.files]
+        class Headers:
+            def __init__(self, path): self.read = {}
+            def bytes(self, f): return b''
+        for name, value in (('Headers', Headers), ('KEPT_HEADERS', []), ('vectors', lambda h, rows, d: None), ('libcudacxx', lambda h, root: [])):
+            p = mock.patch.object(ci, name, value); p.start(); self.addCleanup(p.stop)
+        for name in ('host', 'functions', 'templates', 'classes', 'matrices', 'mathematics'):
+            p = mock.patch.object(ci, name, lambda h, rows: None); p.start(); self.addCleanup(p.stop)
+
+    def run_main(self, *args):
+        with mock.patch.object(sys, 'argv', ['coverage_inventory.py', str(self.cuda), '--root', str(self.root), *args]), redirect_stdout(io.StringIO()) as out:
+            code = self.ci.main()
+        return code, out.getvalue()
+
+    def nvcc(self, script):
+        f = self.cuda / 'bin/nvcc'; f.write_text('#!/bin/sh\n' + script); f.chmod(0o755)
+
+    def test_a_fatal_exit_without_parsed_errors_fails_and_writes_nothing(self):
+        self.nvcc('echo "nvcc fatal   : Unsupported gpu architecture \'compute_121a\'" >&2; exit 1\n')
+        code, out = self.run_main('--nvcc')
+        self.assertEqual(code, 1); self.assertIn('Unsupported gpu architecture', out)
+        self.assertEqual([f.read_bytes() for f in self.files], self.before)
+
+    def test_a_header_error_outside_the_probes_fails_and_writes_nothing(self):
+        self.nvcc('echo "/usr/local/cuda/include/crt/host_config.h(12): error: unsupported compiler" >&2; exit 2\n')
+        code, out = self.run_main('--nvcc')
+        self.assertEqual(code, 1); self.assertEqual([f.read_bytes() for f in self.files], self.before)
+
+    def test_control_a_clean_run_writes(self):
+        self.nvcc('exit 0\n')
+        code, out = self.run_main('--nvcc')
+        self.assertIsNone(code); self.assertIn('exit 0, 0 errors', out)
+        self.assertNotEqual(self.files[2].read_bytes(), self.before[2])   # toolkit.json written again from the fake toolkit
 
 
 class Manifest(unittest.TestCase):

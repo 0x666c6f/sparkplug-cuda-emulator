@@ -1,0 +1,9 @@
+# tests/cache_hints/guards: each of the four stores alone between guards, 19 vectors, 32 lanes, in four orders of the lanes; the bytes are those of a GB10 (gb10-words.xz, 156,160 bytes), and three wrong stores in the installed header are refused
+fixture: tests/cache_hints
+family: simt
+state: gb10
+answers: guards/gb10-words.xz
+__stcg
+__stcs
+__stwb
+__stwt

@@ -39,7 +39,11 @@ def main(executable, capture, control_capture):
     ):
         mismatches = differences(raw, expected)
         if mismatches:
-            raise ValueError(f"{name}: {mismatches}")
+            _, _, observed, wanted = mismatches[0]
+            raise ValueError(
+                f"cg_sparse_async_atomic_store_gb10: {name}: {mismatches}\n"
+                f"GB10 mismatch: expected={wanted:#010x} observed={observed:#010x}"
+            )
     print(f"GB10: both {len(hardware)}-byte captures match the frozen results")
 
     for order in ORDERS:
@@ -47,7 +51,12 @@ def main(executable, capture, control_capture):
         normal = subprocess.check_output([executable], env=env, timeout=30)
         mismatches = differences(normal, EXPECTED)
         if mismatches or normal != hardware:
-            raise ValueError(f"{order}: {mismatches}")
+            detail = f"{order}: {mismatches}"
+            if mismatches:
+                _, _, observed, wanted = mismatches[0]
+                detail = (f"cg_sparse_async_atomic_store_gb10: {detail}\n"
+                          f"GB10 mismatch: expected={wanted:#010x} observed={observed:#010x}")
+            raise ValueError(detail)
         faulty = subprocess.check_output([executable, "wrong-destination"], env=env, timeout=30)
         if faulty != hardware_control or differences(faulty, WRONG_DESTINATION):
             raise ValueError(f"{order}: wrong-destination control changed unexpected words")

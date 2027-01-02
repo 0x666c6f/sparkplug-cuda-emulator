@@ -15,13 +15,17 @@ def expected():
     return b"".join(ROW.pack(0x1234b000 + i, 528, 535, 0xabcd0000 + i) for i in range(4))
 
 
-def compare(raw, want):
+def compare(raw, want, *, report_mismatch=True):
     if len(raw) != len(want):
         raise ValueError(f"{len(raw)} bytes, expected {len(want)}")
     for block, (actual, expected_row) in enumerate(zip(ROW.iter_unpack(raw), ROW.iter_unpack(want))):
         for field, a, b in zip(FIELDS, actual, expected_row):
             if a != b:
-                raise ValueError(f"block {block} {field}: {a} != {b}")
+                detail = f"block {block} {field}: {a} != {b}"
+                if report_mismatch:
+                    detail = (f"cg_async_reduce_gb10: {detail}\n"
+                              f"GB10 mismatch: expected={b:#010x} observed={a:#010x}")
+                raise ValueError(detail)
 
 
 def main(executable, capture=None):
@@ -41,7 +45,7 @@ def main(executable, capture=None):
         faulty = subprocess.check_output([executable, "miss-update"], env=env, timeout=30)
         compare(faulty, missed)
         try:
-            compare(faulty, golden)
+            compare(faulty, golden, report_mismatch=False)
         except ValueError as exc:
             print(f"{order}: all {len(golden)} bytes matched; missed update rejected at {exc}")
         else:

@@ -53,6 +53,54 @@ inline void store(uint64_t addr, In value) {
   __atomic_store(ptr, &bits_val, static_cast<int>(Ord));
 }
 
+/* Vectors (ld/st .v2, .v4, .v8 with an order): N elements, each an access of the order, at an address that is a multiple of the whole
+ * vector and, in shared memory, inside this block's. */
+template <class T, unsigned N>
+struct Vec {
+  T v[N];
+};
+
+template <class Raw, unsigned N, bool Shared>
+inline Raw* resolve_vec(uint64_t addr) {
+  running_lane();
+  constexpr size_t bytes = sizeof(Raw) * N;
+  void* ptr = nullptr;
+  if constexpr (Shared) {
+    ptr = from_shared(addr);
+    if (!ptr) stop("mem_order: invalid shared address");
+    check_shared(ptr, bytes, bytes, "mem_order: a vector outside shared memory or not aligned");
+  } else {
+    if (!addr) stop("mem_order: null global pointer");
+    ptr = reinterpret_cast<void*>(uintptr_t(addr));
+    if (in_block(ptr)) stop("mem_order: global access inside shared memory");
+    if (uintptr_t(ptr) % bytes != 0) stop("mem_order: misaligned vector");
+  }
+  return static_cast<Raw*>(ptr);
+}
+
+template <class Out, class Raw, unsigned N, bool Shared, Order Ord>
+inline Vec<Out, N> load_vec(uint64_t addr) {
+  static_assert(sizeof(Out) == sizeof(Raw), "load carrier width mismatch");
+  Raw* ptr = resolve_vec<Raw, N, Shared>(addr);
+  Vec<Out, N> out{};
+  for (unsigned i = 0; i < N; ++i) {
+    Raw bits_val = 0;
+    __atomic_load(ptr + i, &bits_val, static_cast<int>(Ord));
+    out.v[i] = ::emu::bits<Out>(bits_val);
+  }
+  return out;
+}
+
+template <class Raw, unsigned N, bool Shared, Order Ord, class In>
+inline void store_vec(uint64_t addr, const In (&values)[N]) {
+  static_assert(sizeof(In) == sizeof(Raw), "store carrier width mismatch");
+  Raw* ptr = resolve_vec<Raw, N, Shared>(addr);
+  for (unsigned i = 0; i < N; ++i) {
+    Raw bits_val = ::emu::bits<Raw>(values[i]);
+    __atomic_store(ptr + i, &bits_val, static_cast<int>(Ord));
+  }
+}
+
 }  // namespace emu::ptx::memorder
 
 #endif

@@ -1784,6 +1784,31 @@ def mem_order_forms():
 MEM_ORDER = mem_order_forms()
 
 
+def mem_order_vector_forms():
+    """The 704 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 memory-ordered ld/st vectors of 32- and 64-bit elements, at cta, cluster, gpu and
+    sys scope: .v2 of b32, u32, s32, f32, b64, u64, s64 and f64 and .v4 of the 32-bit ones in global, shared and shared::cta memory, and the
+    256-bit .v4 of the 64-bit ones and .v8 of the 32-bit ones in global memory only (ptxas refuses them in shared memory). Each element is an
+    access of the order; .cluster orders as .gpu does here."""
+    table = {}
+    types = [('b32', 'r', '::uint32_t'), ('u32', 'r', '::uint32_t'), ('s32', 'r', '::uint32_t'), ('f32', 'f', '::uint32_t'),
+             ('b64', 'l', '::uint64_t'), ('u64', 'l', '::uint64_t'), ('s64', 'l', '::uint64_t'), ('f64', 'd', '::uint64_t')]
+    for dirm, sems in [('ld', [('relaxed', '::emu::ptx::memorder::Order::Relaxed'), ('acquire', '::emu::ptx::memorder::Order::Acquire')]),
+                       ('st', [('relaxed', '::emu::ptx::memorder::Order::Relaxed'), ('release', '::emu::ptx::memorder::Order::Release')])]:
+        for sem, order in sems:
+            for scope in ('cta', 'cluster', 'gpu', 'sys'):
+                for sp in ('global', 'shared', 'shared::cta'):
+                    for t, k, raw in types:
+                        bits = 32 if raw == '::uint32_t' else 64
+                        for n in (2, 4, 8):
+                            if n * bits > 128 and (sp != 'global' or n * bits > 256):
+                                continue
+                            table[f'{dirm}.{sem}.{scope}.{sp}.v{n}.{t}'] = (dirm == 'ld', n, k, raw, sp != 'global', order)
+    return table
+
+
+MEM_ORDER_VEC = mem_order_vector_forms()
+
+
 def shared_ldst_forms():
     """All 312 ptxas sm_121a-accepted PTX ISA 9.5 Section 9.7.8 plain and .volatile shared ld/st forms."""
     table = {}
@@ -3877,6 +3902,21 @@ class Program:
                 self.write(args[0], vk, f'{ns}load<{TYPES[vk]}, {raw}, {str(shared).lower()}, {order}>({addr_expr})')
             else:
                 self.code.append(f'{ns}store<{TYPES[vk]}, {raw}, {str(shared).lower()}, {order}>({addr_expr}, {self.read(args[1], vk)});')
+        elif op in MEM_ORDER_VEC:
+            is_load, n, vk, raw, shared, order = MEM_ORDER_VEC[op]
+            require(len(args) == 2, 'expected a register vector and an address for a memory-ordered vector ld/st')
+            value, addr_tok = args if is_load else args[::-1]
+            require(addr_tok.startswith('[') and addr_tok.endswith(']'), 'expected bracketed address')
+            inner = addr_tok[1:-1].strip()
+            ak = self.regs[inner].kind if inner in self.regs else ''
+            require(ak in (('r', 'l') if shared else ('l',)), 'invalid address register kind')
+            addr_expr = self.read(inner, ak)
+            ns = '::emu::ptx::memorder::'
+            if is_load:
+                self.result(value, vk, n, f'{ns}load_vec<{TYPES[vk]}, {raw}, {n}, {str(shared).lower()}, {order}>({addr_expr})')
+            else:
+                values = ', '.join(self.read(x, vk) for x in self.vector(value, n))
+                self.code.append(f'{{ const {TYPES[vk]} v[{n}] = {{{values}}}; {ns}store_vec<{raw}, {n}, {str(shared).lower()}, {order}>({addr_expr}, v); }}')
         elif op in SHARED_LDST:
             self.shared_ldst(args)
         elif op in CLUSTER_SHARED:

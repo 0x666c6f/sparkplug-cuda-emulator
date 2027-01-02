@@ -124,7 +124,7 @@ def names(ptxas):
             takes = {name for name, yes in zip(lines, pool.map(ask, lines.items())) if yes}
     tables = forms.inline_ptx
     plain = {x for x in takes if re.fullmatch(r'(atom|red)\.[a-z]+\.[a-z0-9]+', x)}
-    rest = takes - plain - set(tables.ATOM128) - set(tables.FLOAT_ADDS)
+    rest = takes - plain - set(tables.ATOM128) - set(tables.FLOAT_ADDS) - set(tables.FLOAT_ADD_ORDERS)
     assert rest == set(tables.GENERIC), (sorted(rest ^ set(tables.GENERIC))[:20])
     print(f'ptxas takes {len(takes)} of {len(lines)} names. {len(rest)} are here, and {len(plain)} are atomics without an order and a scope')
 

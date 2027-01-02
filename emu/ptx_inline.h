@@ -1574,8 +1574,11 @@ inline auto atomic_sum(uint32_t a, uint32_t b, bool flush) {
   }
 }
 
-template <AtomicSpace Space, unsigned Scope, AddKind Kind, bool NoFtz, unsigned N, class Reg>
+// Order is that of the .sem (GCC's __ATOMIC_ numbers: relaxed, acquire, release or acq_rel): a release fence before the first
+// component, an acquire fence after the last.
+template <AtomicSpace Space, unsigned Scope, AddKind Kind, bool NoFtz, unsigned N, class Reg, int Order = __ATOMIC_RELAXED>
 static inline Vector<Reg, N> add_components(const char* opcode, uint64_t addr, Vector<Reg, N> input) {
+  static_assert(Order == __ATOMIC_RELAXED || Order == __ATOMIC_ACQUIRE || Order == __ATOMIC_RELEASE || Order == __ATOMIC_ACQ_REL);
   using T = std::conditional_t<Kind == AddKind::f32, uint32_t, uint16_t>;
   constexpr unsigned bytes = sizeof(Reg) * N;
   static_assert(Kind == AddKind::f32 || NoFtz);
@@ -1593,7 +1596,9 @@ static inline Vector<Reg, N> add_components(const char* opcode, uint64_t addr, V
   if (!addr || addr % bytes || bytes - 1 > UINT64_MAX - addr) reject("unaligned or invalid address");
   if (!Region::can_access(addr, bytes, true)) reject("address binding");
   if (touches(addr, bytes, B.weights, B.weight_bytes)) reject("read-only weights");
-  const bool in_block = touches(addr, bytes, B.sm, B.sm_cap);
+  // The block's shared memory: the region of the launch, or a `__shared__` variable with a size of its own.
+  const bool in_region = touches(addr, bytes, B.sm, B.sm_cap);
+  const bool in_block = in_region || in_variables(reinterpret_cast<const void*>(addr), bytes);
   if (in_local(reinterpret_cast<const void*>(addr))) reject("local memory");
 #ifdef CUDA_EMU_CLUSTER_H
   if (!in_block && cluster_shared(reinterpret_cast<const void*>(addr), false))
@@ -1601,13 +1606,14 @@ static inline Vector<Reg, N> add_components(const char* opcode, uint64_t addr, V
 #endif
   if (in_block) {
     if (Space == AtomicSpace::global || N > 1) reject("needs global memory");
-    if (B.sm_size < bytes || addr - uintptr_t(B.sm) > B.sm_size - bytes)
+    if (in_region && (B.sm_size < bytes || addr - uintptr_t(B.sm) > B.sm_size - bytes))
       reject("outside the launch shared region");
   }
   // Resolve the complete range before the first update. In particular a
   // vector cannot have a writable first element and a read-only last one.
   constexpr auto scope = Scope == 0 ? atomics::BLOCK : Scope == 1 ? atomics::DEVICE : atomics::SYSTEM;
   Vector<Reg, N> result;
+  if constexpr (Order == __ATOMIC_RELEASE || Order == __ATOMIC_ACQ_REL) __atomic_thread_fence(__ATOMIC_RELEASE);
   for (unsigned i = 0; i < bytes; i += sizeof(T)) {
     T arg;
     memcpy(&arg, reinterpret_cast<const uint8_t*>(input.v) + i, sizeof(T));
@@ -1615,6 +1621,7 @@ static inline Vector<Reg, N> add_components(const char* opcode, uint64_t addr, V
     const T old = atomics::update<scope>(opcode, reinterpret_cast<T*>(addr + i), next);
     memcpy(reinterpret_cast<uint8_t*>(result.v) + i, &old, sizeof(T));
   }
+  if constexpr (Order == __ATOMIC_ACQUIRE || Order == __ATOMIC_ACQ_REL) __atomic_thread_fence(__ATOMIC_ACQUIRE);
   return result;
 #else
   (void)addr;

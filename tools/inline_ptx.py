@@ -570,6 +570,32 @@ for mod, relu in (('', 'false'), ('.relu', 'true')):
 FLOAT_ADDS = dict(floating_forms())
 
 
+def floating_order_forms():
+    """The ptxas sm_121a-accepted spellings of the FP16, BF16 and f32-vector atom/red .add that floating_forms() has not: every
+    .sem (none, .relaxed, .acquire, .release, .acq_rel; red takes no .acquire and no .acq_rel) with every scope (none, .cta, .cluster,
+    .gpu, .sys) in generic, global, shared and shared::cta memory (the f32 vectors in generic and global only). No .sem is .relaxed
+    and no scope is .gpu; .cluster orders as .gpu does here. The last field is the order of the update (GCC's __ATOMIC_ numbers)."""
+    sems = (('', 0), ('.relaxed', 0), ('.acquire', 2), ('.release', 3), ('.acq_rel', 4))
+    scopes = (('', 1), ('.cta', 0), ('.cluster', 1), ('.gpu', 1), ('.sys', 2))
+    spaces = (('', 'generic'), ('.global', 'global'), ('.shared', 'shared'), ('.shared::cta', 'shared'))
+    datas = (('.noftz.f16', 1, 'f16', 'h', True), ('.noftz.bf16', 1, 'bf16', 'h', True), ('.noftz.f16x2', 1, 'f16x2', 'r', True),
+             ('.noftz.bf16x2', 1, 'bf16x2', 'r', True), ('.v2.f32', 2, 'f32', 'r', False), ('.v4.f32', 4, 'f32', 'r', False))
+    for op in ('atom', 'red'):
+        for sem, order in sems:
+            if op == 'red' and order in (2, 4):
+                continue
+            for scope, level in scopes:
+                for space, mode in spaces:
+                    for tail, n, field, kind, noftz in datas:
+                        name = f'{op}{sem}{scope}{space}.add{tail}'
+                        if (n > 1 and mode == 'shared') or name in FLOAT_ADDS:
+                            continue
+                        yield name, (mode, level, n, field, kind, noftz, order)
+
+
+FLOAT_ADD_ORDERS = dict(floating_order_forms())
+
+
 # Scalar FP16/BF16 to FP32 widening and its measured modifiers.
 for source, bf in (('f16', 'false'), ('bf16', 'true')):
     for ftz, f in (('', 'false'), ('.ftz', 'true')):
@@ -688,7 +714,7 @@ for _packed_op, _width in (('add', 8), ('add', 16), ('sub', 8)):
                    f'{str(_signedness == "s").lower()}, {str(_packed_op == "sub").lower()}>')
 
 
-GENERIC = {name: how for name, how in generic_forms() if name not in ATOM128 and name not in FLOAT_ADDS}
+GENERIC = {name: how for name, how in generic_forms() if name not in ATOM128 and name not in FLOAT_ADDS and name not in FLOAT_ADD_ORDERS}
 
 # Eviction priorities, an L2 cache policy and prefetch sizes on global loads and stores. They change where
 # a GB10 keeps the line, not the bytes, so a spelling that ptxas 13.5 takes for sm_121a is lowered as the
@@ -2469,7 +2495,7 @@ class Program:
             self.write(args[0], kind, call)
 
     def add_components(self, args):
-        space, level, n, field, kind, noftz = FLOAT_ADDS[self.op]
+        space, level, n, field, kind, noftz, order = FLOAT_ADDS[self.op] + (0,) if self.op in FLOAT_ADDS else FLOAT_ADD_ORDERS[self.op]
         reduction = self.op.startswith('red.')
         require(len(args) == (2 if reduction else 3), 'wrong operand count')
         ptr = self.address(args[-2], 'r' if space == 'shared' else 'l')
@@ -2480,7 +2506,7 @@ class Program:
         values = ', '.join(self.read(x, kind) for x in src)
         data = field.split('x')[0]
         fn = (f'::emu::ptx::add_components<::emu::ptx::AtomicSpace::{space}, {level}, '
-              f'::emu::ptx::AddKind::{data}, {str(noftz).lower()}, {n}, {TYPES[kind]}>')
+              f'::emu::ptx::AddKind::{data}, {str(noftz).lower()}, {n}, {TYPES[kind]}, {order}>')
         call = fn + '("' + self.op + '", ' + ptr + ', {{' + values + '}})'
         if reduction:
             self.code.append(f'(void){call};')
@@ -3601,7 +3627,7 @@ class Program:
                 self.has_cc = True
         elif op in LOP3:
             self.truth(args)
-        elif op in FLOAT_ADDS:
+        elif op in FLOAT_ADDS or op in FLOAT_ADD_ORDERS:
             self.add_components(args)
         elif op in ATOM128:
             self.atomic(args)

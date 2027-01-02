@@ -1,4 +1,5 @@
-// capture.cu, aniso.cu and copies.cu on the emulator: the launch, which stands for <<<>>>.
+// capture.cu, aniso.cu and copies.cu on the emulator: the launch, which stands for <<<>>>. With TEXTURE_COPIES_BY_KIND, copies.cu takes the
+// side of the memory from `kind` (a control for tests/texture/check.py).
 #define CUDA_EMU_ENABLE_TEXTURES
 #include <cuda_runtime.h>
 
@@ -172,6 +173,14 @@ int main() {
 #elif defined(TEXTURE_LONG_FILTER)
 #include "long_filter.cu"
 #elif defined(TEXTURE_COPIES)
+#ifdef TEXTURE_COPIES_BY_KIND // a control: the side of the memory from `kind`, as before the runtime asked the pointer
+#include <cuda_runtime_api.h>
+#include "texture.h"
+static cudaError_t copy_by_kind(const cudaMemcpy3DParms* p) {
+  return p && (p->srcArray || p->dstArray) ? emu::copy_with_arrays(p) : cudaMemcpy3D(p);
+}
+#define cudaMemcpy3D copy_by_kind
+#endif
 #include "copies.cu"
 #else
 #include "capture.cu"

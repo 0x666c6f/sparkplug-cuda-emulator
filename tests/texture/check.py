@@ -46,7 +46,8 @@ STEPS = [0, 2, 4, 8]  # the step between levels, with a linear filter
 OFFSETS = [0, 2, 8]  # the same with a point filter and a bias, where only its rounding shows
 
 
-# Copies of the layers of a 1D array whose kind does not say on which side the memory is. A GB10 asks the pointer, the emulator the kind.
+# Copies of the layers of a 1D array whose kind does not say on which side the memory is. A GB10 asks the pointer, and so does the emulator:
+# texture_copies_by_kind, which goes by the kind, must differ in exactly these lines.
 OTHER_KIND = {f'1dlayered/2/{way}' for way in ('host-in/kind-other', 'host-out/kind-other', 'device-in/kind-default', 'device-in/kind-other',
                                                'device-out/kind-default', 'device-out/kind-other')}
 
@@ -177,7 +178,7 @@ def whole_lines(kind, lines):
 def main():
     kind = sys.argv[2] if len(sys.argv) > 2 else ''
     named = {'': 0, 'aniso': 2, 'views': 2, 'long_sides': None, 'side_limits': None}.get(kind, 1)
-    golden = VIEW_GRADIENTS if kind == 'view_gradients' else (Path(__file__).parent / (f'{kind}.txt' if kind else 'golden.txt')).read_text().split()
+    golden = VIEW_GRADIENTS if kind == 'view_gradients' else (Path(__file__).parent / (f'{kind.removesuffix("_by_kind")}.txt' if kind else 'golden.txt')).read_text().split()
     run = subprocess.run([sys.argv[1]], capture_output=True, text=True, timeout=300)
     if run.returncode:
         sys.exit(f'the program ended with {run.returncode}: {(run.stdout + run.stderr)[-500:]}')
@@ -208,15 +209,17 @@ def main():
         if rejected != {n for n, line in enumerate(lines) if '/1d' in line.split(' ')[1]}:
             sys.exit('other lines than those of tex1DGrad are left out')
         wrong -= rejected
-    elif kind == 'copies':
-        wrong -= {n for n, line in enumerate(lines) if line.split(' ')[1] in OTHER_KIND}
+    elif kind == 'copies_by_kind':
+        by_kind = {n for n, line in enumerate(lines) if line.split(' ')[1] in OTHER_KIND}
+        if wrong != by_kind or len(by_kind) != len(OTHER_KIND):
+            sys.exit(f'copies by kind differ in {len(wrong)} cases, {len(wrong & by_kind)} of them the {len(OTHER_KIND)} of another kind')
+        print(f'copies by kind differ in exactly the {len(OTHER_KIND)} cases of another kind')
+        return
     for n in sorted(wrong)[:20]:
         print('unlike the GB10:', lines[n])
     if wrong:
         sys.exit(f'{len(wrong)} of {len(golden)} cases differ')
-    if kind == 'copies':
-        print(f'{len(OTHER_KIND)} more are not compared: see README.md')
-    print(f'{len(golden) - len(rejected) - len(OTHER_KIND) * (kind == "copies")} cases like the GB10' + (f', and {len(rejected)} rejected or left out' if rejected else ''))
+    print(f'{len(golden) - len(rejected)} cases like the GB10' + (f', and {len(rejected)} rejected or left out' if rejected else ''))
 
 
 if __name__ == '__main__':

@@ -258,8 +258,9 @@ both directions. Its 3,116 lines in `copies.txt` have the error and a digest of 
 - The layers of a 1D array lie one pitch apart in memory of the device, whatever `ysize` says; the first is where `ysize` has it.
   In memory of the host they are `ysize` rows apart.
 
-A GB10 tells the two kinds of memory in the last rule apart by the pointer. The emulator goes by `kind`, so six lines are not compared: those
-with `cudaMemcpyDefault` for memory of the device, or with a `kind` that names the wrong side, and an `ysize` that is not 1.
+A GB10 tells the two kinds of memory in the last rule apart by the pointer, and so does the emulator (the runtime asks the pointer since #346),
+so all 3,116 lines are compared. `texture_copies_by_kind` goes by `kind` instead, and must differ in exactly six lines: those with
+`cudaMemcpyDefault` for memory of the device, or with a `kind` that names the wrong side, and an `ysize` that is not 1.
 
 ## Resource views
 

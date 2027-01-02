@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from check import OTHER_KIND, VIEW_GRADIENTS, differing
+from check import VIEW_GRADIENTS, differing
 
 ROOT = Path(__file__).resolve().parents[2]
 FAULTS = [
@@ -209,8 +209,6 @@ def main():
             if run.returncode or len(lines) != len(golden[which]):
                 return f'{name}: the program stops', k >= 0
             rejected = {n for n, line in enumerate(lines) if line.endswith(' rejected')}
-            if which == 2:
-                rejected = {n for n, line in enumerate(lines) if line.split(' ')[1] in OTHER_KIND}
             if programs[which] in ('channels', 'level'):
                 lines = [f'{n} {line}' for n, line in enumerate(lines)]  # its lines have no numbers
             wrong = len(differing(lines, golden[which], {0: 0, 1: 2, 8: 2}.get(which, 1)) - rejected)

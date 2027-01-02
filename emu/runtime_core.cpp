@@ -16901,6 +16901,46 @@ CUresult CUDAAPI cuGraphExecKernelNodeSetParams_v2(CUgraphExec hGraphExec, CUgra
   return CUDA_SUCCESS;
 }
 
+static CUDA_KERNEL_NODE_PARAMS expand_kernel_node_params(const CUDA_KERNEL_NODE_PARAMS_v1& p) {
+  return {p.func, p.gridDimX, p.gridDimY, p.gridDimZ, p.blockDimX, p.blockDimY, p.blockDimZ,
+          p.sharedMemBytes, p.kernelParams, p.extra, nullptr, nullptr};
+}
+
+static CUresult CUDAAPI driver_graph_add_kernel_node_v1(CUgraphNode* node, CUgraph graph,
+                                                        const CUgraphNode* deps, size_t count,
+                                                        const CUDA_KERNEL_NODE_PARAMS_v1* params) {
+  if (!params) return cuGraphAddKernelNode_v2(node, graph, deps, count, nullptr);
+  const auto expanded = expand_kernel_node_params(*params);
+  return cuGraphAddKernelNode_v2(node, graph, deps, count, &expanded);
+}
+
+static CUresult CUDAAPI driver_graph_kernel_node_get_params_v1(CUgraphNode node,
+                                                               CUDA_KERNEL_NODE_PARAMS_v1* params) {
+  if (!params) return cuGraphKernelNodeGetParams_v2(node, nullptr);
+  CUDA_KERNEL_NODE_PARAMS expanded{};
+  const auto status = cuGraphKernelNodeGetParams_v2(node, &expanded);
+  if (status == CUDA_SUCCESS) {
+    *params = {expanded.func, expanded.gridDimX, expanded.gridDimY, expanded.gridDimZ,
+               expanded.blockDimX, expanded.blockDimY, expanded.blockDimZ,
+               expanded.sharedMemBytes, expanded.kernelParams, expanded.extra};
+  }
+  return status;
+}
+
+static CUresult CUDAAPI driver_graph_kernel_node_set_params_v1(CUgraphNode node,
+                                                               const CUDA_KERNEL_NODE_PARAMS_v1* params) {
+  if (!params) return cuGraphKernelNodeSetParams_v2(node, nullptr);
+  const auto expanded = expand_kernel_node_params(*params);
+  return cuGraphKernelNodeSetParams_v2(node, &expanded);
+}
+
+static CUresult CUDAAPI driver_graph_exec_kernel_node_set_params_v1(
+    CUgraphExec exec, CUgraphNode node, const CUDA_KERNEL_NODE_PARAMS_v1* params) {
+  if (!params) return cuGraphExecKernelNodeSetParams_v2(exec, node, nullptr);
+  const auto expanded = expand_kernel_node_params(*params);
+  return cuGraphExecKernelNodeSetParams_v2(exec, node, &expanded);
+}
+
 CUresult CUDAAPI cuGraphKernelNodeCopyAttributes(CUgraphNode dst, CUgraphNode src) {
   const CUresult ic = cu_check_init_only();
   if (ic != CUDA_SUCCESS) return ic;
@@ -17734,13 +17774,9 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
     {"cuOccupancyMaxPotentialClusterSize", 11080, reinterpret_cast<void*>(&cuOccupancyMaxPotentialClusterSize)},
     {"cuOccupancyMaxActiveClusters", 11080, reinterpret_cast<void*>(&cuOccupancyMaxActiveClusters)},
     {"cuGraphAddKernelNode", 10000, reinterpret_cast<void*>(&cuGraphAddKernelNode_v2)},
-    {"cuGraphAddKernelNode_v2", 12000, reinterpret_cast<void*>(&cuGraphAddKernelNode_v2)},
     {"cuGraphKernelNodeGetParams", 10000, reinterpret_cast<void*>(&cuGraphKernelNodeGetParams_v2)},
-    {"cuGraphKernelNodeGetParams_v2", 12000, reinterpret_cast<void*>(&cuGraphKernelNodeGetParams_v2)},
     {"cuGraphKernelNodeSetParams", 10000, reinterpret_cast<void*>(&cuGraphKernelNodeSetParams_v2)},
-    {"cuGraphKernelNodeSetParams_v2", 12000, reinterpret_cast<void*>(&cuGraphKernelNodeSetParams_v2)},
     {"cuGraphExecKernelNodeSetParams", 10010, reinterpret_cast<void*>(&cuGraphExecKernelNodeSetParams_v2)},
-    {"cuGraphExecKernelNodeSetParams_v2", 12000, reinterpret_cast<void*>(&cuGraphExecKernelNodeSetParams_v2)},
     {"cuGraphKernelNodeCopyAttributes", 11000, reinterpret_cast<void*>(&cuGraphKernelNodeCopyAttributes)},
     {"cuGraphKernelNodeGetAttribute", 11000, reinterpret_cast<void*>(&cuGraphKernelNodeGetAttribute)},
     {"cuGraphKernelNodeSetAttribute", 11000, reinterpret_cast<void*>(&cuGraphKernelNodeSetAttribute)},
@@ -17843,6 +17879,27 @@ CUresult CUDAAPI cuGetProcAddress_v2(const char* symbol, void** pfn, int cudaVer
         *pfn = nullptr;
         if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_VERSION_NOT_SUFFICIENT;
         return CUDA_SUCCESS;
+      }
+      if (cudaVersion < 12000) {
+        static const struct {
+          void* current;
+          void* legacy;
+        } legacy_kernel_node[] = {
+          {reinterpret_cast<void*>(&cuGraphAddKernelNode_v2),
+           reinterpret_cast<void*>(&driver_graph_add_kernel_node_v1)},
+          {reinterpret_cast<void*>(&cuGraphKernelNodeGetParams_v2),
+           reinterpret_cast<void*>(&driver_graph_kernel_node_get_params_v1)},
+          {reinterpret_cast<void*>(&cuGraphKernelNodeSetParams_v2),
+           reinterpret_cast<void*>(&driver_graph_kernel_node_set_params_v1)},
+          {reinterpret_cast<void*>(&cuGraphExecKernelNodeSetParams_v2),
+           reinterpret_cast<void*>(&driver_graph_exec_kernel_node_set_params_v1)},
+        };
+        for (const auto& entry : legacy_kernel_node) {
+          if (kTable[i].fn != entry.current) continue;
+          *pfn = entry.legacy;
+          if (symbolStatus) *symbolStatus = CU_GET_PROC_ADDRESS_SUCCESS;
+          return CUDA_SUCCESS;
+        }
       }
       *pfn = kTable[i].fn;
       if (cudaVersion < 12000 && *pfn == reinterpret_cast<void*>(&cuGraphExecUpdate_v2)) {

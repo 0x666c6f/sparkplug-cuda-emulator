@@ -1,0 +1,39 @@
+lookup cuGraphAddKernelNode 9999 0 2 0
+lookup cuGraphAddKernelNode 10000 0 0 1
+lookup cuGraphAddKernelNode 11999 0 0 1
+lookup cuGraphAddKernelNode 12000 0 0 1
+lookup cuGraphAddKernelNode 13000 0 0 1
+lookup cuGraphAddKernelNode_v2 13000 0 1 0
+identity cuGraphAddKernelNode 1 1 1
+lookup cuGraphKernelNodeGetParams 9999 0 2 0
+lookup cuGraphKernelNodeGetParams 10000 0 0 1
+lookup cuGraphKernelNodeGetParams 11999 0 0 1
+lookup cuGraphKernelNodeGetParams 12000 0 0 1
+lookup cuGraphKernelNodeGetParams 13000 0 0 1
+lookup cuGraphKernelNodeGetParams_v2 13000 0 1 0
+identity cuGraphKernelNodeGetParams 1 1 1
+lookup cuGraphKernelNodeSetParams 9999 0 2 0
+lookup cuGraphKernelNodeSetParams 10000 0 0 1
+lookup cuGraphKernelNodeSetParams 11999 0 0 1
+lookup cuGraphKernelNodeSetParams 12000 0 0 1
+lookup cuGraphKernelNodeSetParams 13000 0 0 1
+lookup cuGraphKernelNodeSetParams_v2 13000 0 1 0
+identity cuGraphKernelNodeSetParams 1 1 1
+lookup cuGraphExecKernelNodeSetParams 10009 0 2 0
+lookup cuGraphExecKernelNodeSetParams 10010 0 0 1
+lookup cuGraphExecKernelNodeSetParams 11999 0 0 1
+lookup cuGraphExecKernelNodeSetParams 12000 0 0 1
+lookup cuGraphExecKernelNodeSetParams 13000 0 0 1
+lookup cuGraphExecKernelNodeSetParams_v2 13000 0 1 0
+identity cuGraphExecKernelNodeSetParams 1 1 1
+add 0 1
+get added 0 1 32 0 1 1
+set 0
+get updated 0 2 64 128 1 1
+get not-kernel 1 77 0 0 1 1
+null get 1
+null set 1
+exec-set 0
+get original-after-exec-set 0 2 64 128 1 1
+null exec-set 1
+null add 1 0

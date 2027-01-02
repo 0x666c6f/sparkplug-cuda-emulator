@@ -1478,6 +1478,33 @@ for dest, ctype in (('s8', '::int8_t'), ('u8', '::uint8_t')):
             SCALAR[op] = ('hf', fn)
 
 
+# Scalar vshl and vshr without a secondary operation, as a GB10 gives them (tests/ptx_video_scalar_shift): 22 of the 30
+# forms besides the two plain .u32.u32.u32.clamp ones. The 8 vshl forms with .sat stay refused: a GB10 gives other words
+# than the PTX ISA rule (GB10 job 3688).
+VIDEO_SCALAR_SHIFT_REFUSED = frozenset((
+    'vshl.s32.s32.u32.clamp.sat', 'vshl.s32.s32.u32.wrap.sat', 'vshl.s32.u32.u32.clamp.sat',
+    'vshl.s32.u32.u32.wrap.sat', 'vshl.u32.s32.u32.clamp.sat', 'vshl.u32.s32.u32.wrap.sat',
+    'vshl.u32.u32.u32.clamp.sat', 'vshl.u32.u32.u32.wrap.sat',
+))
+
+
+def video_scalar_shift_forms():
+    import itertools
+    ns = '::emu::ptx::video_scalar_shift::'
+    for op in ('vshl', 'vshr'):
+        for d, a in itertools.product(('u32', 's32'), repeat=2):
+            for mode in ('clamp', 'wrap'):
+                for sat in ('', '.sat'):
+                    name = f'{op}.{d}.{a}.u32.{mode}{sat}'
+                    if name in ('vshl.u32.u32.u32.clamp', 'vshr.u32.u32.u32.clamp') or name in VIDEO_SCALAR_SHIFT_REFUSED:
+                        continue
+                    s = [str(v).lower() for v in (d == 's32', a == 's32', op == 'vshl', mode == 'clamp', bool(sat))]
+                    yield name, ('rrr', f'{ns}word<{", ".join(s)}>')
+
+
+SCALAR.update({op: form for op, form in video_scalar_shift_forms() if op not in SCALAR})
+
+
 # Moves, lane-wise integer arithmetic and comparisons. A bit type can
 # transport a float without any numeric conversion. Use unsigned storage
 # for signed lanes and compare after flipping their sign bit.

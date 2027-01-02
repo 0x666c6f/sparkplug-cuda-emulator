@@ -1,0 +1,10 @@
+[
+ "vshl.s32.s32.u32.clamp.sat",
+ "vshl.s32.s32.u32.wrap.sat",
+ "vshl.s32.u32.u32.clamp.sat",
+ "vshl.s32.u32.u32.wrap.sat",
+ "vshl.u32.s32.u32.clamp.sat",
+ "vshl.u32.s32.u32.wrap.sat",
+ "vshl.u32.u32.u32.clamp.sat",
+ "vshl.u32.u32.u32.wrap.sat"
+]

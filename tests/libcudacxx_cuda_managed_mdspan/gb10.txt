@@ -1,0 +1,3 @@
+# GB10, CUDA 13.5 (V13.5.79), gates 3982 and 3983, twice the same: SHA-256 of the words of the cases, then is_managed, is_host_accessible and is_device_accessible of managed, device, malloc, pinned memory
+791cb2053c4ac9d033f28fd598362f5e3ce5c1cb19223d91942c12abad860ab7 layout
+1 1 1 0 0 1 0 1 0 0 1 1 space

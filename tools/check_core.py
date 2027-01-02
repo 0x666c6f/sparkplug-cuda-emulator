@@ -78,6 +78,7 @@ CORE |= {f'emu/include/cuda/__{x}.h' for x in ('driver/driver_api', 'functional/
 CORE.add('emu/include/cuda_tile.h')  # CUDA Tile C++
 CORE.add('emu/include/cuComplex.h')  # CUDA's complex numbers
 CORE.add('emu/ptx_texture.h')  # tex and tld4 from inline PTX
+CORE |= {'emu/texture_bc.cpp', 'emu/texture_bc.h'}  # blocks of BC1 to BC3
 CORE.add('emu/ptx_surface.h')  # suld.b and sust.b from inline PTX
 CORE.add('emu/include/cuda/ptx')  # the functions of <cuda/ptx>, from CUDA's own header
 CORE |= {'emu/mma_sum.h', 'emu/include/cuda_tf32.h', 'emu/tile_math.cpp', 'emu/tile_math.h'}  # CUDA Tile C++

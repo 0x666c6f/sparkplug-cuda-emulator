@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_bc1_blocks texture_bc1_blocks_installed)
+add_executable(texture_bc1_blocks_replay tests/texture_bc1_blocks/replay.cpp)
+target_link_libraries(texture_bc1_blocks_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_bc1_blocks COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_bc1_blocks/check.py" "$<TARGET_FILE:texture_bc1_blocks_replay>")
+add_test(NAME texture_bc1_blocks_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_bc1_blocks/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_bc1_blocks PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_bc1_blocks_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

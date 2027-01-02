@@ -1,0 +1,18 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (runtime 13050)",
+ "gates": [
+  2347
+ ],
+ "build": "nvcc -std=c++17 -O3 -arch=sm_121a --fmad=false half_sign.cu",
+ "runs": "two fresh processes, byte-identical",
+ "source": {
+  "half_sign.cu": "dc9f92258ca1472301dbe76820e63392835de006c5f01fb779f6f2fd4436a0e7"
+ },
+ "sha256": {
+  "half_sign.out": "fd52d870ab8c3da3c2cccab82840d471c93b1a792856429d58a3e5778694527a"
+ },
+ "mutants": {
+  "abs.ftz.f16 without ftz": 2046,
+  "neg.bf16x2 as neg.f16x2": 3538
+ }
+}

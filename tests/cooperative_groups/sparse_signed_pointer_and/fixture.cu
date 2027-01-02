@@ -40,18 +40,10 @@ __global__ void store(Record* destinations, bool or_instead) {
   };
   const int value = inputs[block][group.thread_rank()];
   int* destination = &destinations[block].value;
-#ifdef __CUDACC__
   if (or_instead)
     cg::reduce_store_async(group, destination, value, cg::bit_or<int>{});
   else
     cg::reduce_store_async(group, destination, value, cg::bit_and<int>{});
-#else
-  // CPU reference for a single store of the group's bitwise reduction.
-  const int reduced = or_instead
-      ? cg::reduce(group, value, cg::bit_or<int>{})
-      : cg::reduce(group, value, cg::bit_and<int>{});
-  if (group.thread_rank() == 0) *destination = reduced;
-#endif
   group.sync();
 }
 

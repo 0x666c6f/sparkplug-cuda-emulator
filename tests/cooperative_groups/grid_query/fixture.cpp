@@ -1,9 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-#ifdef __CUDACC__
 #include <cooperative_groups.h>
-#else
-#include "cpu_adapter.h"
-#endif
 #include <cstdio>
 #include <cstdlib>
 #include <type_traits>
@@ -38,8 +34,20 @@ __global__ void sweep(Record* records) {
   const auto group = cg::this_grid();
   const dim3 grid = group.group_dim(), blocks = group.dim_blocks(), threads = group.dim_threads();
   const dim3 block = group.block_index(), thread = group.thread_index();
-  records[slot] = Record{{group.is_valid(), group.size(), group.num_threads(), group.num_blocks(),
-                          group.block_rank(), group.thread_rank(), grid.x, grid.y, grid.z,
+#ifdef CG_GRID_VALID_FAULT
+  const Word valid = true;  // control: claims a cooperative handle
+#else
+  const Word valid = group.is_valid();
+#endif
+#ifdef CG_GRID_RANK_FAULT
+  // control: interleaves block ranks inside local thread ranks
+  const Word local = (static_cast<Word>(threadIdx.z) * blockDim.y + threadIdx.y) * blockDim.x + threadIdx.x;
+  const Word rank = local * group.num_blocks() + group.block_rank();
+#else
+  const Word rank = group.thread_rank();
+#endif
+  records[slot] = Record{{valid, group.size(), group.num_threads(), group.num_blocks(),
+                          group.block_rank(), rank, grid.x, grid.y, grid.z,
                           blocks.x, blocks.y, blocks.z, threads.x, threads.y, threads.z,
                           block.x, block.y, block.z, thread.x, thread.y, thread.z}};
 }

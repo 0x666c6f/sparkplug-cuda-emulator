@@ -50,6 +50,10 @@ inline void take_texel(T* out, cudaTextureObject_t object, const TextureRead& re
   for (int i = 0; i < __nv_itex_trait<T>::count; i++) memcpy(&e[i], &t.word[i], sizeof(E)); // the low bits: little-endian
   memcpy(static_cast<void*>(out), e, sizeof e);
 }
+/* nvcc 13.5 builds texCubemapLayeredGrad<short> (and only that type: not short1, unsigned short or any other, and not texCubemapGrad) with dPdx.y in place of dPdy.z in the
+ * tex.grad.acube instruction; a GB10 then reads with it. tests/texture_texcubemaplayeredgrad_types holds it to a GB10. */
+template <class T> struct cube_layers_grad_takes_dpdx_y { static constexpr bool value = false; };
+template <> struct cube_layers_grad_takes_dpdx_y<short> { static constexpr bool value = true; };
 inline void derivative(float (&to)[3], float d) { to[0] = d; }
 inline void derivative(float (&to)[3], float2 d) { to[0] = d.x, to[1] = d.y; }
 inline void derivative(float (&to)[3], float4 d) { to[0] = d.x, to[1] = d.y, to[2] = d.z; }
@@ -462,6 +466,7 @@ static __device__ typename __nv_itex_trait<T>::type texCubemapLayeredGrad(T* ptr
   r.layer = layer;
   emu::derivative(r.dx, dPdx);
   emu::derivative(r.dy, dPdy);
+  if (emu::cube_layers_grad_takes_dpdx_y<T>::value) r.dy[2] = dPdx.y; // as nvcc 13.5 builds it, see the trait
   emu::take_texel(ptr, obj, r);
 }
 template <class T>

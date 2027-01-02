@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
+// libcu++ first: the emulator's gridDim and blockDim macros must not reach its runtime headers.
+#include <cuda/atomic>
 #include <cooperative_groups.h>
 #include <cooperative_groups/reduce.h>
 #ifdef __CUDACC__
-#include <cuda/atomic>
 #include <cuda_runtime.h>
 #endif
 #include <cstddef>
@@ -12,12 +13,8 @@
 
 namespace cg = cooperative_groups;
 using Word = std::uint32_t;
-#ifdef __CUDACC__
 using Ref = cuda::atomic_ref<Word, cuda::thread_scope_device>;
 constexpr std::size_t alignment = Ref::required_alignment;
-#else
-constexpr std::size_t alignment = alignof(Word);
-#endif
 
 constexpr unsigned blocks = 4;
 constexpr unsigned lanes = 32;
@@ -48,24 +45,11 @@ __global__ void update(Record* destinations, bool xor_instead) {
   };
   const Word value = inputs[block][group.thread_rank()];
   auto& target = destinations[block].value;
-#ifdef __CUDACC__
   const Ref destination(target);
   if (xor_instead)
     cg::reduce_update_async(group, destination, value, cg::bit_xor<Word>{});
   else
     cg::reduce_update_async(group, destination, value, cg::bit_or<Word>{});
-#else
-  // Model one relaxed atomic update with the whole group's reduction.
-  const Word reduced = xor_instead
-      ? cg::reduce(group, value, cg::bit_xor<Word>{})
-      : cg::reduce(group, value, cg::bit_or<Word>{});
-  if (group.thread_rank() == 0) {
-    if (xor_instead)
-      __atomic_fetch_xor(&target, reduced, __ATOMIC_RELAXED);
-    else
-      __atomic_fetch_or(&target, reduced, __ATOMIC_RELAXED);
-  }
-#endif
   group.sync();
 }
 

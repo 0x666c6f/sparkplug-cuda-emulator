@@ -25,6 +25,7 @@
 #include "ptx_sreg.h"
 #include "ptx_mem_order.h"
 #include "ptx_cvt_int.h"
+#include "ptx_video.h"
 #include "ptx_cvt_f64_short.h"
 #include "ptx_cvt_short_cross.h"
 #include "ptx_cvt_short_f64.h"
@@ -518,6 +519,12 @@ inline uint16_t int16_to_short(uint16_t word) {
   return rounding::from<Int16FloatResult<Bfloat>, Source, Mode>(value);
 }
 
+// FP16 from the low byte of a 16-bit register, extended by the source sign. Every such integer is exact in FP16.
+template <class Source>
+inline uint16_t byte_to_half(uint16_t word) {
+  return int16_to_short<int16_t, false, rounding::rn, false>(uint16_t(int16_t(bits<Source>(uint8_t(word)))));
+}
+
 struct ScaledFp4Bfloat {
   using Value = uint16_t;
   using Bits = uint16_t;
@@ -756,6 +763,70 @@ inline U pair(U x) {
 
 }  // namespace approx
 
+// abs, neg, copysign and testp on FP32 and FP64 registers, as a GB10 gives them (tests/ptx_sign_class).
+// FP32 abs and neg give 0x7fffffff for every NaN; FP64 abs and neg quiet a NaN and keep its sign.
+// copysign keeps every bit of the magnitude operand, NaN payloads included. testp.normal holds for zero.
+namespace sign {
+inline bool nan32(uint32_t x) { return (x & 0x7fffffffu) > 0x7f800000u; }
+inline bool nan64(uint64_t x) { return (x & ~(uint64_t(1) << 63)) > 0x7ff0000000000000ull; }
+template <bool Ftz>
+inline uint32_t flush(uint32_t x) { return Ftz && (x & 0x7f800000u) == 0 ? x & 0x80000000u : x; }
+template <bool Ftz>
+inline float abs32(float x) {
+  const uint32_t u = bits<uint32_t>(x);
+  return bits<float>(nan32(u) ? 0x7fffffffu : flush<Ftz>(u) & 0x7fffffffu);
+}
+template <bool Ftz>
+inline float neg32(float x) {
+  const uint32_t u = bits<uint32_t>(x);
+  return bits<float>(nan32(u) ? 0x7fffffffu : flush<Ftz>(u) ^ 0x80000000u);
+}
+inline double abs64(double x) {
+  const uint64_t u = bits<uint64_t>(x);
+  return bits<double>(nan64(u) ? u | uint64_t(1) << 51 : u & ~(uint64_t(1) << 63));
+}
+inline double neg64(double x) {
+  const uint64_t u = bits<uint64_t>(x);
+  return bits<double>(nan64(u) ? u | uint64_t(1) << 51 : u ^ uint64_t(1) << 63);
+}
+// copysign d, a, b: the sign of a with the rest of b.
+inline float copy32(float a, float b) { return bits<float>((bits<uint32_t>(b) & 0x7fffffffu) | (bits<uint32_t>(a) & 0x80000000u)); }
+inline double copy64(double a, double b) {
+  const uint64_t s = uint64_t(1) << 63;
+  return bits<double>((bits<uint64_t>(b) & ~s) | (bits<uint64_t>(a) & s));
+}
+enum Class { finite, infinite, number, notanumber, normal, subnormal };
+template <Class C, class T>
+inline bool test(T x) {
+  using W = std::conditional_t<sizeof(T) == 4, uint32_t, uint64_t>;
+  constexpr int fraction = sizeof(T) == 4 ? 23 : 52;
+  constexpr W top = (W(1) << (sizeof(T) * 8 - 1 - fraction)) - 1;
+  const W u = bits<W>(x), e = u >> fraction & top, m = u & ((W(1) << fraction) - 1);
+  const bool nan = e == top && m, inf = e == top && !m, sub = e == 0 && m;
+  switch (C) {
+    case finite: return e != top;
+    case infinite: return inf;
+    case number: return !nan;
+    case notanumber: return nan;
+    case normal: return e != top && !sub;
+    case subnormal: return sub;
+  }
+  return false;
+}
+// abs and neg on FP16 and BF16 (tests/ptx_half_sign): a NaN becomes 0x7fff; .ftz first makes a subnormal a zero of its sign.
+template <bool Bfloat, bool Neg, bool Ftz>
+inline uint16_t half16(uint16_t x) {
+  constexpr uint16_t top = Bfloat ? 0x7f80u : 0x7c00u;
+  if ((x & 0x7fffu) > top) return 0x7fffu;
+  if (Ftz && (x & top) == 0) x &= 0x8000u;
+  return Neg ? uint16_t(x ^ 0x8000u) : uint16_t(x & 0x7fffu);
+}
+template <bool Bfloat, bool Neg, bool Ftz>
+inline uint32_t half16x2(uint32_t x) {
+  return half16<Bfloat, Neg, Ftz>(uint16_t(x)) | uint32_t(half16<Bfloat, Neg, Ftz>(uint16_t(x >> 16))) << 16;
+}
+}  // namespace sign
+
 #pragma pop_macro("rsqrt")
 #pragma pop_macro("fma")
 #pragma pop_macro("tanh")
@@ -802,12 +873,15 @@ inline uint32_t size_class(const uint32_t (&steps)[13], uint32_t total) {
 
 // The block start keeps 7 bits; the count is min(end - start, 127) in 64 bits, where the end
 // adds the primary size and the block size less one in 32 bits first, as the GB10 does.
-// A total of 0 gives the same word in every form.
-inline uint64_t range(uint32_t base, uint64_t address, uint32_t primary, uint32_t total, bool known) {
+// A total of 0 gives the same word in every form. In the 2,568 totals where the two classes
+// differ, the word follows the compilation, not the operands: the same literal or register
+// total gives the run-time class under ptxas -O0 or nvcc -G, the folded one under -O1, and
+// under -O3 it can match neither model in a large kernel (GB10, EMU-PTX-CREATEPOLICY-02).
+inline uint64_t range(uint32_t base, uint64_t address, uint32_t primary, uint32_t total) {
   if (total == 0) return 0x1800000000000000ull;
-  const uint32_t c = size_class(known ? fold_steps : run_steps, total);
-  if (!known && c != size_class(fold_steps, total))
-    stop("PTX createpolicy.range: the block size of this total differs on a GB10 when ptxas knows it");
+  const uint32_t c = size_class(run_steps, total);
+  if (c != size_class(fold_steps, total))
+    stop("PTX createpolicy.range: on a GB10 the block size of this total depends on how ptxas compiled it");
   const uint32_t shift = 12u + c;
   const uint64_t start = address >> shift;
   const uint64_t end = (address + uint32_t(primary + (1u << shift) - 1u)) >> shift;
@@ -1087,10 +1161,13 @@ static inline uint64_t address(const char* invalid, uint64_t value, uint32_t tar
     if constexpr (Q == Query::test) return match;
     if (!match) stop(invalid);
   } else {
+    // A 32-bit shared address in either form that ld.shared::cluster takes: the GB10 window of a rank, or the lower
+    // half of the host address, which __cvta_generic_to_shared gives (CCCL's cuda::ptx passes that word).
     if (value > UINT32_MAX) stop(invalid);
-    rank = uint32_t(value / stride);
-    offset = value % stride - base;
-    if (rank >= here.size || (S == Space::cta && rank != here.rank) || offset >= B.sm_size)
+    const uint8_t* const p = ::emu::bulk::window(uint32_t(value), 1, false, invalid);
+    rank = cluster_rank_of(p);
+    offset = uintptr_t(cluster_map(p, here.rank)) - uintptr_t(B.sm);
+    if (rank >= here.size || (S == Space::cta && rank != here.rank) || offset >= B.sm_size || offset >= stride - base)
       stop(invalid);
   }
   if constexpr (Q == Query::rank) return rank;
@@ -1185,7 +1262,9 @@ inline Vector<Reg, N> cache_load(uint64_t addr) {
   constexpr unsigned bytes = Width * N;
   global_address<false>(addr, bytes);
   const void* ptr = reinterpret_cast<const void*>(addr);
+#ifndef CUDA_EMU_CCCL  // as load(): CUB loads all its input this way, also with the typed and narrow forms
   if constexpr (Weights) check_weight(ptr, bytes);
+#endif
   return read_memory_elements<Reg, Width, N, Signed>(ptr);
 }
 

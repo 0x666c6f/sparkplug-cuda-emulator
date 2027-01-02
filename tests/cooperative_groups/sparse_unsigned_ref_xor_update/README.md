@@ -7,8 +7,10 @@ Nonzero destination seeds exercise the atomic combination with the
 group reduction.
 
 Configure this directory with CMAKE_PREFIX_PATH pointing to an installed
-cuda-emulator prefix, build, and run CTest. The CPU reference uses a
-public group reduction followed by one relaxed atomic update per group.
+cuda-emulator prefix, build, and run CTest. The emulator build calls the same `reduce_update_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit.
 It replays both 64-byte captures across ascending, descending and seeded:17.
 
 The XOR destinations are 0, 0xa5000001, 0x90000005 and 0x80000000.

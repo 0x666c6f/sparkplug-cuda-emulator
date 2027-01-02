@@ -1,0 +1,30 @@
+# GB10, CUDA 13.5 (V13.5.79), gate 1982, twice the same: SHA-256 of the answers of each type; and some of them
+# from_chars("0b10", int = 77, base 2): number 0, consumed 1, ec 0
+# from_chars("b1", int = 77, base 2): number 77, consumed 0, ec 22
+# from_chars("07", int = 77, base 8): number 7, consumed 2, ec 0
+# from_chars("09", int = 77, base 8): number 0, consumed 1, ec 0
+# from_chars("0o7", int = 77, base 8): number 0, consumed 1, ec 0
+# from_chars("0x1f", int = 77, base 10): number 0, consumed 1, ec 0
+# from_chars("", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars(" 1", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars("0x", int = 77, base 16): number 0, consumed 1, ec 0
+# from_chars("0x1f", int = 77, base 16): number 0, consumed 1, ec 0
+# from_chars("0X1F", int = 77, base 16): number 0, consumed 1, ec 0
+# from_chars("0b1", int = 77, base 16): number 177, consumed 3, ec 0
+# from_chars("x1", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars("-", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars("--1", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars("-0x1f", int = 77, base 16): number 0, consumed 2, ec 0
+# from_chars("+1f", int = 77, base 16): number 77, consumed 0, ec 22
+# from_chars("0x1f", int = 77, base 36): number 42819, consumed 4, ec 0
+508354f72146da1e6381cbac40294b635a65ef4d297c2d6a3c753e0d570733ac u8
+c8a7a3e9dd46fe9f3232b9424d94a16f45921b53802613a94bc6582642c27444 i8
+f9e9087eefd678eddd6dc8861c4fd27a192e02eaeed43f3c190eb0d8e5a11dd3 u16
+e9fc80e43edce69a432dad654a801e8e45e4f7759c31b2c6b115eaac455cec74 i16
+9b3cf0b4a17ddc1332f6df0d5f1b6447e753cbcdd0445d326e6e25bb22d5b42c u32
+f83919008e0a0f10160d1fa334cc5e256615ba7202004804c44215c155376580 i32
+9b3cf0b4a17ddc1332f6df0d5f1b6447e753cbcdd0445d326e6e25bb22d5b42c u64
+f83919008e0a0f10160d1fa334cc5e256615ba7202004804c44215c155376580 i64
+9b3cf0b4a17ddc1332f6df0d5f1b6447e753cbcdd0445d326e6e25bb22d5b42c u128
+f83919008e0a0f10160d1fa334cc5e256615ba7202004804c44215c155376580 i128
+508354f72146da1e6381cbac40294b635a65ef4d297c2d6a3c753e0d570733ac char

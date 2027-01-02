@@ -3,12 +3,14 @@
 // sin(float), std::sin(float) and so on. A file has them when it includes this header, after those of the C++ library. half.h and cuda_bf16.h have to stand on
 // the same side of it. Outside API 1.
 //
-// nvcc of CUDA 13.0 compiles each into a sequence of operations that round once, some with a start from the approximate unit (approx_unit.h). Here is the same sequence, so
+// nvcc compiles each into a sequence of operations that round once, some with a start from the approximate unit (approx_unit.h). Here is the same sequence, that of
+// CUDA 13.5 where 13.0 has another (expm1f, erff and the Bessel functions) unless CUDA_EMU_MATH_TOOLKIT is 13000 (see below), so
 // a host's C library, which is often nearer to the exact answer, has no part in the values. Subnormals stay, as nvcc has it by default. Define CUDA_EMU_FTZ
 // before the include for `nvcc -ftz=true`. -use_fast_math makes other sequences of sinf and its like: see fast_math.h for those.
 //
 // The names become macros, since the library declares functions of the same names and the host compiler knows their values. An overload for double goes to
-// the C library as before, but for logb and ilogb; where it has none, as for sinpi(double), the call does not compile. abs(float) alone is no macro.
+// the C library as before, but for logb, ilogb, log1p, acosh, asinh, cbrt, rcbrt, sinpi, erfinv, erfc, erfcx, erfcinv, normcdfinv and tgamma, which have the GB10's FP64 sequence (struct Fp64); where it has
+// none, as for cospi(double), the call does not compile. abs(float) alone is no macro.
 #ifndef CUDA_EMULATOR_DEVICE_MATH_H
 #define CUDA_EMULATOR_DEVICE_MATH_H
 
@@ -21,6 +23,13 @@
 #include "fast_math.h"
 #include "fdiv_rn.h"
 #include "rounding.h"
+
+// CUDA_EMU_MATH_TOOLKIT is the CUDART_VERSION whose sequences the names below give where CUDA 13.0 and 13.5 differ: 13050, the CUDART_VERSION of the
+// emulator, unless the build sets 13000. Each such function also takes it as its template argument, as expm1<13000>(x).
+#ifndef CUDA_EMU_MATH_TOOLKIT
+#define CUDA_EMU_MATH_TOOLKIT 13050
+#endif
+static_assert(CUDA_EMU_MATH_TOOLKIT == 13000 || CUDA_EMU_MATH_TOOLKIT == 13050, "CUDA_EMU_MATH_TOOLKIT is 13000 or 13050");
 
 namespace emu {
 namespace device_math {
@@ -178,8 +187,8 @@ template <bool FTZ> struct Device : Operations<FTZ> {
   static float exp(float x) { const Scaled e = exp_parts(x, 0x1.77313ap-8f, 0x1.715476p+0f, 0x1.4ae0cp-26f); return mul(e.value, e.scale); }
   static float exp10(float x) { const Scaled e = exp_parts(x, 0x1.aff4c4p-7f, 0x1.a934fp+1f, 0x1.2f346ep-24f); return mul(e.value, e.scale); }
   static float exp2(float x) { return ex2(x); }
-  // Toolkit is the CUDART_VERSION whose sequence it is, 13000 or 13050. expm1f is 13.0's.
-  template <int Toolkit = 13000> static float expm1(float x) {
+  // Toolkit is the CUDART_VERSION whose sequence it is, 13000 or 13050.
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float expm1(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     if (Toolkit == 13050) {
       const float t = gt(abs(x), 88.72284f) ? signed_as(x, 88.72284f) : x;
@@ -201,7 +210,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     return lt(k, -25.0f) ? -1.0f : gt(k, 128.0f) ? kInf : end ? add(v, v) : v;
   }
   // The same under the name that the macro expm1 makes of it, so that Device<false>::expm1<13050>(x) works behind the header.
-  template <int Toolkit = 13000> static float cuda_emu_expm1(float x) { return expm1<Toolkit>(x); }
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float cuda_emu_expm1(float x) { return expm1<Toolkit>(x); }
   // e^x / 4 for sinh and cosh, e^x for erfc
   static float exp_near(float x, float bias) {
     float n = whole(mul(x, 0x1.715476p+0f));
@@ -317,8 +326,8 @@ template <bool FTZ> struct Device : Operations<FTZ> {
   }
 
   // Error functions
-  // Toolkit as for expm1. erff is 13.0's.
-  template <int Toolkit = 13000> static float erf(float x) {
+  // Toolkit as for expm1.
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float erf(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x);
     if (Toolkit == 13050) {
@@ -330,7 +339,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     const float t = fma(poly(a, {0x1.d69874p-14f, -0x1.5c00b6p-10f, 0x1.13233ep-7f, -0x1.49b334p-5f, 0x1.46aa32p-3f, 0x1.d369f2p-1f, 0x1.421428p-1f}), neg(a), neg(a));
     return signed_as(x, sub(1.0f, unit_ex2(t)));
   }
-  template <int Toolkit = 13000> static float cuda_emu_erf(float x) { return erf<Toolkit>(x); }  // behind the macro erf, as cuda_emu_expm1
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float cuda_emu_erf(float x) { return erf<Toolkit>(x); }  // behind the macro erf, as cuda_emu_expm1
   // e^(a^2) * erfc(a) for a from 0 to 10.055
   static float erfc_scaled(float a) {
     const float r = unit_rcp(add(a, 4.0f)), q = mul(add(a, -4.0f), r);
@@ -630,7 +639,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     const float n = from_int(k);
     return mul(mul(height, mul(rsqrt(x), 0x1.988454p-1f)), wave({fma(n, -0x1.4442dp-24f, fma(n, -0x1.921fb4p+0f, t)), k}, k + 1u));
   }
-  template <int Toolkit = 13000> static float j0(float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float j0(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x);
     if (Toolkit == 13050 && le(a, 0x1.6a09e6p-12f)) return 1.0f;
@@ -655,12 +664,12 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     return swing(a, poly(s, {-0x1.05966ep+2f, 0x1.7fefd2p-1f, -0x1.8b175cp-3f, 0x1.7fff16p-3f, 1.0f}),
                  fma(poly(s, {-0x1.947744p+0f, 0x1.72295ap-2f, -0x1.4fe5d8p-3f, 0x1.7ffffap-2f}), r, a), -0x1.2d97c8p+1f);
   }
-  template <int Toolkit = 13000> static float j1(float x) {  // the same in both
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float j1(float x) {  // the same in both
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x), v = j1_positive(a), r = lt(x, 0.0f) ? neg(v) : v;
     return lt(a, 0x1.4484cp-100f) ? signed_as(x, r) : r;
   }
-  template <int Toolkit = 13000> static float y0(float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float y0(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x);
     if (lt(x, 0.0f)) return word(0x7FFFFFFFu);
@@ -681,7 +690,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     const float r = unit_rcp(a), s = mul(r, r);
     return swing(a, poly(s, {-0x1.98d3e6p-2f, 0x1.a1abep-4f, -0x1.fff0aap-5f, 1.0f}), fma(poly(s, {0x1.199ac2p+0f, -0x1.a1a638p-3f, 0x1.0a8f06p-4f, -0x1.fffff6p-4f}), r, a), -0x1.2d97c8p+1f);
   }
-  template <int Toolkit = 13000> static float y1(float x) {  // the same in both
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float y1(float x) {  // the same in both
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x);
     if (lt(x, 0.0f)) return word(0x7FFFFFFFu);
@@ -711,7 +720,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     const float h = mul(a, 0.5f), e = expm1<Toolkit>(h);
     return add(mul(mul(p, e), add(e, 2.0f)), p);
   }
-  template <int Toolkit = 13000> static float cyl_bessel_i0(float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float cyl_bessel_i0(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x);
     if (ge(a, 9.0f) && !eq(a, kInf)) {
@@ -720,7 +729,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     }
     return poly(mul(a, a), {0x1.6e5202p-63f, 0x1.0b56ecp-56f, 0x1.811024p-47f, 0x1.489db6p-39f, 0x1.041228p-31f, 0x1.231ab4p-24f, 0x1.c72338p-18f, 0x1.c71becp-12f, 0x1.000004p-6f, 0.25f, 1.0f});
   }
-  template <int Toolkit = 13000> static float cyl_bessel_i1(float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float cyl_bessel_i1(float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     const float a = abs(x), s = mul(x, x);
     if (ge(a, 0x1.02b852p+3f) && !eq(a, kInf)) {
@@ -805,7 +814,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
   // Bessel functions of any order
   static float zero_like(int n, float x) { return n & 1 ? signed_as(x, 0.0f) : 0.0f; }
 
-  template <int Toolkit = 13000> static float jn(int n, float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float jn(int n, float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     if (n == 0) return j0<Toolkit>(x);
     if (n == 1) return j1<Toolkit>(x);
@@ -850,7 +859,7 @@ template <bool FTZ> struct Device : Operations<FTZ> {
     for (int k = 1; k <= n && !eq(v, 0.0f); ++k) v = mul(v, div_rn(half, float(k)));
     return eq(v, 0.0f) ? zero_like(n, x) : v;
   }
-  template <int Toolkit = 13000> static float yn(int n, float x) {
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float yn(int n, float x) {
     static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
     if (n == 0) return y0<Toolkit>(x);
     if (n == 1) return y1<Toolkit>(x);
@@ -875,6 +884,266 @@ struct Fp64 {
     const uint64_t w = bits<uint64_t>(x), a = w & 0x7FFFFFFFFFFFFFFFu;
     if (a >= 0x7FF0000000000000u) return bits<double>(a == 0x7FF0000000000000u ? a : w | 0x0008000000000000u);
     return a ? double(exponent(a)) : -__builtin_inf();
+  }
+  // Each step of the GB10's FP64 sequence of CUDA 13.0 and 13.5, rounded as the GPU rounds it, NaNs as it passes them.
+  static double add(double x, double y) { return rounding::add<rounding::F64, rounding::rn>(x, y); }
+  static double sub(double x, double y) { return rounding::sub<rounding::F64, rounding::rn>(x, y); }
+  static double mul(double x, double y) { return rounding::mul<rounding::F64, rounding::rn>(x, y); }
+  static double fma(double x, double y, double z) { return rounding::fma<rounding::F64, rounding::rn>(x, y, z); }
+  template <int N> static double poly(double s, double c0, const double (&c)[N]) {
+    for (const double k : c) c0 = fma(c0, s, k);
+    return c0;
+  }
+  // rcp.approx.ftz.f64 and rsqrt.approx.ftz.f64, as the GB10's units of the high word give them (the GPU ISA lane's model in ptx_inline.h): the FP32 unit's
+  // answer for the first 20 fraction bits, cut to them, with a low word of 0. A subnormal counts as 0.
+  template <bool Root> static double high_unit(double x) {
+    const uint32_t hi = uint32_t(bits<uint64_t>(x) >> 32), a = hi & 0x7FFFFFFFu, sign = hi & 0x80000000u;
+    uint32_t v;
+    if (a > 0x7FF00000u) v = 0x7FFFFFFFu;
+    else if (a < 0x00100000u) v = sign | 0x7FF00000u;
+    else if (Root && sign) v = 0x7FFFFFFFu;
+    else if (a == 0x7FF00000u) v = sign;
+    else {
+      const int e = int(a >> 20) - 1023, odd = Root ? e & 1 : 0;
+      const uint32_t norm = ((a & 0xFFFFFu) << 3) | uint32_t(127 + odd) << 23, u = Root ? approx_unit::rsqrt(norm) : approx_unit::rcp(norm);
+      const uint32_t w = (u >> 3) + (uint32_t(1023 - 127 - (Root ? (e - odd) / 2 : e)) << 20);
+      v = w < 0x100000u || w >= 0x80000000u ? sign : w | sign;
+    }
+    return bits<double>(uint64_t(v) << 32);
+  }
+  static double rcp_high(double x) { return high_unit<false>(x); }
+  // acosh: log1p of x - 1 + sqrt(x^2 - 1), the root from rsqrt.approx.ftz.f64 refined twice; from x - 1 = 2^52 on, log1p(x - 2) + ln 2.
+  static double acosh(double x) {
+    const double t = add(x, -1.0), s = fma(x, x, -1.0), r = high_unit<true>(s), h = bits<double>(bits<uint64_t>(r) - (uint64_t(0x100000) << 32));
+    const uint32_t th = uint32_t(bits<uint64_t>(t) >> 32);
+    const double sq = mul(s, r), q = fma(fma(sq, -sq, s), h, sq), z = fma(fma(r, -q, 1.0), h, h), root = fma(fma(q, -q, s), z, q);
+    const bool big = th > 0x432FFFFFu;
+    const double l = log1p(add(t, big ? -0x1.0000000000001p+0 : th == 0u ? 0.0 : root));
+    return big ? add(l, 0x1.62e42fefa39efp-1) : l;
+  }
+  // The high word of x plus d, as an integer: a step of 2^d in the exponent.
+  static double plus_high(double x, uint32_t d) {
+    const uint64_t w = bits<uint64_t>(x);
+    return bits<double>(uint64_t(uint32_t(w >> 32) + d) << 32 | (w & 0xFFFFFFFFu));
+  }
+  // cbrt: an FP32 guess 2^(lg2(m) / 3) by the GB10's units for m = |x| / 2^3k from 1/4 to 4, one step of Halley's in FP64 with the quotient from rcp.approx.ftz.f64
+  // refined twice, and 2^k back in the exponent with the sign of x. A subnormal x is scaled by 2^54 first. 0, an infinity and a NaN give x + x.
+  static double cbrt(double x) {
+    const uint64_t w = bits<uint64_t>(x);
+    uint64_t v = w & 0x7FFFFFFFFFFFFFFFu;
+    int k0 = 0;
+    if (!(v >> 52)) v = bits<uint64_t>(mul(bits<double>(v), 0x1p54)), k0 = -18;
+    const float third = 0x1.555556p-2f;
+    const int k = int(__builtin_floor(double(rounding::mul<rounding::F32, rounding::rn>(float(int(v >> 52) - 1022), third)) + 0.5));  // never a half: n / 3
+    const double m = plus_high(bits<double>(v), uint32_t(k) * 0xFFD00000u);
+    const float l = bits<float>(approx_unit::lg2(bits<uint32_t>(rounding::narrow<rounding::rn>(m))));
+    const double c = bits<float>(approx_unit::ex2(bits<uint32_t>(rounding::mul<rounding::F32, rounding::rn>(l, third)))), c2 = mul(c, c);
+    const double d = fma(plus_high(c2, 0x100000u), c, m), r = high_unit<false>(d), g = fma(-d, r, 1.0), q = fma(fma(g, g, g), r, r);
+    const double y = plus_high(fma(c, mul(fma(c2, -c, m), q), c), uint32_t(k + k0) << 20), xx = add(x, x);
+    return xx == x || xx != xx ? xx : bits<double>(bits<uint64_t>(y) | (w & 0x8000000000000000u));
+  }
+  // rcbrt: the guess of cbrt for 1 / cbrt(m), with -1/3, then c + c (1/3 + 2/9 d) d for d = 1 - m c^3 taken with its rounding errors, and 2^-k back in the
+  // exponent with the sign of x. 0 gives an infinity and an infinity 0, each with the sign of x; a NaN gives x + x with the sign of x.
+  static double rcbrt(double x) {
+    const uint64_t w = bits<uint64_t>(x), sign = w & 0x8000000000000000u;
+    uint64_t v = w & 0x7FFFFFFFFFFFFFFFu;
+    int k0 = 0;
+    if (!(v >> 52)) v = bits<uint64_t>(mul(bits<double>(v), 0x1p54)), k0 = 18;
+    const int k = int(__builtin_floor(double(rounding::mul<rounding::F32, rounding::rn>(float(int(v >> 52) - 1022), 0x1.555556p-2f)) + 0.5));
+    const double m = plus_high(bits<double>(v), uint32_t(k) * 0xFFD00000u);
+    const float l = bits<float>(approx_unit::lg2(bits<uint32_t>(rounding::narrow<rounding::rn>(m))));
+    const double c = bits<float>(approx_unit::ex2(bits<uint32_t>(rounding::mul<rounding::F32, rounding::rn>(l, -0x1.555556p-2f)))), c2 = mul(c, c), p = mul(m, c);
+    const double d = fma(p, -fma(c, c, -c2), fma(c2, -fma(m, c, -p), fma(c2, -p, 1.0)));
+    const double y = plus_high(fma(fma(d, 0x1.c71c71c71c71cp-3, 0x1.5555555555555p-2), mul(d, c), c), uint32_t(k0 - k) << 20), xx = add(x, x);
+    const uint64_t out = xx == x ? (w ^ 0x7FF0000000000000u) & 0xFFFFFFFF00000000u : bits<uint64_t>(xx != xx ? xx : y);
+    return bits<double>((out & 0x7FFFFFFFFFFFFFFFu) | sign);
+  }
+  // The natural logarithm of a positive w that erfinv's sequence takes: w = 2^e m with an even e and m from 1/2 to 2, then 2 atanh((m - 1) / (m + 1)) by a series,
+  // the quotient from rcp.approx.ftz.f64 refined twice and corrected once, and e ln 2 with ln 2 in one part.
+  static double log_even(double w) {
+    const uint64_t v = bits<uint64_t>(w);
+    const uint32_t hi = uint32_t(v >> 32);
+    const double e = double(int((hi >> 20) & 2046u) - 1022), m = bits<double>(uint64_t((hi & 0x801FFFFFu) | 0x3FE00000u) << 32 | (v & 0xFFFFFFFFu));
+    const double a = add(m, -1.0), b = add(m, 1.0), r = high_unit<false>(b), g = fma(-b, r, 1.0), rr = fma(fma(g, g, g), r, r), q = mul(a, rr);
+    const double u = fma(fma(-q, a, fma(q, -2.0, a)), rr, q), s = mul(u, u);
+    static const double kLog[9] = {0x1.55cf59cdc5d89p-5, 0x1.efd18cf6ebb9cp-5, 0x1.10682edcb8d1bp-4, 0x1.3b1dd3ac7fc96p-4, 0x1.745cb459b54a6p-4,
+                                   0x1.c71c741a0669fp-4, 0x1.249249209112ep-3, 0x1.99999999a06c1p-3, 0x1.5555555555535p-2};
+    const double y = fma(mul(s, poly(s, 0x1.5c5c218c775c9p-4, kLog)), u, u);
+    return fma(e, 0x1.62e42fefa39efp-1, add(y, y));
+  }
+  // erfinv: L = log(1 - x^2) as log_even takes it; down to -6.25 a polynomial in -3.125 - L, below that one in sqrt(-L) - 3.25, from sqrt(-L) = 4 on one in
+  // sqrt(-L) - 5; each times x. |x| = 1 gives an infinity with the sign of x, a larger |x| the NaN FFF8000000000000 times x, and a NaN x times x.
+  // The middle polynomial of erfinv, of degree 22, which erfcinv shares.
+  static double erfinv_middle(double z) {
+    static const double kMid[22] = {-0x1.8ddf93324d327p-63, 0x1.7b83eef0b7c9fp-60, 0x1.9ba72cd589b91p-57, -0x1.33689090a6b96p-53, 0x1.82e11898132e0p-56, 0x1.de4acfd9e26bap-48,
+                                    -0x1.6d33eed66c487p-45, -0x1.6f2167040d8e2p-44, 0x1.72a22c2d77e20p-39, -0x1.c8859c4e5c0afp-37, -0x1.dc583d118a561p-35, 0x1.20f47ccf46b3cp-30,
+                                    -0x1.1a9e38dc84d60p-28, -0x1.f36cd6d3d46a9p-26, 0x1.c6b4f5d03b787p-22, -0x1.6e8a5434ae8a2p-20, -0x1.d1d1f7b8736f6p-17, 0x1.879c2a212f024p-13,
+                                    -0x1.845769484fca8p-11, -0x1.8b6c33114f909p-8, 0x1.ebd80d9b13e28p-3, 0x1.a755e7c99ae86p+0};
+    return poly(z, -0x1.135d2e746e627p-68, kMid);
+  }
+  static double erfinv(double x) {
+    static const double kTail[18] = {0x1.85cbe52878635p-24, -0x1.2777453dd3955p-22, 0x1.395abcd554c6cp-26, 0x1.936388a3790adp-20, -0x1.0d5db812b5083p-18, 0x1.8860cd5d652f6p-19,
+                                     0x1.a29a0cacdfb23p-17, -0x1.8cef1f80281f2p-15, 0x1.1e684d0b9188ap-14, 0x1.932cd54c8a222p-16, -0x1.7448a89ef8aa3p-12, 0x1.f3cc55ad40c25p-11,
+                                     -0x1.ba924132f38b1p-10, 0x1.468eeca533cf8p-9, -0x1.ebadabb891bbdp-9, 0x1.5ffcfe5b76afcp-8, 0x1.0158a6d641d39p+0, 0x1.8abcc380d5a48p+1};
+    static const double kFar[16] = {-0x1.18feec0e38727p-32, 0x1.9e6bf2dda45e3p-30, -0x1.0468fb24e2f5fp-28, 0x1.05ac6a8fba182p-27, -0x1.0102e495fb9c0p-26, 0x1.f4c20e1334af8p-26,
+                                    -0x1.22d220fdf9c3ep-24, 0x1.ebc8bb824cb54p-23, -0x1.0a8d40ea372ccp-20, 0x1.2fbd29d093d2bp-18, -0x1.4a3497e1e0facp-16, 0x1.3ebf4eb00938fp-14,
+                                    -0x1.c2f36a8fc5d53p-13, -0x1.22ea5df04047cp-13, 0x1.02a30d1fba0dcp+0, 0x1.3664ddd1ad7fbp+2};
+    const uint64_t w = bits<uint64_t>(x), a = w & 0x7FFFFFFFFFFFFFFFu;
+    double p;
+    if (uint32_t(a >> 32) >= 0x3FF00000u) p = a > 0x7FF0000000000000u ? x : a == 0x3FF0000000000000u ? __builtin_inf() : bits<double>(uint64_t(0xFFF8000000000000u));
+    else {
+      const double l = log_even(fma(x, -x, 1.0));
+      if (uint32_t(bits<uint64_t>(l) >> 32) <= 0xC018FFFFu) p = erfinv_middle(sub(-3.125, l));
+      else {
+        const double s = rounding::sqrt<rounding::F64, rounding::rn>(-l);
+        p = int32_t(bits<uint64_t>(s) >> 32) > 0x400FFFFF ? poly(add(s, -5.0), -0x1.dcec3a7785389p-36, kFar) : poly(add(s, -3.25), 0x1.3040f87dbd932p-29, kTail);
+      }
+    }
+    return mul(x, p);
+  }
+  // exp(-a^2) for a >= 0 as erfc's sequence takes it: s = -a^2 rounded, 2^j e^h with h = s - j ln 2 by a series, 2^j in two factors, times 1 plus the rounding
+  // error of s.
+  static double exp_minus_square(double a) {
+    static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                    0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+    const double s = mul(a, -a), k = fma(s, 0x1.71547652b82fep+0, 0x1.8p+52), n = add(k, -0x1.8p+52);
+    const double h = fma(n, -0x1.abc9e3b39803fp-56, fma(n, -0x1.62e42fefa39efp-1, s)), e = poly(h, 0x1.ade1569ce2bdfp-26, kExp);
+    const int32_t j = int32_t(uint32_t(bits<uint64_t>(k))), half = (j + int32_t(uint32_t(j) >> 31)) >> 1;
+    const double v = mul(bits<double>(uint64_t((uint32_t(j - half) << 20) + 0x3FF00000u) << 32), plus_high(e, uint32_t(half) << 20));
+    return fma(v, fma(-a, a, -s), v);
+  }
+  // erfc: for a = |x|, a polynomial of degree 22 in z = (a - 4) / (a + 4), over 1 + 2a, times exp(-a^2); each quotient from rcp.approx.ftz.f64 refined twice and
+  // corrected once. Above 27.25 it is 0; for a negative x, 2 minus it. An infinity gives 0 or 2, a NaN x + x.
+  static double erfc(double x) {
+    const uint64_t w = bits<uint64_t>(x), wa = w & 0x7FFFFFFFFFFFFFFFu;
+    const bool negative = int64_t(w) < 0;
+    if (wa >> 32 > 0x7FEFFFFFu) return wa == 0x7FF0000000000000u ? (negative ? 2.0 : 0.0) : add(x, x);
+    const double v = wa >> 32 > 0x403B4000u ? 0.0 : mul(exp_minus_square(bits<double>(wa)), erfc_scaled(bits<double>(wa)));
+    return negative ? sub(2.0, v) : v;
+  }
+  // exp(a^2) erfc(a) for a >= 0 as erfc and erfcx take it below 27.25 and 32.
+  static double erfc_scaled(double a) {
+    static const double kErfc[22] = {-0x1.4e1c6fd03d328p-27, -0x1.330149f7a56b6p-27, 0x1.bedded8376273p-24, 0x1.f9254c3abf22bp-25, -0x1.b9068c2148cf0p-21, 0x1.4c6454db34009p-22,
+                                     0x1.7f1c378f2311dp-18, -0x1.78e051c6d5c58p-17, -0x1.995b4ead14a90p-16, 0x1.3be27cf0a29b2p-13, -0x1.a1def3e81672ep-13, -0x1.8d4abe68c1713p-11,
+                                     0x1.49c67210dd6b4p-8, -0x1.096238568e357p-6, 0x1.3079edf8c2dc9p-5, -0x1.0fb06dff601fcp-4, 0x1.7fee004dfbcdcp-4, -0x1.9ddb23c3db8c6p-4,
+                                     0x1.16ecefcfa5fdap-4, 0x1.f7f5df66fb6d6p-7, -0x1.1df1ad154a29dp-3, 0x1.3ba5916e9fd7fp+0};
+    const double b = add(a, 4.0), r = high_unit<false>(b), g = fma(-b, r, 1.0), rr = fma(fma(g, g, g), r, r), q = mul(add(a, -4.0), rr);
+    const double z = fma(rr, fma(-q, a, fma(add(q, 1.0), -4.0, a)), q), p = poly(z, -0x1.8774ad4e0bfd7p-32, kErfc);
+    const double d = fma(a, 2.0, 1.0), c = high_unit<false>(d), f = fma(-d, c, 1.0), cc = fma(fma(f, f, f), c, c), m = mul(cc, p);
+    return fma(sub(fma(a, mul(m, -2.0), p), m), cc, m);
+  }
+  // erfcx: below |x| = 32 erfc_scaled(|x|), from there on (1/x) / sqrt(pi) times a series in 1/x^2. For a negative x, 2 exp(x^2) (1 plus the rounding error of x^2)
+  // minus that; exp(x^2) by the series of exp_minus_square, in two factors of 2^j from x^2 = 708.4 on, and an infinity from 745 on.
+  static double erfcx(double x) {
+    const uint64_t w = bits<uint64_t>(x);
+    double y;
+    if ((w >> 32 & 0x7FFFFFFFu) < 0x40400000u) y = erfc_scaled(bits<double>(w & 0x7FFFFFFFFFFFFFFFu));
+    else {
+      static const double kTail[5] = {0x1.a4p+2, -0x1.ep+0, 0x1.8p-1, -0.5, 1.0};
+      const double r = rounding::div<rounding::F64, rounding::rn>(1.0, x);
+      y = mul(mul(r, 0x1.20dd750429b6dp-1), poly(mul(r, r), -0x1.d88p+4, kTail));
+    }
+    if (int32_t(w >> 32) > -1) return y;
+    static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                    0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+    const double s = mul(x, x), k = fma(s, 0x1.71547652b82fep+0, 0x1.8p+52), n = add(k, -0x1.8p+52);
+    const double e = poly(fma(n, -0x1.abc9e3b39803fp-56, fma(n, -0x1.62e42fefa39efp-1, s)), 0x1.ade1569ce2bdfp-26, kExp);
+    const int32_t j = int32_t(uint32_t(bits<uint64_t>(k)));
+    const uint32_t hs = uint32_t(bits<uint64_t>(s) >> 32) & 0x7FFFFFFFu;
+    double v = plus_high(e, uint32_t(j) << 20);
+    if (!(bits<float>(hs) < bits<float>(0x4086232Bu))) {
+      v = add(s, __builtin_inf());
+      if (bits<float>(hs) < bits<float>(0x40874800u)) {
+        const int32_t half = (j + int32_t(uint32_t(j) >> 31)) >> 1;
+        v = mul(bits<double>(uint64_t((uint32_t(j - half) << 20) + 0x3FF00000u) << 32), plus_high(e, uint32_t(half) << 20));
+      }
+    }
+    const double d = add(v, v), u = sub(fma(d, fma(x, x, -s), d), y);
+    return d == __builtin_inf() ? d : u;
+  }
+  // rsqrt.approx.f64, as the GPU ISA lane's model in ptx_inline.h gives it: the high-word seed refined once, a subnormal scaled by 2^54 first.
+  static double rsqrt_refined(double x) {
+    const uint64_t raw = bits<uint64_t>(x), a = raw & 0x7FFFFFFFFFFFFFFFu;
+    if (!a) return bits<double>(raw | 0x7FF0000000000000u);
+    if (a > 0x7FF0000000000000u) return bits<double>(raw | 0x0008000000000000u);
+    if (a != raw) return bits<double>(uint64_t(0xFFF8000000000000u));
+    if (a == 0x7FF0000000000000u) return 0.0;
+    const bool small = a < 0x0010000000000000u;
+    if (small) x = mul(x, 0x1p54);
+    const double r = high_unit<true>(x), err = fma(-mul(r, r), x, 1.0), y = fma(fma(err, 0.375, 0.5), mul(r, err), r);
+    return small ? mul(y, 0x1p27) : y;
+  }
+  // erfcinv: from 0.000965 to 1.99903, erfinv's middle polynomial in -3.125 - log_even(x (2 - x)), times 1 - x. Else, with y = x below 1 and 2 - x from it,
+  // and t = 1 / sqrt(-log y): from y = 2^-333 on, the root from rsqrt.approx.ftz.f64 refined once and log_even, and a quotient of two polynomials of degree 7;
+  // below, the root from rsqrt.approx.f64 and log_full, and a quotient of degree 4; each negated from x = 1 on. A NaN keeps its sign through both negations.
+  static double erfcinv(double x) {
+    static const double kNear[7] = {0x1.0a0e7333839aap+1, 0x1.8768cf7e57d5cp+1, 0x1.b77e7e28da583p+1, 0x1.34f26a4f99cf9p+0, 0x1.1f674adb019edp-3, 0x1.5ddae9506431dp-8,
+                                    0x1.ada49aa32489cp-15};
+    static const double kNearOver[7] = {0x1.11ea3a7cf3820p+2, 0x1.1a0e4a4749594p+2, 0x1.d4e977d38c14dp+1, 0x1.37fd567ec0d5fp+0, 0x1.1fb9d7f676033p-3, 0x1.5ddcdf98946e4p-8,
+                                        0x1.ada42d79d8dbbp-15};
+    static const double kFar[4] = {0x1.a2013964e259cp+0, 0x1.abfe90921be68p-2, 0x1.7e41314de00d4p-6, 0x1.11bd487102e94p-12};
+    static const double kFarOver[4] = {0x1.ae8e5956a143fp+0, 0x1.acce85ff7383dp-2, 0x1.7e43b6cac34fep-6, 0x1.11bd08289eb12p-12};
+    const double two_minus = sub(2.0, x);
+    if (x >= 0x1.fa4d2ad8f904dp-11 && x <= 0x1.ffc0b65aa4e0ep+0) {
+      const double p = erfinv_middle(sub(-3.125, log_even(mul(two_minus, x))));
+      return fma(p, -x, p);
+    }
+    const bool upper = int32_t(bits<uint64_t>(x) >> 32) > 0x3FEFFFFF;
+    const double y = upper ? two_minus : x;
+    double v;
+    if (bits<float>(uint32_t(bits<uint64_t>(y) >> 32)) >= bits<float>(0x2B2BFF2Fu)) {
+      const double l = log_even(y), t = high_unit<true>(-l), e = fma(l, mul(t, t), 1.0), r = fma(fma(e, 0.375, 0.5), mul(e, t), t);
+      v = rounding::div<rounding::F64, rounding::rn>(poly(r, 0x1.be9222591afabp-1, kNear), mul(r, poly(r, add(r, 0x1.1e90ff51c2197p+1), kNearOver)));
+    } else {
+      const double l = log_full(y), t = l != l ? bits<double>(bits<uint64_t>(l) | 0x0008000000000000u) : rsqrt_refined(-l);  // the GB10 keeps a NaN's sign here
+      v = rounding::div<rounding::F64, rounding::rn>(poly(t, 0x1.8e2101c71b0bfp-1, kFar), mul(t, poly(t, add(t, 0x1.59895c30baa54p+0), kFarOver)));
+    }
+    return upper && v == v ? -v : v;  // and here
+  }
+  // normcdfinv: erfcinv(x + x) times -sqrt(2) in two parts, plus 0, which makes a -0 a +0.
+  static double normcdfinv(double x) {
+    const double e = erfcinv(add(x, x));
+    return add(fma(e, -0x1.6a09e667f3bccp+0, mul(e, -0x1.21165f626cdd5p-53)), 0.0);
+  }
+  // asinh: log1p(|x| + x^2 / (1 + sqrt(1 + x^2))) with the sign of x, the root from rsqrt.approx.ftz.f64 and the quotient from rcp.approx.ftz.f64, each refined;
+  // from 2^62 on, log1p(|x|) + ln 2.
+  static double asinh(double x) {
+    const uint64_t w = bits<uint64_t>(x);
+    const double a = bits<double>(w & 0x7FFFFFFFFFFFFFFFu), s = fma(x, x, 1.0), r = high_unit<true>(s), e = fma(s, -mul(r, r), 1.0);
+    const double d = fma(s, fma(fma(e, 0.375, 0.5), mul(e, r), r), 1.0), c = high_unit<false>(d), f = fma(-d, c, 1.0), q = fma(fma(f, f, f), c, c);
+    const bool big = (w >> 32 & 0x7FFFFFFFu) > 0x43DFFFFFu;
+    const double l = log1p(big ? a : fma(a, mul(a, q), a)), v = big ? add(l, 0x1.62e42fefa39efp-1) : l;
+    return bits<double>((bits<uint64_t>(v) & 0x7FFFFFFFFFFFFFFFu) | (w & 0x8000000000000000u));
+  }
+  // log1p: near 0 a series of 2 atanh(x / (2 + x)); else the logarithm of 1 + x as 2^e times a number from 0.707 to 1.414, with ln 2 in two parts.
+  static double log1p(double x) {
+    const float high = bits<float>(uint32_t(bits<uint64_t>(x) >> 32));  // the high word read as an FP32 number, as the sequence asks
+    if (high < 0x1.caaaaap+0f && high > -0x1.b33332p+0f) {
+      const double q = rounding::div<rounding::F64, rounding::rn>(x, add(x, 2.0)), r = mul(q, -x), u = add(x, r), s = mul(u, u);
+      const double p = poly(s, 0x1.372fb2fbe14b5p-20, {0x1.087ffceb2dc44p-18, 0x1.3b9ff890f468cp-16, 0x1.7457efd51baf8p-14, 0x1.c71c8de3ce825p-12,
+                                                         0x1.249248fa4661fp-9, 0x1.99999999d70c4p-7, 0x1.5555555555462p-4});
+      return add(x, fma(mul(s, p), u, r));
+    }
+    return log_full(add(x, 1.0));
+  }
+  // The natural logarithm of y as log1p and erfcinv take it: y as 2^e times a number from 0.707 to 1.414 (a subnormal scaled by 2^54 first), a series of
+  // 2 atanh, and ln 2 in two parts. 0 gives -infinity, a negative y or -infinity a NaN, and an infinity or a NaN passes.
+  static double log_full(double y) {
+    int e = -1023;
+    if (int32_t(bits<uint64_t>(y) >> 32) <= 0xFFFFF) y = mul(y, 0x1p54), e = -1077;
+    const uint64_t w = bits<uint64_t>(y);
+    const uint32_t hi = uint32_t(w >> 32);
+    if (hi - 1u > 0x7FEFFFFEu) return hi & 0x7FFFFFFFu ? fma(y, __builtin_inf(), __builtin_inf()) : -__builtin_inf();
+    e += int(hi >> 20);
+    uint32_t top = (hi & 0xFFFFFu) | 0x3FF00000u;
+    if (top >= 0x3FF6A09Fu) top -= 0x100000u, ++e;
+    const double m = bits<double>(uint64_t(top) << 32 | (w & 0xFFFFFFFFu)), a = add(m, -1.0), b = add(m, 1.0), r0 = rcp_high(b);
+    const double e1 = fma(-b, r0, 1.0), rr = fma(fma(e1, e1, e1), r0, r0), u = fma(a, rr, mul(a, rr)), s = mul(u, u);
+    const double p = poly(s, 0x1.1380b3ae80f1ep-20, {0x1.0ee258b7a8b04p-18, 0x1.3b2669f02676fp-16, 0x1.745cba9ab0956p-14, 0x1.c71c72d1b5154p-12,
+                                                       0x1.24924923be72dp-9, 0x1.999999999a3c4p-7, 0x1.5555555555554p-4});
+    const double d = sub(a, u), z = mul(rr, fma(-u, a, add(d, d))), corr = fma(mul(s, p), u, z), n = double(e);
+    const double h = fma(n, 0x1.62e42fefa39efp-1, u), g = sub(fma(n, -0x1.62e42fefa39efp-1, h), u);
+    return add(h, fma(n, 0x1.abc9e3b39803fp-56, sub(corr, g)));
   }
   static int ilogb(double x) {
     const uint64_t a = bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu;
@@ -911,21 +1180,30 @@ CUDA_EMU_MATH_ONE(tanh)
 CUDA_EMU_MATH_ONE(log)
 CUDA_EMU_MATH_ONE(log10)
 CUDA_EMU_MATH_ONE(log2)
-CUDA_EMU_MATH_ONE(log1p)
+CUDA_EMU_MATH_FLOAT(log1p)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_log1p(T x) { return emu::device_math::Fp64::log1p(double(x)); }
+namespace std { using ::cuda_emu_log1p; using ::cuda_emu_log1pf; }
 CUDA_EMU_MATH_FLOAT(logb)
 template <class T> static inline emu::device_math::Doubles<T> cuda_emu_logb(T x) { return emu::device_math::Fp64::logb(double(x)); }
 namespace std { using ::cuda_emu_logb; using ::cuda_emu_logbf; }
-CUDA_EMU_MATH_ONE(asinh)
-CUDA_EMU_MATH_ONE(acosh)
+CUDA_EMU_MATH_FLOAT(asinh)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_asinh(T x) { return emu::device_math::Fp64::asinh(double(x)); }
+namespace std { using ::cuda_emu_asinh; using ::cuda_emu_asinhf; }
+CUDA_EMU_MATH_FLOAT(acosh)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_acosh(T x) { return emu::device_math::Fp64::acosh(double(x)); }
+namespace std { using ::cuda_emu_acosh; using ::cuda_emu_acoshf; }
 CUDA_EMU_MATH_ONE(atanh)
 CUDA_EMU_MATH_ONE(asin)
 CUDA_EMU_MATH_ONE(acos)
 CUDA_EMU_MATH_ONE(atan)
-CUDA_EMU_MATH_ONE(cbrt)
+CUDA_EMU_MATH_FLOAT(cbrt)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_cbrt(T x) { return emu::device_math::Fp64::cbrt(double(x)); }
+namespace std { using ::cuda_emu_cbrt; using ::cuda_emu_cbrtf; }
 CUDA_EMU_MATH_ONE(erf)
-CUDA_EMU_MATH_ONE(erfc)
+CUDA_EMU_MATH_FLOAT(erfc)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfc(T x) { return emu::device_math::Fp64::erfc(double(x)); }
+namespace std { using ::cuda_emu_erfc; using ::cuda_emu_erfcf; }
 CUDA_EMU_MATH_ONE(lgamma)
-CUDA_EMU_MATH_ONE(tgamma)
 CUDA_EMU_MATH_ONE(sqrt)
 // The whole numbers of an FP64 number, as in CUDA 13.0 and 13.5, on its word: the rounding mode of the host has no part in them, nor has -ftz=true. A result of 0 has the sign of x, and a NaN keeps its
 // sign and payload and gets quiet. As an integer, the nearest end of the range past it, and for a NaN the least number.
@@ -954,6 +1232,144 @@ static inline long lround(double x) { return int64_fp64<kAway>(x); }
 static inline long long llround(double x) { return int64_fp64<kAway>(x); }
 static inline long lrint(double x) { return int64_fp64<kEven>(x); }
 static inline long long llrint(double x) { return int64_fp64<kEven>(x); }
+// sinpi: n the nearest whole number to 2x, a = pi (x - n/2) in two parts, and the series of sin or, for an odd n, cos of the CUDA runtime's table, with the sign
+// of n / 2 in its second bit; a whole x, an infinity among them, gives x * 0. The high word of 2x is that of x plus 2^20, so an infinity wraps to -0.
+static inline double sinpi_core(double x) {
+  static const double kSin[6] = {-0x1.ae5f12cb0d246p-26, 0x1.71de369ace392p-19, -0x1.a01a019db62a1p-13, 0x1.1111111110818p-7, -0x1.5555555555554p-3, 0.0};
+  static const double kCos[6] = {0x1.1eea7c1ef8528p-29, -0x1.27e4f8e06e6d9p-22, 0x1.a01a019ddbce9p-16, -0x1.6c16c16c15d47p-10, 0x1.5555555555551p-5, -0.5};
+  const double n = whole_fp64<kEven>(Fp64::plus_high(x, 0x100000u)), t = Fp64::fma(n, -0.5, x);
+  const int64_t i = n != n ? 0 : int64_fp64<kCut>(n);
+  const double a = Fp64::fma(t, 0x1.921fb54442d18p+1, Fp64::mul(t, 0x1.1a62633145c07p-53)), s = Fp64::mul(a, a);
+  const bool odd = i & 1;
+  double p = odd ? -0x1.8ff8320fd8164p-37 : 0x1.5db65f9785ebap-33;
+  for (const double c : odd ? kCos : kSin) p = Fp64::fma(p, s, c);
+  const double v = odd ? Fp64::fma(p, s, 1.0) : Fp64::fma(p, a, a);
+  return i & 2 ? Fp64::sub(0.0, v) : v;
+}
+static inline double sinpi(double x) {
+  const double w = sinpi_core(x);
+  return x == whole_fp64<kCut>(x) ? Fp64::mul(x, 0.0) : w;
+}
+// The steps of tgamma's sequence, each as the GB10 rounds it, with the operands in the sequence's order, which decides the NaN that passes.
+namespace gamma {
+using F = Fp64;
+static inline double hi_word(double x, uint32_t h) { return bits<double>(uint64_t(h) << 32 | (bits<uint64_t>(x) & 0xFFFFFFFFu)); }
+// log x as a sum hi + lo: x = 2^n m with m from 0.707 to 1.414 (a subnormal scaled by 2^54 first), u = 2 (m - 1) / (m + 1) with its low part, and
+// log m = u + u^3 c(u^2) in double-double arithmetic, plus n ln 2 with ln 2 in two parts.
+static inline double log_dd(double x, double& lo) {
+  static const double kLog[6] = {0x1.0f5d241ad3b5ap-18, 0x1.3b20a75488a3fp-16, 0x1.745cde4faecd5p-14, 0x1.c71c7258a578bp-12, 0x1.249249242b910p-9, 0x1.9999999999dfbp-7};
+  uint32_t hi = uint32_t(bits<uint64_t>(x) >> 32);
+  int e = int(hi >> 20);
+  if (!e) x = F::mul(x, 0x1p54), hi = uint32_t(bits<uint64_t>(x) >> 32), e = int(hi >> 20) - 54;
+  int n = e - 1023;
+  uint32_t top = (hi & 0x800FFFFFu) | 0x3FF00000u;
+  if (top >= 0x3FF6A09Fu) top -= 0x100000u, n = e - 1022;
+  const double m = hi_word(x, top), a = F::add(m, -1.0), b = F::add(m, 1.0), r0 = F::high_unit<false>(b), g = F::fma(-b, r0, 1.0);
+  const double rr = F::fma(F::fma(g, g, g), r0, r0), u = F::fma(a, rr, F::mul(a, rr)), s = F::mul(u, u), p = F::poly(s, 0x1.0f5ff7d2cafe2p-20, kLog);
+  const double d28 = F::sub(a, u), ul = F::mul(rr, F::fma(-u, a, F::add(d28, d28)));
+  const double c33 = F::fma(s, p, 0x1.5555555555555p-4), c37 = F::add(F::fma(s, p, F::sub(0x1.5555555555555p-4, c33)), -0x1.6a4cb00b9e7b0p-59);
+  const double ch = F::add(c33, c37), cl = F::add(c37, F::sub(c33, ch));
+  const double u2 = F::mul(u, u), u2l = F::fma(u, F::plus_high(ul, 0x100000u), F::fma(u, u, -u2));
+  const double u3 = F::mul(u2, u), u3l = F::fma(u2l, u, F::fma(u2, ul, F::fma(u2, u, -u3)));
+  const double t = F::mul(ch, u3), tl = F::fma(cl, u3, F::fma(ch, u3l, F::fma(ch, u3, -t))), t56 = F::add(t, tl), t58 = F::add(tl, F::sub(t, t56));
+  const double v59 = F::add(u, t56), v63 = F::add(ul, F::add(t58, F::add(t56, F::sub(u, v59)))), h64 = F::add(v59, v63), l66 = F::add(v63, F::sub(v59, h64));
+  const double nd = double(n), h70 = F::fma(nd, 0x1.62e42fefa39efp-1, h64);
+  const double l74 = F::fma(nd, 0x1.abc9e3b39803fp-56, F::sub(l66, F::sub(F::fma(nd, -0x1.62e42fefa39efp-1, h70), h64))), h75 = F::add(h70, l74);
+  lo = F::add(l74, F::sub(h70, h75));
+  return h75;
+}
+// e^d as erfcx's exp(x^2) takes it: 2^j e^h by a series, in two factors of 2^j from |d| = 708.4 on, 0 or an infinity from 745 on.
+static inline double exp_core(double d) {
+  static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                  0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+  const double k = F::fma(d, 0x1.71547652b82fep+0, 0x1.8p+52), n = F::add(k, -0x1.8p+52);
+  const double e = F::poly(F::fma(n, -0x1.abc9e3b39803fp-56, F::fma(n, -0x1.62e42fefa39efp-1, d)), 0x1.ade1569ce2bdfp-26, kExp);
+  const int32_t j = int32_t(uint32_t(bits<uint64_t>(k)));
+  const float hs = bits<float>(uint32_t(bits<uint64_t>(d) >> 32) & 0x7FFFFFFFu);
+  double v = F::plus_high(e, uint32_t(j) << 20);
+  if (!(hs < 0x1.0c4656p+2f)) {
+    v = d < 0.0 ? 0.0 : F::add(d, __builtin_inf());
+    if (hs < 0x1.0e9p+2f) {
+      const int32_t half = (j + int32_t(uint32_t(j) >> 31)) >> 1;
+      v = F::mul(bits<double>(uint64_t((uint32_t(j - half) << 20) + 0x3FF00000u) << 32), F::plus_high(e, uint32_t(half) << 20));
+    }
+  }
+  return v;
+}
+// x^y for the x > 0 of tgamma: e^(y log x) in double-double arithmetic; a y of 2^1016 or more loses bits of its exponent first.
+static inline double pow_dd(double x, double y) {
+  double ll;
+  const double lh = log_dd(x, ll);
+  const uint32_t hy = uint32_t(bits<uint64_t>(y) >> 32), yh = hy << 1 > 0xFDFFFFFFu ? hy & 0xFF0FFFFFu : hy;
+  const double yy = hi_word(y, yh), p = F::mul(lh, yy), pl = F::fma(ll, yy, F::fma(lh, yy, -p)), d1 = F::add(p, pl), d2 = F::add(pl, F::sub(p, d1));
+  const double v = exp_core(d1);
+  return bits<double>(bits<uint64_t>(v) & 0x7FFFFFFFFFFFFFFFu) == __builtin_inf() ? v : F::fma(v, d2, v);
+}
+// 1 + the series of Stirling's formula in 1/a, times f, with 1/a from rcp.approx.ftz.f64 refined twice.
+static inline double stirling(double a, double f) {
+  static const double kSt[12] = {0x1.3c25da81303d5p-8, -0x1.b7c37a96cfc72p-9, 0x1.5a85abde1e324p-12, 0x1.a8b28f07b3f05p-11, -0x1.a15d1d45a282fp-15, -0x1.367d3468cb5bep-11,
+                                 0x1.2471b0e9f1005p-14, 0x1.9b1004744d5c4p-11, -0x1.e13ce69ab4b7fp-13, -0x1.5f7268ecf8a01p-9, 0x1.c71c71c71ace0p-9, 0x1.5555555555556p-4};
+  const double r = F::high_unit<false>(a), g = F::fma(-a, r, 1.0), ri = F::fma(F::fma(g, g, g), r, r);
+  return F::fma(F::mul(ri, F::poly(ri, -0x1.4bee47c38a637p-9, kSt)), f, f);
+}
+static const double kSmall[15] = {-0x1.af7049ae8a594p-23, 0x1.301d46d4b22f5p-20, -0x1.50272aeed0fc4p-20, -0x1.51ce1a40516f8p-16, 0x1.0c8aa7419084cp-13, -0x1.c3650196bad8ap-13,
+                                  -0x1.31711365a3e26p-10, 0x1.d919c52a7df35p-8, -0x1.3b4af28386f4dp-7, -0x1.59af103c37b4dp-5, 0x1.5512320b439efp-3, -0x1.5815e8fa26f4fp-5,
+                                  -0x1.4fcf4026afa2bp-1, 0x1.2788cfc6fb619p-1, 1.0};
+}  // namespace gamma
+// tgamma: for 0 <= x < 4 (the high word read as FP32 picks the steps), the factors x - 1, x - 2, x - 3 down to [0.5, 1.5) and 1 / Gamma there by a polynomial
+// of degree 15; up to 171.6 Stirling's formula, e^((x - 1/2) log x - x) sqrt(2 pi) in double-double arithmetic, then an infinity. Below 0: NaN for a whole x,
+// for -4 < x < 0 the factors up and the polynomial, down to -185 the reflection pi / (sin(pi x) x Gamma(-x)) with x^(x - 1/2) by a pow in double-double
+// arithmetic, in two factors from -143.125 on, and below a zero with the sign of Gamma. A NaN gives x + x.
+static inline double tgamma(double x) {
+  using F = Fp64;
+  using gamma::kSmall;
+  const float hf = bits<float>(uint32_t(bits<uint64_t>(x) >> 32));
+  if (x >= 0.0) {
+    if (hf < 0x1.2p+1f) {
+      const bool p10 = hf >= 0x1.18p+1f, p11 = hf >= 0x1.08p+1f, p12 = hf >= 0x1.fp+0f, p13 = hf >= 0x1.cp+0f;
+      const double d132 = F::add(x, -1.0), d133 = p10 ? d132 : 1.0, d134 = p10 ? d132 : x;
+      const double d138 = p11 ? F::fma(d134, d133, -d133) : 1.0, d139 = p11 ? F::add(d134, -1.0) : x;
+      const double d143 = p12 ? F::fma(d139, d138, -d138) : 1.0, d144 = p12 ? F::add(d139, -1.0) : x;
+      const double p = F::poly(p13 ? F::add(d144, -1.0) : x, 0x1.81b4960fcf5c9p-28, kSmall);
+      return rounding::div<rounding::F64, rounding::rn>(d143, p13 ? p : F::mul(x, p));
+    }
+    double ll;
+    const double lh = gamma::log_dd(x, ll), h = F::add(x, -0.5), d79 = F::mul(lh, h), d82 = F::fma(ll, h, F::fma(lh, h, -d79)), d83 = F::add(d79, d82);
+    const double d85 = F::add(d82, F::sub(d79, d83)), d86 = F::sub(d83, x), d89 = F::add(d85, F::sub(F::sub(d83, d86), x)), d2 = F::add(d86, d89);
+    const double d3 = F::add(d89, F::sub(d86, d2)), v = gamma::exp_core(d2), d110 = F::fma(d3, v, v);
+    const double y = gamma::stirling(x, F::fma(d110, 0x1.40d931ff62706p+1, F::mul(d110, -0x1.a6a0d6f814637p-53)));
+    return x >= 0x1.573fae561f648p+7 ? __builtin_inf() : y;
+  }
+  if (!(x < 0.0)) return F::add(x, x);
+  if (x == whole_fp64<kCut>(x)) return bits<double>(uint64_t(0xFFF8000000000000u));
+  if (!(hf <= -0x1.2p+1f)) {
+    const bool p24 = hf <= -0x1.18p+1f, p25 = hf <= -0x1.08p+1f, p26 = hf <= -0x1.fp+0f, p27 = hf <= -0x1.cp+0f;
+    const double d250 = p24 ? F::fma(x, x, x) : x, d251 = p24 ? F::add(x, 1.0) : x;
+    const double d254 = p25 ? F::fma(d251, d250, d250) : x, d255 = p25 ? F::add(d251, 1.0) : x;
+    const double d258 = p26 ? F::fma(d255, d254, d254) : x, d259 = p26 ? F::add(d255, 1.0) : x;
+    const double d262 = p27 ? F::fma(d259, d258, d258) : x, d263 = p27 ? F::add(d259, 1.0) : x;
+    return rounding::div<rounding::F64, rounding::rn>(1.0, F::mul(d262, F::poly(d263, 0x1.81b4960fcf5c9p-28, kSmall)));
+  }
+  if (!(hf > -0x1.ce4p+1f)) {
+    const double f = whole_fp64<kDown>(x), h = whole_fp64<kDown>(F::mul(f, 0.5));
+    return F::sub(f, F::add(h, h)) == 1.0 ? -0.0 : 0.0;
+  }
+  static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                  0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+  const double a = bits<double>(bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu), d5 = gamma::stirling(a, sinpi_core(x));
+  const double k = F::fma(a, 0x1.71547652b82fep+0, 0x1.8p+52), n = F::add(k, -0x1.8p+52);
+  double e = F::poly(F::fma(n, -0x1.abc9e3b39803fp-56, F::fma(n, -0x1.62e42fefa39efp-1, a)), 0x1.ade1569ce2bdfp-26, kExp);
+  const int32_t j = int32_t(uint32_t(bits<uint64_t>(k)));
+  uint32_t scale = (uint32_t(j) << 20) + 0x3FF00000u;
+  if (uint32_t(j + 1022) > 2044u) {
+    const uint32_t r41 = uint32_t(j + 2046), r43 = (r41 << 19) & 0xFFF00000u;
+    scale = (r41 << 20) - r43, e = F::mul(bits<double>(uint64_t(r43) << 32), e);
+  }
+  const double d236 = F::mul(e, bits<double>(uint64_t(scale) << 32)), d238 = F::fma(d236, 0x1.40d931ff62706p+0, F::mul(d236, -0x1.a6a0d6f814637p-54));
+  const double d240 = rounding::div<rounding::F64, rounding::rn>(d238, F::mul(a, d5)), d241 = F::add(a, -0.5);
+  const double pw = gamma::pow_dd(a, -(hf > -0x1.c3c8p+1f || hf != hf ? d241 : F::plus_high(d241, 0xFFF00000u)));
+  return F::mul(pw, hf <= -0x1.c3c8p+1f ? F::mul(pw, d240) : d240);
+}
 }  // namespace fp64
 }  // namespace device_math
 }  // namespace emu
@@ -969,15 +1385,30 @@ CUDA_EMU_MATH_ROUND(nearbyint, kEven)
 CUDA_EMU_MATH_ROUND(round, kAway)
 #undef CUDA_EMU_MATH_ROUND
 CUDA_EMU_MATH_OWN(exp10)
-CUDA_EMU_MATH_OWN(sinpi)
+CUDA_EMU_MATH_FLOAT(sinpi)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_sinpi(T x) { return emu::device_math::fp64::sinpi(double(x)); }
+namespace std { using ::cuda_emu_sinpi; using ::cuda_emu_sinpif; }
+CUDA_EMU_MATH_FLOAT(tgamma)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_tgamma(T x) { return emu::device_math::fp64::tgamma(double(x)); }
+namespace std { using ::cuda_emu_tgamma; using ::cuda_emu_tgammaf; }
 CUDA_EMU_MATH_OWN(cospi)
 CUDA_EMU_MATH_OWN(rsqrt)
-CUDA_EMU_MATH_OWN(rcbrt)
-CUDA_EMU_MATH_OWN(erfcx)
+CUDA_EMU_MATH_FLOAT(rcbrt)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_rcbrt(T x) { return emu::device_math::Fp64::rcbrt(double(x)); }
+namespace std { using ::cuda_emu_rcbrt; using ::cuda_emu_rcbrtf; }
+CUDA_EMU_MATH_FLOAT(erfcx)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfcx(T x) { return emu::device_math::Fp64::erfcx(double(x)); }
+namespace std { using ::cuda_emu_erfcx; using ::cuda_emu_erfcxf; }
 CUDA_EMU_MATH_OWN(normcdf)
-CUDA_EMU_MATH_OWN(erfinv)
-CUDA_EMU_MATH_OWN(erfcinv)
-CUDA_EMU_MATH_OWN(normcdfinv)
+CUDA_EMU_MATH_FLOAT(erfinv)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfinv(T x) { return emu::device_math::Fp64::erfinv(double(x)); }
+namespace std { using ::cuda_emu_erfinv; using ::cuda_emu_erfinvf; }
+CUDA_EMU_MATH_FLOAT(erfcinv)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_erfcinv(T x) { return emu::device_math::Fp64::erfcinv(double(x)); }
+namespace std { using ::cuda_emu_erfcinv; using ::cuda_emu_erfcinvf; }
+CUDA_EMU_MATH_FLOAT(normcdfinv)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_normcdfinv(T x) { return emu::device_math::Fp64::normcdfinv(double(x)); }
+namespace std { using ::cuda_emu_normcdfinv; using ::cuda_emu_normcdfinvf; }
 CUDA_EMU_MATH_TWO(pow)
 CUDA_EMU_MATH_TWO(atan2)
 // fmod, remainder and remquo of FP64 numbers, exact as in CUDA 13.0 and 13.5, by long division of their significands. -ftz=true has no part in them. Of the quotient a GB10 gives the last three bits
@@ -1145,7 +1576,26 @@ static inline double cuda_emu_modf(double x, double* n) { return emu::device_mat
 static inline float cuda_emu_remquof(float x, float y, int* n) { return emu::device_math::Functions::remquo(x, y, n); }
 static inline float cuda_emu_remquo(float x, float y, int* n) { return cuda_emu_remquof(x, y, n); }
 static inline double cuda_emu_remquo(double x, double y, int* n) { return emu::device_math::remquo_fp64(x, y, n); }
+// nanf as in CUDA 13.0 and 13.5 on a GB10: the tag is a number in C's way, hexadecimal after 0x or 0X, octal after a 0, else decimal, which has to fill the whole tag;
+// one that is too large gives the largest number of 64 bits. Its low 22 bits are the payload of the quiet NaN 7FC00000. Any other tag, the empty one too, gives 7FC00000.
+static inline uint64_t cuda_emu_nan_tag(const char* tag) {  // the number of a tag as nanf and nan read it, the largest of 64 bits if it is too large, and 0 for any other tag
+  uint64_t n = 0, base = 10;
+  if (tag[0] == '0' && (tag[1] == 'x' || tag[1] == 'X') && tag[2]) base = 16, tag += 2;
+  else if (tag[0] == '0') base = 8;
+  bool high = false;
+  for (const char* c = tag; *c; ++c) {
+    const unsigned d = *c >= '0' && *c <= '9' ? unsigned(*c - '0') : *c >= 'a' && *c <= 'f' ? unsigned(*c - 'a' + 10) : *c >= 'A' && *c <= 'F' ? unsigned(*c - 'A' + 10) : 99u;
+    if (d >= base) return 0;
+    high |= n > (~uint64_t(0) - d) / base;
+    n = n * base + d;
+  }
+  return high ? ~uint64_t(0) : n;
+}
+static inline float cuda_emu_nanf(const char* tag) { return emu::bits<float>(0x7FC00000u | (uint32_t(cuda_emu_nan_tag(tag)) & 0x3FFFFFu)); }
+// nan of a double: the same tag, its low 51 bits the payload of 7FF8000000000000.
+static inline double cuda_emu_nan(const char* tag) { return emu::bits<double>(0x7FF8000000000000u | (cuda_emu_nan_tag(tag) & 0x7FFFFFFFFFFFFu)); }
 namespace std {
+using ::cuda_emu_nanf; using ::cuda_emu_nan;
 using ::cuda_emu_fma; using ::cuda_emu_fmaf; using ::cuda_emu_frexp; using ::cuda_emu_frexpf; using ::cuda_emu_modf; using ::cuda_emu_modff; using ::cuda_emu_remquo; using ::cuda_emu_remquof;
 }
 static inline void cuda_emu_sincosf(float x, float* s, float* c) { emu::device_math::Functions::sincos(x, s, c); }
@@ -1271,6 +1721,27 @@ CUDA_EMU_CLASS(isinff, float, uint32_t, a == infinity)
 CUDA_EMU_CLASS(finite, double, uint64_t, a < infinity)
 CUDA_EMU_CLASS(finitef, float, uint32_t, a < infinity)
 #undef CUDA_EMU_CLASS
+// The long double forms. nvcc makes a long double a double in device code. CUDA 13.0 gives the class of that double. CUDA 13.5 widens it to 128 bits and its
+// functions take the low 64 bits of those as a double: the last four bits of the fraction at the top, or the bits behind a subnormal's first one.
+template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static inline uint64_t cuda_emu_class_long_word(long double x) {
+  static_assert(Toolkit == 13000 || Toolkit == 13050, "the sequence is known for CUDA 13.0 and 13.5");
+  const uint64_t w = emu::bits<uint64_t>(double(x)), f = w << 12;
+  if (Toolkit == 13000) return w;
+  if (w >> 52 & 0x7FF) return f << 48;
+  const int z = f ? __builtin_clzll(f) + 49 : 64;
+  return z < 64 ? f << z : 0;
+}
+#define CUDA_EMU_CLASS(name, value)                                                                                           \
+  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static inline int cuda_emu_class_##name(long double x) {                                        \
+    const uint64_t w = cuda_emu_class_long_word<Toolkit>(x), a = w & ~(uint64_t(1) << 63), infinity = 0x7FF0000000000000u; \
+    (void)a, (void)infinity;                                                                                                   \
+    return int(value);                                                                                                         \
+  }
+CUDA_EMU_CLASS(signbitl, w >> 63)
+CUDA_EMU_CLASS(isnanl, a > infinity)
+CUDA_EMU_CLASS(isinfl, a == infinity)
+CUDA_EMU_CLASS(finitel, a < infinity)
+#undef CUDA_EMU_CLASS
 #undef __signbit
 #define __signbit cuda_emu_class_signbit
 #undef __signbitf
@@ -1287,6 +1758,14 @@ CUDA_EMU_CLASS(finitef, float, uint32_t, a < infinity)
 #define __finite cuda_emu_class_finite
 #undef __finitef
 #define __finitef cuda_emu_class_finitef
+#undef __signbitl
+#define __signbitl cuda_emu_class_signbitl
+#undef __isnanl
+#define __isnanl cuda_emu_class_isnanl
+#undef __isinfl
+#define __isinfl cuda_emu_class_isinfl
+#undef __finitel
+#define __finitel cuda_emu_class_finitel
 
 #undef sin
 #define sin cuda_emu_sin
@@ -1460,6 +1939,34 @@ CUDA_EMU_CLASS(finitef, float, uint32_t, a < infinity)
 #define pow cuda_emu_pow
 #undef powf
 #define powf cuda_emu_powf
+namespace emu {
+namespace device_math {
+namespace fp64 {
+namespace hostlibc {
+using F = Fp64;
+static inline double neg(double x) { return x != x ? x : -x; }
+static inline double abs_keep(double x) { return x != x ? x : bits<double>(bits<uint64_t>(x) & 0x7FFFFFFFFFFFFFFFu); }
+static inline double with_sign_of(double v, double x) { return bits<double>((bits<uint64_t>(v) & 0x7FFFFFFFFFFFFFFFu) | (bits<uint64_t>(x) & 0x8000000000000000u)); }
+static const double kAtan[18] = {0x1.d3b63dbb65b49p-13, -0x1.312788dde082ep-10, 0x1.f9690c8249315p-9, -0x1.2cf5aabc7cf0dp-7, 0x1.162b0b2a3bfdep-6, -0x1.a7256feb6fc6bp-6, 0x1.171560ce4a489p-5, -0x1.4f44d841450e4p-5, 0x1.7ee3d3f36bb95p-5, -0x1.ad32ae04a9fd1p-5, 0x1.e17813d66954fp-5, -0x1.11089ca9a5bcdp-4, 0x1.3b12b2db51738p-4, -0x1.745d022f8dc5cp-4, 0x1.c71c709dfe927p-4, -0x1.2492491fa1744p-3, 0x1.99999999840d2p-3, -0x1.555555555544cp-2};
+static inline double atan_series(double t) { return F::fma(F::mul(F::mul(t, t), F::poly(F::mul(t, t), -0x1.53e1d2a25ff7ep-16, kAtan)), t, t); }
+static inline double atan2(double y, double x) {
+  const double ay = F::add(-0.0, abs_keep(y)), ax = F::add(-0.0, abs_keep(x)), sum = F::add(abs_keep(y), abs_keep(x));
+  const bool steep = abs_keep(y) > abs_keep(x), right = int32_t(bits<uint64_t>(x) >> 32) >= 0;
+  const double den = steep ? ay : ax, num = steep ? ax : ay, q = rounding::div<rounding::F64, rounding::rn>(num, den), t = atan_series(q);
+  double v;
+  if (steep) v = F::add(right ? F::add(-0.0, neg(t)) : t, 0x1.921fb54442d18p+0);
+  else v = right ? t : F::add(neg(t), 0x1.921fb54442d18p+1);
+  if (den != 0.0) {
+    if (!(abs_keep(x) != abs_keep(y))) v = right ? 0x1.921fb54442d18p-1 : 0x1.2d97c7f3321d2p+1;
+  } else v = right ? 0.0 : 0x1.921fb54442d18p+1;
+  return sum != sum ? sum : with_sign_of(v, y);
+}
+}  // namespace hostlibc
+}  // namespace fp64
+}  // namespace device_math
+}  // namespace emu
+
+template <> inline double cuda_emu_atan2(double y, double x) { return emu::device_math::fp64::hostlibc::atan2(double(y), double(x)); }
 #undef atan2
 #define atan2 cuda_emu_atan2
 #undef atan2f
@@ -1516,6 +2023,10 @@ CUDA_EMU_CLASS(finitef, float, uint32_t, a < infinity)
 #define frexp cuda_emu_frexp
 #undef frexpf
 #define frexpf cuda_emu_frexpf
+#undef nanf
+#define nanf cuda_emu_nanf
+#undef nan
+#define nan(tag) cuda_emu_nan(tag)  // a call alone: rounding::Number::nan and the like stay. half.h has a nan(a) of its own, renamed with each of its uses on the same side of this header
 #undef modf
 #define modf cuda_emu_modf
 #undef modff

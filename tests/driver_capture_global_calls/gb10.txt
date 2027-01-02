@@ -1,0 +1,33 @@
+cuMemHostRegister outside 0:registered 900/2/901:not 900/2/901:not 900/2/901:not 0/1/0:registered 0/1/0:registered 0/1/0:registered
+cuMemHostUnregister outside 0:not 900/2/901:registered 900/2/901:registered 900/2/901:registered 0/1/0:not 0/1/0:not 0/1/0:not
+cuMemPoolCreate outside 0:new 900/2/901:kept 900/2/901:kept 900/2/901:kept 0/1/0:new 0/1/0:new 0/1/0:new
+cuMemPoolDestroy outside 0:gone 900/2/901:alive 900/2/901:alive 900/2/901:alive 0/1/0:gone 0/1/0:gone 0/1/0:gone
+cuMemPoolTrimTo outside 0:alive 900/2/901:alive 900/2/901:alive 900/2/901:alive 0/1/0:alive 0/1/0:alive 0/1/0:alive
+cuMemPoolGetAttribute outside 0:written 900/2/901:kept 900/2/901:kept 900/2/901:kept 0/1/0:written 0/1/0:written 0/1/0:written
+cuMemPoolSetAttribute outside 0:set 900/2/901:unset 900/2/901:unset 900/2/901:unset 0/1/0:set 0/1/0:set 0/1/0:set
+cuDeviceSetMemPool outside 0:set 900/2/901:unset 900/2/901:unset 900/2/901:unset 0/1/0:set 0/1/0:set 0/1/0:set
+cuModuleUnload outside 0:unloaded 900/2/901:loaded 900/2/901:loaded 900/2/901:loaded 0/1/0:unloaded 0/1/0:unloaded 0/1/0:unloaded
+cuMemAdvise outside 0:advised 900/2/901:not 900/2/901:not 900/2/901:not 0/1/0:advised 0/1/0:advised 0/1/0:advised
+cuGraphExecDestroy outside 0:gone 900/2/901:alive 900/2/901:alive 900/2/901:alive 0/1/0:gone 0/1/0:gone 0/1/0:gone
+cuStreamAttachMemAsync outside 0:- 900/2/901:- 900/2/901:- 900/2/901:- 0/1/0:- 0/1/0:- 0/1/0:-
+cuModuleLoadData outside 0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new
+cuMemAddressReserve outside 0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new
+cuStreamCreate outside 0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new 0/1/0:new
+cuMemHostRegister_null 900/2/901 outside 1
+cuMemHostUnregister_unknown 900/2/901 outside 713
+cuMemPoolCreate_null 900/2/901 outside 1
+cuMemPoolDestroy_null 900/2/901 outside 1
+cuMemPoolTrimTo_null 900/2/901 outside 1
+cuMemPoolGetAttribute_null 900/2/901 outside 1
+cuMemPoolSetAttribute_null 900/2/901 outside 1
+cuDeviceSetMemPool_null 900/2/901 outside 1
+cuModuleUnload_null 400/1/0 outside 400
+cuMemAdvise_null 900/2/901 outside 1
+cuGraphExecDestroy_null 900/2/901 outside 1
+cuStreamAttachMemAsync_null 900/2/901 outside 1
+cuCtxSynchronize current 0 mode 0 900 21 end 901 0
+cuCtxSynchronize current 0 mode 1 900 21 end 901 0
+cuCtxSynchronize current 0 mode 2 900 21 end 901 0
+cuCtxSynchronize current 1 mode 0 900 12 end 0 901
+cuCtxSynchronize current 1 mode 1 900 12 end 0 901
+cuCtxSynchronize current 1 mode 2 900 12 end 0 901

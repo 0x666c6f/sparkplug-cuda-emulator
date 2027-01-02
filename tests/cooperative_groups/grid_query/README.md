@@ -2,14 +2,14 @@
 
 The standalone consumer uses the installed emulator through the exported
 `cuda_emulator::cuda_emulator` target. The in-tree build registers the same
-replay when `BUILD_TESTING` is enabled. The test-local metadata adapter uses
-the installed launch builtins in ordinary launches. It stays alongside
-the consumer.
+replay when `BUILD_TESTING` is enabled. Both use the emulator's
+`cooperative_groups::grid_group` from `<cooperative_groups.h>`, the same
+header the CUDA build includes.
 
 Four grid shapes exercise X, Y and Z. Blocks have 32, 64 or 96 threads
 along X. This simulator revision requires whole X warps with unit Y and Z
 block dimensions. The oracle enumerates coordinates and derives
-block-major ranks independently of the adapter and the record write address.
+block-major ranks independently of the header and the record write address.
 It checks every field for all 2,208 threads. Two separate controls set
 ordinary validity to true and interleave block ranks inside local thread
 ranks. Each must fail on the intended field.

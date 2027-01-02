@@ -6,8 +6,10 @@ Four sparse groups store unsigned XOR results of 42, 29, 30 and
 0xfffffffe, respectively.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, build this
-directory and run CTest. The CPU reference uses a public group reduction
-and one relaxed store per group. It replays both 64-byte captures in
+directory and run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit. It replays both 64-byte captures in
 ascending, descending and seeded:17 orders. The misdirected store leaves
 the first destination at its seed of 7 and writes 42 to its alternate.
 All other destination and guard words must match the normal capture.

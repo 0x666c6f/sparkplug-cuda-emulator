@@ -32,7 +32,7 @@ def replay(job):
             if text.count(old) != 1: return f"{control}: its place is not once in the header, so the control has to be written anew", 1
             text = text.replace(old, new)
         (out / "device_math.h").write_text(text)
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *options, *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *options, *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     r = subprocess.run([out / "check", HERE / "points.txt", str(most)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL if control else None, text=True, check=True, timeout=200)
     refused, total, turned = (int(r.stdout.split()[k]) for k in (0, 2, 4))

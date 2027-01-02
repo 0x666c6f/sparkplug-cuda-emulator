@@ -135,13 +135,16 @@ Outside API 1.
 | Part | There |
 |---|---|
 | Reads | `tex1Dfetch`; `tex1D`, `tex2D`, `tex3D`, `texCubemap`, `tex1DLayered`, `tex2DLayered`, `texCubemapLayered`, each also with `Lod` and `Grad`; `tex2Dgather`. Also the forms that return through a pointer, and those with `isResident`, which is always true. |
-| Arrays | `cudaMallocArray`, `cudaMalloc3DArray`, `cudaMallocMipmappedArray` and their frees, `cudaGetMipmappedArrayLevel`, `cudaArrayGetInfo`, `cudaMemcpy3D`, `cudaCreateChannelDesc`. Texels of 1, 2 or 4 channels: integers of 8, 16 and 32 bits, FP16, FP32. |
+| Arrays | `cudaMallocArray`, `cudaMalloc3DArray`, `cudaMallocMipmappedArray` and their frees, `cudaGetMipmappedArrayLevel`, `cudaArrayGetInfo`, `cudaMemcpy3D`, `cudaCreateChannelDesc`, also `cudaCreateChannelDesc<kind>()` and `cudaCreateChannelDescNV12()`. Texels of 1, 2 or 4 channels: integers of 8, 16 and 32 bits, FP16, FP32; the normalized kinds of 8 and 16 bits; 10, 10, 10 and 2 bits. |
 | Objects | `cudaCreateTextureObject` over an array, a mipmapped array, linear or pitched memory; `cudaDestroyTextureObject`; the three calls that give the descriptions back; [resource views](../tests/texture/README.md#resource-views) with the 24 uncompressed formats |
 | Modes | Wrap, clamp, mirror and border; point and linear, also between levels; normalized coordinates; element or normalized float; sRGB; level bias and clamps; `seamlessCubemap`, for cubemaps only |
 
 In a `cudaMemcpy3D` with an array on one side, `srcPos.x` or `dstPos.x` of the memory counts texels, as on a GB10. The comment in
 `cuda_runtime_api.h` says bytes. Layers of a 1D array in device memory need `cudaMemcpyDeviceToDevice` as `kind` to lie one pitch apart, as a
 GB10 has them for every `kind`. See [what was measured](../tests/texture/README.md#copies).
+
+`texCubemapLayeredGrad<short>` reads with `dPdx.y` in place of `dPdy.z`, as a GB10 does with CUDA 13.5: nvcc builds the `tex.grad.acube` instruction of that
+type, and of no other type or read, with that register. The emulator does the same. See [texture_texcubemaplayeredgrad_types](../tests/texture_texcubemaplayeredgrad_types/README.md).
 
 Results are the bits of a GB10, also where that is not what the CUDA guide's formula gives:
 
@@ -170,6 +173,15 @@ Results are the bits of a GB10, also where that is not what the CUDA guide's for
   level, along the longer side of the footprint, and add them all before they round. They need normalized coordinates on cubemaps and through resource views, and texels that are floating point, normalized
   or sRGB, and cubemaps the address mode clamp. From 2 on, a read without a filter also
   has the arithmetic of one, except of a volume or of whole numbers. See [what was measured](../tests/texture/README.md#maxanisotropy).
+
+The kinds of `cudaChannelFormatKind` beyond integers and floats take only the channels that `cudaCreateChannelDesc<kind>()` gives them, as on a
+GB10; others are `cudaErrorInvalidChannelDescriptor`. The normalized kinds are read from arrays in normalized-float mode only. 10, 10, 10 and 2 bits
+read floats in element mode from any memory, blended in 16 bits, with a border of 16 bits. NV12 and the packed, semi-planar and planar kinds make no
+array and no texture. The block-compressed kinds make no texture of memory; an array of them stops with its name, though a GB10 makes and reads it
+(EMU-TEXTURE-BLOCK-COMPRESSED-01). `cudaDestroyTextureObject` answers success for any number, and the three calls that give descriptions back answer
+for null pointers and objects that are not there as a GB10. A GB10 gives the number of a destroyed object again; the numbers are opaque, and the
+emulator counts on. See [what was measured](../tests/texture_kind_unorm/README.md), [the arguments](../tests/texture_object_arguments/README.md)
+and [what is given back](../tests/texture_resource_give_back/README.md).
 
 Texture references do not compile: CUDA 12 removed them. These stop with their name: all other derivatives with `maxAnisotropy` over 1,
 except those of `tex3DGrad` and `tex1DLayeredGrad`, resource views of compressed blocks or of layers beyond the array, `tex2Dgather` of anything but a 2D array or the first level of a 2D mipmapped one, and a function whose dimensions are not the array's, which CUDA leaves
@@ -572,18 +584,29 @@ none, as for `sinpi(double)`, the call does not compile. The names are macros fr
 A function of one operand has a GB10's bits for all 2^32 inputs. The others have them for 2^32 sets of operands, chosen near each other, near 1, at the edges of the
 format and at random. Both hold with subnormals kept and, with `CUDA_EMU_FTZ`, as under `nvcc -ftz=true`. See the [tests](../tests/fast_math/README.md).
 `nextafter`, `copysign`, `fdim`, `fmax` and `fmin` of a `double` have the steps of CUDA's own, NaNs included, not the C library's: [tests](../tests/pairs_double/README.md).
-The answers are those of CUDA 13.0. CUDA 13.5 has the same but for `expm1f` and `erff`, which it computes in another way,
-and for `j0f`, `y0f`, `jnf`, `ynf`, `cyl_bessel_i0f` and `cyl_bessel_i1f`. Those of 13.5 are there as `emu::device_math::Device<false>::j0<13050>(x)`, `expm1<13050>(x)`, `erf<13050>(x)` and so on, `true` for `-ftz=true`.
+The answers are those of CUDA 13.5, the emulator's `CUDART_VERSION`. CUDA 13.0 has the same but for `expm1f` and `erff`, which it computes in another way,
+and for `j0f`, `y0f`, `jnf`, `ynf`, `cyl_bessel_i0f`, `cyl_bessel_i1f` and the `long double` forms of `__signbitl` and its like. A build that defines `CUDA_EMU_MATH_TOOLKIT=13000` gets 13.0's under these names. Both are there as `emu::device_math::Device<false>::j0<13000>(x)`, `j0<13050>(x)`, `expm1<13050>(x)` and so on, `true` for `-ftz=true`.
 `-use_fast_math`, `-prec-sqrt=false` and `-prec-div=false` make other sequences, which are not here.
 `modf` and `frexp` of a `double` have the steps of CUDA's own, not the C library's: [tests](../tests/parts_double/README.md).
 `abs(float)` and `std::abs(float)` are `fabsf`. For whole numbers, a `double`, `std::complex` and a program's own classes `abs` stays what it was, and it is no macro, so members of that name stay too. For
 this `include/bits/std_abs.h` stands in front of libstdc++'s header. A namespace with a `using std::abs;` from before `device_math.h` keeps the host's there, until it has that line again. A plain `/`, `+`, `*` or the sign in `-x` is not changed by the header, and `-fabsf(x)` or `-abs(x)` of a NaN is 7FFFFFFF on a GB10 and FFFFFFFF here.
 `jnf`, `ynf`, `powif`, `normf` and `rnormf` were compared for 2^23 and 2^24 cases, orders up to 2,000 and vectors of up to 70 components, and the others that give or take a whole number for
-all 2^32 inputs: [tests](../tests/device_math/README.md). `jnf(n, 0)` for n of 2 or more is NaN, as in CUDA 13.0; 13.5 gives 0. nvcc declares no `powif` with libstdc++, so a program does.
+all 2^32 inputs: [tests](../tests/device_math/README.md). `jnf(n, 0)` for n of 2 or more is 0, as in CUDA 13.5; 13.0 gives NaN. nvcc declares no `powif` with libstdc++, so a program does.
 A result past 64 bits is undefined for CUDA. `lroundf` and its like give there what a GB10 does: the nearest end of the range, and -2^63 for a NaN.
 `trunc`, `floor`, `ceil`, `rint`, `nearbyint`, `round`, `lrint`, `llrint`, `lround` and `llround` of a `double` do so too, without the C library: [tests](../tests/whole_double/README.md).
 The host has to round to nearest.
 `ldexp`, `scalbn` and `scalbln` of a `double` have the sequence of CUDA's own, not the C library's: [tests](../tests/scalbn_double/README.md).
+
+## Complex numbers
+
+`#include <cuComplex.h>` has CUDA's `cuFloatComplex`, `cuDoubleComplex` and `cuComplex` with all their functions: `cuCadd`, `cuCsub`, `cuCmul`, `cuCdiv`, `cuCabs`, `cuCfma`, `cuConj`, `cuCreal`, `cuCimag`, `make_cuDoubleComplex`, those of `float` with an `f` at the end, and the two conversions. It needs `CUDA_EMU_ENABLE_VECTORS`, which `nvcc.h` sets. Outside API 1.
+
+The results have the bits of a GB10. nvcc fuses products with sums inside these functions, and the header does the same operations. Two limits:
+
+- **Across functions** nvcc fuses as well: in `cuCadd(a, cuCdiv(b, c))` the last product of the quotient goes into the sum. Here each function rounds its result, so the last bit can differ
+- **`-fmad=false`** switches all of that off. Define `CUDA_EMU_NO_FMAD` for such a program, and functions of functions are the same too. Only which of several NaNs comes out is then not modeled
+
+[The tests](../tests/cu_complex/README.md) have the captures.
 
 ## Opt-in vector constructors
 

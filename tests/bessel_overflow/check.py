@@ -40,7 +40,7 @@ def moved(text, control):
     """The header with a step at another place, or None where a function is not once in it."""
     for function in FUNCTIONS:
         plain = function[:-1]
-        head = f"  template <int Toolkit = 13000> static float {plain}(float x) {{"
+        head = f"  template <int Toolkit = CUDA_EMU_MATH_TOOLKIT> static float {plain}(float x) {{"
         if text.count(head) != 1: return None
         if control == FAR: new = f" if (code(abs(x)) >= 0x{FIRST - 503:X}u && code(abs(x)) < 0x{FIRST:X}u) return kInf;" if function == "cyl_bessel_i0f" else ""
         else: new = "".join(f" if (code(x) == 0x{x + SHIFTS[control][0]:08X}u) return {plain}<Toolkit>(word(0x{x + SHIFTS[control][1]:08X}u));" for name, x in STEPS if name == function)
@@ -56,7 +56,7 @@ def replay(job):
         text = moved((emu / "device_math.h").read_text(), control)
         if text is None: return [f"{control}: a function is not once in the header, so the control has to be written anew"], 1
         (out / "device_math.h").write_text(text)
-    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", *BUILDS[build], *MODES[mode],
+    subprocess.run([os.environ.get("CXX", "g++"), "-std=c++17", "-Wall", "-Wextra", "-ffp-contract=off", "-DCUDA_EMU_MATH_TOOLKIT=13000", *BUILDS[build], *MODES[mode],
                     f"-I{out}", f"-I{emu}", f"-I{emu / 'include'}", HERE / "check.cpp", "-o", out / "check"], check=True, timeout=120)
     lines, bad = [], 0
     for wrong in ([],) if control else ([], ["wrong"]):

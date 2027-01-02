@@ -53,8 +53,10 @@ capture. Matches support 32- and 64-bit arithmetic values. Single-warp
 shuffles support trivially copyable values up to 32 bytes. Out-of-group
 sources for sparse groups and cross-tile XOR reads are rejected.
 
-Grid and cluster groups, multi-warp tiles, scratch memory, thread scope
-constants, invoke, group reductions, scans and asynchronous copies are
-outside this initial implementation. Including this header opts into the
+Grid groups (grid_sync, grid_query), cluster groups (cluster), multi-warp
+tiles, invoke, group reductions and scans (collectives and the per-case
+folders) and memcpy_async with wait and wait_prior (memcpy_async_*) have
+fixtures of their own. Scratch memory and thread scope constants are
+outside this implementation. Including this header opts into the
 emulator builtins. No changes to the scheduler or its memory ordering are
 required.

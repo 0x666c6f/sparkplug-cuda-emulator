@@ -23,6 +23,9 @@ class Surface {
 namespace surface {
 void transfer(cudaSurfaceObject_t object, int kind, int x, int y, int z, cudaSurfaceBoundaryMode mode,
               void* value, size_t bytes, bool write);
+// What suq.width, suq.height and suq.depth of PTX give on a GB10: elements, and 0 for an axis the kind lacks.
+// A 1D layered surface has its layers in the height, a 2D layered or cubemap surface its layers or faces in the depth.
+void extent(cudaSurfaceObject_t object, unsigned& width, unsigned& height, unsigned& depth);
 }  // namespace surface
 }  // namespace emu
 

@@ -8,8 +8,9 @@ A bulk copy moves many bytes with one instruction of one lane, while the block d
 | `cp.async.bulk` | Global memory to `shared::cta`, with or without `.ignore_oob`, and to `shared::cluster`, with or without `.multicast::cluster`. `shared::cta` to `shared::cluster`. `shared::cta` to global memory by `.bulk_group`, with or without `.cp_mask`. A cache policy as `.L2::cache_hint` where PTX has it |
 | `cp.async.bulk.commit_group`, `wait_group`, `.read`, `.sync_restrict::proxy::async`, `prefetch.L2.global` | All |
 | `cp.reduce.async.bulk` | 28 operations and types into global memory, 12 into `shared::cluster` |
-| `st.async.weak.shared::cluster` | One, two or four words of 32 bits, one or two of 64 |
-| `red.async.relaxed.cluster.shared::cluster` | The 12 of bulk reductions, and `.add.s64` |
+| `st.async` with an mbarrier | With or without `.weak`, with `.shared::cluster` before or after the mbarrier or with generic addresses of 64 bits. One, two or four words of 32 bits, one or two of 64, one of 128 |
+| `red.async.relaxed.cluster` with an mbarrier | The 12 of bulk reductions, and `.add.s64`. With `.shared::cluster` before or after the mbarrier, or generic addresses of 64 bits |
+| `st.async` and `red.async` to global memory | `.release.gpu`, `.release.sys`, `.mmio.release.sys`, with `.global` or a generic address: stores of 16, 32 and 64 bits, and `add` of `u32`, `s32`, `u64`, `s64`. A GB10 makes them the strong stores and adds of `st.release` and `red.release` ([tests](../tests/ptx_async_forms/README.md)) |
 | `mbarrier` | `init`, `inval`, `arrive` and `arrive_drop` with a count and `.expect_tx`, `expect_tx`, `complete_tx`, `test_wait`, `try_wait`, with `.parity`, `.phase_type` and the report of the phase, `check_layout`, `pending_count`. Every order and scope that `ptxas` takes, and arrivals at another block of the cluster |
 | `cp.async.bulk.tensor` | One to five dimensions. Global memory to `shared::cta`, also `.tile::gather4`, and to `shared::cluster`, with or without `.multicast::cluster`. `shared::cta` to global memory by `.bulk_group`. `prefetch.tensor` |
 | `cp.reduce.async.bulk.tensor` | `add`, `min`, `max`, `inc`, `dec`, `and`, `or`, `xor`, for the types that a GB10 has them for |
@@ -86,7 +87,8 @@ memory that starts before its tensor or has the swizzle with a flip, `128B_ATOM_
 | `im2col`, `tile::scatter4`, `gather4` with a multicast, `cta_group`, `override`, `prefetch` with `evict_last` | Refused by the translator, as `ptxas` does for an `sm_121a` |
 | Maps of the packed types `16U4` and `16U6` | A copy with one stops. No GB10 result is there |
 | The bits of a tensor map | Those of the emulator, not of a device. Only `cuTensorMapEncodeTiled` and `tensormap.replace` may write them |
-| `st.async` of `.b128`, `.mbarrier::report::validity`, 32-bit generic addresses | Refused by the translator |
+| `st.async` with `.mbarrier::report::validity`, 32-bit generic addresses, offsets on the global forms | Refused by the translator |
+| 257 spellings of `st.async` and `red.async` that `ptxas` 13.5 takes but PTX ISA 9.5 does not have | Refused, each with its reason ([tests](../tests/ptx_async_forms/README.md)). On a GB10, `red.async` to global memory with `min`, `max`, `inc`, `dec`, `and`, `or` or `xor` adds, and `st.async` to global memory without an order or with `.weak` stores nothing |
 | A missing `fence.proxy` | Not found. The emulator has one path to memory |
 | The end of one `__shared__` variable with a size of its own | Barriers and buffers can be [in such variables](../tests/shared_variables/README.md), but a copy that runs from one into the next is not noticed. The race check stops at them: it knows copies in dynamic shared memory only |
 | Time, and the order in which a device moves the bytes | Nothing is said about it |

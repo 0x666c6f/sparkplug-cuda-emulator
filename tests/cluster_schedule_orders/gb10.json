@@ -1,0 +1,21 @@
+{
+ "gates": {
+  "2540": "10 dual-build sources",
+  "2543": "cluster_dsmem_rank_remap_12block and _atomic_cas from their capture.cu"
+ },
+ "runs": 5,
+ "stdout_sha256": {
+  "cluster_dsmem_sample_histogram": "d1798216d3c9e78a8ab6e6e0b3fce8e5811bceb63a99ac36c0e4c5276559df06",
+  "cluster_dsmem_sample_reduce": "9df2d1733f8340ae27b9cafca7c305f766961515a22488e6f677cf7f5dd43809",
+  "cluster_dsmem_sample_pipeline": "33bbb581998b8ba8f1dbba485826d575fb18407e7b7e9d6369554f6bd73be807",
+  "cluster_dsmem_sample_scan": "6aa0048907448085087e8733204f5f95e8a79056db16ecaf370f27c76b84e0a7",
+  "cluster_dsmem_sample_allgather": "2d4537a93a4144f1a2dff5489699194120b26286ae04ee7396375c13190950e7",
+  "cluster_dsmem_shapes_12block": "74395b892bf28d5eed24db0926f66848d0347fbd460a4f5d3db6a038e95c455f",
+  "cluster_dsmem_widths_12block": "ea899d1c8807145d20ffb3fe72727c795a8dcaa02a7d9879d1c45c831acfc2cb",
+  "cluster_dsmem_split_warps_12block": "416efbaa95571dcd73a71fc3eb9688a03bc7d4223a0a4482ed695b92ff2cb46c",
+  "cluster_dsmem_rank_matrix_12block": "3b05e62dc5f4704e08c8cc82439225400b53947065b061004ca3f4178e5a1f0a",
+  "cluster_multicast_12block": "a68db164bc7a1cf14558f77846c27a324d0095bed13836a587f3097b937356c9",
+  "cluster_dsmem_rank_remap_12block": "2bc716efac6fca81e8b9d03a2ca2f2eb1607a64882b9316add705323e8ba855e",
+  "cluster_dsmem_rank_remap_atomic_cas": "ccc6744d6cf2e758e4714a270c0053d4cf49d725d3ae5b57f29a4b287b009196"
+ }
+}

@@ -15,9 +15,10 @@ CUTLASS (https://github.com/NVIDIA/cutlass)
   The terms are in LICENSES/BSD-3-Clause-CUTLASS.txt. An installed package has
   them beside this file.
 
-CCCL, libcu++ (https://github.com/NVIDIA/cccl)
-  Apache License 2.0 with LLVM Exceptions,
-  Copyright (c) NVIDIA CORPORATION & AFFILIATES and the LLVM contributors
+CCCL, libcu++, CUB and Thrust (https://github.com/NVIDIA/cccl)
+  libcu++: Apache License 2.0 with LLVM Exceptions,
+  Copyright (c) NVIDIA CORPORATION & AFFILIATES and the LLVM contributors;
+  CUB: BSD 3-Clause License; Thrust: Apache License 2.0
   Headers of v3.5.0 and v3.6.1 for the tests alone, unchanged
     tests/cccl_headers/cccl-3.5.0.tar.xz
-  The license is in the archive. An installed package does not have them.
+  The licenses, with their copyright lines, are in the archive. An installed package does not have them.

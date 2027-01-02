@@ -40,18 +40,10 @@ __global__ void store(Record* destinations, bool max_instead) {
   };
   const int value = inputs[block][group.thread_rank()];
   int* destination = &destinations[block].value;
-#ifdef __CUDACC__
   if (max_instead)
     cg::reduce_store_async(group, destination, value, cg::greater<int>{});
   else
     cg::reduce_store_async(group, destination, value, cg::plus<int>{});
-#else
-  // CPU reference for a single store of the group's bitwise reduction.
-  const int reduced = max_instead
-      ? cg::reduce(group, value, cg::greater<int>{})
-      : cg::reduce(group, value, cg::plus<int>{});
-  if (group.thread_rank() == 0) *destination = reduced;
-#endif
   group.sync();
 }
 

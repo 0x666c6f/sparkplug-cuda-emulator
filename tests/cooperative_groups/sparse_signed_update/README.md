@@ -6,8 +6,10 @@ with `cooperative_groups::plus<int>`. Four sparse groups update separate
 destinations seeded with 11, 12, 13 and 14.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public
-group reduction and one relaxed atomic addition per group. It replays
+build this directory, then run CTest. The emulator build calls the same `reduce_update_async` and `reduce_store_async` from
+`<cooperative_groups/reduce.h>` with libcu++'s `<cuda/atomic>` as the CUDA build,
+so set CUDA_EMULATOR_LIBCUDACXX to a libcu++ include directory, such as
+`include/cccl` of a CUDA toolkit. It replays
 both 64-byte captures in ascending, descending and seeded:17 orders.
 The normal destinations are 10, 16, -10 and 11. Substituting
 `reduce_store_async` replaces exactly those four words with the group

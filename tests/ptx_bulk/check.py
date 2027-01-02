@@ -139,8 +139,10 @@ def faults(work):
 
 def names(work):
     tool = runpy.run_path(str(ROOT / 'tools/inline_ptx.py'))
-    good, every = set((HERE / 'names.txt').read_text().split()), runpy.run_path(str(HERE / 'forms.py'))['statements']()
+    forms = runpy.run_path(str(HERE / 'forms.py'))
+    good, every, isa = set((HERE / 'names.txt').read_text().split()), forms['statements'](), forms['isa']
     assert good < set(every)
+    taken = {name for name in good if isa(name)}
     for name, args in every.items():
         order, result = [], re.match(r'%[rl]\d', args) and re.match(r'mbarrier\.(arrive|pending)', name) and args[:3]
 
@@ -150,7 +152,7 @@ def names(work):
             if m[0] not in order:
                 order.append(m[0])
             return f'%{order.index(m[0])}'
-        text = re.sub(r'%[hrlp]\d', number, args)
+        text = re.sub(r'%[hrlqfdp]\d', number, args)
         local = '.reg .pred p1; ' if 'p1' in text else ''
         ends = [', '.join(f'"{"=" * (x == result)}{x[1]}"(x)' for x in order if (x == result) == out) for out in (True, False)]
         try:
@@ -158,8 +160,9 @@ def names(work):
             said = None
         except tool['Refuse'] as error:
             said = str(error)
-        assert (said is None) == (name in good), (name, said)
-    print(f'{len(good)} names taken as by ptxas, {len(every) - len(good)} refused')
+        assert (said is None) == (name in taken), (name, said)
+        assert name in taken or name not in good or 'ptxas 13.5 takes this spelling' in said or 'ptxas 13.5 takes .cluster' in said, (name, said)
+    print(f'{len(taken)} names taken as by ptxas, {len(good) - len(taken)} that ptxas takes but PTX does not have refused, {len(every) - len(good)} others refused')
 
 
 ALIGNED = 'a bulk copy: a shared address that is not a multiple of 16'

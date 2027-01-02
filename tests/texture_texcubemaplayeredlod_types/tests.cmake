@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_texcubemaplayeredlod_types texture_texcubemaplayeredlod_types_installed)
+add_executable(texture_texcubemaplayeredlod_types_replay tests/texture_texcubemaplayeredlod_types/replay.cpp)
+target_link_libraries(texture_texcubemaplayeredlod_types_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_texcubemaplayeredlod_types COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_texcubemaplayeredlod_types/check.py" "$<TARGET_FILE:texture_texcubemaplayeredlod_types_replay>")
+add_test(NAME texture_texcubemaplayeredlod_types_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_texcubemaplayeredlod_types/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_texcubemaplayeredlod_types PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_texcubemaplayeredlod_types_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

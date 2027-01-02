@@ -1,6 +1,7 @@
 # Folders of tests/ that CTest does not run, with the reason. See fixtures.cmake.
 e5m2x2: named by a variable in CMakeLists.txt
 ex2_rcp_installed: needs a GB10 capture of 2.3 GB that is not in this repository; approx_ftz_gb10 holds both functions to a GB10 in CTest
+fp64_replay: the check.cpp and replay.py that the *_fp64 fixtures run, as log1p_fp64 and the other FP64 functions of device_math.h
 installed_driver_array_descriptor_abi: run by tests/array_descriptor_hosted
 installed_driver_jit_option_abi: run by tests/driver_jit_option_hosted
 installed_driver_launch_attribute_abi: run by tests/driver_launch_abi_hosted

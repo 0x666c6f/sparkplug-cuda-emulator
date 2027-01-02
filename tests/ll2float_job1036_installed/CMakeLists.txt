@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.19)
+project(ll2float_installed LANGUAGES CXX)
+find_package(cuda_emulator CONFIG REQUIRED)
+add_executable(ll2float_replay replay.cpp)
+target_compile_features(ll2float_replay PRIVATE cxx_std_17)
+target_compile_options(ll2float_replay PRIVATE -ffp-contract=off)
+target_link_libraries(ll2float_replay PRIVATE cuda_emulator::cuda_emulator)
+install(TARGETS ll2float_replay RUNTIME DESTINATION bin)

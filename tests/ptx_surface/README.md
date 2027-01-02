@@ -8,7 +8,7 @@ places far outside, and its GB10 digests. The place says by which of the names w
 | `replay` | 668,340 bytes for 1D, 2D, 3D and layered surfaces, each read before and after a write, and the whole array after it. 22 places outside stop with `.trap` |
 | `faults` | Four changes of the PTX, one at a time. Each shows in the digest of its geometry |
 | `stops` | A name of another geometry, one of another size, and a surface that does not live |
-| `statements` | 572 spellings of `suld`, `sust`, `sured` and `suq` that `ptxas` 13.5 takes for an `sm_121a`: 336 taken, 236 refused |
+| `statements` | 572 spellings of `suld`, `sust`, `sured` and `suq` that `ptxas` 13.5 takes for an `sm_121a`: 453 taken, 119 refused. The 117 of `sured.b` are in [ptx_surface_reduce](../ptx_surface_reduce/README.md) |
 
 On 29 December 2026 one GB10 (`sm_121a`, CUDA 13.5) ran the same kernels twice, for cubemaps too: 2,955,870 bytes of the first capture of the C++ test and 4,137,900 of the second one, all with the digests that are there. From the root, with a CUDA toolkit and a GB10:
 

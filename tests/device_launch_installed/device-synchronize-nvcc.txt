@@ -1,0 +1,6 @@
+sync.cu(1): error: calling a __host__ function("cudaDeviceSynchronize") from a __global__ function("k") is not allowed
+
+sync.cu(1): error: identifier "cudaDeviceSynchronize" is undefined in device code
+
+2 errors detected in the compilation of "sync.cu".
+sync rc=1

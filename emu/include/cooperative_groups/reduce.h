@@ -2,6 +2,7 @@
 #pragma once
 
 #include "details/operations.h"
+#include "details/atomic_update.h"
 
 namespace cooperative_groups {
 namespace details {
@@ -37,5 +38,15 @@ auto reduce(const G& group, T&& value, F&& op) -> decltype(op(value, value)) {
       result = op(result, group.shfl(result, group.thread_rank() ^ distance));
     return result;
   }
+}
+
+// CUDA's reduce_store_async through a plain pointer: the group reduces as
+// above, then its rank-0 thread stores the result. The store completes
+// before the call returns; CUDA only promises it after the group syncs.
+template <class G, class D, class T, class F>
+void reduce_store_async(const G& group, D* dst, T&& value, F&& op) {
+  static_assert(std::is_same_v<std::remove_cv_t<D>, details::plain<T>>, "Destination and input types differ");
+  auto result = reduce(group, static_cast<T&&>(value), op);
+  if (group.thread_rank() == 0) *dst = result;
 }
 }  // namespace cooperative_groups

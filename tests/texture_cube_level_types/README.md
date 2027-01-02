@@ -21,4 +21,7 @@ No other test reads a cubemap into 8 or 16 bits. The high bits for the low ones,
 | The nearest number that the type has (plain `char` taken as signed, as on x86-64) | 1,360, in all | 1,519, in all |
 | The high bits | 1,666: all types in all cases | 1,853: all types in all cases |
 
+For `texCubemapLayeredGrad<short>` the words are those of a `uint4` read with `dPdx.y` in place of `dPdy.z`: nvcc 13.5 builds that read so, and a GB10 gives its bits
+([texture_texcubemaplayeredgrad_types](../texture_texcubemaplayeredgrad_types/README.md)). The counts above are the same.
+
 [installed.py](installed.py) does the same with an emulator that is installed and moved.

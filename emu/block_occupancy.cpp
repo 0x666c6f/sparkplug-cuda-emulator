@@ -53,3 +53,19 @@ extern "C" cudaError_t CUDARTAPI cudaOccupancyMaxActiveBlocksPerMultiprocessor(
   return cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(
       numBlocks, func, blockSize, dynamicSMemSize, cudaOccupancyDefault);
 }
+
+/* What each block may ask for if `numBlocks` blocks of `blockSize` threads are to run at once on one processor (GB10 gate 2330): the
+ * processor's 102,400 bytes shared in units of 128, at most the default limit of 49,152. Refused with 1 for a count or size that cannot run. */
+extern "C" cudaError_t CUDARTAPI cudaOccupancyAvailableDynamicSMemPerBlock(
+    size_t* dynamicSmemSize, const void* func, int numBlocks, int blockSize) {
+  using emu::rt::record_error;
+  if (!func) return record_error(cudaErrorInvalidDeviceFunction);
+  if (!emu::EmptyKernelOccupancyBinding::contains(func)) return record_error(cudaErrorNotSupported);
+  constexpr int warp = 32, warps_per_sm = 48, blocks_per_sm = 24, max_threads = 1024;
+  constexpr size_t shared_per_sm = 102400, dynamic_limit = 49152, allocation = 128;
+  if (!dynamicSmemSize || numBlocks < 1 || blockSize < 1 || blockSize > max_threads || numBlocks > blocks_per_sm ||
+      numBlocks * ((blockSize + warp - 1) / warp) > warps_per_sm)
+    return record_error(cudaErrorInvalidValue);
+  *dynamicSmemSize = std::min(dynamic_limit, shared_per_sm / size_t(numBlocks) / allocation * allocation);
+  return cudaSuccess;
+}

@@ -16,14 +16,7 @@
 #undef blockDim
 
 #include "cuda_runtime_api.h"
-
-struct cudaLaunchConfig_t {
-  struct dim3 gridDim, blockDim;
-  size_t dynamicSmemBytes;
-  cudaStream_t stream;
-  cudaLaunchAttribute* attrs;
-  unsigned numAttrs;
-};
+#include "cuda_device_runtime_api.h"
 
 #ifdef __cplusplus
 // Host entry points used by compiler-generated launch stubs.
@@ -310,6 +303,22 @@ template <class T>
 static inline cudaError_t cudaLibraryGetUnifiedFunction(T** fptr, cudaLibrary_t library, const char* symbol) {
   return ::cudaLibraryGetUnifiedFunction((void**)(void*)fptr, library, symbol);
 }
+/* CUDA's C++ forms of the occupancy queries, for a kernel by its own type. emu/device_names.h, opt-in, has more special forms, which win where it
+ * is included. */
+template <class T>
+static inline cudaError_t cudaOccupancyMaxActiveBlocksPerMultiprocessor(int* numBlocks, T* func, int blockSize, size_t dynamicSMemSize) {
+  return ::cudaOccupancyMaxActiveBlocksPerMultiprocessor(numBlocks, (const void*)func, blockSize, dynamicSMemSize);
+}
+template <class T>
+static inline cudaError_t cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(int* numBlocks, T* func, int blockSize, size_t dynamicSMemSize,
+                                                                                unsigned int flags) {
+  return ::cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags(numBlocks, (const void*)func, blockSize, dynamicSMemSize, flags);
+}
+template <class T>
+static inline cudaError_t cudaOccupancyAvailableDynamicSMemPerBlock(size_t* dynamicSmemSize, T* func, int numBlocks, int blockSize) {
+  return ::cudaOccupancyAvailableDynamicSMemPerBlock(dynamicSmemSize, (const void*)func, numBlocks, blockSize);
+}
+
 #endif
 
 #pragma pop_macro("blockDim")

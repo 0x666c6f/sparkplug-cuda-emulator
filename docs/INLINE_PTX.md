@@ -93,7 +93,7 @@ not translate host launch syntax, implement CUDA scheduling, parse external PTX 
 make arbitrary host pointers safe. It rejects a global load or nonempty copy source
 inside the current registered shared allocation.
 
-See also the [269 global cache load and store opcodes](PTX_CACHE.md) emitted for the CUDA memory intrinsics.
+See also the [269 global cache load and store opcodes](PTX_CACHE.md) emitted for the CUDA memory intrinsics. The same cache operators and `.nc` on global accesses in every type ptxas 13.5 takes: [cache-operator types](PTX_CACHE_TYPES.md).
 
 See [explicit arithmetic](PTX_ARITHMETIC.md) for the underflow experiment and the 20 partial FP64 forms.
 
@@ -179,8 +179,12 @@ The words are [those of a GB10](../tests/ptx_texture/README.md), as in [C++](CUD
 `suld.b` and `sust.b` work on the objects of [`emu::Surface`](CUDA_SCOPE.md#surface-object-access), without a switch: `.1d`, `.2d`, `.3d`, `.a1d` and `.a2d`, one, two or four numbers of 8 to 64 bits up to 16 bytes, with `.trap`, `.clamp` and `.zero`. Those are 330 names, and each
 moves [the bytes that a GB10 moves](../tests/ptx_surface/README.md). x counts bytes. A number of 8 bits may be in a register of 16 or 32 bits, and a read leaves 0 above it.
 
-These stop: `.a2d` on a cubemap, which `emu::Surface` has as a type of its own, and a name with another number of bytes than an element of the surface has. Refused by name: cache operators (`suld.b.2d.ca`), `sust.p`, `sured`, and `suq`. `emu::Surface` keeps no format, and
-has no atomic operation.
+These stop: `.a2d` on a cubemap, which `emu::Surface` has as a type of its own, and a name with another number of bytes than an element of the surface has. Refused by name: cache operators (`suld.b.2d.ca`), `sust.p`, `sured.p`, and `suq`. `emu::Surface` keeps no format.
+
+`sured.b` works too, all 117 spellings that `ptxas` takes: `.add` of `.u32`, `.s32` and `.u64`, `.min` and `.max` of `.u32`, `.s32`, `.u64` and `.s64`, `.and` and `.or` of `.b32`, on
+`.1d`, `.2d` and `.3d`, with `.trap`, `.clamp` and `.zero`. Each is one atomic step on the element at byte x, with [the bytes that a GB10 has after it](../tests/ptx_surface_reduce/README.md):
+outside, `.zero` changes nothing and `.clamp` takes the element at the edge of each axis; an x that is no multiple of the size of the value stops, where a GB10 ends with error 716.
+The element must be as wide as the value. A GB10 also takes a 32-bit part of a wider element, and does nothing on elements of 1 or 2 bytes; both stop here.
 
 Taken without a switch are `cp.async.bulk`, `cp.async.bulk.tensor`, both as reductions, `tensormap`, `st.async`, `red.async` and `mbarrier` with transactions: see [bulk copies and tiles of tensors](PTX_BULK.md).
 

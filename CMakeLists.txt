@@ -22,6 +22,8 @@ target_compile_options(cuda_emulator_sim PUBLIC
 target_sources(cuda_emulator_sim PRIVATE emu/mma_sync.cpp)
 target_sources(cuda_emulator_sim PRIVATE emu/function_parameters.cpp)
 target_sources(cuda_emulator_sim PRIVATE emu/block_occupancy.cpp)
+target_sources(cuda_emulator_sim PRIVATE emu/device_runtime.cpp)
+target_sources(cuda_emulator_sim PRIVATE emu/last_error.cpp emu/device_queries.cpp)
 # Opt-in: who links this one gets the race check for shared and registered global memory (docs/CUDA_SCOPE.md). It replaces memcpy, memmove and
 # memset in the program, so it is no part of the library above.
 add_library(cuda_emulator_races STATIC emu/shared_races.cpp)
@@ -70,6 +72,7 @@ install(FILES LICENSE NOTICE LICENSES/BSD-3-Clause-CUTLASS.txt
 
 include(CTest)
 if(BUILD_TESTING)
+  # The test installed_runtime_stream_callback_signature runs the consumer project in tests/installed_runtime_stream_callback_signature/.
   add_library(device_error_text_seeded STATIC emu/device_error_text.cpp)
   target_link_libraries(device_error_text_seeded PUBLIC cuda_emulator::sim)
   target_link_options(device_error_text_seeded INTERFACE -Wl,--wrap=cudaGetErrorName,--wrap=cudaGetErrorString)
@@ -677,7 +680,7 @@ if(BUILD_TESTING)
 
   # The FP32 functions as nvcc compiles them by default, and as with -ftz=true: the fast ones, and those of <math.h>
   # with one operand and with several. The Bessel functions are there for two CUDA toolkits,
-  # and accurate-13.5 has the functions that CUDA 13.5 computes in another way.
+  # and accurate-13.5 has the functions that CUDA 13.5 computes in another way. The names are 13.5's; accurate and bessel-13.0 set CUDA_EMU_MATH_TOOLKIT=13000.
   foreach(kind fast accurate several accurate-13.5 bessel-13.0 bessel-13.5)
     foreach(mode keep ftz)
       set(test ${kind}_math_${mode})
@@ -688,6 +691,7 @@ if(BUILD_TESTING)
         $<$<STREQUAL:${kind},accurate>:ACCURATE> $<$<STREQUAL:${kind},several>:SEVERAL>
         $<$<STREQUAL:${kind},accurate-13.5>:ACCURATE_13_5>
         $<$<STREQUAL:${kind},bessel-13.0>:BESSEL=13000> $<$<STREQUAL:${kind},bessel-13.5>:BESSEL=13050>
+        $<$<IN_LIST:${kind},accurate;bessel-13.0>:CUDA_EMU_MATH_TOOLKIT=13000>
         $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
       add_test(NAME ${test} COMMAND python3 -IB
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/fast_math/check.py" "$<TARGET_FILE:${test}>" ${kind} ${mode})
@@ -703,7 +707,7 @@ if(BUILD_TESTING)
       target_link_libraries(${test} PRIVATE cuda_emulator::cuda_emulator)
       target_compile_options(${test} PRIVATE -Werror)
       target_compile_definitions(${test} PRIVATE
-        TOOLKIT=$<IF:$<STREQUAL:${toolkit},13.0>,13000,13050> $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
+        TOOLKIT=$<IF:$<STREQUAL:${toolkit},13.0>,13000,13050> $<$<STREQUAL:${toolkit},13.0>:CUDA_EMU_MATH_TOOLKIT=13000> $<$<STREQUAL:${mode},ftz>:CUDA_EMU_FTZ>)
       add_test(NAME ${test} COMMAND python3 -IB
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/device_math/check.py" "$<TARGET_FILE:${test}>" ${toolkit} ${mode})
       set_tests_properties(${test} PROPERTIES TIMEOUT 180)
@@ -1132,6 +1136,16 @@ if(BUILD_TESTING)
     target_compile_options(partial_shuffles_O${level} PRIVATE -O${level})
   endforeach()
 
+  # The same four for every type and any operand, from an installed package.
+  add_test(NAME shuffle_widths_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  add_test(NAME shuffle_widths_scattered COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/shuffle_widths/scattered/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  set_tests_properties(shuffle_widths_installed shuffle_widths_scattered PROPERTIES TIMEOUT 300 PROCESSORS 4)
+
+  # Votes, matches, shuffles and reductions over masks that name lanes which have ended, from an installed package.
+  add_test(NAME ended_lanes_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ended_lanes/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+  add_test(NAME ended_lanes_faults COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ended_lanes/check.py" --faults "${CMAKE_CXX_COMPILER}" "$<TARGET_FILE:cuda_emulator_sim>")
+  set_tests_properties(ended_lanes_installed ended_lanes_faults PROPERTIES TIMEOUT 300 PROCESSORS 3)
+
   # __activemask, the histogram that a kernel makes with it and a match, and ldmatrix with two matrices.
   foreach(library cuda_emulator races)
     add_executable(partial_warp_${library} tests/partial_warp/check.cpp)
@@ -1523,6 +1537,18 @@ if(BUILD_TESTING)
   add_test(NAME inline_ptx_mem_order COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_mem_order PROPERTIES TIMEOUT 240)
+  add_test(NAME inline_ptx_mem_order_cluster COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order_cluster/check.py" replay
+    "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
+  set_tests_properties(inline_ptx_mem_order_cluster PROPERTIES TIMEOUT 240)
+  add_test(NAME inline_ptx_mem_order_cluster_handoff COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order_cluster/check.py" handoff
+    "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
+  set_tests_properties(inline_ptx_mem_order_cluster_handoff PROPERTIES TIMEOUT 240)
+  add_test(NAME inline_ptx_mem_order_cluster_hinted COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order_cluster/check.py" hinted
+    "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
+  set_tests_properties(inline_ptx_mem_order_cluster_hinted PROPERTIES TIMEOUT 480)
+  add_test(NAME inline_ptx_mem_order_cluster_faults COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_mem_order_cluster/check.py" faults
+    "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
+  set_tests_properties(inline_ptx_mem_order_cluster_faults PROPERTIES TIMEOUT 600)
   add_test(NAME inline_ptx_shared_ldst COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_shared_ldst/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_shared_ldst PROPERTIES TIMEOUT 240)
@@ -1550,6 +1576,10 @@ if(BUILD_TESTING)
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_global_nc_displacement/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_global_nc_displacement PROPERTIES TIMEOUT 180)
+  add_test(NAME inline_ptx_global_nc_cccl COMMAND python3 -IB
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_global_nc_cccl/check.py"
+    "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
+  set_tests_properties(inline_ptx_global_nc_cccl PROPERTIES TIMEOUT 240)
   add_test(NAME inline_ptx_global_ldst COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ptx_global_ldst/check.py"
     "${test_compiler}" "$<TARGET_FILE:cuda_emulator_sim>" "$<IF:$<CONFIG:Debug>,0,3>")
   set_tests_properties(inline_ptx_global_ldst PROPERTIES TIMEOUT 240)
@@ -1668,6 +1698,11 @@ if(BUILD_TESTING)
     add_test(NAME tile_cxx_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/tile_cxx/check.py" ${part}
       "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>")
     set_tests_properties(tile_cxx_${part} PROPERTIES TIMEOUT 420)
+  endforeach()
+  foreach(part replay faults) # cuComplex.h
+    add_test(NAME cu_complex_${part} COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cu_complex/check.py" ${part}
+      "${CMAKE_CXX_COMPILER}" 1 "$<TARGET_FILE:cuda_emulator_sim>")
+    set_tests_properties(cu_complex_${part} PROPERTIES TIMEOUT 420)
   endforeach()
   foreach(part wmma memory faults names stops races) # wmma.load, wmma.store and wmma.mma, and small instructions of memory
     set(libraries "$<TARGET_FILE:cuda_emulator_sim>")
@@ -1903,7 +1938,7 @@ if(BUILD_TESTING)
   if(CUDA_EMULATOR_FIXTURES AND NOT CUDA_EMULATOR_LIBCUDACXX)
     # NVIDIA's open-source headers, so that these tests run on a machine without a toolkit too. See tests/cccl_headers.
     set(cccl_archive "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl_headers/cccl-3.5.0.tar.xz")
-    set(cccl_sha256 35322b6cb6518c861782e5f71f41258c793a40e4effcf0d315f911f007a65d3f)
+    set(cccl_sha256 90dd0ff461ec64a207be8e404686746f529488de2c26f393fb7886a7176799bb)
     file(SHA256 "${cccl_archive}" cccl_found)
     if(NOT cccl_found STREQUAL cccl_sha256)
       message(FATAL_ERROR "${cccl_archive} is not the expected file: ${cccl_found}")
@@ -1930,6 +1965,9 @@ if(BUILD_TESTING)
       message(FATAL_ERROR "${cccl_archive} cannot be unpacked")
     endif()
     set(CUDA_EMULATOR_LIBCUDACXX "${cccl_folder}/cccl-3.5.0/include")
+    # CUB and Thrust are in the bundle too: what needs them builds in hosted CI, and fails here if they are gone.
+    add_test(NAME cccl_bundle COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cccl_headers/check.py" "${CMAKE_CXX_COMPILER}" "${CUDA_EMULATOR_LIBCUDACXX}")
+    set_tests_properties(cccl_bundle PROPERTIES TIMEOUT 300)
   endif()
   # Lanes that wait in libcu++ for a later one. The first test needs no libcu++.
   add_test(NAME libcu_wait_header COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/libcu_wait/check.py" header "${CMAKE_CXX_COMPILER}" $<TARGET_FILE:cuda_emulator_sim>)
@@ -2268,6 +2306,11 @@ if(BUILD_TESTING)
   add_executable(cache_hints tests/cache_hints/check.cpp)
   target_link_libraries(cache_hints PRIVATE cuda_emulator::cuda_emulator)
   add_test(NAME cache_hints COMMAND cache_hints)
+  add_executable(cache_hints_cleared tests/cache_hints/check.cpp)
+  target_link_libraries(cache_hints_cleared PRIVATE cuda_emulator::cuda_emulator)
+  target_compile_definitions(cache_hints_cleared PRIVATE CLEARED)
+  add_test(NAME cache_hints_cleared COMMAND cache_hints_cleared)
+  set_tests_properties(cache_hints_cleared PROPERTIES PASS_REGULAR_EXPRESSION " 400 bytes unlike a plain copy")  # -0 of the four 16-bit types, 20 of each, by five loads
   add_test(NAME cache_hints_permissive COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cache_hints/permissive.py" "${CMAKE_CXX_COMPILER}")
   add_test(NAME cache_store_guards_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/cache_hints/guards/check.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
   set_tests_properties(cache_store_guards_installed PROPERTIES TIMEOUT 240 PROCESSORS 4)
@@ -3641,6 +3684,11 @@ if(BUILD_TESTING)
     add_test(NAME cluster_dsmem_bounds COMMAND cluster_dsmem_bounds)
     set_tests_properties(cluster_dsmem_bounds PROPERTIES LABELS standalone_fixture TIMEOUT 90)
 
+    add_test(NAME driver_stream_access_policy_window_reset_installed COMMAND bash
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/driver_stream_access_policy_window_reset_installed/installed.sh"
+      "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${CMAKE_INSTALL_INCLUDEDIR}" "${CMAKE_INSTALL_LIBDIR}")
+    set_tests_properties(driver_stream_access_policy_window_reset_installed PROPERTIES LABELS standalone_fixture TIMEOUT 90)
+
     # It builds its own programs with g++, as Debug and Release, four at a time, so CTest counts each of the two as four tests.
     add_test(NAME ldexp_edges COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/ldexp_edges/check.py")
     add_test(NAME driver_stream_attribute_copy_isolation_installed COMMAND bash
@@ -3665,6 +3713,11 @@ if(BUILD_TESTING)
 
     add_test(NAME log2_edges_installed COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/tests/log2_edges/installed.sh" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
     set_tests_properties(log2_edges log2_edges_installed PROPERTIES LABELS standalone_fixture TIMEOUT 180 PROCESSORS 4)
+
+    add_test(NAME driver_stream_access_policy_window_copy_installed COMMAND bash
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/driver_stream_access_policy_window_copy_installed/installed.sh"
+      "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>" "${CMAKE_INSTALL_INCLUDEDIR}" "${CMAKE_INSTALL_LIBDIR}")
+    set_tests_properties(driver_stream_access_policy_window_copy_installed PROPERTIES LABELS standalone_fixture TIMEOUT 90)
 
     # It builds its own programs with g++, as Debug and Release.
     add_test(NAME remainder_edges COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/remainder_edges/check.py")

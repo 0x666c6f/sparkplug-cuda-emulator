@@ -5,8 +5,8 @@ overload taking `int*` with `cooperative_groups::plus<int>`. Each sparse
 group writes its signed sum to a guarded destination.
 
 Set CMAKE_PREFIX_PATH to an installed cuda-emulator prefix, configure and
-build this directory, then run CTest. The CPU reference uses a public group
-reduction and one store per group. It replays both 64-byte captures in
+build this directory, then run CTest. The emulator build calls the same `reduce_store_async` from
+`<cooperative_groups/reduce.h>` as the CUDA build. It replays both 64-byte captures in
 ascending, descending and seeded:17 orders. The normal destinations are
 -3, 2, -2 and 1. Substituting physical lane for compact rank gives
 12, 41, -2 and -14. The singleton and all 12 sentinel words match.

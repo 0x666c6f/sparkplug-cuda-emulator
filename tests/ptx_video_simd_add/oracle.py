@@ -1,0 +1,34 @@
+"""Exact lane rules for tests/ptx_video_simd_add, written from PTX ISA 9.5 Section 9.7.17 and checked against the GB10 words."""
+import array
+import generate
+
+
+def lane(v, i, w, signed):
+    x = v >> (i * w) & ((1 << w) - 1)
+    return x - (1 << w) if signed and x >> (w - 1) else x
+
+
+def value(op, a, b, c, rule=None):
+    """Each lane: a and b read by their type, added or subtracted exactly, clamped to the destination lane
+    with .sat and cut to it without; every lane of d is written, so c does not change d."""
+    parts = op.split('.')
+    w = 16 if parts[0][-1] == '2' else 8
+    signed = parts[1] == 's32'
+    sat = 'sat' in parts
+    sub = parts[0].startswith('vsub')
+    d = 0
+    for i in range(32 // w):
+        x, y = lane(a, i, w, signed), lane(b, i, w, signed if rule != 'b-unsigned' else False)
+        r = x - y if sub else x + y
+        if sat and rule != 'no-clamp':
+            lo, hi = (-(1 << w - 1), (1 << w - 1) - 1) if signed else (0, (1 << w) - 1)
+            r = min(max(r, lo), hi)
+        d |= (r & ((1 << w) - 1)) << (i * w)
+    if rule == 'c-merged':
+        d ^= c & 0xff
+    return d
+
+
+def expected(inputs, rule=None):
+    fs = list(generate.forms())
+    return array.array('I', (value(op, *inputs[3 * i:3 * i + 3], rule) for i in range(len(inputs) // 3) for op in fs))

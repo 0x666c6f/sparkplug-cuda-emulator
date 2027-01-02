@@ -1281,7 +1281,36 @@ CUDA_EMU_MATH_ONE(sin)
 CUDA_EMU_MATH_ONE(cos)
 CUDA_EMU_MATH_ONE(tan)
 CUDA_EMU_MATH_ONE(exp)
-CUDA_EMU_MATH_ONE(exp2)
+namespace emu {
+namespace device_math {
+namespace fp64 {
+namespace hostlibc {
+using F = Fp64;
+static inline double exp2(double x) {
+  static const double kExp[11] = {0x1.28af3fca213eap-22, 0x1.71dee62401315p-19, 0x1.a01997c89eb71p-16, 0x1.a01a014761f65p-13, 0x1.6c16c1852b7afp-10, 0x1.1111111122322p-7,
+                                  0x1.55555555502a1p-5, 0x1.5555555555511p-3, 0x1.000000000000bp-1, 1.0, 1.0};
+  const double k = F::add(x, 0x1.8p+52), f = F::sub(x, F::add(k, -0x1.8p+52));
+  const double e = F::poly(F::fma(f, 0x1.62e42fefa39efp-1, F::mul(f, 0x1.abc9e3b39803fp-56)), 0x1.ade1569ce2bdfp-26, kExp);
+  const int32_t j = int32_t(uint32_t(bits<uint64_t>(k)));
+  const uint32_t hi = uint32_t(bits<uint64_t>(x) >> 32);
+  const float hs = bits<float>(hi & 0x7FFFFFFFu);
+  double v = F::plus_high(e, uint32_t(j) << 20);
+  if (!(hs < 0x1.1fep+2f)) {
+    v = x != x ? F::add(x, x) : int32_t(hi) < 0 ? 0.0 : __builtin_inf();
+    if (hs < 0x1.2198p+2f) {
+      const int32_t half = (j + int32_t(uint32_t(j) >> 31)) >> 1;
+      v = F::mul(bits<double>(uint64_t((uint32_t(j - half) << 20) + 0x3FF00000u) << 32), F::plus_high(e, uint32_t(half) << 20));
+    }
+  }
+  return v;
+}
+}  // namespace hostlibc
+}  // namespace fp64
+}  // namespace device_math
+}  // namespace emu
+CUDA_EMU_MATH_FLOAT(exp2)
+template <class T> static inline emu::device_math::Doubles<T> cuda_emu_exp2(T x) { return emu::device_math::fp64::hostlibc::exp2(double(x)); }
+namespace std { using ::cuda_emu_exp2; using ::cuda_emu_exp2f; }
 CUDA_EMU_MATH_ONE(expm1)
 CUDA_EMU_MATH_ONE(sinh)
 CUDA_EMU_MATH_ONE(cosh)

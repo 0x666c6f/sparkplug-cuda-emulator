@@ -69,7 +69,9 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 tools/check_core.py
-          python3 -B -m unittest tests/test_tools.py
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            python3 -B -m unittest tests/test_tools.py
+          fi
       - name: Compiler cache
         id: ccache
         run: |
@@ -161,6 +163,47 @@ jobs:
           path: ${{ github.workspace }}/.ccache
           key: ccache-${{ runner.arch }}-${{ env.BUILD_TYPE }}-gcc${{ steps.ccache.outputs.compiler }}-${{ steps.ccache.outputs.week }}-${{ github.sha }}
 
+  pr_tools:
+    name: PR coverage and tools
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require coverage and tools unless the exact delta is reviewed prose
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_BASE_REF" == main &&
+                "$PR_BASE" =~ ^[0-9a-f]{40}$ && "$PR_HEAD" =~ ^[0-9a-f]{40}$ &&
+                "$(git show -s --format=%P HEAD)" == "$PR_BASE $PR_HEAD" ]] &&
+             python3 -IB - "$PR_BASE" "$GITHUB_SHA" <<'PYTHON'
+          import re
+          import subprocess
+          import sys
+
+          # Changes to tests, captures, emulator inputs, generated README,
+          # tools, policy and any unknown path run all checks.
+          raw = subprocess.check_output(
+              ["git", "diff", "--raw", "--no-abbrev", "--no-renames", "-z", *sys.argv[1:], "--"])
+          sys.exit(0 if re.fullmatch(
+              rb":100644 100644 [0-9a-f]{40} [0-9a-f]{40} M\x00docs/PTX_ADDRESS\.md\x00", raw
+          ) else 1)
+          PYTHON
+          then
+            echo "CPU PR tools: reviewed prose only at $GITHUB_SHA"
+          else
+            python3 -IB .github/ci/cpu-tool-tests.py
+          fi
+
   release_shards:
     name: Full ARM Release shard ${{ matrix.shard }}
     needs: classify
@@ -198,7 +241,7 @@ jobs:
 
   verdict:
     name: CPU validation verdict
-    needs: [classify, test, release_shards, debug]
+    needs: [classify, test, release_shards, debug, pr_tools]
     if: >-
       ${{ always() &&
       ((github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
@@ -215,6 +258,7 @@ jobs:
           CLASSIFIED_CHECKOUT: ${{ needs.classify.outputs.checkout }}
           RELEASE_RESULT: ${{ needs.test.result }}
           SHARD_RESULT: ${{ needs.release_shards.result }}
+          PR_TOOLS_RESULT: ${{ needs.pr_tools.result }}
           DEBUG_RESULT: ${{ needs.debug.result }}
           DEBUG_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.debug }}
         run: |
@@ -224,6 +268,11 @@ jobs:
           test "$CLASSIFIER_RESULT" = success
           test -n "$CLASSIFIED_CHECKOUT"
           test "$CLASSIFIED_CHECKOUT" = "$GITHUB_SHA"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$PR_TOOLS_RESULT" = success
+          else
+            test "$PR_TOOLS_RESULT" = skipped
+          fi
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             test "$RELEASE_RESULT" = skipped
             test "$SHARD_RESULT" = success

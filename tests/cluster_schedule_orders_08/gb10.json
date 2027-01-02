@@ -1,0 +1,51 @@
+{
+ "cluster_launch_attribute_order": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 168,
+  "sha256": "e566b2356f91b7b63dd0b12e14c9634018285c8e6dc9978b6eec5988abc2226f",
+  "summary": "cluster_launch_attribute_order: the records of 18 valid launches"
+ },
+ "cluster_launch_duplicate_policy": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 36,
+  "sha256": "3f44cd050df530e84576f80fbc772eb27470106771e7a8167ff1a751fd1c622e",
+  "summary": "cluster_launch_duplicate_policy: the records of 9 valid launches"
+ },
+ "cluster_launch_duplicate_preferred": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 40,
+  "sha256": "5626e53dc06a7fc76653f7977734159701cb13d263a7ea87b994e188bde7997f",
+  "summary": "cluster_launch_duplicate_preferred: the records of 5 valid launches"
+ },
+ "cluster_launch_preferred_3attr_permutations": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 240,
+  "sha256": "66cae16dbfb604a2a37af5762a6fe23d7f03fc207db2edc0b169583a16191e12",
+  "summary": "cluster_launch_preferred_3attr_permutations: the records of 12 valid launches"
+ },
+ "cluster_launch_preferred_multiattribute_rejection": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 16,
+  "sha256": "04df7cde2c88cd2fd7b76820bb847e3e9b7fd7d5812da3abf407694be19875fa",
+  "summary": "cluster_launch_preferred_multiattribute_rejection: the records of 2 valid launches"
+ },
+ "cluster_launch_preferred_policy_order": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 192,
+  "sha256": "ac4bdf4e76485f4258fde9480c2a42b731d35c19a3222ed3105d0036a0f82ab3",
+  "summary": "cluster_launch_preferred_policy_order: the records of 18 valid launches"
+ },
+ "cluster_launch_regular_preferred_order": {
+  "gate": "2753",
+  "golden": "gb10-2753.txt",
+  "records": 96,
+  "sha256": "f40ac12896638a89aa5c7a21c887db9020739817e09d25882c05ff11f514ea3b",
+  "summary": "cluster_launch_regular_preferred_order: the records of 4 valid launches"
+ }
+}

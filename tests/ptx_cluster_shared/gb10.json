@@ -1,0 +1,15 @@
+{
+ "device": "NVIDIA GB10, sm_121a, CUDA 13.5 (nvcc -arch=sm_121a -O3)",
+ "gpuq": "gate 3096, each shift twice",
+ "sources": {
+  "run.cu": "0c231848d11ad8e8150184f7884ec696b43509ff66450f242fea38311c422736",
+  "forms.inc": "8d013693081348fd87a5bc676fcca956dc2e6565edd95c1bd6ac387dfd1cba44"
+ },
+ "bytes": 1261568,
+ "shift0": "e157e1ba2f350f125c363971e6ba4a93935d3b5391d5a89ccfa0a27f71f63bfa",
+ "shift1": "cde6032515ccceeeaf52b837434b5b055f783850a5a79f86414da35eddb5a10e",
+ "stops": {
+  "misaligned": "716 misaligned address",
+  "outside": "700 an illegal memory access was encountered"
+ }
+}

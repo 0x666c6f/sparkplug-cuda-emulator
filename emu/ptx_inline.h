@@ -38,6 +38,7 @@
 #include "ptx_shared_ldst.h"
 #include "ptx_gb10_smem.h"
 #include "ptx_atom_scalar.h"
+#include "ptx_dsmem.h"
 #include "ptx_local_ldst.h"
 #include "ptx_stack.h"
 #include "ptx_atom_order.h"
@@ -1437,6 +1438,58 @@ inline void store(uint64_t addr, const Reg (&v)[N]) {
   }
 }
 }  // namespace displaced_local
+
+// ld and st of .shared::cluster: the register side of emu/ptx_dsmem.h, which moves unsigned lanes. A load extends
+// each lane to its register (sign for .s, zero otherwise; .f32/.f64 and same-width lanes as raw bits), a store keeps
+// the low bytes of each register, and .b128 is two 64-bit lanes, the first the low half.
+namespace cluster_ldst {
+template <class Reg, unsigned Width, unsigned N, bool Signed>
+inline shared_ldst::Vec<Reg, N> load(uint64_t address) {
+  shared_ldst::Vec<Reg, N> out{};
+  if constexpr (Width == 16) {
+    static_assert(N == 1 && std::is_same_v<Reg, Register128>);
+    uint64_t half[2];
+    dsmem::load<uint64_t, 2>(address, half);
+    out.v[0] = Register128(half[0]) | (Register128(half[1]) << 64);
+  } else {
+    using Lane = shared_ldst::Elem<Width>;
+    Lane raw[N];
+    dsmem::load<Lane, N>(address, raw);
+    for (unsigned i = 0; i < N; ++i) {
+      if constexpr (Width == sizeof(Reg)) {
+        memcpy(&out.v[i], &raw[i], Width);
+      } else {
+        static_assert(std::is_unsigned_v<Reg> && Width < sizeof(Reg));
+        constexpr uint64_t sign = uint64_t(1) << (8u * Width - 1u);
+        const uint64_t v = raw[i];
+        out.v[i] = static_cast<Reg>(Signed ? (v ^ sign) - sign : v);
+      }
+    }
+  }
+  return out;
+}
+
+template <unsigned Width, class Reg, unsigned N>
+inline void store(uint64_t address, const Reg (&values)[N]) {
+  if constexpr (Width == 16) {
+    static_assert(N == 1 && std::is_same_v<Reg, Register128>);
+    const uint64_t half[2] = {uint64_t(values[0]), uint64_t(values[0] >> 64)};
+    dsmem::store<uint64_t, 2>(address, half);
+  } else {
+    using Lane = shared_ldst::Elem<Width>;
+    Lane raw[N];
+    for (unsigned i = 0; i < N; ++i) {
+      if constexpr (Width == sizeof(Reg)) {
+        memcpy(&raw[i], &values[i], Width);
+      } else {
+        static_assert(std::is_unsigned_v<Reg> && Width < sizeof(Reg));
+        raw[i] = static_cast<Lane>(values[i]);
+      }
+    }
+    dsmem::store<Lane, N>(address, raw);
+  }
+}
+}  // namespace cluster_ldst
 
 template <class Reg, unsigned Width, unsigned N, bool Signed>
 inline Vector<Reg, N> load_displaced_constant(uint64_t addr) {

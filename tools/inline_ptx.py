@@ -1666,6 +1666,20 @@ WIDE_DOUBLE_TO_HALF = {
 
 
 SHARED_LDST = shared_ldst_forms()
+
+
+def cluster_shared_forms():
+    """The 120 plain ld/st (scalar, .v2, .v4) and integer atom/red forms of .shared::cluster (PTX ISA 9.5 Sections
+    9.7.9.8, 9.7.13.3, 9.7.13.5) that ptxas 13.5 takes for sm_121a, on the engine of emu/ptx_dsmem.h. They are the
+    plain shared forms with the space spelled .shared::cluster; .volatile, scopes and orders are not among them."""
+    table = {op.replace('.shared.', '.shared::cluster.', 1): ('ldst', *shape[:5])
+             for op, shape in SHARED_LDST.items() if op.startswith(('ld.shared.', 'st.shared.'))}
+    table.update({op.replace('.shared.', '.shared::cluster.', 1): ('atom', *shape[:4])
+                  for op, shape in ATOM_SCALAR.items() if op.split('.')[1] == 'shared'})
+    return table
+
+
+CLUSTER_SHARED = cluster_shared_forms()
 LOCAL_DISPLACED_OPS = {
     op.replace('.shared.', '.local.'): shape
     for op, shape in SHARED_LDST.items() if '.shared.' in op
@@ -2501,6 +2515,58 @@ class Program:
                 self.code.append(f'(void){call};')
             else:
                 self.write(args[0], vk, call)
+
+    def cluster_address(self, token):
+        """[r], [l], [r+imm] or [l+imm]: the shared::cluster address as the engine takes it, the sum in the width of
+        the register."""
+        literal = r'-?(?:0[xX][0-9a-fA-F]{1,8}|0|[1-9][0-9]{0,9})'
+        m = re.fullmatch(r'\[\s*(%?\w+)\s*(?:\+\s*(' + literal + r')\s*)?\]', token)
+        require(m, 'expected [register] or [register+literal] for a shared::cluster address')
+        base, offset = m.groups()
+        reg = self.regs.get(base)
+        require(reg and reg.kind in ('r', 'l'), f'expected a 32- or 64-bit shared::cluster address register, got {base}')
+        ty = TYPES[reg.kind]
+        ptr = self.read(base, reg.kind)
+        if offset is None:
+            return ptr
+        delta = int(offset, 0)
+        require(-(1 << 31) <= delta < (1 << 31), 'shared::cluster address displacement past signed 32 bits')
+        return f'{ty}({ptr} + static_cast<{ty}>({delta}))'
+
+    def cluster_shared(self, args):
+        """ld, st, atom and red of .shared::cluster on emu/ptx_dsmem.h (Emu Clusters' engine)."""
+        family, *shape = CLUSTER_SHARED[self.op]
+        if family == 'ldst':
+            is_load, n, field, width, signed = shape
+            require(len(args) == 2, 'expected a register or vector and a shared::cluster address')
+            value, address = args if is_load else args[::-1]
+            ptr = self.cluster_address(address)
+            allowed = {'f32': 'fr', 'f64': 'dl'}.get(field, {1: 'bhrl', 2: 'hrl', 4: 'rl', 8: 'l', 16: 'q'}[width])
+            items = [value] if n == 1 else self.vector(value, n)
+            reg = self.regs.get(items[0])
+            require(reg and reg.kind in allowed, f'expected {field} data register, got {items[0]}')
+            kind, ty = reg.kind, TYPES[reg.kind]
+            ns = '::emu::ptx::cluster_ldst::'
+            if is_load:
+                self.result(value, kind, n, f'{ns}load<{ty}, {width}, {n}, {str(signed).lower()}>({ptr})')
+            else:
+                values = ', '.join(self.read(x, kind) for x in items)
+                self.code.append(f'{{ const {ty} v[{n}] = {{{values}}}; {ns}store<{width}>({ptr}, v); }}')
+            return
+        is_red, enum_name, vk, signed = shape
+        is_cas = enum_name == 'Cas'
+        expected = 2 if is_red else (4 if is_cas else 3)
+        require(len(args) == expected, f'expected {expected} operands for {self.op}')
+        ptr = self.cluster_address(args[0] if is_red else args[1])
+        ty, ns = TYPES[vk], '::emu::ptx::dsmem::'
+        if is_cas:
+            self.write(args[0], vk, f'{ns}cas<{ty}>({ptr}, {self.read(args[2], vk)}, {self.read(args[3], vk)})')
+            return
+        call = f'{ns}rmw<{ty}, {ns}Op::{enum_name}, {str(signed).lower()}>({ptr}, {self.read(args[-1], vk)})'
+        if is_red:
+            self.code.append(f'(void){call};')
+        else:
+            self.write(args[0], vk, call)
 
     def generic(self, args):
         name, of, how = GENERIC[self.op]
@@ -3664,6 +3730,8 @@ class Program:
                 self.code.append(f'{ns}store<{TYPES[vk]}, {raw}, {str(shared).lower()}, {order}>({addr_expr}, {self.read(args[1], vk)});')
         elif op in SHARED_LDST:
             self.shared_ldst(args)
+        elif op in CLUSTER_SHARED:
+            self.cluster_shared(args)
         elif op in CARRY_OPS:
             kinds, fn, reads_cc, writes_cc = CARRY_OPS[op]
             require(len(args) == len(kinds), 'wrong carry-chain operand count')

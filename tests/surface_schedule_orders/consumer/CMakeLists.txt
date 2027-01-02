@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(surface_schedule_orders_installed LANGUAGES CXX)
+
+find_package(cuda_emulator CONFIG REQUIRED)
+
+add_executable(surface_schedule_orders_consumer ../probe.cpp)
+target_link_libraries(surface_schedule_orders_consumer PRIVATE cuda_emulator::cuda_emulator)
+target_compile_features(surface_schedule_orders_consumer PRIVATE cxx_std_17)

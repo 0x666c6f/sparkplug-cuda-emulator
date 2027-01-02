@@ -4,6 +4,11 @@
 
 #include "../arith.h"
 
+// CUDA announces the FP16 types to C++ code that tests for them.
+#if defined(__cplusplus)
+#define __CUDA_FP16_TYPES_EXIST__
+#endif
+
 #ifdef CUDA_EMU_ENABLE_HALF_CLASSES
 #include "../fp16_class.h"
 CUDA_EMU_FP16_CLASSES(__half, __half2, __nv_bfloat16, const __half2&&)

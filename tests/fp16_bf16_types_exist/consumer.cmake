@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(fp16_bf16_types_exist LANGUAGES CXX)
+find_package(cuda_emulator CONFIG REQUIRED)
+add_executable(probe probe.cpp)
+target_compile_features(probe PRIVATE cxx_std_17)
+target_compile_options(probe PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(probe PRIVATE cuda_emulator::cuda_emulator)

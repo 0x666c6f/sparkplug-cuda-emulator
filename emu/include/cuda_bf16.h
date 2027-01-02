@@ -3,6 +3,11 @@
 #ifndef CUDA_EMU_CUDA_BF16_H
 #define CUDA_EMU_CUDA_BF16_H
 
+// CUDA announces the BF16 types to C++ code that tests for them.
+#if defined(__cplusplus)
+#define __CUDA_BF16_TYPES_EXIST__
+#endif
+
 #ifdef CUDA_EMU_ENABLE_HALF_CLASSES
 #include "../fp16_class.h"
 CUDA_EMU_FP16_CLASSES(__nv_bfloat16, __nv_bfloat162, __half, __nv_bfloat162&&)

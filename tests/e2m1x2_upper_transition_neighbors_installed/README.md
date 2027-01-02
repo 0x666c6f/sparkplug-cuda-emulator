@@ -18,3 +18,10 @@ both lane orders. Exactly one nibble changes in each byte of that pair.
 Compile `underflow.cu` as C++17 against CUDA 13.5.1 for the host reference.
 Build it with `nvcc -std=c++17 -arch=sm_121a` and run on GB10 to regenerate
 the hardware reference.
+
+A second control swaps the two lanes of `__nv_cvt_float2_to_fp4x2` in the
+moved `cuda_fp4.h`. Because each pair also runs with its lanes reversed, the
+expected result comes from the GB10 bytes themselves: every byte with its
+nibbles exchanged, which is the byte of the reversed pair (`f6` becomes `6f`,
+`e7` becomes `7e`). All eight bytes must change exactly that way, and the
+restored header must reproduce the golden bytes.

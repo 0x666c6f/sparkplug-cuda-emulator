@@ -31,6 +31,19 @@ static int32_t level_at(const fixture::Shape& s, const fixture::Footprint& f, un
   }
   return level_of_many(move[0], move[1], limit, fault);
 }
+static std::vector<float> levels_of(const fixture::Shape& s, const std::vector<fixture::Footprint>& all, const fixture::Way& way, unsigned limit, int fault) {
+  cudaTextureDesc d = {};
+  d.maxAnisotropy = limit, d.disableTrilinearOptimization = way.plain, d.mipmapLevelBias = way.bias;
+  d.mipmapFilterMode = cudaTextureFilterMode(way.between);
+  std::vector<float> levels;
+  for (const fixture::Footprint& f : all) {
+    int32_t at = biased(d, level_at(s, f, limit, fault)) + (fault == NEXT_LEVEL ? 256 : fault == LEVEL_BEFORE ? -256 : 0);
+    at = std::max(std::min(at, in_256ths(way.high)), in_256ths(way.low));
+    at = std::min(std::max(at, 0), (s.levels - 1) * 256);
+    levels.push_back(float(way.between ? at : (at + 128) & ~255));
+  }
+  return levels;
+}
 int main(int argc, char** argv) {
   const int fault = argc > 1 ? atoi(argv[1]) : NONE, only = argc > 2 ? atoi(argv[2]) : -1;
   if (fault < 0 || fault >= FAULTS) return 9;
@@ -40,16 +53,7 @@ int main(int argc, char** argv) {
     const std::vector<fixture::Footprint> all = fixture::footprints(shape);
     for (const fixture::Way& way : fixture::kWays)
       for (const unsigned limit : fixture::kLimits) {
-        cudaTextureDesc d = {};
-        d.maxAnisotropy = limit, d.disableTrilinearOptimization = way.plain, d.mipmapLevelBias = way.bias;
-        d.mipmapFilterMode = cudaTextureFilterMode(way.between);
-        std::vector<float> levels;
-        for (const fixture::Footprint& f : all) {
-          int32_t at = biased(d, level_at(s, f, limit, fault)) + (fault == NEXT_LEVEL ? 256 : fault == LEVEL_BEFORE ? -256 : 0);
-          at = std::max(std::min(at, in_256ths(way.high)), in_256ths(way.low));
-          at = std::min(std::max(at, 0), (s.levels - 1) * 256);
-          levels.push_back(float(way.between ? at : (at + 128) & ~255));
-        }
+        const std::vector<float> levels = levels_of(s, all, way, limit, fault);
         if (number == only)
           for (size_t i = 0; i < levels.size(); i++) printf("%d %.9g\n", int(i), levels[i]);
         printf("%d %s/%s/%u %016llx\n", number++, s.name, way.name, limit, fixture::digest(levels));

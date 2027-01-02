@@ -1,0 +1,7 @@
+fixture_tests(NAMES texture_level_channels texture_level_channels_installed)
+add_executable(texture_level_channels_replay tests/texture_level_channels/replay.cpp)
+target_link_libraries(texture_level_channels_replay PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_level_channels COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_level_channels/check.py" "$<TARGET_FILE:texture_level_channels_replay>")
+add_test(NAME texture_level_channels_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_level_channels/installed.py" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_level_channels PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_level_channels_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)

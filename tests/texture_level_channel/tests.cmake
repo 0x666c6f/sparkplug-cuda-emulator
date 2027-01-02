@@ -1,0 +1,10 @@
+fixture_tests(NAMES texture_level_channel texture_level_channel_installed)
+# The mipmap level of several samples from one channel, also from an installed emulator that was moved. The reference has the rule alone.
+add_executable(texture_level_channel_replay tests/texture_level_channel/replay.cpp)
+target_link_libraries(texture_level_channel_replay PRIVATE cuda_emulator::cuda_emulator)
+add_executable(texture_level_channel_reference tests/texture_level_channel/reference.cpp)
+target_link_libraries(texture_level_channel_reference PRIVATE cuda_emulator::cuda_emulator)
+add_test(NAME texture_level_channel COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_level_channel/check.py" "$<TARGET_FILE:texture_level_channel_replay>" "$<TARGET_FILE:texture_level_channel_reference>")
+add_test(NAME texture_level_channel_installed COMMAND python3 -IB "${CMAKE_CURRENT_SOURCE_DIR}/tests/texture_level_channel/installed.py" "$<TARGET_FILE:texture_level_channel_reference>" "${CMAKE_CURRENT_BINARY_DIR}" "$<CONFIG>")
+set_tests_properties(texture_level_channel PROPERTIES TIMEOUT 120)
+set_tests_properties(texture_level_channel_installed PROPERTIES TIMEOUT 200 RUN_SERIAL TRUE)
